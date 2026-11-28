@@ -1,106 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.81
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795886464;
-	b=scY32tO7M0Fc2FCyrmNCUw5ecOCShY6TQN95AMvZE0TQw98NsXm8BS22aovJ8cjnsPIj
-	 W51WLSFvsveaE1roZA/dDYSuSPrM26rI+gHXkA/Zrf1FSAT2fxOF21ITb6N2giJPHk7UP
-	 +0Yr1cCxxYg33lY9ws68WlgaK1oTRGP96Mltapf4xLsC4XENGQ7MKKUWitToliWGpdrVN
-	 OLJ8Jzl4rlmbHz1NgDVTOee1/6SEf2yWNSupc6nLrLrRctmCIbgd4yZWWUa88MqsE7eqg
-	 YbCpfA35yXghmhgBQ/P8TBjWHYDLkyZtXQfZXEEqaZqXja3TyY4/3bO7Ch88mWRDlnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795886464;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=iOI9VIN6SZ6Mg15PlTF46qnjDAVh89BHch+sy/feVvg=;
-	b=dd6aH2Gnyacem10VLl2KtMTCL0+zpvR9gwSJk35+r8SmqipHT4CTV48F/bbLHjvVSYCG
-	 2IM/h8gE8/McfVDnKJb1vA7Y/HS3RIILLltKSjCygMLFkrPeKgkhimhtjmt9GzqA1Rg7b
-	 fpDZIQM62b15aLgyHBQPUKZKSgq+Nsaxaqqn81hPhMUCRGAYJq4JSMAbcTmSgLcoyVUVI
-	 ELisDQ0SqLDKbXCKaTRLVM5sI/eH+BUaOMNkqwh4+EifTrQP5ClfArXUtTym95JwFKeon
-	 GrNxuUMvmnDT8Ql8X3BHYxjeyp+DDsFu5Y2nisMXoLc1FA00eIvPyJhA28xUseWaQCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=ZnhIOQNo;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=TAzNVBby;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.81
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.81])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795887812;
+	b=jgpOYxKx+pYDwmsLlq4seAR/3E+eqVVpKlm6ekSI9072vA/jcOIoLkDgYBGy4+STY+xP
+	 2GmHxTK6+6i48xEGbqB82bd/aNiCf+iXVvNqggm1T5XX5iZnVKSlvEzB5HB6xCv7dongy
+	 1HNvHeDp8JxFiNLF0mDXWRR6juMVqQUdSquCcugKLcHOLyOfdJ90rg1RIjiLBrHYA8AXB
+	 +n+BoZGMjRP3VFtsN0Op2OhOS6fB+RaG0bVTIm3cP65CC8iZXsv+06TVsPiHLC6bAG+R8
+	 urD2Xs1VSgZKw3UTlPuM1H0fF4osI6Vc8rhWJR2zoL+YkqYE3O4LbS3oH0N6mBe17Sw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795887812;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=L3oxZ3A00c9ZCiWTUrOsdS8Xf6CUMZLRydY9+dT4GFc=;
+	b=yIduyZg+3tzS0gQXoneWB1XnNvg/VYR1rIfb/+R7lqBpceXR4RDX/M8c6eMK8tD9gARS
+	 6Atk7bYmLVbo4tRIkAAhxCeGD9B9lE6IjLTKOYJfcO/WjrkWvz5r2hlpmUltOX8FDD/+1
+	 p9cYftO0x7AKeARzQpCr19K+yvVXZyfL1LDzOWqdjgW07OGRGLQB5PIcYl/9yNLtD9Fjf
+	 JYPlOutg1jf5N9wpAAwDBROXC7pZXPQqHD8oFzPWwQxfvYhPsPHZu2jx7I5pFSjYEzDX9
+	 3oBYWTK9EEXoCiLSFpWahlWiwmxIVhAH10oD3mjvKdt1mMFz8ALonc/z0/0vzmKA3wg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Er4mV8FN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EDD606A324;
-	Sat, 28 Nov 2026 17:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2EDD606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B90606A325
+	for <linux-mips@vger.kernel.org>; Sat, 28 Nov 2026 17:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=ZnhIOQNo;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=TAzNVBby
-ARC-Seal: i=1; a=rsa-sha256; t=1795886448; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=tS2E0O2i4krX1TMH+O+VxfrhIVh3S9Kw8qnsbK1XTJB1xF2R45Wy8BD8HjeWYbB6V5
-    RiTVLgQrCZRaPoHxNOxQtmQ5YhpYpDaJGpezfEd7m9mpsIV2SyqDJiHUd7BIP+oxO+cf
-    CWddEXDX/ORV1oxJd5VNULISN3rOu7P/ZKRrHXfsbJgX343lGBkxl6VHWCS9qNIzOBb/
-    GzWQxHk6dSuwIvA7K91BTKIbUoVbxSC9N/+iekeVnb0skPnvx39DLZIS2WFqzYG9WGSn
-    3VcEGa2T6IL44kpvDD3vIaF8yuGRSQtT320KFHloIvPtfNyBuPrHoWXmlyLZNwW9WnNF
-    u8QA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1795886448;
-    s=strato-dkim-0002; d=strato.com;
-    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
-    From:Subject:Sender;
-    bh=iOI9VIN6SZ6Mg15PlTF46qnjDAVh89BHch+sy/feVvg=;
-    b=L4Xq2wuQt6PXUPCE/AL2SOP/BSkESOrLVp/xTCYllyVVPreZH/bIauW9o7wMkEwDER
-    Kj5vIDQH5nD1Ff7FIpv3Yh536JasZcpff7HIsA86DheonpgjZ4Duf4MbxLlALYQEDMhz
-    RkqRKJXCvn0JbUUDXWSUXqHItsEXRM2ew4/2KjKH3Rz10Lysi8zshn377LCNNqXEdQBo
-    X/H6PJlJmhfPE4wUCzLwK+9wIGzykFiXh38EwccATYZ1JSCbgCUqx+RxylyuElE4wqZ/
-    Q3p50KA4TBJokhsEF5hRhxKCRv/ATVddl2AZkxDV2N3JJrwnXdT7r/2bHNQ2xoJzCRq0
-    /ZVQ==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1795886448;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
-    From:Subject:Sender;
-    bh=iOI9VIN6SZ6Mg15PlTF46qnjDAVh89BHch+sy/feVvg=;
-    b=ZnhIOQNoAOP5NJn5oO2mnIR6ntZEngs+M7ELMngbx/F5ypq0DVHZvyQIXGnuMNATVi
-    jB56lQBqPFH8Qd09/SLzC+TNVHFoSSEYpFl8Utr+twZSRCgMqEJo6FvoURVY+UYIDEX/
-    yRjGayj6DhUczeJ3EMbKXcRmTN7ZsAO5WvD/c54EEqS7ygoTJNAxGjmaw44StdsvF4RF
-    aH8x5bsHVt+lLJ+MLMHABJjH2M2SnhPdt55rVuL0WGQgt4Gpz6V2hC5PgnOgsj2sQGtN
-    yaJWi/jtLYEFQnU276jReDUGasBk2CRAfeMpy8PEsRaZm8okCMNS+aSCAqjt8ZkxkXHF
-    iI8A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1795886448;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
-    From:Subject:Sender;
-    bh=iOI9VIN6SZ6Mg15PlTF46qnjDAVh89BHch+sy/feVvg=;
-    b=TAzNVBbyqW+di9iTHI4X7rFySaP0/INc30HSn6MEjg2naUQzTF538feNeorTvtHpC2
-    SA3nACLstUTeVJuZDsAQ==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrQ3ZpZn8iNpUqkTkKmhC9364Jszk5ZnVOZOaxS"
-Received: from iMac.fritz.box
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22ASHKlLuu
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Sat, 28 Nov 2026 18:20:47 +0100 (CET)
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Paul Cercueil <paul@crapouillou.net>,
-	Paul Burton <paulburton@kernel.org>,
-	"H. Nikolaus Schaller" <hns@goldelico.com>,
-	=?UTF-8?q?=E5=91=A8=E7=90=B0=E6=9D=B0=2C=20Pengpeng=20Hou?= <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, David Heidelberg <david@ixit.cz>, Paul Boddie <paul@boddie.org.uk>, " Maciej W . Rozycki " <macro@orcam.me.uk>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Vinod Koul <vkoul@kernel.org>
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	letux-kernel@openphoenux.org
-Subject: [PATCH v3 2/8] MIPS: Ingenic: Configure CONFIG_BUILTIN_DTB=y for Ingenic based devices
-Date: Sat, 28 Nov 2026 18:20:39 +0100
-Message-ID: <b1fe5ef18320dc9b3c4447a1442eff5c57a51076.1795886445.git.hns@goldelico.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1795886445.git.hns@goldelico.com>
-References: <cover.1795886445.git.hns@goldelico.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Er4mV8FN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02DC41F00893;
+	Sat, 28 Nov 2026 17:43:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795887811;
+	bh=L3oxZ3A00c9ZCiWTUrOsdS8Xf6CUMZLRydY9+dT4GFc=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Er4mV8FNbEyfwMmhZtF4fKSorgN7jT1M1/boaYCfslCsFC7LLAMTmMcrZqgj/+gWh
+	 sWwTKzalUS3gtXi1eE2jh+/xKezEVQ14ci69eig5TgpUBkP8aANQuRcz49QeueRSZA
+	 7fkgKmL3XXzvygrHw4Otf6D+juvv4X4DBJkZzDoWYhI2RFOlL5Y9TIdIzausgoybb0
+	 RYvGLkWQlPJKL9CgI7vdZBU03f2VVeUg2zyYXW4v+5DhpwDlkmaHdnP+f8/Wkt81u2
+	 cYi7iGG4bA6eu5WqdyxyS/HQrZEolN8CdjdFngaQdrVe4WyGeDjG6azJBEwb2k7Soa
+	 5RLkujtsiROpg==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 6B5461980058;
+	Sat, 28 Nov 2026 12:43:29 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Sat, 28 Nov 2026 12:43:29 -0500
+X-ME-Sender: <xms:vxILa13GnO2OteKmyJngJa5v9JJ5vVIg1ep4N22M4ei7wahmPtmwIA>
+    <xme:vxILa27XQmUrvVWz7s3GXCYOqnIZcPRNx_a-MZvxX_GuYjwdytLLwXcdkDThkKLD0
+    RPpFQaKhAbq3OVGvyOb6ToB8M8gCGAZYxRsj5rNlkpCTZ3f_VdfH6ai>
+X-ME-Proxy-Cause: dmFkZTFqmwvbhNDRgYWNe5OFAid4HXr8/1SIVM2pFPX3Ru3N5lw7QU7/qRnQ6ZMRhRCkCi
+    H5o3NSRuVdC7O84DbSCp9tTxhhpDLj5DtLMWIsRncon7+1zAKdUn5lD+Xse7348ozGPD9t
+    N9XAJDnqdMHVSEa1SpE0+K/ges4hoq0AseyCvIKukvi9sm360hI2j88wIrtu1ETPCHl3Rx
+    idH+TGUoWDuPIj3/4LksD0X/mYBBoERdXFcxEsqj8mug8YWamPSV8h2uzUHeeJH14Q/wCA
+    B0aw7qBKSROfpn1ljcKmnj4D9UDzu+vxPKXKkYMO6n6j0FPpArk9f77k7re6M2Q12bFAlx
+    fHuJMz7KAEmw+GW39jzMTi1ffuf+d++qJb0/o/VxstSS659FktmGqSSVWzZky6OwGYkJAd
+    l2D4RibOVOTwvujSf0IfOL8jJdLMyaR3SVhfVSExu8AvLDzECFLeCZYWHmKYyQ/zwGNmid
+    jDpHBEIB4r7C4jJNP6yZwAtDtgJLHyKF0RR7Iqtr8uqGUfonMDzmwxf6CUxqUvBCf/Gu+6
+    p6+VkuqpgU49m297553mDGGow25Z2z9nHD+o3xH3oiHpBJk+VUWxgDsv3ZN3B4Yz00eKSQ
+    vsWj/aT+wSz7jf9uDcySOR4BaRBMorMQl5ADe9w8wXs3fxtP1JeBSIRYGWNw
+X-ME-Proxy: <xmx:wRILazg8_Wof--7VDeSBZJC24NQVS-Zi_I_zFpf4rOsSLheQROExnQ>
+    <xmx:wRILa5VjegmiyDw0y6VAlFSM4mrK8R4hhCppyIiQexf8KTK6GJcfvw>
+    <xmx:wRILa6UTZmgc7YaOKMyPV2zV9mTYXCIcDooSpjKSGE2PfXlFwwvXbw>
+    <xmx:wRILaxi6aOowsrsQKxM2mLnPMcB-pZJ74YuwkuHjLiOcDrFlnwN97g>
+    <xmx:wRILa9ZC8VHeffcR0_wnNQQswXhv5uhsC6bt030HDRZ4PelAxheCCtX_>
+Feedback-ID: ia3204a8f:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 9E33D2F8005B; Sat, 28 Nov 2026 12:43:27 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -110,92 +77,69 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="us-ascii"
+X-ThreadId: A2bnqbE9izzZ
+Date: Sat, 28 Nov 2026 18:43:02 +0100
+From: "Imre Kaloz" <kaloz@kernel.org>
+To: "Maciej W. Rozycki" <macro@orcam.me.uk>
+Cc: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "Lee Jones" <lee@kernel.org>
+Message-Id: <8a852ad7-0efd-4732-906d-c2b9fbb63a6e@app.fastmail.com>
+In-Reply-To: <alpine.DEB.2.21.2611030412480.15685@angie.orcam.me.uk>
+References: <20261102094106.21300-1-kaloz@kernel.org>
+ <20261102094106.21300-2-kaloz@kernel.org>
+ <alpine.DEB.2.21.2611030412480.15685@angie.orcam.me.uk>
+Subject: Re: [PATCH v2 1/2] MIPS: SGI-IP30: power off through the DS1687 RTC
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Explicitly enable BUILTIN_DTB in the existing Ingenic board defconfigs
-to preserve their built-in DTB support when MACH_INGENIC stops
-selecting BUILTIN_DTB implicitly.
+Hi Maciej,
 
-Leave gcw0_defconfig unchanged because it explicitly selects
-MIPS_RAW_APPENDED_DTB and therefore does not implicitly enable
-BUILTIN_DTB.
+On Tue, Nov 3, 2026, at 16:45, Maciej W. Rozycki wrote:
+> On Mon, 2 Nov 2026, Imre Kaloz wrote:
+>
+>> +	/*
+>> +	 * The DS1687 RTC switches the power supply off.  Halt powers off
+>> +	 * too, as the power button needs a running kernel.
+>> +	 */
+>
+>  Hmm, up to you to decide really, however the usual custom for halt has 
+> been to do nothing for systems that have no console monitor to return to. 
+> Shutdown scripts may arrange for no processes to remain running beyond 
+> init(8), making the system halted for any practical purpose though still 
+> technically running, but with:
+>
+> # halt -f
+>
+> command issued control just reaches back to the shell prompt.  That's what 
+> my observation has been about Linux since 1990s.
+>
+>  Please consider this a point in discussion though rather than any kind of 
+> objection.  Perhaps your choice better matches the system in question.
+>
+>  Conversely, if you do have a console monitor to return to, then it's what 
+> the halt action is supposed to do.  The firmware may then decide what to 
+> do next based on its own settings ("halt action") where available, e.g. 
+> present a command prompt or try to boot the system again.
 
-Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
----
+Sorry for the late reply, had to wait for my Indy and Indigo 2 to arrive to
+be able to test it. They do this cleanly: halt -f prints "reboot: System halted"
+and the System Maintenance Menu appears at once.
 
-Notes:
-    Changes in v3:
-    - Leave GCW0 unchanged to preserve its existing raw appended DTB
-      configuration.
+The Octane gets there too, but only when the ARCS EnterInteractiveMode
+vector is called through its uncached KSEG1 alias; the cached address the
+firmware hands out takes an instruction bus error.
 
- arch/mips/configs/ci20_defconfig       | 1 +
- arch/mips/configs/cu1000-neo_defconfig | 1 +
- arch/mips/configs/cu1830-neo_defconfig | 1 +
- arch/mips/configs/qi_lb60_defconfig    | 1 +
- arch/mips/configs/rs90_defconfig       | 1 +
- 5 files changed, 5 insertions(+)
+On the O2 the same call does not return: the PROM resets itself, runs its
+power-on diagnostics and then shows the menu.
 
-diff --git a/arch/mips/configs/ci20_defconfig b/arch/mips/configs/ci20_defconfig
-index 90536cab417ee..b45a6c7b54ea8 100644
---- a/arch/mips/configs/ci20_defconfig
-+++ b/arch/mips/configs/ci20_defconfig
-@@ -23,6 +23,7 @@ CONFIG_MACH_INGENIC_SOC=y
- CONFIG_JZ4780_CI20=y
- CONFIG_HIGHMEM=y
- CONFIG_HZ_100=y
-+CONFIG_BUILTIN_DTB=y
- # CONFIG_SUSPEND is not set
- # CONFIG_SECCOMP is not set
- CONFIG_MODULES=y
-diff --git a/arch/mips/configs/cu1000-neo_defconfig b/arch/mips/configs/cu1000-neo_defconfig
-index ed2a620e4f86a..a505de6e9e367 100644
---- a/arch/mips/configs/cu1000-neo_defconfig
-+++ b/arch/mips/configs/cu1000-neo_defconfig
-@@ -22,6 +22,7 @@ CONFIG_MACH_INGENIC_SOC=y
- CONFIG_X1000_CU1000_NEO=y
- CONFIG_HIGHMEM=y
- CONFIG_HZ_100=y
-+CONFIG_BUILTIN_DTB=y
- # CONFIG_SECCOMP is not set
- # CONFIG_SUSPEND is not set
- CONFIG_MODULES=y
-diff --git a/arch/mips/configs/cu1830-neo_defconfig b/arch/mips/configs/cu1830-neo_defconfig
-index 9b4aeeef58ceb..1fa7a49543063 100644
---- a/arch/mips/configs/cu1830-neo_defconfig
-+++ b/arch/mips/configs/cu1830-neo_defconfig
-@@ -22,6 +22,7 @@ CONFIG_MACH_INGENIC_SOC=y
- CONFIG_X1830_CU1830_NEO=y
- CONFIG_HIGHMEM=y
- CONFIG_HZ_100=y
-+CONFIG_BUILTIN_DTB=y
- # CONFIG_SECCOMP is not set
- # CONFIG_SUSPEND is not set
- CONFIG_MODULES=y
-diff --git a/arch/mips/configs/qi_lb60_defconfig b/arch/mips/configs/qi_lb60_defconfig
-index a1bb0792f6eb1..18fe70487817c 100644
---- a/arch/mips/configs/qi_lb60_defconfig
-+++ b/arch/mips/configs/qi_lb60_defconfig
-@@ -9,6 +9,7 @@ CONFIG_EXPERT=y
- CONFIG_MACH_INGENIC_SOC=y
- CONFIG_JZ4740_QI_LB60=y
- CONFIG_HZ_100=y
-+CONFIG_BUILTIN_DTB=y
- # CONFIG_SECCOMP is not set
- CONFIG_MODULES=y
- CONFIG_MODULE_UNLOAD=y
-diff --git a/arch/mips/configs/rs90_defconfig b/arch/mips/configs/rs90_defconfig
-index 8382d535e6dc1..0c57d829d1720 100644
---- a/arch/mips/configs/rs90_defconfig
-+++ b/arch/mips/configs/rs90_defconfig
-@@ -22,6 +22,7 @@ CONFIG_MACH_INGENIC_SOC=y
- CONFIG_JZ4740_RS90=y
- CONFIG_PAGE_SIZE_16KB=y
- CONFIG_HZ_100=y
-+CONFIG_BUILTIN_DTB=y
- # CONFIG_SECCOMP is not set
- CONFIG_MIPS_CMDLINE_DTB_EXTEND=y
- # CONFIG_SUSPEND is not set
--- 
-2.56.0
+On the Tezro the PROM runs mapped and cannot be re-entered from Linux at all.
 
+IRIX never re-enters the running PROM on any of them and halts by restarting.
+
+So I think that as time passed, IP2x became the outlier here, and on the newer
+machines returning to the PROM was not something SGI had in mind.
+
+
+Thanks,
+Imre

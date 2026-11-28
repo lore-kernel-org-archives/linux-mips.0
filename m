@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.103
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.175
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795886466;
-	b=TQGYivNMQxqwMhEvCGqu9GxIDB0Bzr7oNmyBfKIcbR0E9cPkwJTK9QC851azbTaxTrTT
-	 p7Qo0GuQFwcnA4C72QEeC3xCTGZ+bNMpcULKD6mjXDQJT+gjfOfd1X621wMBRW9qHXb49
-	 Zj8foBPWOpK7b54dGPxCF9ULL3i/oRGedGZRtDWzMeb4RBm0cBYtFHv84MNbYX0lawdzV
-	 Bc/DGav7vP8xnnj4/JF9seBf1JeJkX8SEgabDUznRmEPKoqdU1PERVYXMTPPQepnHjJ0B
-	 7skKQ+zWptCTasFqIIVeQLE/+4dJgv78cpiwFpnPcUo6A/dQe1v9XzmqLj6Xg8i4cbg==
+	t=1795886467;
+	b=k1Mw31SVhsvzhT9UuyNt/0Fk/rNfLx4ifhmSdz2aqb5av/2naD1r1EnW3bHZsT4gvKNp
+	 AKRYgYkOKF5syVJOMBk2bkzg2YvNKl6YafMeBmr0ol2Az4lX0RIrwlkH4trApsRIWCILk
+	 vFH6RkG/zhtD4OKmTq5CXb9Q7CEsFVCrFX1rwO48OApKdCkJdr2w7ityRnwvcZo8xw/zp
+	 lbUCn+DTvo9taVa6b4hIVo2u18mpYTbHxmSx1B6XrFg6WYEmZhQAKShDGKqOkk2bzy+43
+	 dtE/kPDlmgOYCk+7JzkuBDf0I2axOsaNVbd5wGryD+GeOgO1FrC1Zl7NatYFx1GZpLw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795886466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795886467;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=QujXA3VkDy3Fqs1gFULLqnU+Q6hbhZfV/qX9Jx1Dsug=;
-	b=hJSlybwkVDUgmROoeYzoYvcNQByXYPgGHjza74/Cv3qePMCoT8+Q79u/9KKEnTmYC/0g
-	 dquLxMS5T9lGyVRyU6DvHiWNwOYZHO3r2h2JWTePlVJnc86Jz+xodsTiegHUD2aXn3cDt
-	 xxcbqDk1g4w117Z6s6/4Lfkzi0XzWHg3/5cQaDAcjv9FpZXsinIEub/vHqbg0ylF1weId
-	 VgVi+fnE8TXkzdyXB3qgyMde6L28cqGv6Qp5Fao0zpDG/oFPvblsyATIRB5mwgPqV2D7Z
-	 m39kdMypKSPcb9sUMDvAdrhBo6sYId9YwPObGS8AqoULCl7VW0YnJwVxtkYKZjE0xww==
+	bh=9a/9lEXB8qJ8st84FfwbkbL1zZvDhFs8libsmZjA1Xs=;
+	b=4du7EzsvP3SHCm4C2Fid3VkIz6XFsfQlE+axdHQ8dXU7Klnev0rwqgSNR+FDCmBzgLz+
+	 YHjEYogWeEZaKxaMFmyKh3vQWN5LzQlab/1GgirsZmuc32rEHX0Xy0st3dc5eYMj/9ZdE
+	 fONTtEbnA2puXagyGXe8GJn3DSB1w1110/QsLJCvxw2MMnriGGKYzjx2I2vfwNDogWOMA
+	 n7Wzg71EjGvObaalofyowePDt5pyDssFNGcXp5abuN6CHeo3r6kv+jW4W9bGQsyH4ef61
+	 D/5VENczY7K//ds5CDMEBKyWesfxatS7/yQ2b4xLtOINLlrYHbWc7p5foF+z9yZtZVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goldelico.com;
 	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=QxBw6068;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=0pa1TbpD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.103
-Received: from mo4-p03-ob.smtp.rzone.de (mo4-p03-ob.smtp.rzone.de [85.215.255.103])
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=I5f1ImR7;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=Cb7xCygr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.175
+Received: from mo4-p03-ob.smtp.rzone.de (mo4-p03-ob.smtp.rzone.de [81.169.146.175])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C381F606A69B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C249E606A69A;
 	Sat, 28 Nov 2026 17:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C381F606A69B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C249E606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=QxBw6068;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=0pa1TbpD
+	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=I5f1ImR7;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=Cb7xCygr
 ARC-Seal: i=1; a=rsa-sha256; t=1795886450; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=qhO+WVfgXXiGUp7kfbUnVOX4o1w6u13nXvqZFLNYaJvpaLRPyyR26hAF0aHgUZK/6j
-    D8chZSAzcs0XPZq6ubnU0924fEcsKnw0Ziz9hJFIn3kNtMTET55RleR6nMH+w/51h/8H
-    ky+8IyyWZwiBYjTFzs+8cC/kJkDknGTRMrqIuG20VDm4oFxRJU9hjwQLCjZ8JHIiZ4Xb
-    F+tNsEEne8HvzlaWGZxVej+Aqh0xAiPwEfWQVxpS66hDi3OJupqzmpYaKbaPuFV6J1fb
-    yCg/dY2gn8Se8uWnPKbnbNoH6kLSPqJGqMpDn8bXqJ+T7qP9jvC4lfwFqvvSWSE3a9yF
-    OnJw==
+    b=pQinAzTMcIKz3yAYBdBq8TwTrKYiP42JHz+MKYyPa+ySGNzQNLAPSoq4w3sHRNZggf
+    Xr2NiWXosRN2roBZACUnAZNaLgyiejDAmfJSc0Ejyouw9iH1LUii1dPIVcoQRPHig+ti
+    JjVZo1O7Sp3bNgT+BEgJ+e2pMj5BErAB16kgdO3hrvF8a+MBvGzG4w8vRqs8nBlELvzL
+    MZ/3d+wQCKP81uINmMCLfFawNxNDMr/9XePL8TgjH8ANrvDWUaMIb5wTQ3NDcXXsCU2v
+    PLw9pNeWdfAtosmkDmQqLuDMZ6PrcvJU+aEfqliiXviE7qeALf+xZwQkXXiAGu8Yt5gN
+    m2FQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1795886450;
     s=strato-dkim-0002; d=strato.com;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=QujXA3VkDy3Fqs1gFULLqnU+Q6hbhZfV/qX9Jx1Dsug=;
-    b=R7mGNxZ8l01Lp5TqkpAeWF3ze6kPepoxERjEjlch+LDEQfL//apqthCbu+WnHSk1jD
-    AqJAIbMls3P8Usl/e4H1Tu2gU2S1pTwboY4EQGmFgU0uJCSdpXvcz5Dbx3mjXhmqdpZj
-    tkEO8t2CIHcDVfK/EqHDU/tnEVchdb3VSn9sitSlmu+82PRiw0zifHF4jbzJjepXQhjY
-    cSIHnacvrUQfYLEItqJ6687uu9SwMi7CiqMVyYI7L5luP1aesSC+171RrVC5zaqYPC3k
-    qVFaF8OpveyqBPPRqwbc7J38ysHgDUG713ElWBEhbLPM15cjmEXzq86HWDziSEXf3U7x
-    kd6Q==
+    bh=9a/9lEXB8qJ8st84FfwbkbL1zZvDhFs8libsmZjA1Xs=;
+    b=ktlqgcpQEwAIUJFPZmIZbx0mTMbf+xa6LqHDO2Y37fTQPwGMaZMTqi4CtvxCU+TGkx
+    tBOMGvz9aGgT7OQ2TbOusMJOk9hN11f22qaOfBHM89VDOF3Qylhtmy1G2abwP5wkcrvJ
+    qShfWB/iQh8i+HMIIjjPdO0pea3YbbTsaw6koaGxSu5Qtzq93/pPVo516eP5jbn+Vvzs
+    RhQMbCA5DUODRPpVLdpNIoc189ES5IhJsULa8dFo1vMuFK8x2SyC8tMFcU2/RN5LJZ8e
+    B38ejsZoPLCBwQ2XZr9p5MSKirWWKymeYNLKxMTyGU4xfewDUlMUqT+xQiSmdscQr62/
+    ClXw==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
@@ -62,27 +62,27 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1795886450;
     s=strato-dkim-0002; d=goldelico.com;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=QujXA3VkDy3Fqs1gFULLqnU+Q6hbhZfV/qX9Jx1Dsug=;
-    b=QxBw6068g9NzKWUMIBq+rvwFUaNmoRm9BOFyiyCMOO37Srrsd7oPzYqk9jZm2MtC8Y
-    ddc5lQCUPp/awIFX5eY/uLqLoV6ES8kcxV9kErfvvDZ718rJTJoFkxIqBTXLBBs38Kmp
-    rB1VS3aWzzYzQ5PZQBZGeU5GozH4x6Elcla0dL6/B2xkitHFJSsv5V/rH8vgtoHoLq5Z
-    ppmvIzzwzto35c262TWmPDcilC23SWknzxk755v0mRbN93gPJmh9J6Gh/GogkTuS9rWI
-    yS9HRLkSNJss7InOJNVCLGMDuelGTAh0EhCoNIMBicGHCpiaByddZCI+1+TXf+pFi2Cd
-    iC/Q==
+    bh=9a/9lEXB8qJ8st84FfwbkbL1zZvDhFs8libsmZjA1Xs=;
+    b=I5f1ImR7HWZ+9cfz3BHPUVfNh929ppms5RsvuPkTTYRSGJtZ6F3Qi1/oQiQ/ntnPEJ
+    z6lzfCA73hIelKixaP7aiMXFz0zeD4J6YxTuwlGxZrAP14V8cLuBdRqW2z2oYI10xygT
+    GmNVMzRuq0R3ceXcFn1WuQuGqnhFIZyr0vCoaqDCI7SU7/Yy3KZ2aQerhFNvNX/g3NjD
+    Q3QjRYsy1jvpWQCJwVdO9q4WUw/A4l1Kb0ZBimniC452U2VBMupmuBCqK2OMt9aoJD/r
+    NuYqHD+MAJLDY7XHyx5D9NiiUHZclTw6j5uRyobwpu/KrhXETidZ7aEUcUnaqBB30pMT
+    q4CA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1795886450;
     s=strato-dkim-0003; d=goldelico.com;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=QujXA3VkDy3Fqs1gFULLqnU+Q6hbhZfV/qX9Jx1Dsug=;
-    b=0pa1TbpD0jDSd3mPFAwr/9jCLQ2MWv1VSXgzCCseIgPX1Z6F6IRznGnDMSXN+jnziL
-    CU8P2UjLnMmxAUvliNCw==
+    bh=9a/9lEXB8qJ8st84FfwbkbL1zZvDhFs8libsmZjA1Xs=;
+    b=Cb7xCygrq1Rn64gKm3lmjKOxl9pnnodYm1pBqJLamiySTaQ2T3zGzNEf+4k2nVDjeN
+    hfH1EQ7AWdf8mXS0PTAw==
 X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrQ3ZpZn8iNpUqkTkKmhC9364Jszk5ZnVOZOaxS"
 Received: from iMac.fritz.box
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22ASHKoLv0
+    with ESMTPSA id Qb56a22ASHKnLuz
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
-    Sat, 28 Nov 2026 18:20:50 +0100 (CET)
+    Sat, 28 Nov 2026 18:20:49 +0100 (CET)
 From: "H. Nikolaus Schaller" <hns@goldelico.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Paul Cercueil <paul@crapouillou.net>,
@@ -95,9 +95,9 @@ To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	letux-kernel@openphoenux.org
-Subject: [PATCH v3 8/8] MIPS: Ingenic: Expand Kconfig by MACH_JZ4730
-Date: Sat, 28 Nov 2026 18:20:45 +0100
-Message-ID: <fb77b09fe64aab86a81aa139e3dfe30d955cc07f.1795886445.git.hns@goldelico.com>
+Subject: [PATCH v3 7/8] MIPS: Ingenic: Expand Kconfig for X1600, X2000, and X2600 SoCs
+Date: Sat, 28 Nov 2026 18:20:44 +0100
+Message-ID: <23dd02b96c717f3f3b00f3c2469dcab29bec148a.1795886445.git.hns@goldelico.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1795886445.git.hns@goldelico.com>
 References: <cover.1795886445.git.hns@goldelico.com>
@@ -113,80 +113,115 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="us-ascii"
 
-The jz4730 is a single core SoC by Ingenic with peripherals
-like LCD controller, NAND controller, Timers, PWM, GPIOs
+Expand MACH_INGENIC_GENERIC to select all existing and newly added
+machine variants (including JZ4750/55/60/75, X1600, X2000,
+and X2600).
 
-This SoC is used in the Skytone Alpha 400 Netbook:
-https://en.wikipedia.org/wiki/Skytone_Alpha-400
+Introduce individual Kconfig blocks for the following SoCs:
+- MACH_X1600: Selects MIPS32_R2 and HIGHMEM.
+- MACH_X2000 / MACH_X2600: Selects MIPS32_R5, SMP support, broadcast
+  clockevents, O32 FP64 support, and weak ordering optimizations.
 
-Without this flag, the ingenic-pinctrl driver can not be
-configured to support this SoC.
+Also enable SMP support and broadcast clockevents (when SMP is
+enabled) for the existing dual-core JZ4780.
+
+Some X2000 Kconfig settings were adapted from definitions in the
+Ingenic-community Linux v6.1.y tree, including changes published by
+Reimu NotMoe. These definitions were reviewed and extended for
+current upstream Ingenic platform support.
 
 Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
 ---
 
 Notes:
-    (More) support for jz4730 making use of the new MACH_JZ4730 config
-    flag is in the upstreaming queue. The chip is used in the Alpha 400
-    netbooks.
-    
     Changes in v3:
-    - Assign CPU_XBURST2 to the existing XBurst II CPU probe case.
-    - Hardware readings of Config1.C2 on JZ4780, X1600, X2000 and X2600
-      all returned zero. Without reliable documentation connecting this bit
-      to MXU variants, no new MXU capability assumptions are introduced.
+    - Remove MACH_X1500 and MACH_X2100 selections, which are not defined
+      in this series. Replace the unverified co-development attribution
+      with a source-history reference to the Ingenic-community tree.
+    - Keep FP64 and eretnc handling outside the scope of this revision.
     
-    Changes in v2:
-    - removed the PRID_IMP_XBURST2_R2 definition and hints for an x2100 as
-      there is no public reference
-    - merged into single commit changing the PRID definitions and code
-    - reviewed details and rewrote commit message
+    (More) support for X2000 and X2600 is in the queue.
+    It is easier to group this here.
     
-    Open Issue:
-    Olivier Louvignes <olivier@mgcrea.io> pointed out that he has
-    simply reused the definition of the X1830 for the X1600. This
-    sets c->writecombine differently (_CACHE_CACHABLE_WA) from
-    _CACHE_UNCACHED_ACCELERATED as we do here.
-    Both settings appear to work but it needs expert comment which
-    is the right/better one.
-    
-    Review: Olivier Louvignes discussed the PRID microarchitecture
-    interpretation and the alternative X1600 writecombine setting.
-    Paul Cercueil requested checking the X1600 MXU capabilities and
-    noted the missing CPU DT binding. Hunter Laux suggested reading
-    CP0 Config1.C2; the hardware measurements and their limitations
-    are documented above.
-    
-    Additional v3 review against v7.4-rc4:
-    - Preserve idle, non-coherent DMA and TLB handling for CPU_XBURST2.
-    - Keep the XBurst I secondary cache geometry workarounds unchanged.
+    Review: Paul Cercueil identified the undefined MACH_X1500 and
+    MACH_X2100 selections, suggested reconsidering
+    MIPS_O32_FP64_SUPPORT placement, and questioned the attribution
+    of the source Kconfig definitions. Hunter Laux reported a
+    separate X2600 eretnc boot issue; this series does not change
+    the generic MIPS exception-return implementation.
 
- arch/mips/ingenic/Kconfig | 5 +++++
- 1 file changed, 5 insertions(+)
+ arch/mips/ingenic/Kconfig | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
 diff --git a/arch/mips/ingenic/Kconfig b/arch/mips/ingenic/Kconfig
-index ca9d40fe874f8..30e8e37cbbd86 100644
+index f595b339a4b84..ca9d40fe874f8 100644
 --- a/arch/mips/ingenic/Kconfig
 +++ b/arch/mips/ingenic/Kconfig
-@@ -3,6 +3,7 @@
- config MACH_INGENIC_GENERIC
- 	bool
+@@ -5,10 +5,17 @@ config MACH_INGENIC_GENERIC
  	select MACH_INGENIC
-+	select MACH_JZ4730
  	select MACH_JZ4740
  	select MACH_JZ4725B
- 	select MACH_JZ4750
-@@ -56,6 +57,10 @@ config MACH_JZ4725B
- 	bool
- 	select SYS_HAS_CPU_MIPS32_R1
++	select MACH_JZ4750
++	select MACH_JZ4755
++	select MACH_JZ4760
+ 	select MACH_JZ4770
++	select MACH_JZ4775
+ 	select MACH_JZ4780
+ 	select MACH_X1000
++	select MACH_X1600
+ 	select MACH_X1830
++	select MACH_X2000
++	select MACH_X2600
  
-+config MACH_JZ4730
-+	bool
-+	select SYS_HAS_CPU_MIPS32_R1
-+
- config MACH_JZ4740
+ choice
+ 	prompt "Machine type"
+@@ -62,8 +69,10 @@ config MACH_JZ4770
+ config MACH_JZ4780
  	bool
- 	select SYS_HAS_CPU_MIPS32_R1
+ 	select MIPS_CPU_SCACHE
++	select GENERIC_CLOCKEVENTS_BROADCAST if SMP
+ 	select SYS_HAS_CPU_MIPS32_R2
+ 	select SYS_SUPPORTS_HIGHMEM
++	select SYS_SUPPORTS_SMP
+ 
+ config MACH_X1000
+ 	bool
+@@ -71,8 +80,35 @@ config MACH_X1000
+ 	select SYS_HAS_CPU_MIPS32_R2
+ 	select SYS_SUPPORTS_HIGHMEM
+ 
++config MACH_X1600
++	bool
++	select SYS_HAS_CPU_MIPS32_R2
++	select SYS_SUPPORTS_HIGHMEM
++
+ config MACH_X1830
+ 	bool
+ 	select MIPS_CPU_SCACHE
+ 	select SYS_HAS_CPU_MIPS32_R2
+ 	select SYS_SUPPORTS_HIGHMEM
++
++config MACH_X2000
++	bool
++	select MIPS_CPU_SCACHE
++	select GENERIC_CLOCKEVENTS_BROADCAST if SMP
++	select SYS_HAS_CPU_MIPS32_R5
++	select SYS_SUPPORTS_HIGHMEM
++	select SYS_SUPPORTS_SMP
++	select MIPS_O32_FP64_SUPPORT
++	select WEAK_ORDERING
++	select WEAK_REORDERING_BEYOND_LLSC
++
++config MACH_X2600
++	bool
++	select MIPS_CPU_SCACHE
++	select GENERIC_CLOCKEVENTS_BROADCAST if SMP
++	select SYS_HAS_CPU_MIPS32_R5
++	select SYS_SUPPORTS_HIGHMEM
++	select SYS_SUPPORTS_SMP
++	select MIPS_O32_FP64_SUPPORT
++	select WEAK_ORDERING
++	select WEAK_REORDERING_BEYOND_LLSC
 -- 
 2.56.0
 

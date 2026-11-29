@@ -1,50 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795969792;
-	b=GKUivg8+9OzGyQ70lUnZqr1l1mzbm+y4NQks9RKlvheub4Yunu6L5Xtwgvv0MaHL2HdY
-	 XmZ5he9qhvzVxsDwoLZT2XVJQDsl4WVnVhXsAdJcDOT9gP6sh22fzi3eETtTQy+5nSG8V
-	 4KocULP2wGZ1agWD1DHwZrK/0qndFJfOhVNJ0QdvD1IK9KuXftlM8quvdJNI5n5JRXbgS
-	 JLCDAOZjQhXCJS8WXzzm51Hbiy+KjZ91hshKXAqHlW+oAwhN3mpCD3m0CSzVkVxkfcNG7
-	 MiSdr+P8M8rzsqka2SwriNNSpYOUA68LmRM2DuQa/Wsn0l0p+NytA/oVgbEo07G14Mg==
+	t=1795970410;
+	b=xrU4VIN4SNMagf3RuzgEQyU98sXwPLK4Ih6lIJMmWsgtxrm7SXaFAFZ0SVx4O3bfg+pp
+	 olqfatABaTk3jEOsYmGXvOA+WsLiDmKmalSi4QNv1s/QGcN9ZHkw8kkbHm/n8AE2rZ9/q
+	 qebgD5+1Wq8FOYVVYCOCrhP5N5JrbZwpYWNqnGesA/vr3M0LoB597HJC/GkOpvYSBG7TQ
+	 RfVGh3gRxcrlN8rmoP9k9WAswYd8Sv9Ja3ysZG5kbwPmNn8/InMLx0Wc+/JuLS6AtDrsp
+	 anA7jQcBHGgESaT/qcJ3hzxseZ1NSAnrTarFwvscpKCg5qERyN6tRuVeEN2SXtwXVoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969792;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=KqwCwNIxGpne8sDO3rQdDAFVZ1460tBBmxONfcz/Mwc=;
-	b=AZwNlvX+22sB/PvBe8PM8iYaxx6Y0qRbvVx67UoeR4Y6KkZ3DLS9zJn78QZITb5jTH6Z
-	 Me4FepDQyFI37BT+uVZCvbv/b/bthmLkHI6i2BJI4gyjZFGeALFt675jZBZhvtkUASg9a
-	 8cm9mKs+CWj0COOAzt/qd449unBUbW5KuKlYTEaFR0bUOQplb9P5X1iFa7D1u8w4vTJoT
-	 kKCbH2D/NNOFL06XyodYR5ohCRYl7NsCzIEPPXNUQdIWH11KdTv6GAOh4YZ0N4LTr3cBY
-	 kpDGlJ190SgL5bUnMAOxgQe5Ryn8zX4BXkeTzkPwilcAbP7T4IAeXUWmTssL80pxQNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970410;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
+	b=VybYAY3pPw6YJPSp/d2L7N8k8u7vhZwO1UIXsiVjDvuj8GQNeAerzGmqF/EW8S6oKNe6
+	 ms39+5iYO7WLXIuH7ypivRbg90+9yeSU6RR9Tck4BsmmipNIejuOXB3HZklbTAEMxCVIb
+	 H2qNjITpeyOGcjA4hG8D0xXthreCpnColPdv1izAPENU9dckhFXg/UibZ52ngIXGN8JdM
+	 qu8U/wLvfqQ5opZmlDd41K2F3BxpYG8AX59WXkZ1BtbMkvSGRoM1JmPVakpnHqYtq0Ebv
+	 6PLJ4v4kBzuCSSCknhztV/bSLeqh/BEwnhh1XsSfD74gWRMg/SuPid1Uno87iXtbP1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=HUybBH6N;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ca6RAqMD;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03088606A31C
-	for <linux-mips@vger.kernel.org>; Sun, 29 Nov 2026 16:29:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03088606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890D5606A323
+	for <linux-mips@vger.kernel.org>; Sun, 29 Nov 2026 16:40:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 890D5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=HUybBH6N
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 566456074;
-	Mon, 30 Nov 2026 00:29:47 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: tsbogend@alpha.franken.de,
-	john@phrozen.org,
-	juhosg@openwrt.org
-Cc: linux-mips@vger.kernel.org
-Subject: [PATCH] MIPS: pci-rt3883: Keep the legacy PCI host bound
-Date: Mon, 30 Nov 2026 00:29:46 +0800
-Message-ID: <20261130-7242f82796-u43-0@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ca6RAqMD
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386cf1041cdso8024103eec.0
+        for <linux-mips@vger.kernel.org>; Sun, 29 Nov 2026 08:40:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795970409; x=1796575209; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
+        b=ca6RAqMDKKMVzbHlFZ2v59aLPQ5wvldMquwzVHpE1wTMGL9yC+nszYsigbyXi3Mz8E
+         abiW+FllOMNoIPwm9ZjlirkfREzVFWupTGYHCKGWtX5sJUi3cpIriCNqJ6M5uDC6wtnH
+         9mAoER8h+wqVRfLYFYMZwoHshHZ4cpeF8ZWE5m7dkbN9//dliJWwS+axtLG2WOxGJZc+
+         rMYm1EBHVbXO2WlhmvWGPHVlqQqLXfG1mDw1XqAp35zLaqX6ISlc+NX/h3KkrN4oDMaF
+         5S4iwuZxu28hxqruQ/dTKjYnQdZ4s4ndlh5UJ/iI3Drbcvuxww+lSzQ7cYla0T/GXYJU
+         XT0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795970409; x=1796575209;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
+        b=iBI4dUDyJCbNRM1onZnTFezyaLxwH5MhZYj6yc62f7Qwj91JLuMQZ4EZhzJu5gmG2j
+         oHXV/aTAgOvoivqIA3Fvt6y9/PfrMfXXefFpy3zAofkrANheDBjUfJzWP4+mvkOl5j/p
+         bZJw1XRqLqS74jrWYi0TYWO69b2A3b+Ep5dGaOZcro+0otKqIOzNnbIJOfMqo9oRtz1Z
+         IzH2KJSAre1U20LcEcTFLTWiF/fvjYZfrDInxlW04Htlh10h1zi/yIDNE17AJh+5k2Ef
+         8ingSud2oYiDa0ChUMxGxC/RGCAICkgahwRNVY1kyjljplI9IKIOrc+Ljj51okKuRh1c
+         rEZA==
+X-Forwarded-Encrypted: i=1; AL+hErHGpofg2eDumIxSn03UFzC6QoDwblxPNMNcOict9rPi3/w9frpjxUfl4Y8Q+900t+CKDCi/A38wIbeK@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yVc5PYgTpCRwKtLdpmhRroLLLMxmwDSym/MtxFMZkjSpuqP3z
+	TAdjsiKgqFRJMQ1Qf1YR6TGXuUiNKrjfagi3B8xRvFz2bS77nIKLx0vM
+X-Gm-Gg: AZFdTZcIRts4t9iBj6S24Jhf+a1DOEZJ59crXezohSFL2+LND+RInFzWra+8/GUXYCu
+	zfJzqxpAY1WPV0Jm1co+s5lSfTe5g0MISUBAdahnsV2tEy+pBao7t7mvF76EJCTqvKK5Zl2yQjI
+	/uL97qGFJqerQle17I724IrX8chAtdsLAZnZI4yNtI56xqeNAfgZ9bSsu3r/acENJ3PolRbOsfh
+	8947SxO7aTNkKxnhuY+nSqEl83kqSt1C+H4JExG+7PUyXeWtPY3ndYm54TPqGxwS9N0h2DZD3tv
+	49JN4rOnqE2nAp95FJrgWbDjoxbOidz7gCXGCGe0KU9TEzfuWTZEa8xPk83uBHzFtPZa517O/iA
+	SfHQrqSFBJ2KkUYzj0BzlzWV6xVrXEw7hpdl82sYNXAnt1chwnXy8SQ7jWx9+qtoomrnehpVGmu
+	OKfIfaCN81orUsKMYSti0AhZdC3xuTgIlyCjQZtTxOJUpdhCkQlgKayPHtbeAenHR4FR4j52wlg
+	6BhuQjWj+D1SVVFtO+td5FJjOkmzySqON7g8zLJUFPBuriUNxi+XZXllvGqLtLffh/gqmM/LlF5
+	yEIhiYi7Pxubnogn1xm0Y3BqFSZKOw+MVjWS9gKT61muFvjQuPySjPcIbGdAmRC6BLZ8owrOTXw
+	lMI8Y11XWwhoN/9fa
+X-Received: by 2002:a05:7300:1909:b0:383:f646:9feb with SMTP id 5a478bee46e88-3856c4b8304mr45182748eec.2.1795970408517;
+        Sun, 29 Nov 2026 08:40:08 -0800 (PST)
+Received: from dev ([223.181.113.251])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm51901718eec.17.2026.11.29.08.39.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 08:40:07 -0800 (PST)
+From: Tanish Desai <tanishdesai37@gmail.com>
+To: dwmw2@infradead.org
+Cc: joro@8bytes.org,
+	pbonzini@redhat.com,
+	seanjc@google.com,
+	thomas.lendacky@amd.com,
+	ashish.kalra@amd.com,
+	michael.roth@amd.com,
+	nsaenz@amazon.com,
+	anelkz@amazon.de,
+	James.Bottomley@HansenPartnership.com,
+	huibo.wang@amd.com,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	loongarch@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	kvm-riscv@lists.infradead.org,
+	x86@kernel.org,
+	coconut-svsm@lists.linux.dev,
+	joerg.roedel@amd.com,
+	hmushi@amazon.co.uk,
+	snambakam@linux.microsoft.com,
+	dwmw@amazon.co.uk
+Subject: Re: [PATCH 17/16] Documentation: kvm: Renumber KVM_CREATE_PLANE and restore the kvm_run label
+Date: Sun, 29 Nov 2026 22:09:55 +0530
+Message-ID: <20261129163955.17613-1-tanishdesai37@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261113002948.53522-1-dwmw2@infradead.org>
+References: <20261113002948.53522-1-dwmw2@infradead.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -55,52 +120,26 @@ List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22824253a03a1kunm960ef3664a2cde
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGkxLVkpOTEpCSRlLGU9KHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=HUybBH6NrqycNwcA6BKWs8gcvaFU+hs2HQf5KAe6vOF4LfKLSu20eS7uv5yLm+aK5ccIAT/wD6Qu3M8wq7f5REfugGXoUrqiuxemygTClLhfgUMwb+b3dQgwSDsFWCrrVXASIwsC3bLqtuM7r6p+/145JdxxRgVzKbMGYSFXTq0=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=KqwCwNIxGpne8sDO3rQdDAFVZ1460tBBmxONfcz/Mwc=;
-	h=date:mime-version:subject:message-id:from;
 
-The PCI controller list and chained IRQ handler retain the RT3883 host
-after a manual unbind. Keep the built-in host bound for the lifetime of
-its PCI controller. Drop the parent interrupt mapping if the PCI IRQ
-domain cannot be created.
+David Woodhouse wrote:
+> -.. _kvm_run:
+> -
+>  .. _KVM_CREATE_PLANE:
+>  
+> -4.145 KVM_CREATE_PLANE
+> +4.147 KVM_CREATE_PLANE
+>  ----------------------
+[...]
+> +.. _kvm_run:
+> +
+>  5. The kvm_run structure
+>  ========================
 
-This issue was found by our static analysis tool under development.
+I hit the same kvm_run label problem while reviewing patch 08:
+with the original placement, the :ref:`kvm_run` in the
+KVM_CAP_SYNC_REGS section rendered as "4.145 KVM_CREATE_PLANE".
+Moving the label back above section 5 fixes it in an htmldocs
+build, and 4.147 is the next free number after
+4.146 KVM_SET_MEMORY_ATTRIBUTES2 in current mainline.
 
-Fixes: 12d14e0edd4e ("MIPS: Add driver for the built-in PCI controller of the RT3883 SoC")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- arch/mips/pci/pci-rt3883.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/arch/mips/pci/pci-rt3883.c b/arch/mips/pci/pci-rt3883.c
-index 7327d3768904..4393f27aaaf7 100644
---- a/arch/mips/pci/pci-rt3883.c
-+++ b/arch/mips/pci/pci-rt3883.c
-@@ -214,6 +214,7 @@ static int rt3883_pci_irq_init(struct device *dev,
- 					 rpc);
- 	if (!rpc->irq_domain) {
- 		dev_err(dev, "unable to add IRQ domain\n");
-+		irq_dispose_mapping(irq);
- 		return -ENODEV;
- 	}
- 
-@@ -569,6 +570,7 @@ static struct platform_driver rt3883_pci_driver = {
- 	.probe = rt3883_pci_probe,
- 	.driver = {
- 		.name = "rt3883-pci",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = of_match_ptr(rt3883_pci_ids),
- 	},
- };
-
-base-commit: dfe3ece66313fbfebc41a491f0f58b9b51fd8c14
--- 
-2.43.0
-
+Reviewed-by: Tanish Desai <tanishdesai37@gmail.com>

@@ -1,90 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795963872;
-	b=HNBpklIt/kd8tR5Ic/ghzFMN9GUZOaM+RCsGyfj1xlwgqb55yXXQ52hHL+0bdiLGgujb
-	 oJdusC2RcIE15mCi/ESh7Qqp7EDPjnQn08C7p1eWhvzc8mQ+BTABnIFe/Edor/+wGHIl5
-	 N4Ae6EqFOBqgantHGlfSdn36vcFFLeDewk2jsquvnezPqroHHy61eNKj9/RxhXPud5wZz
-	 7xEPYoGha2D/tAfj0CfmK8XeKYYmniB7KafEQ2I+BQWOKRJLIgRbgVhs+oVsjqOyQcQ/x
-	 qehKi2ut+939V8iZjV7N0K9QIcKRzvS1DYjP/pUaLdXa9WrMpvUBeT8t1lsC7uVW/9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963872;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
-	b=VE+i9caQNsGThgi4h/IKI/IJRJ7LUxVEiF0LOcrvf0k6rhaisCp+Meoxah2ywFT3FD2r
-	 WIBicBx6U1lxs9+AcvspAfitAgEJE7ufVqEluGJZEoecBOR+uywhqf93JUTtgHtlEp1Af
-	 7D0unFTBdQVklVXzkBiOXcNEb/tsiZ9d8xWrqhBXK8iZ0iNOB7BrEa1EfUL+0kUxZRX41
-	 JvAjOVB901Eg8/L7FQiha0jwe12lC+q3FHHOsdjD/k18uaGFdVuY3X3DDUjp3nzS+qOrS
-	 WMx045XzLPhzEn6N7CK1pSUIfCew/gCrK6t7fgAqLlt0/6y1yXfHfmNiH+m3DO7ncYA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=D1j7ZYdA;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=GKVVJ8AP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795969792;
+	b=GKUivg8+9OzGyQ70lUnZqr1l1mzbm+y4NQks9RKlvheub4Yunu6L5Xtwgvv0MaHL2HdY
+	 XmZ5he9qhvzVxsDwoLZT2XVJQDsl4WVnVhXsAdJcDOT9gP6sh22fzi3eETtTQy+5nSG8V
+	 4KocULP2wGZ1agWD1DHwZrK/0qndFJfOhVNJ0QdvD1IK9KuXftlM8quvdJNI5n5JRXbgS
+	 JLCDAOZjQhXCJS8WXzzm51Hbiy+KjZ91hshKXAqHlW+oAwhN3mpCD3m0CSzVkVxkfcNG7
+	 MiSdr+P8M8rzsqka2SwriNNSpYOUA68LmRM2DuQa/Wsn0l0p+NytA/oVgbEo07G14Mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969792;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=KqwCwNIxGpne8sDO3rQdDAFVZ1460tBBmxONfcz/Mwc=;
+	b=AZwNlvX+22sB/PvBe8PM8iYaxx6Y0qRbvVx67UoeR4Y6KkZ3DLS9zJn78QZITb5jTH6Z
+	 Me4FepDQyFI37BT+uVZCvbv/b/bthmLkHI6i2BJI4gyjZFGeALFt675jZBZhvtkUASg9a
+	 8cm9mKs+CWj0COOAzt/qd449unBUbW5KuKlYTEaFR0bUOQplb9P5X1iFa7D1u8w4vTJoT
+	 kKCbH2D/NNOFL06XyodYR5ohCRYl7NsCzIEPPXNUQdIWH11KdTv6GAOh4YZ0N4LTr3cBY
+	 kpDGlJ190SgL5bUnMAOxgQe5Ryn8zX4BXkeTzkPwilcAbP7T4IAeXUWmTssL80pxQNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=HUybBH6N;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E971606A31C;
-	Sun, 29 Nov 2026 14:51:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E971606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03088606A31C
+	for <linux-mips@vger.kernel.org>; Sun, 29 Nov 2026 16:29:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03088606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=D1j7ZYdA;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=GKVVJ8AP
-ARC-Seal: i=1; a=rsa-sha256; t=1795963861; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=i1hOd2uD6MC+bwi0J/agsJwOZ+v5uAQBUkpscjdXNDX8M7dn4/H8Nc5wxDdly0CvkI
-    JMtjUYT50zWt2LdrJKX4XkYAuRvfehutOsLQ4Rf0yD/rxDLifPqfFu16c76BQmnNcF12
-    mK3fsr+uBzz9i/8LDgRjWXva4Z2+lk5mdKBcMRSGq3bXoplLwCE896CIeSA0vX2RWhAX
-    izpEGNnvcSXFMMTgaEZ3GbZWuriomB6kZEZqbVE/0RKLydwb5Yicfe9o98OVwSpsHpiM
-    wLkpW8IK774O4FMq1vyWjYy6wG468R7V/yqGwhdiYmHHkeD20YryGr5at498tvsM6u9O
-    racg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1795963861;
-    s=strato-dkim-0002; d=strato.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
-    b=DWcZgqluDvytVV8WHTneUbKI8C7xIrGUOWyUX6NIx7TXC/AjIYWxwL8GMV9+0ON7LH
-    Sik4zd0ox8fy/MjfDf0opdyOx+rS/7Wgy3fsFJSE9omxAXXoJx0hNLWk6GY9fS79da9K
-    UsUjcp2oI/pKzKvcomQiEThbCyXpaF5i6Kfvgn55eVlWbhYJR7gb74hFFHIumVpBMeMc
-    CI1CJtOeAfz5xjix1G2/cVONms+MPUrGdEtz+Szc6D69U3aW6SLFm1xU3aXedKaN8ip7
-    EcER1GnpStjKXeoyTqq/+sXohvuxm0Wm+vXr/mhynvidGRl92eGDpugmQC+NhyJRlNUD
-    s22A==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1795963861;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
-    b=D1j7ZYdAQDtIeiqwfsCt39scW8TpZFs2Tn6g3uBkqVb0I/JNJqc9dpVYrlbAGTq/Dw
-    tlq0ZaJbhl2sFyqsDLSiKfHkTxNpw+EQ2PRCgXQHtXd4HnRJfqzrC10Z6LlU3n2rRVmw
-    JravGBwAteUZeCZ3aJ5T6MhQeknaqdtYUCwwI+M553PTNY4VxPAggwhV+L2i3qc/cSHL
-    VBRi2VjkpyL0y59bgsEMuktvzr5x4jqBetrsSh/4UHQoeuFIK8CebLIbOZ5j5M6hi+MZ
-    fk4ToHzDncd4jUH1ltnMTmH8JsR2EAn70sjJYc1GAli5gRPsLjNKU5KmcT/gN8ZfMyDY
-    QVrw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1795963861;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
-    b=GKVVJ8APjn6hgPOeM5cAjestnj/5XGPlFhIKd5JMfQq+NPSSyDeDz7KOsnL4KuDVoE
-    tYHB5q0VjWVqajODs6Cg==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrV2JoLz8iN6vgqZfTPG5usmXr0SXvybw932dqN"
-Received: from smtpclient.apple
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22ATEp0OkC
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
-	(Client did not present a certificate);
-    Sun, 29 Nov 2026 15:51:00 +0100 (CET)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=HUybBH6N
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566456074;
+	Mon, 30 Nov 2026 00:29:47 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: tsbogend@alpha.franken.de,
+	john@phrozen.org,
+	juhosg@openwrt.org
+Cc: linux-mips@vger.kernel.org
+Subject: [PATCH] MIPS: pci-rt3883: Keep the legacy PCI host bound
+Date: Mon, 30 Nov 2026 00:29:46 +0800
+Message-ID: <20261130-7242f82796-u43-0@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -93,71 +53,54 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
-Subject: Re: [PATCH] dmaengine: jz4780: handle clock enable failures
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-In-Reply-To: <tencent_FA750B9CEA00B77EDF2A0FEA5F8BBE20B509@qq.com>
-Date: Sun, 29 Nov 2026 15:50:30 +0100
-Cc: Paul Cercueil <paul@crapouillou.net>,
- Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>,
- linux-mips@vger.kernel.org,
- dmaengine@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <F3AF96DB-1CA8-4998-8308-98F681DA237E@goldelico.com>
-References: <tencent_FA750B9CEA00B77EDF2A0FEA5F8BBE20B509@qq.com>
-To: Jiawen Liu <1298662399@qq.com>
-X-Mailer: Apple Mail (2.3826.700.81.1.11)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22824253a03a1kunm960ef3664a2cde
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGkxLVkpOTEpCSRlLGU9KHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=HUybBH6NrqycNwcA6BKWs8gcvaFU+hs2HQf5KAe6vOF4LfKLSu20eS7uv5yLm+aK5ccIAT/wD6Qu3M8wq7f5REfugGXoUrqiuxemygTClLhfgUMwb+b3dQgwSDsFWCrrVXASIwsC3bLqtuM7r6p+/145JdxxRgVzKbMGYSFXTq0=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=KqwCwNIxGpne8sDO3rQdDAFVZ1460tBBmxONfcz/Mwc=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi,
+The PCI controller list and chained IRQ handler retain the RT3883 host
+after a manual unbind. Keep the built-in host bound for the lifetime of
+its PCI controller. Drop the parent interrupt mapping if the PCI IRQ
+domain cannot be created.
 
-> Am 29.11.2026 um 13:53 schrieb Jiawen Liu <1298662399@qq.com>:
->=20
-> jz4780_dma_probe() ignores the result of clk_prepare_enable() and
-> continues to configure controller registers, request resources, and
-> register the DMA controller. A parent-clock failure can therefore =
-publish
-> a controller without a successful clock activation. Later probe =
-cleanup
-> can also attempt to disable a clock that was never enabled.
->=20
-> Propagate the activation error before touching the controller.
->=20
-> Fixes: d894fc6046fe ("dmaengine: jz4780: add driver for the Ingenic =
-JZ4780 DMA controller")
-> Signed-off-by: Jiawen Liu <1298662399@qq.com>
-> ---
-> drivers/dma/dma-jz4780.c | 4 +++-
-> 1 file changed, 3 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/dma/dma-jz4780.c b/drivers/dma/dma-jz4780.c
-> index e610aba094188..c1438bf3336b0 100644
-> --- a/drivers/dma/dma-jz4780.c
-> +++ b/drivers/dma/dma-jz4780.c
-> @@ -902,7 +902,9 @@ static int jz4780_dma_probe(struct platform_device =
-*pdev)
-> return ret;
-> }
->=20
-> - clk_prepare_enable(jzdma->clk);
-> + ret =3D clk_prepare_enable(jzdma->clk);
-> + if (ret)
-> + return dev_err_probe(dev, ret, "failed to enable clock\n");
->=20
-> /* Property is optional, if it doesn't exist the value will remain 0. =
-*/
-> of_property_read_u32_index(dev->of_node, "ingenic,reserved-channels",
-> --=20
-> 2.34.1
->=20
->=20
+This issue was found by our static analysis tool under development.
 
-there seems to be a patch for a related problem from 2025:
+Fixes: 12d14e0edd4e ("MIPS: Add driver for the built-in PCI controller of the RT3883 SoC")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ arch/mips/pci/pci-rt3883.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-https://linuxtesting.org/pipermail/lvc-project/2025-January/003978.html
+diff --git a/arch/mips/pci/pci-rt3883.c b/arch/mips/pci/pci-rt3883.c
+index 7327d3768904..4393f27aaaf7 100644
+--- a/arch/mips/pci/pci-rt3883.c
++++ b/arch/mips/pci/pci-rt3883.c
+@@ -214,6 +214,7 @@ static int rt3883_pci_irq_init(struct device *dev,
+ 					 rpc);
+ 	if (!rpc->irq_domain) {
+ 		dev_err(dev, "unable to add IRQ domain\n");
++		irq_dispose_mapping(irq);
+ 		return -ENODEV;
+ 	}
+ 
+@@ -569,6 +570,7 @@ static struct platform_driver rt3883_pci_driver = {
+ 	.probe = rt3883_pci_probe,
+ 	.driver = {
+ 		.name = "rt3883-pci",
++		.suppress_bind_attrs = true,
+ 		.of_match_table = of_match_ptr(rt3883_pci_ids),
+ 	},
+ };
 
-It was acked by Paul but I could not find it upstream.
+base-commit: dfe3ece66313fbfebc41a491f0f58b9b51fd8c14
+-- 
+2.43.0
 
-BR,
-Nikolaus=

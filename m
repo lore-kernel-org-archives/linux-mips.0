@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997400;
-	b=Qmucz1tDz6NsB/RlpbMOqS452AkYxAZv/OWkNGTzUCG0h/1H/3mGLSztYaVyjHOm0gw2
-	 VV7Q4cSPVK9MEXiWCktkjM2iPaSwDLOJJ75V6vbndqg6Qu8YBVmWzg4n3bgGtUlJmEXk1
-	 JndpqJoXyhSCtZVN0Um8MhK9X4AYWnwhJGjDCi0aus+kLzYyqlPSOqeTeegXulDEHYTwV
-	 AVosTPoBDrMvNX9l+hS6kEG42XeQWqXlCgM79JzRJI/q5xPcZT/ngEBXlb3RUHMlHrR1e
-	 gmsYUCRt2/NY9tsKrXlcKXm/iE+yAMlq43xAtqPzNoYdFuSWQVz5Ec46Te6t0ZmXFFQ==
+	t=1795998351;
+	b=L6G70k8gD3rO15b654S+0mLQoBxd813pcAWqfpXJrClpt8CXItl8b+cbzqeDREjtKg72
+	 8GPfigz6llBksnDJd+AC8sN/eHrNHCsWcJWhM8eLj6bXvMeESmz+JNXLnc3fCUnea0O2X
+	 SBL3HXE1dYdCz7hakCEQOmEpQXzQ1VxCAH7vnD2XrehZX1Rw2YVg5MFyyHHsPyy/F+fiP
+	 Myl/BpszPY4+u+nh1eIkdPWvod8DTbzEsGkzVSGikhmaoZL9SuC5/SvEJyA17nuJBm2CW
+	 xOsGKVyqmJqpCzluAQfZWmOnJvktwstHfZ2cLIXhCv6+6mM9KtwV3Do3mC3IsJADQjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998351;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4GWhJY/PxIamlI1HZ3Arip3kLsDzMJpo15xqNozbozQ=;
-	b=sL+tjX7RVLdrJ+k3VdAFyW3l+N0q7DBfY+V+yXuVQkyjxU3YRvIGs+LvEXj3soXQqQEm
-	 oK5OTzM9F1wGiWvMATpUL2qfhy7dlIGRXHDd48IF7n7FJS7dPE1+lwqcUS/oEPpMAfgZn
-	 BHlk2dJCzrwVxX56DckeFvetL+ew2twm28rrvN170UtSAvFI2FysycRdUKCxXF6M8oV0x
-	 E5N1FlRo3dJOihaJRuK9VOXS3GGlJJdBpZhYHPxUyusq+h3BJiE/qQhrnz6GgsxoeAs4X
-	 IHumYQAQZKjdYKAU+3/bgSG3Vag6xtelu2q8ZL8jzBgQy4Yaci5RbfRG550pFzjX1EQ==
+	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
+	b=0N90/k2uQW6Ych+Jv3noyrNUtoJqOXODt8/q2c4auznDwMCuWlX+1Q23Xm0bYTrXvT76
+	 WQE46FhFWAC/l1qsPANajBJ+PbD+2QjnvZ+DJnRod3fqMwb6mP2S3I8OpJYAYfdp0p/p2
+	 q5REFxrHXmU08vdksoqIIPy8i9633LoPcC9bhqSfJL3uChfhIe2kBudaN0RDpTB4r3yN9
+	 DIGYZkKzzNrYHqQQpnyNMCpaQnKE/OI2VKgdrnmjNDfHvQxoxL8Jw3HAEVYez1b+TROH5
+	 vy8e8xBxtGkbcNFxmaCT0ukCQ4ZH6tyiNRJKuLTDKLr50zJNhyeQO5Qyu4DgcfzyJgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/YySyl2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQASPm7U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72220606A325
-	for <linux-mips@vger.kernel.org>; Mon, 30 Nov 2026 00:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B88D606A325
+	for <linux-mips@vger.kernel.org>; Mon, 30 Nov 2026 00:25:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/YySyl2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D431F00926
-	for <linux-mips@vger.kernel.org>; Mon, 30 Nov 2026 00:10:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQASPm7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ADE61F00924
+	for <linux-mips@vger.kernel.org>; Mon, 30 Nov 2026 00:25:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997400;
-	bh=4GWhJY/PxIamlI1HZ3Arip3kLsDzMJpo15xqNozbozQ=;
+	s=k20260515; t=1795998351;
+	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=W/YySyl2Jwzr3McK4+uUzGNWIEKPZZyG5yzKn5cPNPcDXVSu3hGIFp1PLaLAv81Fg
-	 SCP8WicUGvdkE56wz1AoknUx7ttdnF0lUTDiMNWPO5Bxb6jrX84/CHrzWJAhaLit18
-	 yUoiRk4ZsN7fIF0hMVYWrqf6xqEte+c58FHryT8LHUf5UHtf43DlqxHKsrxD1jDlrF
-	 KBYHhCdYmkdzAsCu8OY2/K5t5jKySTg1fFwJTf7c/z3LwTGtxL2RfWtwlJXyKqRe0X
-	 4MEKwTC33uOdZEpsaml5tdzPZFTENQxeX0pL6SP3Lp32yxB6+Eikz4m4hYY0hB4x7C
-	 T9QC1N2ogYgAw==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5bcdae234ecso5180402e87.3
-        for <linux-mips@vger.kernel.org>; Sun, 29 Nov 2026 16:10:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEPlGjat2rt0rZC/opu8cw8OCU/28dUmlg0kvj56Rf97RHapFtA3s3JGrrCKVEgiGkkYCG2iiFG5g8+@vger.kernel.org
-X-Gm-Message-State: APuU4Z/H6dhFOHigDeWcd4QHzVZfswFYut+mMbHO5fRyT8iF5UnuPt2z
-	YEKfLIXJdOcbfAi6xOtTG1VSjrIKhNtQ3egyHZNYHiSpod/A187MQJ6nCS6YU0pNoLo95B3/jTK
-	6Ik1jzbE74O3XvKeYQOiXF/jAOqU8hIM=
-X-Received: by 2002:a05:6512:2312:b0:5c1:4fda:a97a with SMTP id
- 2adb3069b0e04-5c1bc7cf9d7mr8534574e87.24.1795997398733; Sun, 29 Nov 2026
- 16:09:58 -0800 (PST)
+	b=IQASPm7UkJhgY+CRmsEUBiNsMH6ugvTFYOLT8uX2U1kQljjMbxpzQzVOX9DPBVR79
+	 MK0OFyXYC6Bs4Q1cTbB/AQGwdCobiJQpTFYlyO2mIzV7aZUxSjOtZawWLcwyEd5xBk
+	 LFeawWPeHEaihxGbYDoFrseb8cCLkv2yYP+eFKexehHw9kKvqheIvVjzYlFnaOQGtR
+	 zH9rFsE9AujuzzS2pK7Xy/P+NdSQ5hm4axjLUxFI3ygqPLGY+CLDYUj75uDsWHuXBd
+	 p4x7ncMuFkl+NYrfu1SkiI3Zbh5riyWY8xkEhrsbp3DS39J+/qn01siB76RiorjmuE
+	 KCZ/++J5KPjvA==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5bfa65c8617so2194239e87.0
+        for <linux-mips@vger.kernel.org>; Sun, 29 Nov 2026 16:25:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH7wNIxRI8c+tyz5U08+2rCKISqPW6URnuERFDEHLv9bAx1STLh9oPYIg9jVFkgMgF46Hi/LBfwGN+d@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ivEtDod94gCktzjeiQi4VdeBAkVT9no8dxgred0oZ1hg0X/Jx
+	w963RQXwE91P+PHtiWw65pk4wUxAY01zilyTE5C2woQd6X6rL9+iLbHKC2szObNiLQBKCq4j1ZM
+	C8Lk1NaHRaotec5Z5bVoTdIysmkBzakw=
+X-Received: by 2002:ac2:4f0e:0:b0:5c3:282d:4ee9 with SMTP id
+ 2adb3069b0e04-5c3282d4f55mr5429579e87.48.1795998349836; Sun, 29 Nov 2026
+ 16:25:49 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -59,44 +59,67 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117214141.3826637-1-orgads@gmail.com>
-In-Reply-To: <20261117214141.3826637-1-orgads@gmail.com>
+References: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
+In-Reply-To: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 01:09:46 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm9jg80-W+OFZwEwzG289mS+s-_MbVy+DqBFDqCwWbibg@mail.gmail.com>
-X-Gm-Features: Aa3M54pAkBBNJFhqi4D392X6gKmfc5E-NNPr0K8s288KqTJNnYYr-hVGvNeHCz4
-Message-ID: <CAD++jLm9jg80-W+OFZwEwzG289mS+s-_MbVy+DqBFDqCwWbibg@mail.gmail.com>
-Subject: Re: [PATCH v4 0/4] mtd: point() for cfi_cmdset_0002, on simple maps only
-To: Orgad Shaneh <orgads@gmail.com>
-Cc: miquel.raynal@bootlin.com, richard@nod.at, vigneshr@ti.com, 
-	tsbogend@alpha.franken.de, linux-mtd@lists.infradead.org, 
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, kaloz@kernel.org, 
-	ulli.kroll@googlemail.com, john@phrozen.org, nico@fluxnic.net, 
-	dwmw2@infradead.org, corbet@lwn.net, linux-doc@vger.kernel.org
+Date: Mon, 30 Nov 2026 01:25:36 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ozV4kMo1J7VtYrlzDggA1CUr1VdoqjrnoVzCJUDm0WakBPQGzWS0HfFNw
+Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
+Subject: Re: [PATCH] irqchip: Convert chained handlers to guard_chained_irq()
+To: Peng Fan <peng.fan@linux.dev>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Gregory Clement <gregory.clement@bootlin.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Tan Siewert <tan.siewert@9elements.com>, Eddie James <eajames@linux.ibm.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
+	Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Caleb James DeLisle <cjd@cjdns.fr>, 
+	Marc Zyngier <maz@kernel.org>, Miodrag Dinic <miodrag.dinic@mips.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Herve Codina <herve.codina@bootlin.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, Vladimir Zapolskiy <vz@mleia.com>, 
+	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, Anup Patel <anup@brainfault.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Samuel Holland <samuel.holland@sifive.com>, 
+	Qin Jian <qinjian@cqplus1.com>, Changhuang Liang <changhuang.liang@starfivetech.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Nishanth Menon <nm@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, Santosh Shilimkar <ssantosh@kernel.org>, 
+	Michal Simek <michal.simek@amd.com>, Anirudha Sarangi <anirudha.sarangi@amd.com>, 
+	Tushar Nimkar <tushar.nimkar@amd.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, openbmc@lists.ozlabs.org, 
+	linux-aspeed@lists.ozlabs.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-mips@vger.kernel.org, imx@lists.linux.dev, loongarch@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-sunxi@lists.linux.dev, git@amd.com, linux-arm-msm@vger.kernel.org, 
+	Peng Fan <peng.fan@nxp.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Nov 17, 2026 at 10:41=E2=80=AFPM Orgad Shaneh <orgads@gmail.com> wr=
-ote:
+On Sat, Nov 14, 2026 at 4:06=E2=80=AFPM Peng Fan <peng.fan@linux.dev> wrote=
+:
 
-> jffs2 scans a flash in place through mtd_point() when the chip driver
-> offers it, and copies every used eraseblock otherwise. cfi_cmdset_0002
-> has no point(), so an Octeon CN6635 board with a 100 MB jffs2
-> partition on an 8-bit M29EW spends 15-30 s mounting it at every boot.
+> From: Peng Fan <peng.fan@nxp.com>
 >
-> 1/4 lets point() through only for maps read through the simple
-> accessors; cfi_cmdset_0001, lpddr, map_ram and map_rom point today at
-> maps whose own accessors swap bytes, switch pins or lock the bus.
-> 2/4 adds point() to cfi_cmdset_0002 behind that gate.
-> 3/4 gives each Octeon flash device its own map.
-> 4/4 lets that map use the simple accessors when no eMMC shares the
-> boot bus. 3/4 and 4/4 build alone, but 4/4 only pays off with 1/4 and
-> 2/4, so taking all four through mtd with an ack from Thomas seems
-> simplest.
+> Use the scope-based guard_chained_irq() helper in all chained handlers
+> under drivers/irqchip/ so that chained_irq_exit() is always invoked when
+> the handler returns. Handlers that duplicated the exit call on an error
+> path or jumped to a common exit label simply return now and rely on the
+> guard.
+>
+> No functional changes.
+>
+> Signed-off-by: Peng Fan <peng.fan@nxp.com>
 
-I guess I should test this on the ixp4xx but don't have time right
-now, the patches seem sound so:
-Acked-by: Linus Walleij <linusw@kernel.org>
+Nice.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
 Yours,
 Linus Walleij

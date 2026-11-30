@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056945;
-	b=cx84z4GOS6Khwt+UmqFxUced6UtHb4Lpey3EDN2xJEw3yCZTlyc9/OuLCVGGIn47vGf1
-	 krS9RdwDil9WVqudc/Xx7EVitweY1+gURbH3iFFYqm/YU+Qt+RD/RTYQn0xh/nL/Ky162
-	 1EBDzs66JUJicTnw7+crLYX89Ku7jfiW4yhhJfGnijGfdB/rAnjwb401nLPuPinPkXA2+
-	 Hgf82aDaf8gEz1/29rRHE5MWc2fs9RL7Do3C3j7wsoHmNW93d/ZbUYrNf4W3ba+0HMHVD
-	 VP78n7x1sMJ747bbanigybemAu6mAkPY0rOL5422IEN/BGYdUrTiSLWxB0Z9URLUNKg==
+	t=1796057278;
+	b=ec97vAjL8OQaMZSanOHEJ3k3bVaSt6j+h5nC1Jq1mPetXW2emlHXtWV6BMNKyKtcp9Yy
+	 CXp7tZTWKp13Jf3waQTH/kY8EcZrSNWKy6h4G6X8zghCkM0vVGnRJgz5G0KZ6IXOza8pm
+	 PrW7UYjpRTJBVCsUpbgTUMVyRWwUIM/GrKEvaZBA33nPwPR47+if3BKntJFG3gImgXKC5
+	 /0YgJ2IBWB3x+AhMBCH8acOR8XDG4YTdnK0COCU5ZySw3c02xqdaNMT9OIB06NeGzuKxT
+	 2u9LIXYDtlAhPysCg3mhmbQqQMBMxyZ9OwkG4cz0Kd02IizAFIOYH5c10Q93609QQ0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056945;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FFFwk5Q6QbvG2GMdSy6yl4FCy+3JeAsUmUmWtlSS6ik=;
-	b=ibuDb2O1ZFHqpU7vUWyW/OWW+r7apVHOxHW6Sbnh0dSqtSYsWYlznsMKCW5UOk3MOkr6
-	 E/uQqEW4wPDsb7TCOVKVwH9qV1yu8SkrlGyvyWDSmIlhRKSth79czkBjv/aAQXaVPkJKi
-	 kVfC2Hjns9oqvzga+SNRTHg0EMi7hcJiOglYLzSPGgn01HRroAWFh+etUkN9avkzfu6hv
-	 rbVqqhqS6BjQda32tzC7ILzuUGDOxeQ5YbTYRp2N2yliOlLpqW/udTZCtdB40hvrUsyC+
-	 /yvnUE+GGVVbbqoNKyP9gwUxuxiUPd84ZPBl+wMm6K2tebqmgYOkDSv9x74Px8gcApw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057278;
+	h=DMARC-Filter:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=btBsFnelwo3dwHGxRWbkQigce6LBrQXMDGBj8psFBoc=;
+	b=xbzzhpimcixvA6fYiEuX6z0DE8LRrm21cUOHXBvf3ZEXd63xRTsWFFc9df2BjjFzlRjk
+	 SF6EssoJf1oNt7xOAXxSIZUZtxn586a0iMNiJiU0n631PidYhIjpsKZG+sCuITMTf2BDX
+	 ry5GFxgKo+b1E9Jtl/Q8cg8ylZzLx3cHJIozaGy+xCnBlI0S0x77YLWly9wu1T6hmZCpr
+	 TQYFiWDRW9otVPwzp12gtUTfbA9dYfgryTwYfILhxDxPtNj4X0LfURy/gLMMetqVkflzP
+	 XBlTcvDlGAZd0rZBmQL8WSGwLIgwTs1hs8Y+KK2EouGp1BdFelrmA2lQ8K+zL19PPEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYTb2xms;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=crapouillou.net;
+	spf=pass smtp.mailfrom=crapouillou.net;
+	arc=none smtp.remote-ip=185.119.170.32
+Received: from aposti.net (aposti.net [185.119.170.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E5F606A31C;
-	Mon, 30 Nov 2026 16:42:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYTb2xms
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDA231F00897;
-	Mon, 30 Nov 2026 16:42:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796056944;
-	bh=FFFwk5Q6QbvG2GMdSy6yl4FCy+3JeAsUmUmWtlSS6ik=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FYTb2xmsc5W75u2dZw1K04aoFE5YeK6+RXc6wudgQq7+RMnropbPi3BUhLgjt4HUQ
-	 LL/tggEMY3HJnbH89o4be47VLFy1Ri6ymugHUloOuYaaJDYIQNZy5yeH+fz9I/W2d9
-	 CmK10Pt2/M9aIhf2VbymNQA/9dH31Moi8gO/LTbEObqNy7WCqqcXF9HLcOj74AtVBs
-	 Pg4qWw3yL2SEtdSWmW9zPdztnGnAwn5mtzIpqG/qdWbaCXxvIrOsq4VHRIEueg0AKv
-	 o4c3zP1viEWtPA2x2fW+aFm1M9puaYqhdLoy5Ea3AeWBk/9ALSPUvMmxol+YsIWDMA
-	 FPszSc0/WfKGQ==
-Date: Mon, 30 Nov 2026 16:42:12 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <aw2moc5e0bz91uHE@gremlin>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <aw1i4o4RrVpUg3L4@gremlin>
- <8e3cd089-308d-426b-a40b-6f5ec545ec7a@kernel.org>
- <aw2lMLz-q4M9kMKU@yury>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540FA606A332;
+	Mon, 30 Nov 2026 16:47:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 540FA606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
+Message-ID: <80c1ae5994ab549bcf9561a19843949a728c9155.camel@crapouillou.net>
+Subject: Re: [PATCH v3 2/8] MIPS: Ingenic: Configure CONFIG_BUILTIN_DTB=y
+ for Ingenic based devices
+From: Paul Cercueil <paul@crapouillou.net>
+To: "H. Nikolaus Schaller" <hns@goldelico.com>, Thomas Bogendoerfer	
+ <tsbogend@alpha.franken.de>, Paul Burton <paulburton@kernel.org>, 
+ =?UTF-8?Q?=E5=91=A8=E7=90=B0=E6=9D=B0=2C?= Pengpeng Hou	
+ <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>, Janusz Krzysztofik	
+ <jmkrzyszt@gmail.com>, David Heidelberg <david@ixit.cz>, Paul Boddie	
+ <paul@boddie.org.uk>, "Maciej W . Rozycki" <macro@orcam.me.uk>, Jiaxun Yang
+	 <jiaxun.yang@flygoat.com>, Danilo Krummrich <dakr@kernel.org>, Vinod Koul	
+ <vkoul@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	letux-kernel@openphoenux.org
+Date: Mon, 30 Nov 2026 17:47:45 +0100
+In-Reply-To: <b1fe5ef18320dc9b3c4447a1442eff5c57a51076.1795886445.git.hns@goldelico.com>
+References: <cover.1795886445.git.hns@goldelico.com>
+	 <b1fe5ef18320dc9b3c4447a1442eff5c57a51076.1795886445.git.hns@goldelico.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -76,24 +58,105 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw2lMLz-q4M9kMKU@yury>
 
-On Mon, Nov 30, 2026 at 11:32:48AM -0500, Yury Norov wrote:
-> > > Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
-> > > looking to take anything non-fixy further this cycle ([0]).
-> > >
-> > > David, what do you reckon?
-> >
-> > It's not a lot of churn, so we might just be able to squeeze it in. No guarantees :)
->
-> It's not a fix, no need to squeeze it in late RCs. I plan to move it
-> myself, and submit PR when the merge window opens.
+Hi Nikolaus,
 
-Err, that was about review resource, not who merges what and where.
+Le samedi 28 novembre 2026 =C3=A0 18:20 +0100, H. Nikolaus Schaller a =C3=
+=A9crit=C2=A0:
+> Explicitly enable BUILTIN_DTB in the existing Ingenic board defconfigs
+> to preserve their built-in DTB support when MACH_INGENIC stops
+> selecting BUILTIN_DTB implicitly.
+>=20
+> Leave gcw0_defconfig unchanged because it explicitly selects
+> MIPS_RAW_APPENDED_DTB and therefore does not implicitly enable
+> BUILTIN_DTB.
+>=20
+> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
 
-Don't merge anything that changes mm code without mm signoff, please.
+Reviewed-by: Paul Cercueil <paul@crapouillou.net>
 
---
-Cheers, Lorenzo
+Cheers,
+-Paul
+
+> ---
+>=20
+> Notes:
+> =C2=A0=C2=A0=C2=A0 Changes in v3:
+> =C2=A0=C2=A0=C2=A0 - Leave GCW0 unchanged to preserve its existing raw ap=
+pended DTB
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 configuration.
+>=20
+> =C2=A0arch/mips/configs/ci20_defconfig=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 | 1 +
+> =C2=A0arch/mips/configs/cu1000-neo_defconfig | 1 +
+> =C2=A0arch/mips/configs/cu1830-neo_defconfig | 1 +
+> =C2=A0arch/mips/configs/qi_lb60_defconfig=C2=A0=C2=A0=C2=A0 | 1 +
+> =C2=A0arch/mips/configs/rs90_defconfig=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 | 1 +
+> =C2=A05 files changed, 5 insertions(+)
+>=20
+> diff --git a/arch/mips/configs/ci20_defconfig
+> b/arch/mips/configs/ci20_defconfig
+> index 90536cab417ee..b45a6c7b54ea8 100644
+> --- a/arch/mips/configs/ci20_defconfig
+> +++ b/arch/mips/configs/ci20_defconfig
+> @@ -23,6 +23,7 @@ CONFIG_MACH_INGENIC_SOC=3Dy
+> =C2=A0CONFIG_JZ4780_CI20=3Dy
+> =C2=A0CONFIG_HIGHMEM=3Dy
+> =C2=A0CONFIG_HZ_100=3Dy
+> +CONFIG_BUILTIN_DTB=3Dy
+> =C2=A0# CONFIG_SUSPEND is not set
+> =C2=A0# CONFIG_SECCOMP is not set
+> =C2=A0CONFIG_MODULES=3Dy
+> diff --git a/arch/mips/configs/cu1000-neo_defconfig
+> b/arch/mips/configs/cu1000-neo_defconfig
+> index ed2a620e4f86a..a505de6e9e367 100644
+> --- a/arch/mips/configs/cu1000-neo_defconfig
+> +++ b/arch/mips/configs/cu1000-neo_defconfig
+> @@ -22,6 +22,7 @@ CONFIG_MACH_INGENIC_SOC=3Dy
+> =C2=A0CONFIG_X1000_CU1000_NEO=3Dy
+> =C2=A0CONFIG_HIGHMEM=3Dy
+> =C2=A0CONFIG_HZ_100=3Dy
+> +CONFIG_BUILTIN_DTB=3Dy
+> =C2=A0# CONFIG_SECCOMP is not set
+> =C2=A0# CONFIG_SUSPEND is not set
+> =C2=A0CONFIG_MODULES=3Dy
+> diff --git a/arch/mips/configs/cu1830-neo_defconfig
+> b/arch/mips/configs/cu1830-neo_defconfig
+> index 9b4aeeef58ceb..1fa7a49543063 100644
+> --- a/arch/mips/configs/cu1830-neo_defconfig
+> +++ b/arch/mips/configs/cu1830-neo_defconfig
+> @@ -22,6 +22,7 @@ CONFIG_MACH_INGENIC_SOC=3Dy
+> =C2=A0CONFIG_X1830_CU1830_NEO=3Dy
+> =C2=A0CONFIG_HIGHMEM=3Dy
+> =C2=A0CONFIG_HZ_100=3Dy
+> +CONFIG_BUILTIN_DTB=3Dy
+> =C2=A0# CONFIG_SECCOMP is not set
+> =C2=A0# CONFIG_SUSPEND is not set
+> =C2=A0CONFIG_MODULES=3Dy
+> diff --git a/arch/mips/configs/qi_lb60_defconfig
+> b/arch/mips/configs/qi_lb60_defconfig
+> index a1bb0792f6eb1..18fe70487817c 100644
+> --- a/arch/mips/configs/qi_lb60_defconfig
+> +++ b/arch/mips/configs/qi_lb60_defconfig
+> @@ -9,6 +9,7 @@ CONFIG_EXPERT=3Dy
+> =C2=A0CONFIG_MACH_INGENIC_SOC=3Dy
+> =C2=A0CONFIG_JZ4740_QI_LB60=3Dy
+> =C2=A0CONFIG_HZ_100=3Dy
+> +CONFIG_BUILTIN_DTB=3Dy
+> =C2=A0# CONFIG_SECCOMP is not set
+> =C2=A0CONFIG_MODULES=3Dy
+> =C2=A0CONFIG_MODULE_UNLOAD=3Dy
+> diff --git a/arch/mips/configs/rs90_defconfig
+> b/arch/mips/configs/rs90_defconfig
+> index 8382d535e6dc1..0c57d829d1720 100644
+> --- a/arch/mips/configs/rs90_defconfig
+> +++ b/arch/mips/configs/rs90_defconfig
+> @@ -22,6 +22,7 @@ CONFIG_MACH_INGENIC_SOC=3Dy
+> =C2=A0CONFIG_JZ4740_RS90=3Dy
+> =C2=A0CONFIG_PAGE_SIZE_16KB=3Dy
+> =C2=A0CONFIG_HZ_100=3Dy
+> +CONFIG_BUILTIN_DTB=3Dy
+> =C2=A0# CONFIG_SECCOMP is not set
+> =C2=A0CONFIG_MIPS_CMDLINE_DTB_EXTEND=3Dy
+> =C2=A0# CONFIG_SUSPEND is not set

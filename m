@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057310;
-	b=DzX+q3N+pFriD+OkLKRaRLJ5HQD3tzMp6vFxjP/5RxF5HKLAXTbCU7Qxufdn0V6oTSsr
-	 wG9yj1iUCaFJwsOMcJA7LXlM2IaO/fCG8h/uN2Ht5Zpi7ZzMmLlWIJOFuBFm8ieS8wKZH
-	 M0BFMWG6sQiwBR4HxlcC2YoLdKm/Ot2G8YTlvskbIOD9uyx63YhhJcHzwGzaiU3eS8tjX
-	 ruU52WzIsI0tCDvs8tr3prT5qEgeCjr0oonJ+NgLfJtFhWqYeJV0PtH0fDnoj7q9768JK
-	 WIPJnjB+Xg8vM0XIdCbQX3jwKA9DhqAKzrNmQ10jjBJyQNa6sakcbSWwTzUudYFQgSA==
+	t=1796057544;
+	b=W70WJ/tqmyjc2oKzEBLXP6jhJh04CjRykoSYIll1FFeTddqCuG8WoInTkeEfx4IatyW9
+	 i58y9yHsc+Y3eqdLoz+MG3ZFG0G1DOTmvSC51jlVtXP7D4vj3IdcGhK/40a1/xhadu/Tu
+	 3Ssy6c/gT3Z06adgAxJYQD3740WNS4I7bwiPUYrEOB8w8X0ibCw9r6Ji5DjExdbTokfAn
+	 LBl1lcG+Pd4qEHlR7Q5m2odun+k20oT5TWgEhDOalPKv0EMi1h6F8KcRlJ/1P/+qGw65R
+	 8hw/DBr3PKvwEfL4qpgJ135nI76y2olbnH81bxWCRkNArM7NqLbRcgPrCuYOMwJn69g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057544;
 	h=DMARC-Filter:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=3TaZJGD631j3kcmxPwnH8+YeIeIWHVyHgeWjbRIiVb8=;
-	b=x6ZK8CuZDyXGQA5jwbs38Ir0TBkTjxyYM8ZWNsq2maIy37AlYjs9V7awVq7g8lWEYL6D
-	 sKm5ZLChgEEISHK85GDec80pOC6ZvyVktXMS6+PWLKhrBLYwEUpVHAGobSSQhe+1KUfiJ
-	 zED3Qp7eGlNmEJClD8MRJe4P+CMObBDqVLqoHe36JgWIF7JLNOKqbJZ00QLOaq/KZlz4r
-	 9gs0yVzyIZLxy13+aobbZ5Texei0je//Au387ClAmiS6y9T1m65oq6YSs8tsWqYla6gVs
-	 JOcamw3muzqJka0A0tWVjLkt03DpP+j/hzOUiRqXAbnXvPutO1eWP3yBuvGkgwKF4KQ==
+	bh=m8X/udayOk+BWRut0/nflSvzL8riuVYEK54mk7Zzrbw=;
+	b=xZBFIIbwS7XSE2Eonj5W+btOvhyz9/kRnsQ7Gdhkm92FELaIULlGpP7l0igrD7R1dOJe
+	 1Q6IF3+gBvwTbGB2jeufZdJe9E+N6XAXgtLy9Tdh0vBscKIuQNoZ7HZOQ6Xgb2rp7YOol
+	 dNrCosVljVrILDRyXYSEFUvl2QRQrbYvng4QsaG+8p2zvu1bSoBucap+uscEMI+FyTQLL
+	 klw2lGePEAkS2lSNR8c2J8d9LP5MwfDRDKCJ5PyTtQMBhmnu2jaQpQPyozX+F6FxB1dRR
+	 AiLQ0X0lajgo+JyNJXDT6c0ie9KFc/k+slwHDHL7yeupG2I+xI82iOiA51poiDAURrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=crapouillou.net;
 	spf=pass smtp.mailfrom=crapouillou.net;
@@ -24,14 +24,13 @@ Received: from aposti.net (aposti.net [185.119.170.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2696606A320;
-	Mon, 30 Nov 2026 16:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2696606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B17606A332;
+	Mon, 30 Nov 2026 16:52:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0B17606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
-Message-ID: <9a3676280c8cd5f7226318298f9c6931a33d6cb1.camel@crapouillou.net>
-Subject: Re: [PATCH v3 3/8] MIPS: Ingenic: Do not force BUILTIN_DTB in
- Kconfig
+Message-ID: <34cb8e7fe170a823f84a30d476e46f9cc45d7216.camel@crapouillou.net>
+Subject: Re: [PATCH v3 4/8] MIPS: Ingenic: Add a new CPU_XBURST2 type
 From: Paul Cercueil <paul@crapouillou.net>
 To: "H. Nikolaus Schaller" <hns@goldelico.com>, Thomas Bogendoerfer	
  <tsbogend@alpha.franken.de>, Paul Burton <paulburton@kernel.org>, 
@@ -42,11 +41,12 @@ To: "H. Nikolaus Schaller" <hns@goldelico.com>, Thomas Bogendoerfer
 	 <jiaxun.yang@flygoat.com>, Danilo Krummrich <dakr@kernel.org>, Vinod Koul	
  <vkoul@kernel.org>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	letux-kernel@openphoenux.org, stable@vger.kernel.org
-Date: Mon, 30 Nov 2026 17:48:25 +0100
-In-Reply-To: <0dc01e3a7a5de5f566be2ef6cbff1860af489913.1795886445.git.hns@goldelico.com>
+	letux-kernel@openphoenux.org, =?UTF-8?Q?=E5=91=A8=E7=90=B0=E6=9D=B0?=
+ "(Zhou Yanjie)" <zhouyanjie@wanyeetech.com>
+Date: Mon, 30 Nov 2026 17:52:18 +0100
+In-Reply-To: <30f3d9cfdc0f9fd3e61e43e0ef6dbed530ee7182.1795886445.git.hns@goldelico.com>
 References: <cover.1795886445.git.hns@goldelico.com>
-	 <0dc01e3a7a5de5f566be2ef6cbff1860af489913.1795886445.git.hns@goldelico.com>
+	 <30f3d9cfdc0f9fd3e61e43e0ef6dbed530ee7182.1795886445.git.hns@goldelico.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-mips@vger.kernel.org
@@ -61,62 +61,72 @@ MIME-Version: 1.0
 
 Le samedi 28 novembre 2026 =C3=A0 18:20 +0100, H. Nikolaus Schaller a =C3=
 =A9crit=C2=A0:
-> Remove the unconditional selection of BUILTIN_DTB for MACH_INGENIC
-> when MIPS_NO_APPENDED_DTB is enabled.
+> From: =E5=91=A8=E7=90=B0=E6=9D=B0 (Zhou Yanjie) <zhouyanjie@wanyeetech.co=
+m>
 >=20
-> The current Kconfig logic selects BUILTIN_DTB when
-> MIPS_NO_APPENDED_DTB is set, although this configuration is intended
-> to prevent the kernel from appending a DTB to the kernel image.
+> Add a new CPU_XBURST2 type for the MIPS32r5 compatible XBurst=C2=AE2 CPU.
 >=20
-> While the kernel gives precedence to a DTB supplied by the boot loader,
-> selecting BUILTIN_DTB still triggers additional build steps and may
-> add unnecessary code to the resulting uImage.
->=20
-> Note that BUILTIN_DTB controls the build process, not necessarily
-> whether a DTB is actually embedded in the kernel image. For example,
-> CONFIG_BUILTIN_DTB=3Dy with CONFIG_BUILTIN_DTB_NAME=3D"" still triggers
-> the generation of .builtin-dtbs.S, but does not embed a DTB.
->=20
-> The goal is to allow a configuration in which no .builtin-dtbs.S
-> is generated and no DTB is appended to or built into the zImage/uImage
-> so that the boot loader can provide an individual DTB for a generic
-> kernel.
->=20
-> This change depends on the preceding patches making BUILTIN_DTB
-> user-selectable and enabling it explicitly in the existing Ingenic
-> board defconfigs. Backport those changes together with this fix.
->=20
-> Fixes: f0f4a753079c ("MIPS: generic: Add support for Ingenic SoCs")
-> Cc: stable@vger.kernel.org
+> Signed-off-by: =E5=91=A8=E7=90=B0=E6=9D=B0 (Zhou Yanjie) <zhouyanjie@wany=
+eetech.com>
 > Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
 
 Reviewed-by: Paul Cercueil <paul@crapouillou.net>
 
-Cheers,
--Paul
+but,
 
 > ---
 >=20
 > Notes:
-> =C2=A0=C2=A0=C2=A0 Changes in v3:
-> =C2=A0=C2=A0=C2=A0 - fix Fixes: tags and add Cc:
+> =C2=A0=C2=A0=C2=A0 This patch solves a build error in
 > =C2=A0=C2=A0=C2=A0=20
-> =C2=A0=C2=A0=C2=A0 Review: Paul Cercueil pointed out that the two Fixes: =
-trailers
-> =C2=A0=C2=A0=C2=A0 should be reduced to the verified introducing commit.
+> =C2=A0=C2=A0=C2=A0 "MIPS: Ingenic: Update Ingenic XBurst implementation I=
+Ds"
+> =C2=A0=C2=A0=C2=A0=20
+> =C2=A0=C2=A0=C2=A0 reported by kernel test robot.
+> =C2=A0=C2=A0=C2=A0=20
+> =C2=A0=C2=A0=C2=A0 Review: The kernel test robot reported the build failu=
+re which
+> =C2=A0=C2=A0=C2=A0 motivated the separate CPU_XBURST2 type patch.
+
+Where's that commit? I can't find it in mips-next or in 7.4-rc5.
+
+-Paul
+
 >=20
-> =C2=A0arch/mips/Kconfig | 1 -
-> =C2=A01 file changed, 1 deletion(-)
+> =C2=A0arch/mips/include/asm/cpu-type.h | 1 +
+> =C2=A0arch/mips/include/asm/cpu.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 4 ++--
+> =C2=A02 files changed, 3 insertions(+), 2 deletions(-)
 >=20
-> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-> index 749d8cc7855aa..156cf9b9ffe98 100644
-> --- a/arch/mips/Kconfig
-> +++ b/arch/mips/Kconfig
-> @@ -127,7 +127,6 @@ config MACH_INGENIC
-> =C2=A0	select GPIOLIB
-> =C2=A0	select COMMON_CLK
-> =C2=A0	select GENERIC_IRQ_CHIP
-> -	select BUILTIN_DTB if MIPS_NO_APPENDED_DTB
-> =C2=A0	select USE_OF
-> =C2=A0	select CPU_SUPPORTS_CPUFREQ
-> =C2=A0	select MIPS_EXTERNAL_TIMER
+> diff --git a/arch/mips/include/asm/cpu-type.h b/arch/mips/include/asm/cpu=
+-
+> type.h
+> index fd37a44a2f199..25a181fd0eb7a 100644
+> --- a/arch/mips/include/asm/cpu-type.h
+> +++ b/arch/mips/include/asm/cpu-type.h
+> @@ -56,6 +56,7 @@ static inline int __pure __get_cpu_type(const int cpu_t=
+ype)
+> =C2=A0#ifdef CONFIG_SYS_HAS_CPU_MIPS32_R5
+> =C2=A0	case CPU_M5150:
+> =C2=A0	case CPU_P5600:
+> +	case CPU_XBURST2:
+> =C2=A0#endif
+> =C2=A0
+> =C2=A0#if defined(CONFIG_SYS_HAS_CPU_MIPS32_R2) || \
+> diff --git a/arch/mips/include/asm/cpu.h b/arch/mips/include/asm/cpu.h
+> index 0fd9f9bbd21f1..add26f08e8029 100644
+> --- a/arch/mips/include/asm/cpu.h
+> +++ b/arch/mips/include/asm/cpu.h
+> @@ -312,8 +312,8 @@ enum cpu_type_enum {
+> =C2=A0	 */
+> =C2=A0	CPU_4KC, CPU_4KEC, CPU_4KSC, CPU_24K, CPU_34K, CPU_1004K, CPU_74K,
+> =C2=A0	CPU_ALCHEMY, CPU_PR4450, CPU_BMIPS32, CPU_BMIPS3300, CPU_BMIPS4350=
+,
+> -	CPU_BMIPS4380, CPU_BMIPS5000, CPU_XBURST, CPU_LOONGSON32, CPU_M14KC,
+> -	CPU_M14KEC, CPU_INTERAPTIV, CPU_P5600, CPU_PROAPTIV, CPU_1074K,
+> +	CPU_BMIPS4380, CPU_BMIPS5000, CPU_XBURST, CPU_XBURST2,
+> CPU_LOONGSON32,
+> +	CPU_M14KC, CPU_M14KEC, CPU_INTERAPTIV, CPU_P5600, CPU_PROAPTIV,
+> CPU_1074K,
+> =C2=A0	CPU_M5150, CPU_I6400, CPU_P6600, CPU_M6250,
+> =C2=A0
+> =C2=A0	/*

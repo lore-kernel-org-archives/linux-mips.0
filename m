@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796108429;
-	b=Cm/Y9k9ylnJ4sWoz0fO8pWqfzJkKRFt69dPXv7L91R5udRWmbfdWDbWZXGLPSMZ0jKgV
-	 Gj1hXvklxpjEpDRl1u0UK7I+kEJP3wfrGWR7peW6RsbjCH2tNZKXpZFMil7AIkNFJYl9P
-	 kIL5V1KaVybv9xV8e87DA+Xi4Pu1wrsq3vJc2LBV7/zVM4bK/oKjw5FGFZ0StukN4tUe3
-	 f/YKpTiL0CQKw797XrbWO9TpiSrTHDTmS7DDQ2rmt8rUBCezOeNFQW5DfWWJKVCwcqUbG
-	 82VG5kFY/gLaKfzhJh/62tuO58ON0BceI1wFx0y9sByr8D09SKlksNNsUDSqoOxyvHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108429;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NKzwMS9vMV8EnRTLmC/geSCqjvW95YlMXSOyZq69MC8=;
-	b=ixc9L4jhBq2qgW5c40t5Mh3OmTNONwMe/cMF6jrwwsG9BrTvHGFa40UjIF+1U0r83EVL
-	 hBmIOm9RR9JcZ2jVAWdj2V/GJayXgaysYAYwiaa9/Hf4XROS90ftZS+eE4jVTGMgUIsZk
-	 MwAc6nXr7Vj3qz3Jm/l3JfzVRSdY1HpO73CV7IyR3ITYANsmGTV6HZrnHq65oAfxMribP
-	 Uu84BjCMjIUuQY1xbkAvpVP0/hABXWOm7294Gu+0dP6QDP775sl2MY/oSNPn8mjPC95B0
-	 EC9duy/j4oRL2ZjQLkdgwdgUmDQgLATjQ7usDzq35KOm1aVSemjspeyHFrN4PrOoMWg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H37t/TP4";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3301D606A684;
-	Tue,  1 Dec 2026 07:00:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H37t/TP4
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796108428;
-	b=lwsFiu+xtSvFLoZBLDtkMQN8xswDUryv4jw9JsFpizSGNPKmF9xbDZ9sfzF4BDiE0+Yl
-	 +bPY34JmCvGzu0TvBPnfXe9Xsst7+jO7ndMkU/9S05VTUW4BIzsDEgTxiycs/6btjyZ9c
-	 tPUsEV/FhxlAfDxmbc2ub35e0oUwiGw7Ur8KsY4s0g4NihCRg8/p5IQADJ3dGQBZsKi9j
-	 5m3H8aquWnwUuZu8g7ra37mNAaePc620H9BVo488kUaB5yK7C3p8Pp2F02zo48Ndxkdql
-	 c0MeFePyyz0BcIfgmSzTsUODpAVGkuC8cSrSEVHilT6Ruz3J2NdLh1VRt6PrjkdH9rA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796108428;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NKzwMS9vMV8EnRTLmC/geSCqjvW95YlMXSOyZq69MC8=;
-	b=FxCKSAlrj89v/QTmsr+z8u/MCjD9XR2FR4ogmN91su7k7Qh5zUBzQlcFMsVtuMhUXLqs
-	 37kNEpY4mbcGZ6xTWjmNfACsVsEdSkSiXQKEBqfbe7mbHF1FnzRGQ2vVCVjo7niFN51a5
-	 Djz3VKYXCtWBBivYokQKuG6pm92MP4F/u5VE/RkEFqf2hXbuVUPZ7dpSLkJyeXWFkr8c1
-	 ffPP5ApnFZcEjzXE1x5vsvbxmV/wCkpSkI/+FeWrXNcQDOwG3zFCAzucsMlRE9zJQ2by8
-	 d1U5ECaKOi1ABdx215Ath69AUbdGlvLEZK0TjydSF3Np2X87RjQwz/QX2eGKa4zAijQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796114925;
+	b=SwxAmoyCqPYIIFpIUj1NBEemlaFCFUk/5cC63NPqeaxP+mRajPO5dd5okNBNGHGonxoj
+	 Uv38HtTTQJDe5hS3mF6Nn7jn8Zz8LK2y4HgYwp5DqhnFtxdmOuTNimfmNG2BlbMFnOW51
+	 tp3Ox8Q7KV2Eq4p8imzn11js41FH5wOVTJXr+JDIUmGwW7GYB/7+MZ49A+GyCC9EfhWlI
+	 fVENHlxCmP6dslTghIGG9yOJnU2bevPCW+9RqsD4TmwALjC4XJc3wGf3Uqo9ksmTPRMQN
+	 +CTXzSWYcQVGhHSRFCWqVnbJoGl+x9E6XAnfVQEsMVQABxzBtveAWMA+MNpBmJ+JMhg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114925;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+ABmzA7ISige8zC9y60kLSwbKxWU+T1xatwty7hBH6c=;
+	b=r1X+4Pwt2OVhz32hVzlR6q35ZXUieCF23ht96K8WzVcnks04MbKyZB+2GsnsOG/lGaRW
+	 GhbZZeE1b1uxE6Xa53NhiutonuvYQLIQ6YLygjRJP75addHGsMCEd/xwDyKBjDNUkYvKX
+	 T4kS23Ih5+f3TV5JB+uGr0rEX1aroNgSKWkAXqbXHNBFfQwlny0NBy7Knzt8pDZg9GIX0
+	 IP5PwHOZmzMFDR/NQ1/vJNcFG15Z9MMCQ1GyHqrACVvavY9gjZulBC46jbtIbRkQmpcLM
+	 dsx2lK66UhmH1+FQMx6sYt8hGRSGONwHdfimH4K/T3CKLarKk9swX0VxEdakUg1ckqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 34DE31F00893;
-	Tue,  1 Dec 2026 07:00:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796108428;
-	bh=NKzwMS9vMV8EnRTLmC/geSCqjvW95YlMXSOyZq69MC8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=H37t/TP4xWlBug0e/frxkSHoUKs5dsq1kil1ObeAz1EJGS2l/mxXwQ8iRAfaQlJq4
-	 oHw4Xcr92VQl6jvz80t0f+Bj8Hrwutj21YhnsEObhUzZTOPYiUStAx3AJtBF6cIzpr
-	 GqzzYORBt+VHZekxhkV4dIZmFzqV+TqYJAstfLi7wwLZFvHlRkvjjvys0vjRb3AO7/
-	 5EXaSWlwDCLNc/w8TVq5KOSF9BsHC6U9SnoluiS1gLAH1ehC6BYdM56PXmpXM+0W+i
-	 EfRbAb2t6CMTkJrGQMWXB7QLNErvhw3fDdkmebPkw2WeqKQMJeLYOJZHg0dpCSgXTI
-	 GBrHxVj8dx15Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B56264EC14;
-	Tue,  1 Dec 2026 07:00:27 +0000 (UTC)
-From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Date: Tue, 01 Dec 2026 02:00:25 -0500
-Subject: [PATCH net-next v2 1/3] dt-bindings: net: ethernet-controller:
- Allow a device-specific nvmem cell
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47E4606A337;
+	Tue,  1 Dec 2026 08:48:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E47E4606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id A633A100417; Tue,  1 Dec 2026 09:48:35 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id 581FDC0193; Tue,  1 Dec 2026 09:18:22 +0100 (CET)
+Date: Tue, 1 Dec 2026 09:18:22 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: joseph@telaak.dev
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Paul Burton <paulburton@kernel.org>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Chuanhong Guo <gch981213@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>, linux-mips@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/5] MIPS: Add support for Siflower MIPS SoCs
+Message-ID: <aw6Czj8lEWbt6bOE@alpha.franken.de>
+References: <20261126-sf19a2890-mips-v3-0-1f808d38ab37@telaak.dev>
+ <20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -83,82 +57,41 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev>
-References: <20261201-sf19a2890-gmac-v2-0-8d2c513db496@telaak.dev>
-In-Reply-To: <20261201-sf19a2890-gmac-v2-0-8d2c513db496@telaak.dev>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Richard Cochran <richardcochran@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Jose Abreu <joabreu@synopsys.com>, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Chuanhong Guo <gch981213@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, linux-mips@vger.kernel.org, 
- netdev@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108426; l=1564;
- i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=gm0UQsn5c3RU45CmHud5k6AiHLdpX1zxtixaxoc2xy0=;
- b=pAq93ddqUgIvZ/+REgi+ZKLgCRPl2KTOp0Fqb/qzuLcSt4BA2aFymFRGVrzcCZMbdCYsxxXlQ
- tSz8jxoBU2sAQSCakcLt3MmD26s3zj5NFDRuOxE7pJ8UzodkcBIy9rv
-X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
- pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
-X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
- auth_id=1404
-X-Original-From: Joseph Telaak <joseph@telaak.dev>
-Reply-To: joseph@telaak.dev
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev>
 
-From: Joseph Telaak <joseph@telaak.dev>
+On Thu, Nov 26, 2026 at 02:21:29PM -0500, Joseph Telaak via B4 Relay wrote:
+> From: Chuanhong Guo <gch981213@gmail.com>
+> 
+> Siflower MIPS SoCs like SF19A2890 use a dual-core MIPS InterAptiv
+> processor, built-in GMAC, USB, dual-band WiFi and various other
+> peripherals.
+> 
+> Notably, they use some ARM PLxxx peripherals, and ARM_AMBA is
+> selected for the drivers.
+> 
+> Most devices on the market with this chip come with 64M or less
+> DRAM, so a MACH_SIFLOWER_MIPS is created with reduced features
+> instead of using the generic kernel.
+> 
+> Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
+> [Joseph Telaak:
+>   - rebase on v7.4-rc1 and use the "MIPS:" prefix
+>   - longer Kconfig help
+>   - commit message grammar and paragraphs
+>   - move the kmalloc.h override to a patch of its own]
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+>  arch/mips/Kconfig | 33 +++++++++++++++++++++++++++++++++
+>  1 file changed, 33 insertions(+)
 
-An Ethernet controller may take more from nvmem than its MAC address,
-such as a factory calibration. Every MAC binding includes
-ethernet-controller.yaml, which allows only the mac-address cell, so no
-binding can add a cell of its own.
+this looks like the same patch as in your clk patch set. It would be
+better to have it in just one of it... So how is your plan to get
+this merged ?
 
-Allow a second cell after mac-address, which the device's binding names
-and describes. The first user is the Siflower SF19A2890 GMAC, whose
-RGMII delay lines are calibrated per unit at the factory.
-
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
----
- .../devicetree/bindings/net/ethernet-controller.yaml          | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-index 30b2a335116e..da27ff8012eb 100644
---- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-+++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-@@ -22,12 +22,17 @@ properties:
-       Specifies maximum speed in Mbit/s supported by the device.
- 
-   nvmem-cells:
--    maxItems: 1
-+    minItems: 1
-+    maxItems: 2
-     description:
--      Reference to an nvmem node for the MAC address
-+      Reference to an nvmem node for the MAC address, then optionally to a
-+      cell that the device's own binding describes
- 
-   nvmem-cell-names:
--    const: mac-address
-+    minItems: 1
-+    items:
-+      - const: mac-address
-+      - description: Named by the device's own binding
- 
-   phy-connection-type:
-     description:
+Thomas.
 
 -- 
-Git-155)
-
-
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]

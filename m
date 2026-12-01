@@ -1,77 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117250;
-	b=5hgiUan+Py5ug/YdN3xPlVe/cgvrv7+08TluYVufetUe3137ulUBBWae/JnP28GoVOov
-	 fF7qgVk9KqhzhTQxw0Qi9R/uSd87oECcYYpsvxSVyO3sj6v/1QRt9LSSN5qQuz76g1fbb
-	 zJhJ39MMX/RoEaQWfafiTdjShRDD2NhceMB4b+rAssNjL78DKcM1a+852OLEzPH5EJQ9E
-	 kokRqsvWrab1oU53l9bCza1yvlZskppG3Iz03a3dkh41TNke9xkhuTDuO7XYfiBKf1LFc
-	 oBLQhzUY+nB+vIubNg/g0jBbtX5Poyjje4CPfjpZDh/AVC0dZdB/a08SSlEzZMt523Q==
+	t=1796118513;
+	b=ktg+E9CpH5763280clElGTn1MFeS+XXbzUyE3/rouphVtxJ32RYmZ+zh1nAmKZGOwhdS
+	 8kA1ubhMYuLJ+suWOPcrlIvr0eSH2ItEBjQwqNayvt7cDmVJ8Oy2h0HQ1RyvNMGnUZ5DS
+	 +ePbHpr5wXSOLg0AxLSFtP6b8GsqMIOPrH4RPqwDgi6Hg3eW19a8gG6GTQJaiKDZgbb39
+	 LxeEjR5uWGjZhY8Gjyj5Dmu36ccisrLF8rsGi6kkTZqgOcVxzRgWMp+0U/T8up2+K2kSx
+	 f11W3PY4y3S552h6WvT6ANLc4EQYoTp/sZJ1aqfIBiLvJRRKaoJkasT+JbmazbmZZrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117250;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=Evc43kd4PZ9+M5QttfCLkkemqhWt5TbedMQdkmTYMMA=;
-	b=r3WwPO8YqAqwtq3NJUGfc9bifGuioVWW5gmyFbqbFx467J0fIsHcj7pqdKpVxkHV8H1j
-	 s79rCtwwqfMYkK6BKmUtbp7N0dacY0BU2z9O9owpAcMRHaxoG48HZqzraZg6CblDNQY/c
-	 HAnJzJ1ErHui13hHJ1iWRY4ExJ+cmi08p4AZbQuhVPw649yZVV11D2IT1kgc8NqGiH9DX
-	 6f8sS3AVtIp6JmNgjI5e947p54R7mUn+LozbcIfTsaUANrqH2fD2Sdz2KbgLC/i+leajj
-	 Nw+RCbWWhncmMp8okbL5kVGIaHpqTtNGwnNKiqPadAqBSGmvRxJjYu2rmPBUz+jZOAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118513;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=2ny7QRAdHvygVfN4Wj/IWABOLFxK8eyFAbrtRmg+wRQ=;
+	b=pec2gbiROzTi9MldHbVgSYUbmO//LgJwg/dMnbD65VijX6723S6IkxOqOjnnXMXMutX0
+	 +1Q9zWzOpfHxJYDZOPNeDE9bo6DGZ3ng5sccea0yVmBky66tkRF/dnIidrK28KUObOmvy
+	 HU7/XbI5pXmYIjM0SpKmR/8B+q4al5weGsF+ICWpA83MOEUL03yVdMLBHzxWydzEm2Uxv
+	 5/ZydpJvSeA7yL/f9S9aTtL4jx+/Rs2Mm20YtuMfVNkM9e1dPY0X4IASm8j3QYcnn3hAS
+	 mllsGs5OB8jThGk14eCiXQ1l9rhelr8KyVizoMr7xlunaQMnbV+Mm1yZf12S7jZ9+fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B74606A33A
-	for <linux-mips@vger.kernel.org>; Tue,  1 Dec 2026 09:27:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8B74606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f02ee04378so89692595ad.1
-        for <linux-mips@vger.kernel.org>; Tue, 01 Dec 2026 01:27:29 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796117249; x=1796722049;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Evc43kd4PZ9+M5QttfCLkkemqhWt5TbedMQdkmTYMMA=;
-        b=QTzFPmawEZvHYAuoKn48A05aOEc1Vb19tWJ3KqNt0w5vSerpvdDLZpyabunLUy4uLw
-         wp6WrM59tKvL4jMwyVK1uIKfH7DiY6davSvo93qZ3TUDgjyUoOVoupPPfbNkWelEASHH
-         h0ap6698HdGn2ArNRkP8Sa2EP+uiFu9OBy8ODPbLSEjdVi0oJEmmSkpYXg0GMBWf2lCs
-         DhnXg2hOxv/pCg7Igh9Re40tC89zTKWhdFNLh8gu5V0LYD4FLuTLkXTiJqj5jcUz2f8B
-         QVdJ4CGWLkXnNouCg+WEj0CLZ7tM/usunrC5PoLr5Ybocucs+MKpALjlRPvvcWNQtc1D
-         3xYw==
-X-Forwarded-Encrypted: i=1; AL+hErFrAXukGEuMCm7x7Hu3PMYLX3ReEBhenLQwdQSD2steUDnHSAQWIsXPwpP7USHGzq5oF68mqz5qlmYH@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yNGwH/5BJD5bQV3e8UYIF/G72PGhkCqMGf0/dz0fT/h9kFeXa
-	1tjC1/eN16MgUErRQ1kZVJ0rsBbtQz8Jjwf39w9lhqihVvvVLgRhB8iMEo/GwUd+
-X-Gm-Gg: AZFdTZdCYSkmksTQihNMdVT0iDndcabhwdRrB6yLsPezWnx+OVShADw/rkLSpSNCivI
-	iNOb0saMuCIwc96MiAQWk/vGuYmHbY/8hSYHrRLcImlTqXgF3HTUasq+98iXy34r2Yx2iy+bjqR
-	VnpglGK8wWMUTM9Sz7DrcyJVPBqH3/Q2XVpYgTKKydMEcGUe5f+A1WqoxdtSCzpjMgI4dpYwFt2
-	IFlc7k047FZ0joHLNM0o4p5MXsrF2sYxjgM1GJHsvBV9fb0m4ak8HitvPTOtiw9BQ9NRiWvcMEv
-	M7lFB3w4tUAa4gv8IE8nktJtHtG2/dpECH9Jqem8bX4WEKE0W/AVPVnz5DPGtrXoVL6GZKuYEUy
-	2QPczTnH/v/aX/+w0ECrQoCzZZWVSWQBlBdLN5Z8uAkqvlNmZ8sM8ejNikA4qH2SH5prcF9hUlp
-	h7UtkfkGrJrKovJOEOIoo0q32aOMO4rX78NMaoVZ0YuOqZG18CUy2cjwUob6dxGG+KNgPRVXc8p
-	w+n1gtW5anRvIMK8vIqjKd6h7AEtRSbkEkoPt64NEZeTC17OxzKT2BvXklXgjcYxDNz3foND3fn
-	W3OQ0zrhn/oviBnJTEqELYlnt88lfGE3RkxjiVkacHNNdItjqIHIRX2G1vzHFI4b+UpFn/LK4rW
-	KF5zE3ijqF7KpUr4BYaY4RcTAx+74bqO7wIM97bKZan8=
-X-Received: by 2002:a17:903:2f90:b0:2f0:2361:6da6 with SMTP id d9443c01a7336-2f03f1ea69bmr399331415ad.26.1796117248841;
-        Tue, 01 Dec 2026 01:27:28 -0800 (PST)
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com. [74.125.82.170])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84294sm178111255ad.9.2026.12.01.01.27.28
-        for <linux-mips@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 01:27:28 -0800 (PST)
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33fb4680717so380045eec.1
-        for <linux-mips@vger.kernel.org>; Tue, 01 Dec 2026 01:27:28 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGslvgmDZQwMtPD71FA8ema9KXNKqFr/B8A7xjv+buyCDJl2Mn340eWm9ud7T7GOrLLLb5yfTCTeQp3@vger.kernel.org
-X-Received: by 2002:a05:7301:df48:b0:386:a5d0:15d9 with SMTP id
- 5a478bee46e88-386a5d018c8mr29023332eec.37.1796117248103; Tue, 01 Dec 2026
- 01:27:28 -0800 (PST)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sp6WFv5d;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFFB1606A683;
+	Tue,  1 Dec 2026 09:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFFB1606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sp6WFv5d
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 08F7F1575;
+	Tue,  1 Dec 2026 01:48:29 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6409B3F7D8;
+	Tue,  1 Dec 2026 01:48:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796118511; bh=gi7tNZ4VdyEcfq2jlO7BNf9xmGHJFup8YLVRu1tfifs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=sp6WFv5dwtp8D20ZnB2y/btL6gkPrB+PBsUez9gYEkzKT5jaP4tM6aMIVcpg6Lc83
+	 6TreTlYDmg5vxm3CUTZZ+IDtU89MokDfDj0jMHBWEBqo4TTuLukHiBsQ6/sul+FQNY
+	 TOburUHJngwcQYSvq2OUxRhKM3PKU9O4pxoBuaTg=
+Date: Tue, 1 Dec 2026 09:48:20 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
+	Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+Message-ID: <aw6X5Jf90_bV6KJ8@e129823.arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -81,38 +97,72 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-sf19a2890-mips-v3-0-1f808d38ab37@telaak.dev>
- <20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev> <aw6Czj8lEWbt6bOE@alpha.franken.de>
-In-Reply-To: <aw6Czj8lEWbt6bOE@alpha.franken.de>
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Tue, 1 Dec 2026 04:27:17 -0500
-X-Gmail-Original-Message-ID: <CAPY4CJ6wCWTVUdPeGuWGddjAQW_R9U7uXtpCcpUA6RHAQ+hkDw@mail.gmail.com>
-X-Gm-Features: Aa3M54qTvtnjDnID6xQTKVSblUWyDhUJLT_R3s_iAGRrQDygypv1_XOEU1B-TzU
-Message-ID: <CAPY4CJ6wCWTVUdPeGuWGddjAQW_R9U7uXtpCcpUA6RHAQ+hkDw@mail.gmail.com>
-Subject: Re: [PATCH v3 1/5] MIPS: Add support for Siflower MIPS SoCs
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Paul Burton <paulburton@kernel.org>, 
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, Chuanhong Guo <gch981213@gmail.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, linux-mips@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
 
-On Tue, Dec 01, 2026 at 09:18:22AM +0100, Thomas Bogendoerfer wrote:
-> this looks like the same patch as in your clk patch set. It would be
-> better to have it in just one of it... So how is your plan to get
-> this merged ?
+On Mon, Nov 30, 2026 at 04:05:13PM -0800, Andrew Morton wrote:
+> On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
+> 
+> > Using ptep_get() and its counterparts in common code is suboptimal on
+> > kernel configurations with generic compile-time folded page tables.
+> > By default, ptep_get() and its friends expands to READ_ONCE(),
+> > forcing the compiler to emit a load even when the value is not used afterwards.
+> > 
+> 
+> lazy drive-by comment:
+> 
+> >  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
+> >  arch/arm/include/asm/page-nommu.h           |  4 +-
+> >  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
+> >  arch/arm/include/asm/pgtable.h              |  2 -
+> >  arch/arm64/include/asm/pgtable.h            | 23 --------
+> >  arch/loongarch/include/asm/pgtable.h        |  2 +
+> >  arch/loongarch/kvm/mmu.c                    | 20 ++++---
+> >  arch/mips/include/asm/pgtable.h             |  2 +
+> >  arch/openrisc/include/asm/pgtable.h         |  3 --
+> >  arch/riscv/kvm/mmu.c                        | 20 ++++---
+> >  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
+> >  arch/x86/include/asm/pgtable.h              | 14 +++++
+> >  arch/x86/kernel/cpu/common.c                |  2 +-
+> >  arch/x86/kernel/machine_kexec_64.c          |  2 +-
+> >  arch/x86/mm/dump_pagetables.c               | 18 ++++---
+> >  arch/x86/mm/init.c                          |  2 +-
+> >  arch/x86/mm/pat/set_memory.c                |  6 +--
+> >  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
+> >  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
+> >  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
+> >  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
+> >  21 files changed, 369 insertions(+), 140 deletions(-)
+> 
+> afaict, this series is an unquantified speed/.text improvement?  That's
+> a lot of churn!  What actual benefit are we getting from it?
 
-Brian suggested on the clk series [1] carrying MACH_SIFLOWER_MIPS as a
-patch of its own, so that whichever tree takes it first can put it on
-an immutable branch for the other. That is why it is in both.
+Actually, this patch series is not expected to bring significant
+improvements in overall performance or .text size.
+Rather, it is a preparatory step towards replacing direct page table
+accesses, such as direct dereferences or READ_ONCE(), with
+the standard accessor pXdp_get() [1].
 
-I'd suggest it goes through the MIPS tree with the rest of this series,
-which does not depend on the clk series, and I'll drop it from the clk
-series. If the clk drivers are ready in the same cycle, an immutable
-branch with just this patch would let the clk tree pull it.
+Therefore, while there are no significant overall improvements or
+regressions, individual functions benefit from the removal of suboptimal code.
 
-[1] https://lore.kernel.org/all/179545199778.209212.13754058672210050271.b4-review@b4/
+For example, on arm64 with CONFIG_PGTABLE_LEVELS=3, I measured
+the performance 10 times using perf after applying this series,
+comparing the results against mm-core/for-next:
 
-Thanks,
-Joseph
++----------------------------+-------------+------------------+
+| function                   | size change | exec time change |
++----------------------------+-------------+------------------+
+| perf_get_page_size         |      -3.00% |          -2.10%  |
+| walk_pgd_range             |      -1.37% |          -1.70%  |
+| __apply_to_page_range      |      -1.23% |          -0.23%  |
++----------------------------+-------------+------------------+
+
+Thanks! 
+
+Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
+
+-- 
+Sincerely,
+Yeoreum Yun

@@ -1,53 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114925;
-	b=SwxAmoyCqPYIIFpIUj1NBEemlaFCFUk/5cC63NPqeaxP+mRajPO5dd5okNBNGHGonxoj
-	 Uv38HtTTQJDe5hS3mF6Nn7jn8Zz8LK2y4HgYwp5DqhnFtxdmOuTNimfmNG2BlbMFnOW51
-	 tp3Ox8Q7KV2Eq4p8imzn11js41FH5wOVTJXr+JDIUmGwW7GYB/7+MZ49A+GyCC9EfhWlI
-	 fVENHlxCmP6dslTghIGG9yOJnU2bevPCW+9RqsD4TmwALjC4XJc3wGf3Uqo9ksmTPRMQN
-	 +CTXzSWYcQVGhHSRFCWqVnbJoGl+x9E6XAnfVQEsMVQABxzBtveAWMA+MNpBmJ+JMhg==
+	t=1796116181;
+	b=bBErZJMgg/jKL/yBMBCjzFNC9pWlsKFfWVp+KRQL7ptqaygIAVZ8NY/Y3Nh9nP/Qe4af
+	 Hi4BuU7GxppgmY7/uEVi3v/wG8DHUz+iyje/mDjiudIsZZe2cxnvrM6HI9tR8p2TyB089
+	 mp289gj3jDrou/PVlEOQo1wWIVtFcnE5+xc5F+44e72hzsRr+aZvkOyFzWRZ4YAnSf9ol
+	 MYKQFJcR9OncMocHzoPb7yprBJBixHn+8S4WKmp42zU61Egh7qhBBVXvhN7pfEglvHNNG
+	 1G28Ke+wfuqtScjbfAXRYwgb7fgK86OMHNyXsAC3cT5nfMDWNpSslRjvyFFqDI7nsng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114925;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116181;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+ABmzA7ISige8zC9y60kLSwbKxWU+T1xatwty7hBH6c=;
-	b=r1X+4Pwt2OVhz32hVzlR6q35ZXUieCF23ht96K8WzVcnks04MbKyZB+2GsnsOG/lGaRW
-	 GhbZZeE1b1uxE6Xa53NhiutonuvYQLIQ6YLygjRJP75addHGsMCEd/xwDyKBjDNUkYvKX
-	 T4kS23Ih5+f3TV5JB+uGr0rEX1aroNgSKWkAXqbXHNBFfQwlny0NBy7Knzt8pDZg9GIX0
-	 IP5PwHOZmzMFDR/NQ1/vJNcFG15Z9MMCQ1GyHqrACVvavY9gjZulBC46jbtIbRkQmpcLM
-	 dsx2lK66UhmH1+FQMx6sYt8hGRSGONwHdfimH4K/T3CKLarKk9swX0VxEdakUg1ckqQ==
+	bh=++WCVuJnXNYhhDqbxZZZ/keKheQ2acOS0oQziX9Jrkw=;
+	b=Da2VXwWnHPInAi7R/0Mae8jhnIiQopU2uNSPA5UNeChi4P4m5RgrG7+udMPsgRS2bb8d
+	 WvMAOsdMFLN4t6KhkhUkqukFMBwvEUDg4EDvpIMPXMPPvXKS56W/5Eh3+fFN37EKLfM1J
+	 ucq/9JsLRUyvCPuBe10r//2rA3uogARBLnD3VhtsASmfopV5YJ5z38f9KUAx39loRbzmr
+	 JB7lnvk7yKvC7CgRnWXzR6p43IG9FcA1+FXCeykHjMCtJl08y7xkT6od5paA/7a5+rP2u
+	 +X68sjl48eqGgd0ChfPl7+VM1CLN9rFsL4BkjO2bpbFo3Kgb9VyV6KuztV2gZw3KWhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alpha.franken.de;
-	spf=pass smtp.mailfrom=alpha.franken.de;
-	arc=none smtp.remote-ip=193.175.24.41
-Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f72j8zx1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47E4606A337;
-	Tue,  1 Dec 2026 08:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E47E4606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id A633A100417; Tue,  1 Dec 2026 09:48:35 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 581FDC0193; Tue,  1 Dec 2026 09:18:22 +0100 (CET)
-Date: Tue, 1 Dec 2026 09:18:22 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: joseph@telaak.dev
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Paul Burton <paulburton@kernel.org>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Chuanhong Guo <gch981213@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>, linux-mips@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/5] MIPS: Add support for Siflower MIPS SoCs
-Message-ID: <aw6Czj8lEWbt6bOE@alpha.franken.de>
-References: <20261126-sf19a2890-mips-v3-0-1f808d38ab37@telaak.dev>
- <20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C0F8606A325;
+	Tue,  1 Dec 2026 09:09:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f72j8zx1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3AA61F00898;
+	Tue,  1 Dec 2026 09:09:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796116180;
+	bh=++WCVuJnXNYhhDqbxZZZ/keKheQ2acOS0oQziX9Jrkw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f72j8zx1MyxeTZAxgtOqYdcdvmcKkTLltNqspTlGFylmNLW8sLozXeE9DdLj/FoH6
+	 gnyfLjno5O3OrY2UKrbmUBkqe41wCUhVamSNxGTo02eN5dYzn8hWFLOF5dVKPJ78OM
+	 3QCWJRUXqvTi1X+LaHeOIhbEcHVS4f3hm70JOhBFok6W7aFVmVCe/MxMB/khAj31xA
+	 RSQbEXdKtY48/1gYVtH/0+eKXinmKHmWo6cuU43YG7VJkbzV0coEJElVWDqwMu73w5
+	 3O6yQfjl12qEkzROOcLnabBuQBkK6cUd3GPNSdiL0HiPjF9NAAdd/iVAv3Jsh54jrO
+	 42bJXCSvvP4eQ==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xYJrm-00000003ue5-1MD1;
+	Tue, 01 Dec 2026 10:09:38 +0100
+Date: Tue, 1 Dec 2026 10:09:38 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Manuel <naranjo.manuel@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>, linux-usb@vger.kernel.org,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH 0/2] Remove obsolete AIRcable USB serial driver
+Message-ID: <aw6O0uxqk6jC4TK4@hovoldconsulting.com>
+References: <20261129100353.3055950-1-naranjo.manuel@gmail.com>
+ <aw1NUZlvl3cQdsfJ@hovoldconsulting.com>
+ <CAE+Q+yncTc-9wppuu-vzYUWKFFx+SB9syEbB6hkm9uXyt-hy2A@mail.gmail.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -59,39 +69,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev>
+In-Reply-To: <CAE+Q+yncTc-9wppuu-vzYUWKFFx+SB9syEbB6hkm9uXyt-hy2A@mail.gmail.com>
 
-On Thu, Nov 26, 2026 at 02:21:29PM -0500, Joseph Telaak via B4 Relay wrote:
-> From: Chuanhong Guo <gch981213@gmail.com>
-> 
-> Siflower MIPS SoCs like SF19A2890 use a dual-core MIPS InterAptiv
-> processor, built-in GMAC, USB, dual-band WiFi and various other
-> peripherals.
-> 
-> Notably, they use some ARM PLxxx peripherals, and ARM_AMBA is
-> selected for the drivers.
-> 
-> Most devices on the market with this chip come with 64M or less
-> DRAM, so a MACH_SIFLOWER_MIPS is created with reduced features
-> instead of using the generic kernel.
-> 
-> Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
-> [Joseph Telaak:
->   - rebase on v7.4-rc1 and use the "MIPS:" prefix
->   - longer Kconfig help
->   - commit message grammar and paragraphs
->   - move the kmalloc.h override to a patch of its own]
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-> ---
->  arch/mips/Kconfig | 33 +++++++++++++++++++++++++++++++++
->  1 file changed, 33 insertions(+)
+On Mon, Nov 30, 2026 at 11:44:21AM +0100, Manuel wrote:
 
-this looks like the same patch as in your clk patch set. It would be
-better to have it in just one of it... So how is your plan to get
-this merged ?
+> Because I was part of the company back then and it wasn't a sales success,
+> it was used pretty much by us and a few other people who were not really
+> Linux people.
+> 
+> I'm fine with it staying in the kernel as long as it doesn't create any
+> maintenance work for you.
 
-Thomas.
+Ok, thanks for the details. I think we can keep it for now, but it's
+good to know this in case anything changes.
 
--- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+Johan

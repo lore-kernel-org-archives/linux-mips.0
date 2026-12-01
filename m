@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141971;
-	b=ucrkcgk01m+hoQvAoExo6GAFwJnKuEPVxcIX2FX2aCGTvdMf9srMCD7EEt5/cNd452u1
-	 7w9+5Q8PEcOlALzI0ER3iAaInG9uaNlf+UrngUo+zw/6BigBbrY4+n4qpkvRv0TP9UODg
-	 EzEiJh0YLj7Vssip9gK3I57U9KBJrGqthuvcWtDXLJoYbSGoHhKlottVjh3RJa6QKq7JF
-	 Juee6XYZvHo/fBITLdpEasQ+ZpLtHnhXewEKRONpkFp21dDdx5WRAhHmpKA/ZnTpVweaP
-	 2Rhopt6YDoJFWLk5uxTb/1P1yPTNcHbr3yXGl9H6IpiwqNp+90H2icshgUSka4rogGw==
+	t=1796143564;
+	b=iDDgWZmJBVxv9fBEIKDT2ryNj4/UZZtXvykzECd1N+UvS3X+b3b7QyhaXicRuFtrPxc4
+	 QCad/SreROqVilaLjqzyC9ZruE4uQG5IH4tiWeTfqVOw/KJUInPsenmhswMKFUADmllle
+	 amydK+FkLm56mwSGoTkl1oRy4+Tvhq1CzHIt6dTYNdUO+f8aIDMR13xZgmdBwx5K4hJsj
+	 QgZ+OJ83DTp6hK0daq6fj7z/Ands0L3oIo2NFxeVm3NUImdJ55bq/a+qARhmzI3Wv0tlS
+	 Yhv8ScsEjcpc0eTpuGRnxd+g2vfQjuYNm0HHHB/R9MNg2CA0q3iwntlwgoG3aFOyObA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141971;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
-	b=zsw4I4nolCUNiftsKlCb1LdjD5PW/Ckao5MClJfrQZt0z108ZcVriKnra9Z2JMeHHVJ/
-	 Sm93vpX7RVy2iPXvs1XONl8EqhiuUO+n3HwgzJa/4dGhuqLoY820wO+h2ffZDPmgEfS4+
-	 wQ/9qR+dJdTUoWrxac0MkuFSq9z525lm4iVmzg2Flfce3wDY0n2sFw6WJQF9uxPsicGx/
-	 FIrT01ZGMtnEhSJxSqZ2AmPgGZzChKJruB7bnwc8xwOakoVX+mu2I3L4NZanS/+/Z/a7n
-	 Sx1sosWIidR02T3F0LpISHin2druvcmlLyApN2B44lPy2XCjNQqFokYbGRkA0mYiK9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143564;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=MuGhybkqLGRmKQMdH6DO0jw+Sf7kKCerhnMldTaS6j8=;
+	b=dTzJN5RGfbyKpGUpaq48AR9VGVkut37eCHOD5mk21vqZbAbmB2IP3V9NmUdmb2j2+qRI
+	 mr5W5Z3P5O8NFsYGjh2nZnvGMR+loMXn1uE1sH8LtkyKyV6xOq2zo/7899UGFvoEl06sG
+	 3RVnx8y2xyf0jOY57EQ/KDVqMNiWjX1xcPR80yX05CwUjaX5vdGCpB05wVl22IT3lip+j
+	 nmWvq6yY3BOs1IlrqXZ4FVklheDa/AvCYJfqjhdnJiiTlm182r6GwIqtR2UsV/na78jsy
+	 tzsOIWckS9sLiOi3a6AzvjNpOifO6/P+uqeuZ1QMv24L1515T9INKuxnbnK9/NI8ySw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thegoodpenguin.co.uk;
-	spf=pass smtp.mailfrom=thegoodpenguin.co.uk;
-	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qCUnT3i0;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19ED1606A6B9
-	for <linux-mips@vger.kernel.org>; Tue,  1 Dec 2026 16:19:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19ED1606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thegoodpenguin.co.uk
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="gfJeda/3";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E514606A320;
+	Tue,  1 Dec 2026 16:46:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E514606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qCUnT3i0
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb61185057so75932545e9.1
-        for <linux-mips@vger.kernel.org>; Tue, 01 Dec 2026 08:19:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141970; x=1796746770; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
-        b=qCUnT3i0BDYoCtgWaYxV8jAtKLx2TVEU55Zg5ShITX8tSLKSUDuMLQhm1fA3C5iAFs
-         j4Kp5Y+izXNmQvdvuBx6+USCRUJC0rlMlYsy65Q+NI0T6dCaekkSChX739zWK4FUx6fU
-         wvg+gMcnNqkYId2g9OYLJns6UE6aaAVH6LD2cmNSrk7oekHB38CgnZPmd0zLYIqC63vz
-         vQCL0c3wAxGNNcy6Bda3Voon3bk+MqxlhqJYAbQ3r0AsIITuM3R/BpQNKfvXMDgLTPtq
-         w7OzEFezABxwTAQ7GyfuNkbelYD5uRPqFt6WNlSsM/vUC3kkZOaHmUQhx5ulQQlXxbfG
-         UOYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141970; x=1796746770;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/T0MJiueAQ0UWBzkdde8JSuQhhtg04RKlcDrGqfxOrA=;
-        b=dGQJSPrlP+wTo+DoVqsjukA6VMbz7VuChiqZy9rEgkE2pEtibD7L4UtPiaUnWkqPZj
-         86z2o9i0DVCWbJUUF/DNKNe0K0HNHKoyi1mXUltx5t019IaOmbEjJ4IdfakoYTN0gkRI
-         fz3BbxXYorJh7K1E0mr2vp7TX7ImLWsM3sOxYh5iRDdj2X3WeAU/Xl+XdJ2K6J1qy0kO
-         R59fI9eDsQLHz8E2LXrxhg15SHqoqo1jAUmtn3+GjjtZYJ0nNGJCft93hEPrKenwSEr8
-         ENXRKiJzJNKz3l9D9SZvxbcIG42lTpu2lYw02gVkoXtJWqn6JHUGlB0HCFmXY0UXxkFP
-         u6iA==
-X-Forwarded-Encrypted: i=1; AL+hErFjzhuEF+I5gIzpTUtGMThtBsUBazvtMPk8IBZW9OCT2Fgln1he0tuTfQu1RFF0HVcif1r79rpq1wW4@vger.kernel.org
-X-Gm-Message-State: APuU4Z86Kvb3z8JWfQjPgdTYZ4qydfn6Tq8J7k5dVvfdZKjb/O9Yeo34
-	SGvfDMm7A5a6ALI04siDHRiXv3i8IPLAcHGC8FhW4I1BR4cwuU5Q0ixqf7OdYLhUwfY=
-X-Gm-Gg: AZFdTZfv8y98xgfAAd9qhwN8BV77so22JjCet0z73CSnqhwnYhpermCDFxHNwEzpWEF
-	Vg0QIQvgSiGBZYjUcAUTARsv1fQUrUhEqC7H5w7IEj3znX1E6zSlABZsKhNWAu3k2LVphJcGpKG
-	awyB/lxDXjk96SIDEABo8C2yAxSNE8X2dm9IG4gdmwZhQ6cw4v1SrxilXM/cwEnEc4PZb3AhZVL
-	9iyK2amEHczripoMTBCLGwx0pJ7EefSX3x4Vey7ei4Rk7UTj1A+YckyZvMsmSpq/qziTHVnljiq
-	VeOtXihSxZtKeRbd7n7v6SqiGFEdJHoSNB94GDLWdnpdonXm0UMVowIqeM5HMCD9xxDF7eOYPwA
-	gQwV6Nt8llEp5Yfe9CcxWs553TN9J8ZAaRPzF3GVpCNsiEvjW004QzpYMKx+RBdp0nQ1f0XljdC
-	XoBxQnAT3jkfTHx6ExBK+UOPSeHFLGmsiR1hS9r6j/0Bs1PUm4tTIkcjar4DxLsrNw3YnjcgFtZ
-	sUZKCWvlrr5zAs8jDCi+I+wyZiDT44P6gTztNDXhWT7B/557dEFOI5zHbA6LyfEaC91PrM2IlXJ
-	rVKn8U3z3vd31Iw24nXQrdqiPKdyQzNgZbBpfjF/+E/4w4NBsIrtwsBA4zz6RCnrO083GAZFp6Y
-	EczXz
-X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr823239685e9.18.1796141969663;
-        Tue, 01 Dec 2026 08:19:29 -0800 (PST)
-Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:29 -0800 (PST)
-From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Date: Tue, 01 Dec 2026 16:18:56 +0000
-Subject: [PATCH v2 10/10] mtd: parsers: Unify list terminator for
- of_device_id lists
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gfJeda/3
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C7C8B1570;
+	Tue,  1 Dec 2026 08:45:59 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 39A413F86F;
+	Tue,  1 Dec 2026 08:45:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796143562; bh=n6+PkDwSVCu7YyikERYaE9c3qP7ftCUkfRLzNFOk9v4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=gfJeda/3dQrB7nNOSSYaWMKsoeuWikVICPhncX6hZJjpz+J6zZ199MnEdUC3ECsUb
+	 nc5eW0XCDd+ZMzgNu4rfL8bvnn61Pfg1ZgoujW+WS5gpAHTP8mCkGnZZGRA73MjY4d
+	 OuydpMsUVQ4s2KGFBeDy6GO4F8T+TPEnMdjGIqD0=
+Date: Tue, 1 Dec 2026 16:45:52 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org
+Subject: Re: [PATCH v3 19/20] mm/pgtable: disallow calling folded
+ set_pgd/set_p4d/set_pud with dummy
+Message-ID: <aw75wB_ykHtFOjTc@e129823.arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <20261130-dummy_ptxp3-v3-19-456081a8ed0e@arm.com>
+ <713213d4-12a6-4866-bd85-18b42443e640@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -94,228 +97,105 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-acpi-mtd-v2-10-e3323514e85b@thegoodpenguin.co.uk>
-References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
-In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
- Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
- Vladimir Zapolskiy <vz@mleia.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
- Alexander Usyskin <alexander.usyskin@intel.com>, 
- Joern Engel <joern@lazybastard.org>, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Brian Norris <computersforpeace@gmail.com>, 
- Kamal Dasu <kamal.dasu@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- William Zhang <william.zhang@broadcom.com>, 
- Anand Gore <anand.gore@broadcom.com>, 
- Kursad Oney <kursad.oney@broadcom.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
- Han Xu <han.xu@nxp.com>, Paul Cercueil <paul@crapouillou.net>, 
- Harvey Hunt <harveyhuntnexus@gmail.com>, 
- Keguang Zhang <keguang.zhang@gmail.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Liang Yang <liang.yang@amlogic.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Stefan Agner <stefan@agner.ch>, 
- Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Jacky Huang <ychuang3@nuvoton.com>, 
- Shan-Chun Hung <schung@nuvoton.com>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Linus Walleij <linusw@kernel.org>, 
- Kyungmin Park <kyungmin.park@samsung.com>
-Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
- linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
- linux-tegra@vger.kernel.org, 
- Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=5834;
- i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
- bh=n0V8FBFYc5sKRbF0OnKETX2XFrkFf+3q2kgMi+Qkznc=;
- b=gjf9m1s/t12cxail5VKgTOQpjQU+KocyWkLijXhvvfEEtmhwsnfIt1365r/+k1mevzG66zsAD
- YtR8KMmc2PoCDw300m+f033Riy+eKndWD3L3K4guvflvImOqwj3Ys6f
-X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
- pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <713213d4-12a6-4866-bd85-18b42443e640@kernel.org>
 
-Unify the list terminator to have a single space between the brackets and
-no trailing comma. This change doesn't introduce any diffs between
-pre/post to the compiled binaries of the modified drivers and just aligns
-these to the common style with other *_device_id arrays.
+On Tue, Dec 01, 2026 at 01:17:54PM +0100, David Hildenbrand (Arm) wrote:
+> On 11/30/26 18:18, Yeoreum Yun wrote:
+> > From: "David Hildenbrand (Arm)" <david@kernel.org>
+> > 
+> > pXdp_get() could return a dummy value for a page-table level folded at
+> > compile time. Passing this value to set_pXd() could cause unexpected
+> > behavior.
+> > 
+> > Prevent this at compile time by ensuring that all calls to
+> > set_pgd()/set_p4d()/set_pud() are compiled out for folded page-table
+> > levels. Make the compiler complain if these helpers are called with
+> > dummy values.
+> > 
+> > Since there are places where set_pXd() is called even when
+> > the corresponding page-table level is folded at compile time,
+> > drop the incorrect comments for set_pXd().
+> > 
+> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> > Co-developed-by: Yeoreum Yun <yeoreum.yun@arm.com>
+> > Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
+> > ---
+> >  include/asm-generic/pgtable-nop4d.h | 11 ++++++-----
+> >  include/asm-generic/pgtable-nopmd.h | 10 +++++-----
+> >  include/asm-generic/pgtable-nopud.h | 12 +++++++-----
+> >  3 files changed, 18 insertions(+), 15 deletions(-)
+> > 
+> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+> > index d2dccf7542da5..12b01768134b5 100644
+> > --- a/include/asm-generic/pgtable-nop4d.h
+> > +++ b/include/asm-generic/pgtable-nop4d.h
+> > @@ -28,11 +28,12 @@ static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
+> >  
+> >  #define pgd_populate(mm, pgd, p4d)		do { } while (0)
+> >  #define pgd_populate_safe(mm, pgd, p4d)		do { } while (0)
+> > -/*
+> > - * (p4ds are folded into pgds so this doesn't get actually called,
+> > - * but the define is needed for a generic inline function.)
+> > - */
+> > -#define set_pgd(pgdptr, pgdval)	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval })
+> > +
+> > +#define set_pgd(pgdptr, pgdval)						\
+> > +({									\
+> > +	pgd_check_dummy(pgdval);					\
+> > +	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval });			\
+> > +})
+> >  
+> >  static __always_inline pgd_t pgdp_get(pgd_t *pgdp)
+> >  {
+> > diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
+> > index 2afbf2d8659dc..11b04c1071295 100644
+> > --- a/include/asm-generic/pgtable-nopmd.h
+> > +++ b/include/asm-generic/pgtable-nopmd.h
+> > @@ -37,11 +37,11 @@ static inline void pud_clear(pud_t *pud)	{ }
+> >  
+> >  #define pud_populate(mm, pmd, pte)		do { } while (0)
+> >  
+> > -/*
+> > - * (pmds are folded into puds so this doesn't get actually called,
+> > - * but the define is needed for a generic inline function.)
+> > - */
+> > -#define set_pud(pudptr, pudval)			set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval })
+> > +#define set_pud(pudptr, pudval)						\
+> > +({									\
+> > +	pud_check_dummy(pudval);					\
+> > +	set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval });			\
+> > +})
+> >  
+> >  static __always_inline pud_t pudp_get(pud_t *pudp)
+> >  {
+> > diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
+> > index 3264673c0c386..5ee8f1852cd8c 100644
+> > --- a/include/asm-generic/pgtable-nopud.h
+> > +++ b/include/asm-generic/pgtable-nopud.h
+> > @@ -35,11 +35,13 @@ static inline bool p4d_leaf(p4d_t p4d)		{ return false; }
+> >  
+> >  #define p4d_populate(mm, p4d, pud)		do { } while (0)
+> >  #define p4d_populate_safe(mm, p4d, pud)		do { } while (0)
+> > -/*
+> > - * (puds are folded into p4ds so this doesn't get actually called,
+> > - * but the define is needed for a generic inline function.)
+> > - */
+> > -#define set_p4d(p4dptr, p4dval)	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval })
+> > +
+> > +#define set_p4d(p4dptr, p4dval)						\
+> > +({									\
+> > +	p4d_check_dummy(p4dval);					\
+> > +	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval });			\
+> > +})
+> > +
+> >  
+> 
+> Extra empty line that can be dropped.
 
-Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
----
- drivers/mtd/parsers/afs.c               | 2 +-
- drivers/mtd/parsers/bcm47xxpart.c       | 2 +-
- drivers/mtd/parsers/bcm63xxpart.c       | 2 +-
- drivers/mtd/parsers/brcm_u-boot.c       | 2 +-
- drivers/mtd/parsers/parser_imagetag.c   | 2 +-
- drivers/mtd/parsers/parser_trx.c        | 2 +-
- drivers/mtd/parsers/qcomsmempart.c      | 2 +-
- drivers/mtd/parsers/redboot.c           | 2 +-
- drivers/mtd/parsers/scpart.c            | 2 +-
- drivers/mtd/parsers/tplink_safeloader.c | 2 +-
- 10 files changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/mtd/parsers/afs.c b/drivers/mtd/parsers/afs.c
-index 7ab3d50f565e..eb6abf5330ca 100644
---- a/drivers/mtd/parsers/afs.c
-+++ b/drivers/mtd/parsers/afs.c
-@@ -386,7 +386,7 @@ static int parse_afs_partitions(struct mtd_info *mtd,
- 
- static const struct of_device_id mtd_parser_afs_of_match_table[] = {
- 	{ .compatible = "arm,arm-firmware-suite" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_afs_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/bcm47xxpart.c b/drivers/mtd/parsers/bcm47xxpart.c
-index a412c0e7bd4e..ee7c81894b9c 100644
---- a/drivers/mtd/parsers/bcm47xxpart.c
-+++ b/drivers/mtd/parsers/bcm47xxpart.c
-@@ -301,7 +301,7 @@ static int bcm47xxpart_parse(struct mtd_info *master,
- 
- static const struct of_device_id bcm47xxpart_of_match_table[] = {
- 	{ .compatible = "brcm,bcm947xx-cfe-partitions" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, bcm47xxpart_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/bcm63xxpart.c b/drivers/mtd/parsers/bcm63xxpart.c
-index 6e7b1ae8f58f..78fbe8a681cb 100644
---- a/drivers/mtd/parsers/bcm63xxpart.c
-+++ b/drivers/mtd/parsers/bcm63xxpart.c
-@@ -153,7 +153,7 @@ static int bcm63xx_parse_cfe_partitions(struct mtd_info *master,
- 
- static const struct of_device_id parse_bcm63xx_cfe_match_table[] = {
- 	{ .compatible = "brcm,bcm963xx-cfe-nor-partitions" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, parse_bcm63xx_cfe_match_table);
- 
-diff --git a/drivers/mtd/parsers/brcm_u-boot.c b/drivers/mtd/parsers/brcm_u-boot.c
-index cd78e432f1de..d48d8ed73ca0 100644
---- a/drivers/mtd/parsers/brcm_u-boot.c
-+++ b/drivers/mtd/parsers/brcm_u-boot.c
-@@ -70,7 +70,7 @@ static int brcm_u_boot_parse(struct mtd_info *mtd,
- 
- static const struct of_device_id brcm_u_boot_of_match_table[] = {
- 	{ .compatible = "brcm,u-boot" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, brcm_u_boot_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/parser_imagetag.c b/drivers/mtd/parsers/parser_imagetag.c
-index fab0949aabba..686ef88e3099 100644
---- a/drivers/mtd/parsers/parser_imagetag.c
-+++ b/drivers/mtd/parsers/parser_imagetag.c
-@@ -202,7 +202,7 @@ static int bcm963xx_parse_imagetag_partitions(struct mtd_info *master,
- 
- static const struct of_device_id parse_bcm963xx_imagetag_match_table[] = {
- 	{ .compatible = "brcm,bcm963xx-imagetag" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, parse_bcm963xx_imagetag_match_table);
- 
-diff --git a/drivers/mtd/parsers/parser_trx.c b/drivers/mtd/parsers/parser_trx.c
-index cf3bc9735238..db1129919084 100644
---- a/drivers/mtd/parsers/parser_trx.c
-+++ b/drivers/mtd/parsers/parser_trx.c
-@@ -120,7 +120,7 @@ static int parser_trx_parse(struct mtd_info *mtd,
- 
- static const struct of_device_id mtd_parser_trx_of_match_table[] = {
- 	{ .compatible = "brcm,trx" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_trx_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/qcomsmempart.c b/drivers/mtd/parsers/qcomsmempart.c
-index 1591aea48b28..d46555138978 100644
---- a/drivers/mtd/parsers/qcomsmempart.c
-+++ b/drivers/mtd/parsers/qcomsmempart.c
-@@ -180,7 +180,7 @@ static void parse_qcomsmem_cleanup(const struct mtd_partition *pparts,
- 
- static const struct of_device_id qcomsmem_of_match_table[] = {
- 	{ .compatible = "qcom,smem-part" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, qcomsmem_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/redboot.c b/drivers/mtd/parsers/redboot.c
-index 120b2eab21fc..f8d421a88748 100644
---- a/drivers/mtd/parsers/redboot.c
-+++ b/drivers/mtd/parsers/redboot.c
-@@ -312,7 +312,7 @@ static int parse_redboot_partitions(struct mtd_info *master,
- 
- static const struct of_device_id mtd_parser_redboot_of_match_table[] = {
- 	{ .compatible = "redboot-fis" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_redboot_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/scpart.c b/drivers/mtd/parsers/scpart.c
-index ad6e9d5c3daa..e0bed5ef04d8 100644
---- a/drivers/mtd/parsers/scpart.c
-+++ b/drivers/mtd/parsers/scpart.c
-@@ -229,7 +229,7 @@ static int scpart_parse(struct mtd_info *master,
- 
- static const struct of_device_id scpart_parser_of_match_table[] = {
- 	{ .compatible = "sercomm,sc-partitions" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, scpart_parser_of_match_table);
- 
-diff --git a/drivers/mtd/parsers/tplink_safeloader.c b/drivers/mtd/parsers/tplink_safeloader.c
-index b770f41ef874..e9b25e236eb9 100644
---- a/drivers/mtd/parsers/tplink_safeloader.c
-+++ b/drivers/mtd/parsers/tplink_safeloader.c
-@@ -138,7 +138,7 @@ static void mtd_parser_tplink_safeloader_cleanup(const struct mtd_partition *ppa
- 
- static const struct of_device_id mtd_parser_tplink_safeloader_of_match_table[] = {
- 	{ .compatible = "tplink,safeloader-partitions" },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mtd_parser_tplink_safeloader_of_match_table);
- 
+Yes. I'll drop it. Thanks!
 
 -- 
-2.53.0
-
+Sincerely,
+Yeoreum Yun

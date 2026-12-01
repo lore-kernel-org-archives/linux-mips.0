@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141958;
-	b=ZJVubt0tsHAutnk1krrOxhPP2bZVfzlC2LL8OJn+LoW1jQ6ObzSQuU1uzutOu3cVo4kZ
-	 loiX+RBUVh7cdTs/nD674kf8CYZYfOs5foGIIaNpAOPakj4gZOcNG5X4wEUtQk4L/tlWh
-	 LeNqqZ4kMqp88CHJCwKDdCPsQ8N+DYXwzi0HSds8ny6hB7SpSD0AnuwlI+6OQViHp3MOE
-	 fvdLSx1jpSKx7GLj1Gl2trUuZoU7eh/6IHk2aAozBSDioHBGeWAtv/C1Lrcx7oH5A1qLU
-	 5PzdGFy5nwmbXfcv7eMYibZIRQ7e5tXQQVdkAqs1doR6KSO4GDVn7x8MgE7bYdfFFnA==
+	t=1796141961;
+	b=SnbYSk4L3dCCSzPa884eRgvKLtF1QHxXMi6dhGJQdymGus45qeCGajXtUpKLg7B6SFN5
+	 42BRF1iqEskNGi1dtPO8c6aomIu924SkG0Zdn1GXzzUSAUdPm/pfCMYc1xLCriUUfFqSm
+	 VaiPC4B26VR1P7FvnQvhYbPcJwcGv30eW22IMAbkQ/Lp0xTMlqcp8snyDfDPLaXlxa+Hj
+	 jUPEJZZzudroQl2vtq1LeUCdMjUHPe22Qti5MWruQ74E3FerpiorhRWh1mO6AKRte0rJm
+	 OOlW+CnVJ3zhzixxvltyfLSZEviPeFaTyrmc3J8ILWShMT7V7dtwxUGDngvzAzm0wmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141961;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=C1mmrp0kJA4I8Sw5pPACutCr+d3j5YBF1VfmYfx7zgU=;
-	b=Dh8Vv+zqzGPOUWx75BuxOUzzupJrbRRE+AbxPztorihOk6Iygl61hrg1YeUJOrXl68/X
-	 qsDGIkmltVx8txq8y5hlDm6SE52p7yKVpfXAZoiZ/PMsQ6ONxlLCGxPrAWZwFohcac8tj
-	 HzZqxmUQ4WglC0g6DByZ16NHbSXMlfqsiEzLuNv9QSMR1ZisZzEzFy57GP4VPvI7FHHWw
-	 x01+MLUiUJB6l+mMK05ms3IcorMoeBot8+LfZDCo0rOLGuM19G3BeTLwKKjVmZCEsmDL6
-	 lhnFpK27R6g/L9qA90NbR9tPnYI5CCabSfoe3vHeolVGqWOFv/7IUW159xwsR0nFRrg==
+	bh=1VsHNblW6O8FgiK2hIUNk6qqBju8Br3ARgpWYS+WJWM=;
+	b=sszSNr6yLolWvC3dA6RIp+f0khX/KJXYvsnpv9A7m/uAZQKBPEU2yy89LWuhGclR/uis
+	 /znoDqDQt89895zoBgGOAXb+14v6h8ZwuieTHNOQbVxT9tPKTzyc83Md8agomtuMHMVr8
+	 drwNrEjwr36KWfWCd5Rbq88l3ar7Zqc+0vnIH+S23v9Tn4JKPtCRM290zG6y/OEFVzhwo
+	 UubzBwVef23Qx2k0TCeHF1mqadALCW3yI1PYIdWS2uUzML7vsav5yS79ymSyDo/Qez8HT
+	 b2ozJOICNzDRTpHmftpCGTPvZqAwe8O0nq30JRr73sIVMI82pFqOvd1J9a1FKvaBXYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=thegoodpenguin.co.uk;
 	spf=pass smtp.mailfrom=thegoodpenguin.co.uk;
-	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M6aSuRe8;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=N4XTw5bV;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1199606E611
-	for <linux-mips@vger.kernel.org>; Tue,  1 Dec 2026 16:19:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1199606E611
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D8E606E61F
+	for <linux-mips@vger.kernel.org>; Tue,  1 Dec 2026 16:19:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0D8E606E61F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thegoodpenguin.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M6aSuRe8
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so104076565e9.0
-        for <linux-mips@vger.kernel.org>; Tue, 01 Dec 2026 08:19:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=N4XTw5bV
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so123840425e9.3
+        for <linux-mips@vger.kernel.org>; Tue, 01 Dec 2026 08:19:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141955; x=1796746755; darn=vger.kernel.org;
+        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141958; x=1796746758; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C1mmrp0kJA4I8Sw5pPACutCr+d3j5YBF1VfmYfx7zgU=;
-        b=M6aSuRe8qKuSMQku55M5s4ACw435p3zXs7ySkrxCUo5GICZhQx7mMopZNPfDfJW4Gs
-         OaWlN7n4gcIMAscG5SaeHvrOQa1X9lhOVR4v2iB2Fk7c7fW0AoR/dS3npc3N3AudMlm7
-         ytvSnrNNnNJ0TBol4j+/NTAv4deFxg3nPXlrfUKd4ckp8nnBlLxWZ92KQ9EQ3mub4owK
-         +ulFCLFPaQznzJKfHJ51k3bOP8hyrC6uEAFK5nVsmUK7nnANE+pLwE85U8UxEFF5aO3u
-         WL7ygBQEGNjCzimhgDG3CNkikg9tIZxFkeK/ztacrzSU5qaWJEplVwgynzXaz4ABjmWa
-         L0uQ==
+        bh=1VsHNblW6O8FgiK2hIUNk6qqBju8Br3ARgpWYS+WJWM=;
+        b=N4XTw5bVcZUN9DIOztWs5Y+bzBErYaP6ABPuJ8eBWxj4d9YgedfnPMgTLtWBN4/kMy
+         4IDi6wcTsuOH9Ck5FYgvrkqM5BKF9WMEuj2avkQD7eLM9lpsV3/C/QwtRvMYGZErs2Gw
+         YRTYlVSwCXUMR9Xg+dVTfGb6Ss6ttjvRl/kp9w9vRY7NMFYHjg3nQxPSL3It6a4c2kb8
+         HGw2e1peSaacMdensJfRAl7MmNBUUDbszUzRzKCQ9dEl/S5OXSeaa6zyh3M+bwdFR7ZI
+         AU3bXwJEh1Our7xRJ7xRUWfV9PsS97/+RITy9x4AM4dS4gj+CBkwy9dzYjqu54FHg1eK
+         CSZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141955; x=1796746755;
+        d=1e100.net; s=20260707; t=1796141958; x=1796746758;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=C1mmrp0kJA4I8Sw5pPACutCr+d3j5YBF1VfmYfx7zgU=;
-        b=eERkD71GdkztGVip/INy7msg4Oba1ljNMZAsHFSrW4nMM0qZjHnuGwDD7AdFtyfKXT
-         bGxxr8E2uxHX4LZndHiCN+Qgbq1XouOEQk9fobEOnkKU3Oe7McWxEfoV2mkL6OyCO7a6
-         qeMB3w1RKWralaYk6GnFWMs5F0eGiT5ixKkK9NObYCxcxV1QQ8aoSrK5MKo3uiZ2Alli
-         b8BSvahRfA17v0uD6EGIqDO47dD0wd61ZTnwY680bv50n46F5orKD5iIpuzDn5XyhhQM
-         N6JCopyoBWG+bpQvrfj00/LhRZdyBZK0Zv3o0mdpFl2sjTRC3Mb/dfXq3xAJFAE1QjbM
-         Wndg==
-X-Forwarded-Encrypted: i=1; AL+hErGPdxbEVQETKB9q8LVPixdP6PG0xFID4ja8LiryfNbf578U2gFlv/g/MW4fbBU2LYJLMAZrTT1vl419@vger.kernel.org
-X-Gm-Message-State: APuU4Z9HqsNKeJIX5WJc4XiANVtuiX9fT9v+MuKOG/Bp5EAilH5l8fVg
-	senGaOBXSiWfiiLt9tP7Tr8yfZKdv1CtOgcXiTeFajXgrKVFviMoPlGu/ktjir8IF48=
-X-Gm-Gg: AZFdTZftWmwjppa9HPDVtWx/0L5trn2nonlm3Y+8xDb09lBcpQl+er08RR+jDcZcwNY
-	yeLdQPrX+smSwsPsHx0GP4vnQ85a2eTJ1aXy2IpyZD8xXMLy+E3smGFblsXurhQbbeumg8wzA4P
-	eRDJDShG3YIgQFG84P5Gix/3OacGOVYCFxLC3wzyby+J5VOs7GkcPEiq6UOQSVKqFfmmCL7kOoi
-	GCLQtt5ubVVE6CtcjnaljPHST6G7CHewMgMFs+lgn6XNldDzDtlihko8L2h+SLNXD4RzU2+d53E
-	6Ft6Wgr1hhSxCAqeLvY2zuaEdnuuudlpmGi/faWb4iGhOhbrj9KoAadtWrqdvjB2E5NEwovMT2F
-	kgNsKpWcBB31DPOZFOWCNEs/FFSHjNBgN9xiaKjLpjjUo/HIBGtc4Zq7echfBDxd7Chx/aZ686C
-	OtRzs5MZPy1zOVtBMEp9ky03KEnf5T1TAnke4z7jWxq7KLVB3Hqleg9rxvk0nFg6Kqwl9dKFHrf
-	msCkKQ1PlZC8rkwaM9iTIw//QCKobIwXz873eZhLU63KgeK3ZwpKG7aDnhBR5M+oRsEXCsNHZTr
-	puWQSvKBiPctgd36JdOcUfYBpLhsgoOtMyxFyJFK4K3CspeZhfRbN/NLwLD7SAGifv1xdfLK1SD
-	G42C/
-X-Received: by 2002:a05:600c:c84:b0:4a8:9a2f:d27 with SMTP id 5b1f17b1804b1-4bb8881f47emr774300895e9.25.1796141955336;
-        Tue, 01 Dec 2026 08:19:15 -0800 (PST)
+        bh=1VsHNblW6O8FgiK2hIUNk6qqBju8Br3ARgpWYS+WJWM=;
+        b=uscbTfh8kekc4moXpprw+mrwmNAHZlhoqUN6ptseCXz881Bl/8q4WX2rHaBWoXcnoN
+         u7Bocbuf7cFhgCTv+WtCZ+FeOhjf+XWV69sf7kVNtAxe4v8MhkrOH2jmRzhIytzdQpSg
+         dz/GcJ0NaiT0r2D2hjCk+e1Gd+jIor88XMZoyyOKZkjN/pWKei9yNCcJwdW095TWABVi
+         C8xze+6oCeZv9lRXYoAWl338mL229N1/m2I4XIWfwWQ7VYWmypVBbhKIIllbRCfge5Nt
+         /Hz/faJdG6+SaBLmtZZJtvG3DB+5GqwXEfrB1/fLyhPCrROan+e+f1rfaShzaQlYane5
+         Alug==
+X-Forwarded-Encrypted: i=1; AL+hErHTR9YuYsjxmnmCcI6lEtYGNtzuun31m0SdiinSJzxxLklY9LDy4ONsxgT81Lg+D/seyKtd0lprluZz@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hqNJJkmTl2b9v971fglqvkFGQa3OjOKm1p5YT5D0zhbyHm+N7
+	ryowYI2tHLYAV8XgWdFpzahbKaQWNTeQ581KNFDzG49NFSdcIhVwaEvWb7Tei8JU/v0=
+X-Gm-Gg: AZFdTZfRO+3N+vvT31mLY0hmavmGjp7ep+NLu+8Kf/ctXcqFzDFozjba1Qtme7vuFDm
+	Iv6GYyVrm9+POLTmEAo8hBaIkLV81MRzTsVPElWo0vEljUdL2kISZMNENer+NCEw2k5MGV2u3dU
+	Ip+mARrhJO8ODP3gWJEnES6ff7rm2JEXR/N98ruqaI5dDs35NyVILWYQT2fXygJzrmizqRDcHXn
+	Ut/YAD9zEUljOqJ/cjH9Hl8ahVpRrnNr4/+8w90azHRzoY2tQKQRFo//KdKq51eM4PWX3ZcYuHU
+	9ZM5MtgQwFJ3mAvAaT+XzdRT3YlCgT6nE2fAzMADZd0S6Gbf7h19tuB1mSNrRInbsDLjHDfHaGE
+	492mcrYK79YRgSpjxNl36a86lLNZO4ylxk5we1UrJx+hfohV2rkq8+oBdnQaK/DEABmgJb7u6Wb
+	AvkGvX9ONDz/Vxaq7MyXKUdC8heJIsRAhcs0OkycQMQZ1jC+u0yjRd+VX0nA308sysn4zbae2qT
+	gu9YjEWbvnKP8tWfwjV12TZfOPlAQ5AjEHnq5WAJSxXAY741Eoj0FD78/QprDJ/dz9jem3SRFxU
+	pSpq0JcHOBtrftGj5esGZpHgJWd1rKYGzy9XvlLYeWWwCrlPL+UVUVdgzzynaE2181jeqPEbvrk
+	1YNBl
+X-Received: by 2002:a05:600c:6748:b0:4bb:6a2d:b42d with SMTP id 5b1f17b1804b1-4bb88824e64mr732820445e9.31.1796141958248;
+        Tue, 01 Dec 2026 08:19:18 -0800 (PST)
 Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.12
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:14 -0800 (PST)
+        Tue, 01 Dec 2026 08:19:17 -0800 (PST)
 From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Date: Tue, 01 Dec 2026 16:18:51 +0000
-Subject: [PATCH v2 05/10] mtd: devices: Unify list terminator for
+Date: Tue, 01 Dec 2026 16:18:52 +0000
+Subject: [PATCH v2 06/10] mtd: nand: raw: Unify list terminator for
  *_device_id lists
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-acpi-mtd-v2-5-e3323514e85b@thegoodpenguin.co.uk>
+Message-Id: <20261201-acpi-mtd-v2-6-e3323514e85b@thegoodpenguin.co.uk>
 References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -157,11 +157,11 @@ Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=5748;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=29280;
  i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
- bh=RQJSJWaElB7DoYReTwICkaq+mn9DbCR37JcPRW6NR1Q=;
- b=W6J8Le0HA56FdwP8qr15sCmqCj6/51GU2f0jYl27C3OUS55E/wXvxLVvev8kYxc8k9PqPiA1a
- 1r2SJc+TXFxAmOMNjWNyczWer2uQ+Gzlago6WTEf2R4vqGxnzNoQORl
+ bh=LB2NdHCQgL/g6VnzqoAJ/qS0OpFTXTXKax8TleSzypQ=;
+ b=EQIHyFGsqyVLBeA81mciXnmeauCuhmmDns7d524nm7ETeGebZdqCqphKrJbmXtViYivp2eEMJ
+ BI2aa/9BK2CDAQhHKeWesUnH3arQU04agT5gY1894SOwJpXp1f5yn0C
 X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
  pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 
@@ -173,165 +173,749 @@ these to the common style with other *_device_id arrays.
 Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
 Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/mtd/devices/docg3.c         | 2 +-
- drivers/mtd/devices/mchp23k256.c    | 4 ++--
- drivers/mtd/devices/mchp48l640.c    | 4 ++--
- drivers/mtd/devices/mtd_dataflash.c | 8 ++++----
- drivers/mtd/devices/mtd_intel_dg.c  | 4 +---
- drivers/mtd/devices/phram.c         | 2 +-
- drivers/mtd/devices/powernv_flash.c | 2 +-
- drivers/mtd/devices/spear_smi.c     | 2 +-
- drivers/mtd/devices/st_spi_fsm.c    | 2 +-
- 9 files changed, 14 insertions(+), 16 deletions(-)
+ drivers/mtd/nand/raw/ams-delta.c                      | 7 ++-----
+ drivers/mtd/nand/raw/arasan-nand-controller.c         | 2 +-
+ drivers/mtd/nand/raw/atmel/nand-controller.c          | 4 ++--
+ drivers/mtd/nand/raw/atmel/pmecc.c                    | 4 ++--
+ drivers/mtd/nand/raw/brcmnand/bcm6368_nand.c          | 2 +-
+ drivers/mtd/nand/raw/brcmnand/bcmbca_nand.c           | 2 +-
+ drivers/mtd/nand/raw/brcmnand/brcmnand.c              | 2 +-
+ drivers/mtd/nand/raw/brcmnand/brcmstb_nand.c          | 2 +-
+ drivers/mtd/nand/raw/brcmnand/iproc_nand.c            | 2 +-
+ drivers/mtd/nand/raw/cadence-nand-controller.c        | 3 ++-
+ drivers/mtd/nand/raw/davinci_nand.c                   | 2 +-
+ drivers/mtd/nand/raw/denali_dt.c                      | 2 +-
+ drivers/mtd/nand/raw/fsl_elbc_nand.c                  | 2 +-
+ drivers/mtd/nand/raw/fsl_ifc_nand.c                   | 2 +-
+ drivers/mtd/nand/raw/fsl_upm.c                        | 2 +-
+ drivers/mtd/nand/raw/fsmc_nand.c                      | 2 +-
+ drivers/mtd/nand/raw/gpio.c                           | 2 +-
+ drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c            | 2 +-
+ drivers/mtd/nand/raw/hisi504_nand.c                   | 2 +-
+ drivers/mtd/nand/raw/ingenic/ingenic_nand_drv.c       | 2 +-
+ drivers/mtd/nand/raw/ingenic/jz4725b_bch.c            | 2 +-
+ drivers/mtd/nand/raw/ingenic/jz4740_ecc.c             | 2 +-
+ drivers/mtd/nand/raw/ingenic/jz4780_bch.c             | 2 +-
+ drivers/mtd/nand/raw/intel-nand-controller.c          | 2 +-
+ drivers/mtd/nand/raw/loongson-nand-controller.c       | 2 +-
+ drivers/mtd/nand/raw/lpc32xx_mlc.c                    | 2 +-
+ drivers/mtd/nand/raw/lpc32xx_slc.c                    | 2 +-
+ drivers/mtd/nand/raw/marvell_nand.c                   | 4 ++--
+ drivers/mtd/nand/raw/meson_nand.c                     | 2 +-
+ drivers/mtd/nand/raw/mpc5121_nfc.c                    | 2 +-
+ drivers/mtd/nand/raw/mtk_nand.c                       | 2 +-
+ drivers/mtd/nand/raw/mxc_nand.c                       | 2 +-
+ drivers/mtd/nand/raw/mxic_nand.c                      | 2 +-
+ drivers/mtd/nand/raw/ndfc.c                           | 2 +-
+ drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c | 2 +-
+ drivers/mtd/nand/raw/omap_elm.c                       | 2 +-
+ drivers/mtd/nand/raw/orion_nand.c                     | 2 +-
+ drivers/mtd/nand/raw/pasemi_nand.c                    | 2 +-
+ drivers/mtd/nand/raw/pl35x-nand-controller.c          | 2 +-
+ drivers/mtd/nand/raw/plat_nand.c                      | 2 +-
+ drivers/mtd/nand/raw/qcom_nandc.c                     | 2 +-
+ drivers/mtd/nand/raw/rockchip-nand-controller.c       | 2 +-
+ drivers/mtd/nand/raw/sh_flctl.c                       | 2 +-
+ drivers/mtd/nand/raw/socrates_nand.c                  | 2 +-
+ drivers/mtd/nand/raw/stm32_fmc2_nand.c                | 2 +-
+ drivers/mtd/nand/raw/sunxi_nand.c                     | 2 +-
+ drivers/mtd/nand/raw/technologic-nand-controller.c    | 2 +-
+ drivers/mtd/nand/raw/tegra_nand.c                     | 2 +-
+ drivers/mtd/nand/raw/vf610_nfc.c                      | 2 +-
+ drivers/mtd/nand/raw/xway_nand.c                      | 2 +-
+ 50 files changed, 55 insertions(+), 57 deletions(-)
 
-diff --git a/drivers/mtd/devices/docg3.c b/drivers/mtd/devices/docg3.c
-index a8a77de1c6f0..1f0b1b0f4a83 100644
---- a/drivers/mtd/devices/docg3.c
-+++ b/drivers/mtd/devices/docg3.c
-@@ -2051,7 +2051,7 @@ static void docg3_release(struct platform_device *pdev)
+diff --git a/drivers/mtd/nand/raw/ams-delta.c b/drivers/mtd/nand/raw/ams-delta.c
+index d6c3ed0f858c..99260764d8ac 100644
+--- a/drivers/mtd/nand/raw/ams-delta.c
++++ b/drivers/mtd/nand/raw/ams-delta.c
+@@ -413,9 +413,7 @@ static void gpio_nand_remove(struct platform_device *pdev)
+ 
  #ifdef CONFIG_OF
- static const struct of_device_id docg3_dt_ids[] = {
- 	{ .compatible = "m-systems,diskonchip-g3" },
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, docg3_dt_ids);
- #endif
-diff --git a/drivers/mtd/devices/mchp23k256.c b/drivers/mtd/devices/mchp23k256.c
-index 05a4ebe21e4b..31c0f414f449 100644
---- a/drivers/mtd/devices/mchp23k256.c
-+++ b/drivers/mtd/devices/mchp23k256.c
-@@ -225,7 +225,7 @@ static const struct of_device_id mchp23k256_of_table[] = {
- 		.compatible = "microchip,mchp23lcv1024",
- 		.data = &mchp23lcv1024_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mchp23k256_of_table);
- 
-@@ -238,7 +238,7 @@ static const struct spi_device_id mchp23k256_spi_ids[] = {
- 		.name = "mchp23lcv1024",
- 		.driver_data = (kernel_ulong_t)&mchp23lcv1024_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(spi, mchp23k256_spi_ids);
- 
-diff --git a/drivers/mtd/devices/mchp48l640.c b/drivers/mtd/devices/mchp48l640.c
-index c6e83775638d..60dfe0980557 100644
---- a/drivers/mtd/devices/mchp48l640.c
-+++ b/drivers/mtd/devices/mchp48l640.c
-@@ -372,7 +372,7 @@ static const struct of_device_id mchp48l640_of_table[] = {
- 		.compatible = "fujitsu,mb85rs128ty",
- 		.data = &mb85rs128ty_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mchp48l640_of_table);
- 
-@@ -385,7 +385,7 @@ static const struct spi_device_id mchp48l640_spi_ids[] = {
- 		.name = "mb85rs128ty",
- 		.driver_data = (kernel_ulong_t)&mb85rs128ty_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(spi, mchp48l640_spi_ids);
- 
-diff --git a/drivers/mtd/devices/mtd_dataflash.c b/drivers/mtd/devices/mtd_dataflash.c
-index e766258d76f7..607c5cbd2a83 100644
---- a/drivers/mtd/devices/mtd_dataflash.c
-+++ b/drivers/mtd/devices/mtd_dataflash.c
-@@ -99,15 +99,15 @@ struct dataflash {
- static const struct of_device_id dataflash_dt_ids[] = {
- 	{ .compatible = "atmel,at45", },
- 	{ .compatible = "atmel,dataflash", },
--	{ /* sentinel */ }
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, dataflash_dt_ids);
- #endif
- 
- static const struct spi_device_id dataflash_spi_ids[] = {
--	{ .name = "at45", },
--	{ .name = "dataflash", },
--	{ /* sentinel */ }
-+	{ .name = "at45" },
-+	{ .name = "dataflash" },
-+	{ }
- };
- MODULE_DEVICE_TABLE(spi, dataflash_spi_ids);
- 
-diff --git a/drivers/mtd/devices/mtd_intel_dg.c b/drivers/mtd/devices/mtd_intel_dg.c
-index 55a945c1a67a..63685615a02d 100644
---- a/drivers/mtd/devices/mtd_intel_dg.c
-+++ b/drivers/mtd/devices/mtd_intel_dg.c
-@@ -863,9 +863,7 @@ static const struct auxiliary_device_id intel_dg_mtd_id_table[] = {
- 	{
- 		.name = "xe.nvm",
- 	},
+ static const struct of_device_id gpio_nand_of_id_table[] = {
 -	{
 -		/* sentinel */
--	}
+-	},
 +	{ }
  };
- MODULE_DEVICE_TABLE(auxiliary, intel_dg_mtd_id_table);
- 
-diff --git a/drivers/mtd/devices/phram.c b/drivers/mtd/devices/phram.c
-index b42cadcd76b1..7c6b2852916c 100644
---- a/drivers/mtd/devices/phram.c
-+++ b/drivers/mtd/devices/phram.c
-@@ -371,7 +371,7 @@ MODULE_PARM_DESC(phram, "Memory region to map. \"phram=<name>,<start>,<length>[,
- #ifdef CONFIG_OF
- static const struct of_device_id phram_of_match[] = {
- 	{ .compatible = "phram" },
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, phram_of_match);
+ MODULE_DEVICE_TABLE(of, gpio_nand_of_id_table);
  #endif
-diff --git a/drivers/mtd/devices/powernv_flash.c b/drivers/mtd/devices/powernv_flash.c
-index 4bd7b41a03b7..596d592a8ede 100644
---- a/drivers/mtd/devices/powernv_flash.c
-+++ b/drivers/mtd/devices/powernv_flash.c
-@@ -278,7 +278,7 @@ static void powernv_flash_release(struct platform_device *pdev)
+@@ -423,9 +421,8 @@ MODULE_DEVICE_TABLE(of, gpio_nand_of_id_table);
+ static const struct platform_device_id gpio_nand_plat_id_table[] = {
+ 	{
+ 		.name	= "ams-delta-nand",
+-	}, {
+-		/* sentinel */
+ 	},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(platform, gpio_nand_plat_id_table);
  
- static const struct of_device_id powernv_flash_match[] = {
- 	{ .compatible = "ibm,opal-flash" },
+diff --git a/drivers/mtd/nand/raw/arasan-nand-controller.c b/drivers/mtd/nand/raw/arasan-nand-controller.c
+index 7ff57abf61f7..6f36de9f0b99 100644
+--- a/drivers/mtd/nand/raw/arasan-nand-controller.c
++++ b/drivers/mtd/nand/raw/arasan-nand-controller.c
+@@ -1497,7 +1497,7 @@ static const struct of_device_id anfc_ids[] = {
+ 	{
+ 		.compatible = "arasan,nfc-v3p10",
+ 	},
 -	{}
 +	{ }
  };
+ MODULE_DEVICE_TABLE(of, anfc_ids);
  
- static struct platform_driver powernv_flash_driver = {
-diff --git a/drivers/mtd/devices/spear_smi.c b/drivers/mtd/devices/spear_smi.c
-index dc66ed852d80..947d82bebe4a 100644
---- a/drivers/mtd/devices/spear_smi.c
-+++ b/drivers/mtd/devices/spear_smi.c
-@@ -1079,7 +1079,7 @@ static SIMPLE_DEV_PM_OPS(spear_smi_pm_ops, spear_smi_suspend, spear_smi_resume);
- #ifdef CONFIG_OF
- static const struct of_device_id spear_smi_id_table[] = {
- 	{ .compatible = "st,spear600-smi" },
--	{}
+diff --git a/drivers/mtd/nand/raw/atmel/nand-controller.c b/drivers/mtd/nand/raw/atmel/nand-controller.c
+index 24bf93409364..2651d5d40f77 100644
+--- a/drivers/mtd/nand/raw/atmel/nand-controller.c
++++ b/drivers/mtd/nand/raw/atmel/nand-controller.c
+@@ -1985,7 +1985,7 @@ static const struct of_device_id __maybe_unused atmel_ebi_csa_regmap_of_ids[] =
+ 		.compatible = "microchip,sam9x60-sfr",
+ 		.data = &sam9x60_ebi_csa,
+ 	},
+-	{ /* sentinel */ },
 +	{ }
  };
- MODULE_DEVICE_TABLE(of, spear_smi_id_table);
- #endif
-diff --git a/drivers/mtd/devices/st_spi_fsm.c b/drivers/mtd/devices/st_spi_fsm.c
-index 94872e03a04d..abdcef3c91b0 100644
---- a/drivers/mtd/devices/st_spi_fsm.c
-+++ b/drivers/mtd/devices/st_spi_fsm.c
-@@ -2124,7 +2124,7 @@ static DEFINE_SIMPLE_DEV_PM_OPS(stfsm_pm_ops, stfsmfsm_suspend, stfsmfsm_resume)
  
- static const struct of_device_id stfsm_match[] = {
- 	{ .compatible = "st,spi-fsm", },
+ static int atmel_nand_attach_chip(struct nand_chip *chip)
+@@ -2584,7 +2584,7 @@ static const struct of_device_id atmel_nand_controller_of_ids[] = {
+ 		.compatible = "atmel,sama5d2-nand",
+ 		.data = &atmel_rm9200_nand_caps,
+ 	},
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, atmel_nand_controller_of_ids);
+ 
+diff --git a/drivers/mtd/nand/raw/atmel/pmecc.c b/drivers/mtd/nand/raw/atmel/pmecc.c
+index 37ce23d526b3..c825996810c0 100644
+--- a/drivers/mtd/nand/raw/atmel/pmecc.c
++++ b/drivers/mtd/nand/raw/atmel/pmecc.c
+@@ -921,7 +921,7 @@ static struct atmel_pmecc_caps sama5d2_caps = {
+ static const struct of_device_id __maybe_unused atmel_pmecc_legacy_match[] = {
+ 	{ .compatible = "atmel,sama5d4-nand", &sama5d4_caps },
+ 	{ .compatible = "atmel,sama5d2-nand", &sama5d2_caps },
+-	{ /* sentinel */ }
++	{ }
+ };
+ 
+ struct atmel_pmecc *devm_atmel_pmecc_get(struct device *userdev)
+@@ -973,7 +973,7 @@ static const struct of_device_id atmel_pmecc_match[] = {
+ 	{ .compatible = "atmel,at91sam9g45-pmecc", &at91sam9g45_caps },
+ 	{ .compatible = "atmel,sama5d4-pmecc", &sama5d4_caps },
+ 	{ .compatible = "atmel,sama5d2-pmecc", &sama5d2_caps },
+-	{ /* sentinel */ }
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, atmel_pmecc_match);
+ 
+diff --git a/drivers/mtd/nand/raw/brcmnand/bcm6368_nand.c b/drivers/mtd/nand/raw/brcmnand/bcm6368_nand.c
+index 51b1125d036b..d5316357a2f4 100644
+--- a/drivers/mtd/nand/raw/brcmnand/bcm6368_nand.c
++++ b/drivers/mtd/nand/raw/brcmnand/bcm6368_nand.c
+@@ -111,7 +111,7 @@ static int bcm6368_nand_probe(struct platform_device *pdev)
+ 
+ static const struct of_device_id bcm6368_nand_of_match[] = {
+ 	{ .compatible = "brcm,nand-bcm6368" },
 -	{},
 +	{ }
  };
- MODULE_DEVICE_TABLE(of, stfsm_match);
+ MODULE_DEVICE_TABLE(of, bcm6368_nand_of_match);
  
+diff --git a/drivers/mtd/nand/raw/brcmnand/bcmbca_nand.c b/drivers/mtd/nand/raw/brcmnand/bcmbca_nand.c
+index 674fcda05bb1..42aee603e8b6 100644
+--- a/drivers/mtd/nand/raw/brcmnand/bcmbca_nand.c
++++ b/drivers/mtd/nand/raw/brcmnand/bcmbca_nand.c
+@@ -106,7 +106,7 @@ static int bcmbca_nand_probe(struct platform_device *pdev)
+ 
+ static const struct of_device_id bcmbca_nand_of_match[] = {
+ 	{ .compatible = "brcm,nand-bcm63138" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, bcmbca_nand_of_match);
+ 
+diff --git a/drivers/mtd/nand/raw/brcmnand/brcmnand.c b/drivers/mtd/nand/raw/brcmnand/brcmnand.c
+index 78937498cc02..220d47acf852 100644
+--- a/drivers/mtd/nand/raw/brcmnand/brcmnand.c
++++ b/drivers/mtd/nand/raw/brcmnand/brcmnand.c
+@@ -3241,7 +3241,7 @@ static const struct of_device_id __maybe_unused brcmnand_of_match[] = {
+ 	{ .compatible = "brcm,brcmnand-v7.1" },
+ 	{ .compatible = "brcm,brcmnand-v7.2" },
+ 	{ .compatible = "brcm,brcmnand-v7.3" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, brcmnand_of_match);
+ 
+diff --git a/drivers/mtd/nand/raw/brcmnand/brcmstb_nand.c b/drivers/mtd/nand/raw/brcmnand/brcmstb_nand.c
+index 8ed64613fda5..850f8ae3dc1c 100644
+--- a/drivers/mtd/nand/raw/brcmnand/brcmstb_nand.c
++++ b/drivers/mtd/nand/raw/brcmnand/brcmstb_nand.c
+@@ -11,7 +11,7 @@
+ 
+ static const struct of_device_id brcmstb_nand_of_match[] = {
+ 	{ .compatible = "brcm,brcmnand" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, brcmstb_nand_of_match);
+ 
+diff --git a/drivers/mtd/nand/raw/brcmnand/iproc_nand.c b/drivers/mtd/nand/raw/brcmnand/iproc_nand.c
+index f2ef3b7a0943..64aca9e45848 100644
+--- a/drivers/mtd/nand/raw/brcmnand/iproc_nand.c
++++ b/drivers/mtd/nand/raw/brcmnand/iproc_nand.c
+@@ -128,7 +128,7 @@ static int iproc_nand_probe(struct platform_device *pdev)
+ 
+ static const struct of_device_id iproc_nand_of_match[] = {
+ 	{ .compatible = "brcm,nand-iproc" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, iproc_nand_of_match);
+ 
+diff --git a/drivers/mtd/nand/raw/cadence-nand-controller.c b/drivers/mtd/nand/raw/cadence-nand-controller.c
+index e19ceb2d5dfc..0bfa1fc4a0e1 100644
+--- a/drivers/mtd/nand/raw/cadence-nand-controller.c
++++ b/drivers/mtd/nand/raw/cadence-nand-controller.c
+@@ -3255,7 +3255,8 @@ static const struct of_device_id cadence_nand_dt_ids[] = {
+ 	{
+ 		.compatible = "cdns,hp-nfc",
+ 		.data = &cadence_nand_default
+-	}, {}
++	},
++	{ }
+ };
+ 
+ MODULE_DEVICE_TABLE(of, cadence_nand_dt_ids);
+diff --git a/drivers/mtd/nand/raw/davinci_nand.c b/drivers/mtd/nand/raw/davinci_nand.c
+index 20aebe101e8d..41ede6b55e01 100644
+--- a/drivers/mtd/nand/raw/davinci_nand.c
++++ b/drivers/mtd/nand/raw/davinci_nand.c
+@@ -530,7 +530,7 @@ static const struct mtd_ooblayout_ops hwecc4_large_ooblayout_ops = {
+ static const struct of_device_id davinci_nand_of_match[] = {
+ 	{.compatible = "ti,davinci-nand", },
+ 	{.compatible = "ti,keystone-nand", },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, davinci_nand_of_match);
+ 
+diff --git a/drivers/mtd/nand/raw/denali_dt.c b/drivers/mtd/nand/raw/denali_dt.c
+index 01733238dac9..77312ef6f36e 100644
+--- a/drivers/mtd/nand/raw/denali_dt.c
++++ b/drivers/mtd/nand/raw/denali_dt.c
+@@ -74,7 +74,7 @@ static const struct of_device_id denali_nand_dt_ids[] = {
+ 		.compatible = "socionext,uniphier-denali-nand-v5b",
+ 		.data = &denali_uniphier_v5b_data,
+ 	},
+-	{ /* sentinel */ }
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, denali_nand_dt_ids);
+ 
+diff --git a/drivers/mtd/nand/raw/fsl_elbc_nand.c b/drivers/mtd/nand/raw/fsl_elbc_nand.c
+index c655d27bc4cc..64cf21daf34a 100644
+--- a/drivers/mtd/nand/raw/fsl_elbc_nand.c
++++ b/drivers/mtd/nand/raw/fsl_elbc_nand.c
+@@ -989,7 +989,7 @@ static void fsl_elbc_nand_remove(struct platform_device *pdev)
+ 
+ static const struct of_device_id fsl_elbc_nand_match[] = {
+ 	{ .compatible = "fsl,elbc-fcm-nand", },
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, fsl_elbc_nand_match);
+ 
+diff --git a/drivers/mtd/nand/raw/fsl_ifc_nand.c b/drivers/mtd/nand/raw/fsl_ifc_nand.c
+index d5d0c7c7bfba..396cf2a90baa 100644
+--- a/drivers/mtd/nand/raw/fsl_ifc_nand.c
++++ b/drivers/mtd/nand/raw/fsl_ifc_nand.c
+@@ -1108,7 +1108,7 @@ static const struct of_device_id fsl_ifc_nand_match[] = {
+ 	{
+ 		.compatible = "fsl,ifc-nand",
+ 	},
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, fsl_ifc_nand_match);
+ 
+diff --git a/drivers/mtd/nand/raw/fsl_upm.c b/drivers/mtd/nand/raw/fsl_upm.c
+index 8896720be505..3f24efd5ce64 100644
+--- a/drivers/mtd/nand/raw/fsl_upm.c
++++ b/drivers/mtd/nand/raw/fsl_upm.c
+@@ -249,7 +249,7 @@ static void fun_remove(struct platform_device *ofdev)
+ 
+ static const struct of_device_id of_fun_match[] = {
+ 	{ .compatible = "fsl,upm-nand" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, of_fun_match);
+ 
+diff --git a/drivers/mtd/nand/raw/fsmc_nand.c b/drivers/mtd/nand/raw/fsmc_nand.c
+index eee00c6f43e0..40e5f6004c25 100644
+--- a/drivers/mtd/nand/raw/fsmc_nand.c
++++ b/drivers/mtd/nand/raw/fsmc_nand.c
+@@ -1220,7 +1220,7 @@ static SIMPLE_DEV_PM_OPS(fsmc_nand_pm_ops, fsmc_nand_suspend, fsmc_nand_resume);
+ static const struct of_device_id fsmc_nand_id_table[] = {
+ 	{ .compatible = "st,spear600-fsmc-nand" },
+ 	{ .compatible = "stericsson,fsmc-nand" },
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, fsmc_nand_id_table);
+ 
+diff --git a/drivers/mtd/nand/raw/gpio.c b/drivers/mtd/nand/raw/gpio.c
+index 63853d7a8104..552a8b09b934 100644
+--- a/drivers/mtd/nand/raw/gpio.c
++++ b/drivers/mtd/nand/raw/gpio.c
+@@ -178,7 +178,7 @@ static const struct nand_controller_ops gpio_nand_ops = {
+ #ifdef CONFIG_OF
+ static const struct of_device_id gpio_nand_id_table[] = {
+ 	{ .compatible = "gpio-control-nand" },
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, gpio_nand_id_table);
+ 
+diff --git a/drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c b/drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c
+index 019df54c4bb0..b0ba72530d6c 100644
+--- a/drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c
++++ b/drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c
+@@ -2778,7 +2778,7 @@ static const struct of_device_id gpmi_nand_id_table[] = {
+ 	{ .compatible = "fsl,imx6sx-gpmi-nand", .data = &gpmi_devdata_imx6sx, },
+ 	{ .compatible = "fsl,imx7d-gpmi-nand", .data = &gpmi_devdata_imx7d,},
+ 	{ .compatible = "fsl,imx8qxp-gpmi-nand", .data = &gpmi_devdata_imx8qxp, },
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, gpmi_nand_id_table);
+ 
+diff --git a/drivers/mtd/nand/raw/hisi504_nand.c b/drivers/mtd/nand/raw/hisi504_nand.c
+index c5063d681476..4eec071826e7 100644
+--- a/drivers/mtd/nand/raw/hisi504_nand.c
++++ b/drivers/mtd/nand/raw/hisi504_nand.c
+@@ -847,7 +847,7 @@ static SIMPLE_DEV_PM_OPS(hisi_nfc_pm_ops, hisi_nfc_suspend, hisi_nfc_resume);
+ 
+ static const struct of_device_id nfc_id_table[] = {
+ 	{ .compatible = "hisilicon,504-nfc" },
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, nfc_id_table);
+ 
+diff --git a/drivers/mtd/nand/raw/ingenic/ingenic_nand_drv.c b/drivers/mtd/nand/raw/ingenic/ingenic_nand_drv.c
+index 631db0e93a36..9a08d4778d1a 100644
+--- a/drivers/mtd/nand/raw/ingenic/ingenic_nand_drv.c
++++ b/drivers/mtd/nand/raw/ingenic/ingenic_nand_drv.c
+@@ -541,7 +541,7 @@ static const struct of_device_id ingenic_nand_dt_match[] = {
+ 	{ .compatible = "ingenic,jz4740-nand", .data = &jz4740_soc_info },
+ 	{ .compatible = "ingenic,jz4725b-nand", .data = &jz4725b_soc_info },
+ 	{ .compatible = "ingenic,jz4780-nand", .data = &jz4780_soc_info },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, ingenic_nand_dt_match);
+ 
+diff --git a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
+index 2d0e0a2192ae..8fcf0fa51e4c 100644
+--- a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
++++ b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
+@@ -277,7 +277,7 @@ static const struct ingenic_ecc_ops jz4725b_bch_ops = {
+ 
+ static const struct of_device_id jz4725b_bch_dt_match[] = {
+ 	{ .compatible = "ingenic,jz4725b-bch", .data = &jz4725b_bch_ops },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, jz4725b_bch_dt_match);
+ 
+diff --git a/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c b/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
+index 54e377754a6c..d2dc3c435197 100644
+--- a/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
++++ b/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
+@@ -179,7 +179,7 @@ static const struct ingenic_ecc_ops jz4740_ecc_ops = {
+ 
+ static const struct of_device_id jz4740_ecc_dt_match[] = {
+ 	{ .compatible = "ingenic,jz4740-ecc", .data = &jz4740_ecc_ops },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, jz4740_ecc_dt_match);
+ 
+diff --git a/drivers/mtd/nand/raw/ingenic/jz4780_bch.c b/drivers/mtd/nand/raw/ingenic/jz4780_bch.c
+index 12b5b0484fe9..ced16093b692 100644
+--- a/drivers/mtd/nand/raw/ingenic/jz4780_bch.c
++++ b/drivers/mtd/nand/raw/ingenic/jz4780_bch.c
+@@ -252,7 +252,7 @@ static const struct ingenic_ecc_ops jz4780_bch_ops = {
+ 
+ static const struct of_device_id jz4780_bch_dt_match[] = {
+ 	{ .compatible = "ingenic,jz4780-bch", .data = &jz4780_bch_ops },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, jz4780_bch_dt_match);
+ 
+diff --git a/drivers/mtd/nand/raw/intel-nand-controller.c b/drivers/mtd/nand/raw/intel-nand-controller.c
+index cfb4b231e067..b26307be3265 100644
+--- a/drivers/mtd/nand/raw/intel-nand-controller.c
++++ b/drivers/mtd/nand/raw/intel-nand-controller.c
+@@ -724,7 +724,7 @@ static void ebu_nand_remove(struct platform_device *pdev)
+ 
+ static const struct of_device_id ebu_nand_match[] = {
+ 	{ .compatible = "intel,lgm-ebunand" },
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, ebu_nand_match);
+ 
+diff --git a/drivers/mtd/nand/raw/loongson-nand-controller.c b/drivers/mtd/nand/raw/loongson-nand-controller.c
+index 320d009ebf8c..dda70973863d 100644
+--- a/drivers/mtd/nand/raw/loongson-nand-controller.c
++++ b/drivers/mtd/nand/raw/loongson-nand-controller.c
+@@ -1003,7 +1003,7 @@ static const struct of_device_id loongson_nand_match[] = {
+ 		.compatible = "loongson,ls2k1000-nand-controller",
+ 		.data = &ls2k1000_nand_data,
+ 	},
+-	{ /* sentinel */ }
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, loongson_nand_match);
+ 
+diff --git a/drivers/mtd/nand/raw/lpc32xx_mlc.c b/drivers/mtd/nand/raw/lpc32xx_mlc.c
+index a54c14134f75..947953801000 100644
+--- a/drivers/mtd/nand/raw/lpc32xx_mlc.c
++++ b/drivers/mtd/nand/raw/lpc32xx_mlc.c
+@@ -874,7 +874,7 @@ static int lpc32xx_nand_suspend(struct platform_device *pdev, pm_message_t pm)
+ 
+ static const struct of_device_id lpc32xx_nand_match[] = {
+ 	{ .compatible = "nxp,lpc3220-mlc" },
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, lpc32xx_nand_match);
+ 
+diff --git a/drivers/mtd/nand/raw/lpc32xx_slc.c b/drivers/mtd/nand/raw/lpc32xx_slc.c
+index 9c5412dd3891..7389f57d8d71 100644
+--- a/drivers/mtd/nand/raw/lpc32xx_slc.c
++++ b/drivers/mtd/nand/raw/lpc32xx_slc.c
+@@ -993,7 +993,7 @@ static int lpc32xx_nand_suspend(struct platform_device *pdev, pm_message_t pm)
+ 
+ static const struct of_device_id lpc32xx_nand_match[] = {
+ 	{ .compatible = "nxp,lpc3220-slc" },
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, lpc32xx_nand_match);
+ 
+diff --git a/drivers/mtd/nand/raw/marvell_nand.c b/drivers/mtd/nand/raw/marvell_nand.c
+index 32035c8d43b8..ceea85b25a61 100644
+--- a/drivers/mtd/nand/raw/marvell_nand.c
++++ b/drivers/mtd/nand/raw/marvell_nand.c
+@@ -3138,7 +3138,7 @@ static const struct platform_device_id marvell_nfc_platform_ids[] = {
+ 		.name = "pxa3xx-nand",
+ 		.driver_data = (kernel_ulong_t)&marvell_pxa3xx_nfc_legacy_caps,
+ 	},
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(platform, marvell_nfc_platform_ids);
+ 
+@@ -3172,7 +3172,7 @@ static const struct of_device_id marvell_nfc_of_ids[] = {
+ 		.compatible = "marvell,pxa3xx-nand",
+ 		.data = &marvell_pxa3xx_nfc_legacy_caps,
+ 	},
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, marvell_nfc_of_ids);
+ 
+diff --git a/drivers/mtd/nand/raw/meson_nand.c b/drivers/mtd/nand/raw/meson_nand.c
+index b2a9d4043019..61aa83955b9d 100644
+--- a/drivers/mtd/nand/raw/meson_nand.c
++++ b/drivers/mtd/nand/raw/meson_nand.c
+@@ -1539,7 +1539,7 @@ static const struct of_device_id meson_nfc_id_table[] = {
+ 		.compatible = "amlogic,meson-axg-nfc",
+ 		.data = &meson_axg_data,
+ 	},
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, meson_nfc_id_table);
+ 
+diff --git a/drivers/mtd/nand/raw/mpc5121_nfc.c b/drivers/mtd/nand/raw/mpc5121_nfc.c
+index 75a97f735ee3..4bfb6befe519 100644
+--- a/drivers/mtd/nand/raw/mpc5121_nfc.c
++++ b/drivers/mtd/nand/raw/mpc5121_nfc.c
+@@ -814,7 +814,7 @@ static void mpc5121_nfc_remove(struct platform_device *op)
+ 
+ static const struct of_device_id mpc5121_nfc_match[] = {
+ 	{ .compatible = "fsl,mpc5121-nfc", },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mpc5121_nfc_match);
+ 
+diff --git a/drivers/mtd/nand/raw/mtk_nand.c b/drivers/mtd/nand/raw/mtk_nand.c
+index 8f943b53b016..8e9d35894471 100644
+--- a/drivers/mtd/nand/raw/mtk_nand.c
++++ b/drivers/mtd/nand/raw/mtk_nand.c
+@@ -1499,7 +1499,7 @@ static const struct of_device_id mtk_nfc_id_table[] = {
+ 		.compatible = "mediatek,mt7622-nfc",
+ 		.data = &mtk_nfc_caps_mt7622,
+ 	},
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mtk_nfc_id_table);
+ 
+diff --git a/drivers/mtd/nand/raw/mxc_nand.c b/drivers/mtd/nand/raw/mxc_nand.c
+index 52fe64f4355a..d42a8ff5db9f 100644
+--- a/drivers/mtd/nand/raw/mxc_nand.c
++++ b/drivers/mtd/nand/raw/mxc_nand.c
+@@ -1390,7 +1390,7 @@ static const struct of_device_id mxcnd_dt_ids[] = {
+ 	{ .compatible = "fsl,imx25-nand", .data = &imx25_nand_devtype_data, },
+ 	{ .compatible = "fsl,imx51-nand", .data = &imx51_nand_devtype_data, },
+ 	{ .compatible = "fsl,imx53-nand", .data = &imx53_nand_devtype_data, },
+-	{ /* sentinel */ }
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mxcnd_dt_ids);
+ 
+diff --git a/drivers/mtd/nand/raw/mxic_nand.c b/drivers/mtd/nand/raw/mxic_nand.c
+index f07770f9a424..5c04803b4172 100644
+--- a/drivers/mtd/nand/raw/mxic_nand.c
++++ b/drivers/mtd/nand/raw/mxic_nand.c
+@@ -567,7 +567,7 @@ static void mxic_nfc_remove(struct platform_device *pdev)
+ 
+ static const struct of_device_id mxic_nfc_of_ids[] = {
+ 	{ .compatible = "mxic,multi-itfc-v009-nand-controller", },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mxic_nfc_of_ids);
+ 
+diff --git a/drivers/mtd/nand/raw/ndfc.c b/drivers/mtd/nand/raw/ndfc.c
+index d7b119028a71..86b31c9e377a 100644
+--- a/drivers/mtd/nand/raw/ndfc.c
++++ b/drivers/mtd/nand/raw/ndfc.c
+@@ -248,7 +248,7 @@ static void ndfc_remove(struct platform_device *ofdev)
+ 
+ static const struct of_device_id ndfc_match[] = {
+ 	{ .compatible = "ibm,ndfc", },
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, ndfc_match);
+ 
+diff --git a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
+index 1a36b227ddeb..ceb1ad14482d 100644
+--- a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
++++ b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
+@@ -1007,7 +1007,7 @@ static void ma35_nand_remove(struct platform_device *pdev)
+ 
+ static const struct of_device_id ma35_nand_of_match[] = {
+ 	{ .compatible = "nuvoton,ma35d1-nand-controller" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, ma35_nand_of_match);
+ 
+diff --git a/drivers/mtd/nand/raw/omap_elm.c b/drivers/mtd/nand/raw/omap_elm.c
+index 6736dac26b2d..1530a0f6d621 100644
+--- a/drivers/mtd/nand/raw/omap_elm.c
++++ b/drivers/mtd/nand/raw/omap_elm.c
+@@ -548,7 +548,7 @@ static SIMPLE_DEV_PM_OPS(elm_pm_ops, elm_suspend, elm_resume);
+ static const struct of_device_id elm_of_match[] = {
+ 	{ .compatible = "ti,am3352-elm" },
+ 	{ .compatible = "ti,am64-elm" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, elm_of_match);
+ #endif
+diff --git a/drivers/mtd/nand/raw/orion_nand.c b/drivers/mtd/nand/raw/orion_nand.c
+index dfa49ad1f55e..2767fa4102f6 100644
+--- a/drivers/mtd/nand/raw/orion_nand.c
++++ b/drivers/mtd/nand/raw/orion_nand.c
+@@ -205,7 +205,7 @@ static void orion_nand_remove(struct platform_device *pdev)
+ #ifdef CONFIG_OF
+ static const struct of_device_id orion_nand_of_match_table[] = {
+ 	{ .compatible = "marvell,orion-nand", },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, orion_nand_of_match_table);
+ #endif
+diff --git a/drivers/mtd/nand/raw/pasemi_nand.c b/drivers/mtd/nand/raw/pasemi_nand.c
+index 09409b703d93..aef2cb002315 100644
+--- a/drivers/mtd/nand/raw/pasemi_nand.c
++++ b/drivers/mtd/nand/raw/pasemi_nand.c
+@@ -225,7 +225,7 @@ static const struct of_device_id pasemi_nand_match[] =
+ 	{
+ 		.compatible   = "pasemi,localbus-nand",
+ 	},
+-	{},
++	{ }
+ };
+ 
+ MODULE_DEVICE_TABLE(of, pasemi_nand_match);
+diff --git a/drivers/mtd/nand/raw/pl35x-nand-controller.c b/drivers/mtd/nand/raw/pl35x-nand-controller.c
+index cb7eb29a182a..cdf87f2550c2 100644
+--- a/drivers/mtd/nand/raw/pl35x-nand-controller.c
++++ b/drivers/mtd/nand/raw/pl35x-nand-controller.c
+@@ -1192,7 +1192,7 @@ static void pl35x_nand_remove(struct platform_device *pdev)
+ 
+ static const struct of_device_id pl35x_nand_of_match[] = {
+ 	{ .compatible = "arm,pl353-nand-r2p1" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, pl35x_nand_of_match);
+ 
+diff --git a/drivers/mtd/nand/raw/plat_nand.c b/drivers/mtd/nand/raw/plat_nand.c
+index 915ea5361592..bf02a5c41ad1 100644
+--- a/drivers/mtd/nand/raw/plat_nand.c
++++ b/drivers/mtd/nand/raw/plat_nand.c
+@@ -159,7 +159,7 @@ static void plat_nand_remove(struct platform_device *pdev)
+ 
+ static const struct of_device_id plat_nand_match[] = {
+ 	{ .compatible = "gen_nand" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, plat_nand_match);
+ 
+diff --git a/drivers/mtd/nand/raw/qcom_nandc.c b/drivers/mtd/nand/raw/qcom_nandc.c
+index abca02f54d74..52682adfa950 100644
+--- a/drivers/mtd/nand/raw/qcom_nandc.c
++++ b/drivers/mtd/nand/raw/qcom_nandc.c
+@@ -2295,7 +2295,7 @@ static const struct of_device_id qcom_nandc_of_match[] = {
+ 		.compatible = "qcom,sdx55-nand",
+ 		.data = &sdx55_nandc_props,
+ 	},
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, qcom_nandc_of_match);
+ 
+diff --git a/drivers/mtd/nand/raw/rockchip-nand-controller.c b/drivers/mtd/nand/raw/rockchip-nand-controller.c
+index dbc195db9ef0..c7292a22db8b 100644
+--- a/drivers/mtd/nand/raw/rockchip-nand-controller.c
++++ b/drivers/mtd/nand/raw/rockchip-nand-controller.c
+@@ -1370,7 +1370,7 @@ static const struct of_device_id rk_nfc_id_table[] = {
+ 		.compatible = "rockchip,rv1108-nfc",
+ 		.data = &nfc_v8_cfg
+ 	},
+-	{ /* sentinel */ }
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, rk_nfc_id_table);
+ 
+diff --git a/drivers/mtd/nand/raw/sh_flctl.c b/drivers/mtd/nand/raw/sh_flctl.c
+index 7d7bbf764555..c870a12b5f85 100644
+--- a/drivers/mtd/nand/raw/sh_flctl.c
++++ b/drivers/mtd/nand/raw/sh_flctl.c
+@@ -1083,7 +1083,7 @@ static struct flctl_soc_config flctl_sh7372_config = {
+ static const struct of_device_id of_flctl_match[] = {
+ 	{ .compatible = "renesas,shmobile-flctl-sh7372",
+ 				.data = &flctl_sh7372_config },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, of_flctl_match);
+ 
+diff --git a/drivers/mtd/nand/raw/socrates_nand.c b/drivers/mtd/nand/raw/socrates_nand.c
+index a5125e0c8cdb..b3f39617b70f 100644
+--- a/drivers/mtd/nand/raw/socrates_nand.c
++++ b/drivers/mtd/nand/raw/socrates_nand.c
+@@ -220,7 +220,7 @@ static const struct of_device_id socrates_nand_match[] =
+ 	{
+ 		.compatible   = "abb,socrates-nand",
+ 	},
+-	{},
++	{ }
+ };
+ 
+ MODULE_DEVICE_TABLE(of, socrates_nand_match);
+diff --git a/drivers/mtd/nand/raw/stm32_fmc2_nand.c b/drivers/mtd/nand/raw/stm32_fmc2_nand.c
+index 56c34328ce24..e0b90364569c 100644
+--- a/drivers/mtd/nand/raw/stm32_fmc2_nand.c
++++ b/drivers/mtd/nand/raw/stm32_fmc2_nand.c
+@@ -2143,7 +2143,7 @@ static const struct of_device_id stm32_fmc2_nfc_match[] = {
+ 		.compatible = "st,stm32mp25-fmc2-nfc",
+ 		.data = &stm32_fmc2_nfc_mp25_data,
+ 	},
+-	{}
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, stm32_fmc2_nfc_match);
+ 
+diff --git a/drivers/mtd/nand/raw/sunxi_nand.c b/drivers/mtd/nand/raw/sunxi_nand.c
+index 38e67d350300..f3e1a9a03b59 100644
+--- a/drivers/mtd/nand/raw/sunxi_nand.c
++++ b/drivers/mtd/nand/raw/sunxi_nand.c
+@@ -2809,7 +2809,7 @@ static const struct of_device_id sunxi_nfc_ids[] = {
+ 		.compatible = "allwinner,sun50i-h616-nand-controller",
+ 		.data = &sunxi_nfc_h616_caps,
+ 	},
+-	{ /* sentinel */ }
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, sunxi_nfc_ids);
+ 
+diff --git a/drivers/mtd/nand/raw/technologic-nand-controller.c b/drivers/mtd/nand/raw/technologic-nand-controller.c
+index 56d257fc2c2a..0e365168e10b 100644
+--- a/drivers/mtd/nand/raw/technologic-nand-controller.c
++++ b/drivers/mtd/nand/raw/technologic-nand-controller.c
+@@ -203,7 +203,7 @@ static void ts72xx_nand_remove(struct platform_device *pdev)
+ 
+ static const struct of_device_id ts72xx_id_table[] = {
+ 	{ .compatible = "technologic,ts7200-nand" },
+-	{ /* sentinel */ }
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, ts72xx_id_table);
+ 
+diff --git a/drivers/mtd/nand/raw/tegra_nand.c b/drivers/mtd/nand/raw/tegra_nand.c
+index 199b3a8e552a..72edc6d8d771 100644
+--- a/drivers/mtd/nand/raw/tegra_nand.c
++++ b/drivers/mtd/nand/raw/tegra_nand.c
+@@ -1268,7 +1268,7 @@ static const struct dev_pm_ops tegra_nand_pm = {
+ 
+ static const struct of_device_id tegra_nand_of_match[] = {
+ 	{ .compatible = "nvidia,tegra20-nand" },
+-	{ /* sentinel */ }
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, tegra_nand_of_match);
+ 
+diff --git a/drivers/mtd/nand/raw/vf610_nfc.c b/drivers/mtd/nand/raw/vf610_nfc.c
+index 6ab3c440eac7..cc080cbe89e3 100644
+--- a/drivers/mtd/nand/raw/vf610_nfc.c
++++ b/drivers/mtd/nand/raw/vf610_nfc.c
+@@ -719,7 +719,7 @@ static int vf610_nfc_write_oob(struct nand_chip *chip, int page)
+ 
+ static const struct of_device_id vf610_nfc_dt_ids[] = {
+ 	{ .compatible = "fsl,vf610-nfc", .data = (void *)NFC_VFC610 },
+-	{ /* sentinel */ }
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, vf610_nfc_dt_ids);
+ 
+diff --git a/drivers/mtd/nand/raw/xway_nand.c b/drivers/mtd/nand/raw/xway_nand.c
+index a946d4d2cff4..14d5ca28c8d5 100644
+--- a/drivers/mtd/nand/raw/xway_nand.c
++++ b/drivers/mtd/nand/raw/xway_nand.c
+@@ -250,7 +250,7 @@ static void xway_nand_remove(struct platform_device *pdev)
+ 
+ static const struct of_device_id xway_nand_match[] = {
+ 	{ .compatible = "lantiq,nand-xway" },
+-	{},
++	{ }
+ };
+ 
+ static struct platform_driver xway_nand_driver = {
 
 -- 
 2.53.0

@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796116391;
-	b=kPru9aw/fwMMb++tH6BOyJRWrhmFPMD6oY0DHYwS7ynOwScapp+M9r7hOXVM2fJG506A
-	 eoLcOaU85RYHcI69gqP0EqFLCIcX0IO9Hd7F9LDJdIGmP8WwrvuDzu5aMOf608InhfHN3
-	 jLw3MbZ5lPrQodYAImqSg0x6RFg7fj0BJitmBI+dUlT5/XXCoJVDgeA2jceSkicsfGFlj
-	 e1CJB+5ReY75GJjJ8CYJi7GqY1TMWeOHfwSrYMZoDMluSXjRc/1Y42dwV/75mh/cfGkw+
-	 mM8tetWPFPtFchA/RZWKPleK/PX71X+kYSSzsU9oyOLQ2jsIP8qk4Ioq1HueNN/AAqQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116391;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=f80kIym3XuXHX281ynBJRqwN5Q/kNsbATAYZvMBA2mo=;
-	b=RcaN2o8rRVO/Ue3Yt9NI13ugGKKmCkKuEk4N8Sc6JMFKP9aGZcvRr3Yxy/OKO+NPtI2q
-	 4otxjR2GBo9p1zKYekyZSfhArzo8fvKlKnKfudZq3ftrY4XtRJ/uaJIWU4dh+GB8faFJ4
-	 A0KjWH0vAz9se+4REDH302XaS2Xh/WSDy+j5eXN0OLrbN4xj5QkT7z28YOn8jLLHg4nbL
-	 eMG77F7u6mViwXG0Qb29YDsf0vh7P/R/bdpaOX/6YDReNgcf6kivnskSQGT5RVYbuaQcu
-	 z5tz0jMfBjcZOop1UsTnRI2R4zroXtumDTbYfR4qkcmO8Xadkz3Tw90lyzaotFfv8FA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796117250;
+	b=5hgiUan+Py5ug/YdN3xPlVe/cgvrv7+08TluYVufetUe3137ulUBBWae/JnP28GoVOov
+	 fF7qgVk9KqhzhTQxw0Qi9R/uSd87oECcYYpsvxSVyO3sj6v/1QRt9LSSN5qQuz76g1fbb
+	 zJhJ39MMX/RoEaQWfafiTdjShRDD2NhceMB4b+rAssNjL78DKcM1a+852OLEzPH5EJQ9E
+	 kokRqsvWrab1oU53l9bCza1yvlZskppG3Iz03a3dkh41TNke9xkhuTDuO7XYfiBKf1LFc
+	 oBLQhzUY+nB+vIubNg/g0jBbtX5Poyjje4CPfjpZDh/AVC0dZdB/a08SSlEzZMt523Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117250;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=Evc43kd4PZ9+M5QttfCLkkemqhWt5TbedMQdkmTYMMA=;
+	b=r3WwPO8YqAqwtq3NJUGfc9bifGuioVWW5gmyFbqbFx467J0fIsHcj7pqdKpVxkHV8H1j
+	 s79rCtwwqfMYkK6BKmUtbp7N0dacY0BU2z9O9owpAcMRHaxoG48HZqzraZg6CblDNQY/c
+	 HAnJzJ1ErHui13hHJ1iWRY4ExJ+cmi08p4AZbQuhVPw649yZVV11D2IT1kgc8NqGiH9DX
+	 6f8sS3AVtIp6JmNgjI5e947p54R7mUn+LozbcIfTsaUANrqH2fD2Sdz2KbgLC/i+leajj
+	 Nw+RCbWWhncmMp8okbL5kVGIaHpqTtNGwnNKiqPadAqBSGmvRxJjYu2rmPBUz+jZOAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LRogAXM7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70553606A32A
-	for <linux-mips@vger.kernel.org>; Tue,  1 Dec 2026 09:13:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70553606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B74606A33A
+	for <linux-mips@vger.kernel.org>; Tue,  1 Dec 2026 09:27:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8B74606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LRogAXM7
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f03920c477so96515285ad.2
-        for <linux-mips@vger.kernel.org>; Tue, 01 Dec 2026 01:13:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796116391; cv=none;
-        d=google.com; s=arc-20260327;
-        b=V09qVAW1ZoTdHp5A5ZX+xtHul8mKtWorlrkeq2RQiB9WC5GB1x15ma6QIr+0vHEEov
-         PQZinkQT0C8IN4oQ/ALwEDpAFKeMgeGqeoxqJQM3gOGaRdW7FoX2OaMZqUWqLQ7xqHNv
-         Rr8oqTSan60ThD/QqwqTc2Fk7DWOtV4YOfrm9coibcRXWfWHi9WeZ/lo/bKKyEEtTbx7
-         +kG1n1NAQle09qghzwm8pZMwfeUk938JEsviqY9BxQNR38//P5xExl2TUrRbIXKrpV6j
-         p3pAhAXJEbHuygvPAvxIQM3IucQUagX+JDZNbDB3Y+Er5E9WT4IGF9h95ViA6/vujH4d
-         cq/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=f80kIym3XuXHX281ynBJRqwN5Q/kNsbATAYZvMBA2mo=;
-        fh=/hfkq9EH5xAN7Ea0Ry/c35pxRFMBnFmNvk/oXfOavQ4=;
-        b=MdDrc0q9ZvsK6ClfPZnK8RpKFPuOI9xo3TxVGm+eTjPSQo5lA3BIjMEkZ3FGNeQcGF
-         sKkxXV3XRMh/0uokMnQOJtOdwFZVPQKQEi7jQb4J1ztB+A7ZuiSbq5ElGncRI9eKgYy5
-         FRZEAsMwr52lPo6gvhPBM1e6WyKypRYkpcnfM927QRK2iOYh2FXyjaaMNe/foiWvBOQB
-         8Li4ONkT8IRw55JlAPLUNeSbMsYfRKfT0gh7QDLpGyuJjcS2cg4x9qoM9FbAOuzFtELs
-         8OPVpf5TVSofqZE3cIShoi2hW6n/bqDnSgBFfEMMKoP4EFe6uS935TvD6FVOYrZvHwY+
-         eqKg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796116391; x=1796721191; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=f80kIym3XuXHX281ynBJRqwN5Q/kNsbATAYZvMBA2mo=;
-        b=LRogAXM7y4a5oQdVqpfHHI0babbOVBQTabVFP/w25at6nur78vXrvFetKFj1INA10r
-         3k0L6oXvjBClD31O8RdgQR9Gp2ZE0MKoNzfnhFy2XUoqdYdTx4VOHsl4O7KzAnnjxBwo
-         0WdPQcOmJsTXERy3D4/92ReczasCtRTGswgbAiYX/yeu1u0JxWZ4xyhiOfvcZeySKw0c
-         fGdwHCoECEvOe1baVqKRYLJG/JSdgzQjh4F4nzwx/tQWc7Yd6H/bcYAfpc790Q6yY6se
-         iCjBkZAUid7Njjgf0V7VhsbUuScZJ5TpUS0A6FLslyfrTZwpVfTXCBBXLgj6lmGBJ68t
-         7xEw==
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f02ee04378so89692595ad.1
+        for <linux-mips@vger.kernel.org>; Tue, 01 Dec 2026 01:27:29 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116391; x=1796721191;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f80kIym3XuXHX281ynBJRqwN5Q/kNsbATAYZvMBA2mo=;
-        b=IuP6L3zt00hs+20kVYsCIJ3SOO3DwTAECJqs2XULUw25ZXgEr85TSbzyrhGZT2GgCV
-         qFyoaeFK5Qf/B8bBJh9MzEnAjmhfEHVIfs2vrlyUXiFA8UacrowL8i1RWqrZ17wFyuCY
-         9/Gf8o1oaAugxcS2etoKWBBrGDXTtaZv5iNIY7spo9+xZVXaUguQWm05pB5HZMgq/KpD
-         OP2C8kY54GPkK6b3ik+NY3QrKxPukmR6f8L/co/ZLc+L9buEo8rVVN6+Zg5ZUMP9gIUl
-         WISzL+gK5Ii6MCO/dMiBzT++jkdsZ+tRpkQhyxmJ3RNHwT5bE71RfRrof1CP8ZXIXU0y
-         CSJg==
-X-Forwarded-Encrypted: i=1; AL+hErFa3JKivyXux9i49kg0ha6PhWuQPxTx92fOGm5oH1Ue9svGRh4EmIWbpquSWeGBpImtOYlVPU/5HOx5@vger.kernel.org
-X-Gm-Message-State: APuU4Z+PCX+q03faOIaOkF+rx5KMFJTAU4Ysu5qxYS4SbaUwqfYYLZZB
-	cGYAJ7c/+nfwdzA92aqWO0hmEuAWNGMey/oHTRKGh9HIQPTEceRg0T7P8kaWhXeWlrSImOv/R6+
-	ba+U0V1INtfEPHhTPvqU4OxQYJ5QVKdBJ5Wrm6Z2sbA==
-X-Gm-Gg: AZFdTZcL4UjuGbGqs38ZtXO2u3CZic58nC3rzM8f3trVVRA8mNJ95VA//7TzgBZpI7P
-	2pn7PD0kPjzpySFa1NaGf2e3rSttl1T7zDSe4PU9fXAnJFtrjcnHa80T3CfhpKJD2Go512JwHkZ
-	Bp9gtjtSbMiGz5pr3yjV+ybGmL7MbctnDLlOuKfCzG+mOrSmwkAfNx29whEsQC9gZD1lsn1ttsI
-	Fd0/jxQBlGBTy50UnIjhYY6A/9qQAvW6tJCxOWNaLtTjYOaRmuCUvBPbkWv58+GLSjBAmagoswa
-	BGRe/9GPrsMgZk2g2wyospXatx41Hd36GaYNW9OtErUcK3r3XXxr8NBoP8Ha3wiXvYNrz8Qk8q0
-	kggwAxf3RXOZZE4WpR1o8NT7PDiRTV6k=
-X-Received: by 2002:a17:90b:2e8c:b0:3b3:b373:6a6a with SMTP id
- 98e67ed59e1d1-3b41c9e45c3mr37601561a91.28.1796116390618; Tue, 01 Dec 2026
- 01:13:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796117249; x=1796722049;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Evc43kd4PZ9+M5QttfCLkkemqhWt5TbedMQdkmTYMMA=;
+        b=QTzFPmawEZvHYAuoKn48A05aOEc1Vb19tWJ3KqNt0w5vSerpvdDLZpyabunLUy4uLw
+         wp6WrM59tKvL4jMwyVK1uIKfH7DiY6davSvo93qZ3TUDgjyUoOVoupPPfbNkWelEASHH
+         h0ap6698HdGn2ArNRkP8Sa2EP+uiFu9OBy8ODPbLSEjdVi0oJEmmSkpYXg0GMBWf2lCs
+         DhnXg2hOxv/pCg7Igh9Re40tC89zTKWhdFNLh8gu5V0LYD4FLuTLkXTiJqj5jcUz2f8B
+         QVdJ4CGWLkXnNouCg+WEj0CLZ7tM/usunrC5PoLr5Ybocucs+MKpALjlRPvvcWNQtc1D
+         3xYw==
+X-Forwarded-Encrypted: i=1; AL+hErFrAXukGEuMCm7x7Hu3PMYLX3ReEBhenLQwdQSD2steUDnHSAQWIsXPwpP7USHGzq5oF68mqz5qlmYH@vger.kernel.org
+X-Gm-Message-State: APuU4Z9yNGwH/5BJD5bQV3e8UYIF/G72PGhkCqMGf0/dz0fT/h9kFeXa
+	1tjC1/eN16MgUErRQ1kZVJ0rsBbtQz8Jjwf39w9lhqihVvvVLgRhB8iMEo/GwUd+
+X-Gm-Gg: AZFdTZdCYSkmksTQihNMdVT0iDndcabhwdRrB6yLsPezWnx+OVShADw/rkLSpSNCivI
+	iNOb0saMuCIwc96MiAQWk/vGuYmHbY/8hSYHrRLcImlTqXgF3HTUasq+98iXy34r2Yx2iy+bjqR
+	VnpglGK8wWMUTM9Sz7DrcyJVPBqH3/Q2XVpYgTKKydMEcGUe5f+A1WqoxdtSCzpjMgI4dpYwFt2
+	IFlc7k047FZ0joHLNM0o4p5MXsrF2sYxjgM1GJHsvBV9fb0m4ak8HitvPTOtiw9BQ9NRiWvcMEv
+	M7lFB3w4tUAa4gv8IE8nktJtHtG2/dpECH9Jqem8bX4WEKE0W/AVPVnz5DPGtrXoVL6GZKuYEUy
+	2QPczTnH/v/aX/+w0ECrQoCzZZWVSWQBlBdLN5Z8uAkqvlNmZ8sM8ejNikA4qH2SH5prcF9hUlp
+	h7UtkfkGrJrKovJOEOIoo0q32aOMO4rX78NMaoVZ0YuOqZG18CUy2cjwUob6dxGG+KNgPRVXc8p
+	w+n1gtW5anRvIMK8vIqjKd6h7AEtRSbkEkoPt64NEZeTC17OxzKT2BvXklXgjcYxDNz3foND3fn
+	W3OQ0zrhn/oviBnJTEqELYlnt88lfGE3RkxjiVkacHNNdItjqIHIRX2G1vzHFI4b+UpFn/LK4rW
+	KF5zE3ijqF7KpUr4BYaY4RcTAx+74bqO7wIM97bKZan8=
+X-Received: by 2002:a17:903:2f90:b0:2f0:2361:6da6 with SMTP id d9443c01a7336-2f03f1ea69bmr399331415ad.26.1796117248841;
+        Tue, 01 Dec 2026 01:27:28 -0800 (PST)
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com. [74.125.82.170])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84294sm178111255ad.9.2026.12.01.01.27.28
+        for <linux-mips@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 01:27:28 -0800 (PST)
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33fb4680717so380045eec.1
+        for <linux-mips@vger.kernel.org>; Tue, 01 Dec 2026 01:27:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGslvgmDZQwMtPD71FA8ema9KXNKqFr/B8A7xjv+buyCDJl2Mn340eWm9ud7T7GOrLLLb5yfTCTeQp3@vger.kernel.org
+X-Received: by 2002:a05:7301:df48:b0:386:a5d0:15d9 with SMTP id
+ 5a478bee46e88-386a5d018c8mr29023332eec.37.1796117248103; Tue, 01 Dec 2026
+ 01:27:28 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -104,48 +81,38 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129100353.3055950-1-naranjo.manuel@gmail.com>
- <aw1NUZlvl3cQdsfJ@hovoldconsulting.com> <CAE+Q+yncTc-9wppuu-vzYUWKFFx+SB9syEbB6hkm9uXyt-hy2A@mail.gmail.com>
- <aw6O0uxqk6jC4TK4@hovoldconsulting.com>
-In-Reply-To: <aw6O0uxqk6jC4TK4@hovoldconsulting.com>
-From: Manuel <naranjo.manuel@gmail.com>
-Date: Tue, 1 Dec 2026 10:12:33 +0100
-X-Gm-Features: Aa3M54qumt-EW1WNVZXqsS8nU0p-Apxq9Wq_P7lSaQh43XEktWOM_bcYVpvgeok
-Message-ID: <CAE+Q+ymwXKYNUF+=Ca5wLmzuP3morC1y0scrpGY2CRgZmnuQFg@mail.gmail.com>
-Subject: Re: [PATCH 0/2] Remove obsolete AIRcable USB serial driver
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, linux-usb@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, linux-mips@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org
+References: <20261126-sf19a2890-mips-v3-0-1f808d38ab37@telaak.dev>
+ <20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev> <aw6Czj8lEWbt6bOE@alpha.franken.de>
+In-Reply-To: <aw6Czj8lEWbt6bOE@alpha.franken.de>
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Tue, 1 Dec 2026 04:27:17 -0500
+X-Gmail-Original-Message-ID: <CAPY4CJ6wCWTVUdPeGuWGddjAQW_R9U7uXtpCcpUA6RHAQ+hkDw@mail.gmail.com>
+X-Gm-Features: Aa3M54qTvtnjDnID6xQTKVSblUWyDhUJLT_R3s_iAGRrQDygypv1_XOEU1B-TzU
+Message-ID: <CAPY4CJ6wCWTVUdPeGuWGddjAQW_R9U7uXtpCcpUA6RHAQ+hkDw@mail.gmail.com>
+Subject: Re: [PATCH v3 1/5] MIPS: Add support for Siflower MIPS SoCs
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Paul Burton <paulburton@kernel.org>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, Chuanhong Guo <gch981213@gmail.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, linux-mips@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Alright up to you. We can ignore the entire list of changes then
+On Tue, Dec 01, 2026 at 09:18:22AM +0100, Thomas Bogendoerfer wrote:
+> this looks like the same patch as in your clk patch set. It would be
+> better to have it in just one of it... So how is your plan to get
+> this merged ?
 
-Manuel
+Brian suggested on the clk series [1] carrying MACH_SIFLOWER_MIPS as a
+patch of its own, so that whichever tree takes it first can put it on
+an immutable branch for the other. That is why it is in both.
 
------------------------------
-Naranjo, Manuel Francisco
+I'd suggest it goes through the MIPS tree with the rest of this series,
+which does not depend on the clk series, and I'll drop it from the clk
+series. If the clk drivers are ready in the same cycle, an immutable
+branch with just this patch would let the clk tree pull it.
 
+[1] https://lore.kernel.org/all/179545199778.209212.13754058672210050271.b4-review@b4/
 
-
-On Tue, Dec 1, 2026 at 10:09=E2=80=AFAM Johan Hovold <johan@kernel.org> wro=
-te:
->
-> On Mon, Nov 30, 2026 at 11:44:21AM +0100, Manuel wrote:
->
-> > Because I was part of the company back then and it wasn't a sales succe=
-ss,
-> > it was used pretty much by us and a few other people who were not reall=
-y
-> > Linux people.
-> >
-> > I'm fine with it staying in the kernel as long as it doesn't create any
-> > maintenance work for you.
->
-> Ok, thanks for the details. I think we can keep it for now, but it's
-> good to know this in case anything changes.
->
-> Johan
+Thanks,
+Joseph

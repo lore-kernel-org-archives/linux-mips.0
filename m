@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119857;
-	b=bANVW3dklYzTN1+D60jdwp+biVUPHCsuDPfAHv18CmC+wIyKvHsn/PePoNKhuW6nQC0z
-	 6+iazls6NrOsrPVRoaN/bl9Qqjmu+ZLX+3T/fBZVT4+y+Z1meEyiUR62EOYua2Ys7WKrA
-	 1DQwmxuDgn6rEVKJ/rFXQqL98mj2+MrPI0CpiXQOaPDjmSvFdcj0gIfgE6m9XnKIWcpzs
-	 j2hzSGyK7ud1BYwB8HoHZvuKpY6ohGCc+ft+gNJbvqwzdsaIJR2b6Uj8v12BU8Z5kVwj7
-	 4fsiJsc5fOSgQWWh5Baqt3jtjQuhiumLTyLh/+pTVmWHlj1LUe+eMg9vBnJRvFL73vw==
+	t=1796119968;
+	b=bOlxNF51hNPu0sjtZWuR5J+16Ug9Sv+omAkq7fPi6DBMklpDatXaJjElgCQ49SdkLdWv
+	 Vlw5OWxQC12EB5JWfXgpAtX8wnjjHsKyVxhC4G895lzGO4Cv3rE6a59sMolUsiBzIlFv0
+	 ssnsx+OfgiSJX2avQaSJj456QQCrLUhSCJsaTIw5X6guoVXgVUASN4305+Cfk/l4ELOl2
+	 o3NHw09AWAnhwqM7vIOfsYnmpGCM59fj8zy8AVXuiAWe0+EbKGHQFi+WR8grf4L/hFsYk
+	 0Lsu/nfHHRpyvelq25ydG/h/Z7gUzEoAwYwsRWPOga3/vr1vsyqKw4lAXv7FL/OI7ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119968;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=420CdKhmannIBanun9h9hg+9fHFKU+I6ykM6erswvoI=;
-	b=MMRBbZ8gBv9POFwGVeSmhGdll7jjrNO8SXZVqq1OI33deuulIqxUjTXZGn8FW14qfSBP
-	 M3IAMQqZ96owt2ZNDNK1T0Mh2z3S9LMAPMq+3d78p4UzJxUKLUChc1BqqAw5VUAObjRAZ
-	 ihvNEGT+4kJCdO2+R77bGQlFEIUfcMBNBwk4AQl7UdCoZBKtwq/NN2GE33+vmZJ8QcgjN
-	 9seCyTraX9/l6C6fjFv0hoiZDlWGdOCUKHcc+Yxmguj5K2E4Jp/R6VODcmNjg9CwSRmzs
-	 Il8OFUyTTf2cCD0sb5k6PUt8UD9yRNetOX/SPca28Lkqf2UCs31GeMlNHlZTF8vg+iQ==
+	bh=cJWv8rzLol9or5PcO4EUN5DUE0m+KaS7HIHsCJVT52I=;
+	b=gQ3U1CT32xvDN5GsTaGfPM4O/+Pm6zn9jh+yyo4mY1Eh3kYv9CHyNmAzsNcj2P3EG70J
+	 QsmPEKS0sCTKhvj4koLToL0qv5vpNpfyDa7Z2Nici7D52WC6qtkXIRMrlQAGtAdZ7kYUQ
+	 9Rp9K5ldcheY5qzecOGjc9shLlRfA1FED/6ZjYH7Mi0mXncJKodggAAUmoifBk51nLi18
+	 oyxECkKIpQSTetgwVcfagKB9CN3/fKBQxv5jMM6xBoY1n4+U3joRW8pnttvuJCg4lRmiD
+	 8Bfze5tMOHBuftc2N8DKuN23i4iYeTnOaD1Pw3+Ti7xbMgMmAI3laZW2+kuzgJdpLOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mq+6/6Of";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="npQSeu/U";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACF3606A31A;
-	Tue,  1 Dec 2026 10:10:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84928606A31A;
+	Tue,  1 Dec 2026 10:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mq+6/6Of
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20A2F1F00899;
-	Tue,  1 Dec 2026 10:10:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npQSeu/U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081421F00893;
+	Tue,  1 Dec 2026 10:12:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119857;
-	bh=420CdKhmannIBanun9h9hg+9fHFKU+I6ykM6erswvoI=;
+	s=k20260515; t=1796119967;
+	bh=cJWv8rzLol9or5PcO4EUN5DUE0m+KaS7HIHsCJVT52I=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Mq+6/6OfxBR+cdGIznZp0OhUbySuwnkzp8z3GcApfCwRocv+DTptN24SZBUKjFyGQ
-	 eBv2DEmgQ/Nsy0rhIArXsZUUM40MoeXwUgqckI4mswbyH/fLz9TjbO+humd1p5ygCQ
-	 sOABCfICaHtSGYQ2xLjf18yoFrCIK5k2i0zHGJKaV6O3dhRBzFCoY4nUW13c3EhQtM
-	 KMRS4QBzbBL5aVnMUDr+EWo6wtI1HH9cU/KxLW8nFL9uw8NJmjPPXGmLBf+fjZWVbe
-	 WF5zdy+yUE9tqyyCvFR2kp21cfwk8Fn350ekCM+yVhc8CD+cYAgYvv2Af8HZwaA5Dz
-	 X2jTIrfqhK+Rw==
-Message-ID: <9492e5f2-13d2-4392-8d28-8bcf4fd4a411@kernel.org>
-Date: Tue, 1 Dec 2026 11:10:42 +0100
+	b=npQSeu/UGDr2GtTLgurTyyK0b6CpTgGy9qw60tVDcqVgaXJZve5OXTXpid/wDhLWY
+	 L4+0MJTB7vkNJvfcHSc3dukbb6lDE0s6CxNQKbXtmjvnoV6Qj9seIYpTN2Nx67TlvU
+	 ExUrUfbO6u/hOLTBUOtJ+CaxKkC1OuSfGwDwS5FsfN5ailWabnv8rU4d+JlzTpMTiM
+	 h8NlXFZbYGkSzHrlK7bedFjKh0w/7KihjjLzPGJSqNkIk+HxoxB/jQ4edkpE1c04uf
+	 VYaApHPDbpagmAnbETV5FUYS+cT3msmdDrOf/tyUCPAOv4s/ml7zBs1x32lUCjCcIk
+	 ezlPWdFvuHUdg==
+Message-ID: <613d6203-e28c-4a00-bb47-cb1a41ee2029@kernel.org>
+Date: Tue, 1 Dec 2026 11:12:29 +0100
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -52,37 +52,40 @@ List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/11] mm/mempolicy: preserve full-width userspace
- nodemasks
-To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- Rasmus Villemoes <linux@rasmusvillemoes.dk>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+To: Andrew Morton <akpm@linux-foundation.org>,
+ Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
+ <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>,
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: "Liam R. Howlett" <liam@infradead.org>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
- Linus Torvalds <torvalds@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan
- <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Yury Norov <yury.norov@gmail.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-5-ynorov@nvidia.com>
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>,
+ Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+ Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-mips@vger.kernel.org, linux-arch@vger.kernel.org, linux-mm@kvack.org,
+ kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linux-openrisc@vger.kernel.org,
+ stable@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,62 +132,53 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127230128.111933-5-ynorov@nvidia.com>
+In-Reply-To: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/28/26 00:01, Yury Norov wrote:
-> This series switches nodemask API to runtime nr_node_ids.
+On 12/1/26 01:05, Andrew Morton wrote:
+> On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
 > 
-> Userspace mempolicy masks can contain static node IDs or relative
-> indices above nr_node_ids. They must retain their full MAX_NUMNODES
-> width when the nodemask helpers switch to runtime bounds.
+>> Using ptep_get() and its counterparts in common code is suboptimal on
+>> kernel configurations with generic compile-time folded page tables.
+>> By default, ptep_get() and its friends expands to READ_ONCE(),
+>> forcing the compiler to emit a load even when the value is not used afterwards.
+>>
 > 
-> For example, with MAX_NUMNODES=1024, nr_node_ids=2 and allowed
-> memory nodes {0,1},
+> lazy drive-by comment:
 > 
->        set_mempolicy(MPOL_BIND | MPOL_F_RELATIVE_NODES, ...)
+>>  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
+>>  arch/arm/include/asm/page-nommu.h           |  4 +-
+>>  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
+>>  arch/arm/include/asm/pgtable.h              |  2 -
+>>  arch/arm64/include/asm/pgtable.h            | 23 --------
+>>  arch/loongarch/include/asm/pgtable.h        |  2 +
+>>  arch/loongarch/kvm/mmu.c                    | 20 ++++---
+>>  arch/mips/include/asm/pgtable.h             |  2 +
+>>  arch/openrisc/include/asm/pgtable.h         |  3 --
+>>  arch/riscv/kvm/mmu.c                        | 20 ++++---
+>>  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
+>>  arch/x86/include/asm/pgtable.h              | 14 +++++
+>>  arch/x86/kernel/cpu/common.c                |  2 +-
+>>  arch/x86/kernel/machine_kexec_64.c          |  2 +-
+>>  arch/x86/mm/dump_pagetables.c               | 18 ++++---
+>>  arch/x86/mm/init.c                          |  2 +-
+>>  arch/x86/mm/pat/set_memory.c                |  6 +--
+>>  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
+>>  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
+>>  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
+>>  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
+>>  21 files changed, 369 insertions(+), 140 deletions(-)
 > 
-> can specify a mask containing only bit 3. This is a relative
-> index: folding it modulo the two allowed nodes maps it to node 1.
-> 
-> A runtime-bounded emptiness check would reject this valid mask,
-> and a runtime-bounded fold would discard its only set bit.
-> 
-> Use underscored nodemask API with an explicit MAX_NUMNODES bound where
-> needed.
-> 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
->  mm/mempolicy.c | 29 +++++++++++++++++++----------
->  1 file changed, 19 insertions(+), 10 deletions(-)
-> 
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 67e258c62527..ed8b20b27753 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -396,7 +396,10 @@ static void mpol_relative_nodemask(nodemask_t *ret, const nodemask_t *orig,
->  				   const nodemask_t *rel)
->  {
->  	nodemask_t tmp;
-> -	nodes_fold(tmp, *orig, nodes_weight(*rel));
-> +
-> +	/* Relative indices can exceed the runtime node ID limit. */
-> +	__nodes_fold(&tmp, orig, nodes_weight(*rel), MAX_NUMNODES);
+> afaict, this series is an unquantified speed/.text improvement?  That's
+> a lot of churn!  What actual benefit are we getting from it?
 
-This is a bit shaky. It means that we can silently introduce new issues by using
-the "obvious" helper.
+This is one relevant bit in the description above:
 
-
-Maybe we should just have a set of helpers for these cases
-
-	__nodes_fold(&tmp, orig, nodes_weight(*rel), MAX_NUMNODES);
-	__nodes_empty(nodes, MAX_NUMNODES
-	__nodes_clear(nodes, MAX_NUMNODES)
-	...
-
-that embed in their name what they should be used for (I assume, whenever we are
-interacting with user-space)?
+"This issue was recently reported by Christophe Leroy [1] for ppc32
+preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+and the same behavior can also be observed on arm64 when built with
+2- or 3-level page tables"
 
 -- 
 Cheers,

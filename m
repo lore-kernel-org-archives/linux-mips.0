@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079281;
-	b=mvJcjSgBBRUbsadIl68XfRYSt/C4NwjerMxxv/L7MxJjW1gNPxXJP1uXQx0FU9cGsiy9
-	 lAUX9JB+GhSWU+eoJn28tf4qh/2IdKhikvqh/vWkov9uzH31f3c9o7PxuLzgPpr0K45Ld
-	 Eap8K5p3WmvUQYCN9FDiYynyMtISS1/qGxl23waooN8GNnsUambxuQH0/poCOoKFnjdyq
-	 p1uQC3bT8ivLzFE62ehsdb6oBBWEujrhyKqAYp/u02XqaR3HExPt+LEa00Zm5sAJPgW9l
-	 /8fqWovHuXN2GNFu8DlgXvpA+FGcF+QWxIVIig/mWzRoghiMvJGA9bslIF6+ygN2NbQ==
+	t=1796083516;
+	b=JRSSlwqKz09hEJK5NsA6kCCb+o0s7nDKnFnc+xX+Yb2u7CLJ2hwZLRBNoUe7TuXqiqXv
+	 wAXCRYD74LXZ8tkH7LlfkA6xPaoYqBmIE+ZSyh1Q2/j8b5NGo/uOJVk5PCIHz84GCMhQr
+	 FZaAn1UTIEhby7nQhRmudp1cNCNzJkUa3DWP2mI5HswKgUHSAfTc/gd4qaNdV7K4O61hU
+	 Owr9yFLHpYuorP1UaZTUTUkRbjKu5B/TPCwU7kEthn0raVSiCGqx0vir5vS9erIyZ8aus
+	 h/NTLTUxV6Zp6vl7wVsXDEshu+pF027tyUolaIa9AOj5P5HqqCduo/Cv2JJlzXU+fow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=Ogc6P0j6zaRTvkIwr3TuFwaqxUQcMZNhrzAwa06dyNA=;
-	b=bMO61vjMRh1cK64ZzEKJoDJZb3q+XCW/9S/FCZjlL+lyn+skxNb47ffFvmQi4BjmyJ5V
-	 LFvODz2RddMV19cEXKSfAS59gGwiJ4NL8a8XOb6ViZ/MFVBeG/YAm3IXT69MJnoffYcX9
-	 fbZ2dlc0CBLhIh5ornQJBDCNcX0gvrSGbhSy+zdPpQtzMeIc6tuO+pU212KWcBSJoto76
-	 hwwPs3owDjxfZUbD8uzaqBEuJyFobXSd55f/5vE9VQR4uRiWvdVqXZuS9MnOaRjOSC5VE
-	 o5iCmOrcc4WmasdRYPbHRNQtIncfbXL5Hdu91GA78VBwNoLmjCN7Ud5ywjQmPuWT2UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083516;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
+	b=mDVQD6LS7+yR4sGVvPdbNq5IQ2FquSEkXSMqcw5mIwbGMfF2dccYFV36+GRRLQ4ytGCj
+	 Rz36IUK/ZPSCY5vHUBby60zehQg9YYf3EeUScRxrZMMbhTGSMjT/x7jQTvppvKdE9BTSm
+	 wDuwrvbCi2zqsWgoKFTTAptYeNgA1Fd0Uk7Drcllz9ZTCJHh+p/YNO9qgcajvQHvSWBQJ
+	 sesX6Y34W73QPlLBTIz7qftBHlB47XgINjhN6PYIA1KDirnIntTxC5XhL6iskysvhSqzI
+	 3fdbX5VFAw49sZLF83dbF191U/Tqtlp1ySK77WzEdAN7l/Arv1gy5ey7NfvUvT0Axug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tn6lQ7BJ;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5EF606A31A
-	for <linux-mips@vger.kernel.org>; Mon, 30 Nov 2026 22:54:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E5EF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3039606A31A;
+	Tue,  1 Dec 2026 00:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tn6lQ7BJ
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3854627c1c8so14209992eec.1
-        for <linux-mips@vger.kernel.org>; Mon, 30 Nov 2026 14:54:41 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0698F1F00893;
+	Tue,  1 Dec 2026 00:05:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796079280; x=1796684080; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ogc6P0j6zaRTvkIwr3TuFwaqxUQcMZNhrzAwa06dyNA=;
-        b=Tn6lQ7BJnT9ejAhjj1aHMWrRkGZGHo+o8JR/mFfm9Jtb2Zg9YpP3xn3tTMOmC98eA6
-         mTTpQwu2p8VkpVp89dEX2A2zI95HB+XZNq4MaFUX0EJ++nG4V5ahBY4fsEIttHPtwRz0
-         ro7c/Y3nm3VAik+Sr8eSyJF8OG98TcH4pTRM3roawiXuzglXSs4cT4gA+IGtfcydQ4lb
-         D8hqesMgCVnfZL8H2vuHuivQdqvOsAVO5uxlXmTqwZOHxtKRBny2+yUFSJ+86Ijk3Oum
-         ckn7BuYholRCOLUHevr/edFuzs7bpjWAJMLimUr7AWZP4bbSwsc1nlEo0zjYjaBq86b2
-         2wbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079280; x=1796684080;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ogc6P0j6zaRTvkIwr3TuFwaqxUQcMZNhrzAwa06dyNA=;
-        b=hzUjP8O6NsUgRXl9CG0t98IG88nvHSroWX9bxH6eQU8+vwl1QeRGmgqR+DKOmNwcnI
-         sfrdrQ/SeIF15HfcBAf8n2oEkKIheglIPoyu4pLyZNlhLjoYuxEh9PRNn0liP5xWQTNw
-         e4TVIjtDByPD+H75lqoSlJeIMTxiLVVzTT4RJ5jL9QcLpOQ4jZ1hN4zt9+KHNxc+OupS
-         5LIcbrt20FRqZ4ZS9A/09fXEv6YpzRTuIOM12J/3yQU1zLEooqRXPF7xGLwkotMCzcA2
-         E02UnnU2TR1kNC/LCVMOQJCp/hmu0D7b/bdnr4TlS0mgqW6OrjRE12RAjSAHG8286uLz
-         06/w==
-X-Forwarded-Encrypted: i=1; AL+hErFpxUpPLJx6IqlrY2W1CY6zLE6qFXOod13lyS7t766FBF+66oq1dYZEF+u7TbGKKwzT+DfRddaob02j@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2UBGa5+EN1M3m6DFcE3QkA22o2dz8EkZDqrsnotb24ZuZaKo+
-	vXWSdPMFxP/vFf2cJL1Tmd4znTeyPwFwyMqHaKl6/E4JrdBQe3v0gmGQWIDWKbztogyEOKgZLOS
-	rx+LbwMqXWQ==
-X-Received: from dybkz3.prod.google.com ([2002:a05:7301:1a03:b0:358:2c8e:30e3])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:880e:20b0:386:b26b:d67a
- with SMTP id 5a478bee46e88-386b26be80fmr24697614eec.12.1796079280113; Mon, 30
- Nov 2026 14:54:40 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:54:20 -0800
-In-Reply-To: <20261130225428.99361-1-irogers@google.com>
+	d=linux-foundation.org; s=korg; t=1796083515;
+	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=uuyZhaz7UK2PWyxpPfk/9n2yeuc8OeP4bznLYOmsFpFhaBDftlmRpXAwsk4eqPmom
+	 VGT+B9jXbjQnJbcbMCKX9ujfMGxf96wqR/UxVtvYF0FIieeYrGyCbP7QAYgazJuJaf
+	 2oXDKceG6XecAdt02XBGpKYGrbX5hO+joNSyuD4A=
+Date: Mon, 30 Nov 2026 16:05:13 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
+ <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Thomas
+ Bogendoerfer <tsbogend@alpha.franken.de>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Arnd Bergmann
+ <arnd@arndb.de>, Kairui Song <kasong@tencent.com>, Qi Zheng
+ <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Barry Song
+ <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
+ <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Johannes Weiner
+ <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, Michal Hocko
+ <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao
+ <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen
+ <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
+ Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonas
+ Bonn <jonas@southpole.se>, Stefan Kristiansson
+ <stefan.kristiansson@saunalahti.fi>, Stafford Horne <shorne@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org, stable@vger.kernel.org, Sohil Mehta
+ <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page()
+ in compile-time folded pgtable
+Message-Id: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -79,49 +83,41 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261130225428.99361-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130225428.99361-5-irogers@google.com>
-Subject: [PATCH 04/10] phy: eyeq5-eth: Set .owner = THIS_MODULE
-From: Ian Rogers <irogers@google.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
-	"=?UTF-8?q?Beno=C3=AEt=20Monin?=" <benoit.monin@bootlin.com>, Gregory CLEMENT <gregory.clement@bootlin.com>, 
-	"=?UTF-8?q?Th=C3=A9o=20Lebrun?=" <theo.lebrun@bootlin.com>, Vladimir Oltean <olteanv@gmail.com>, 
-	Luca Ceresoli <luca.ceresoli@bootlin.com>, linux-mips@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
-the PHY provider module while the PHY is in use, and of_phy_put() calls
-module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
-phy_create() cannot populate ops->owner at runtime, and
-try_module_get(NULL) returns true without incrementing the module
-reference count.
+On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
 
-Set .owner = THIS_MODULE in eq5_phy_ops, found with Clang's
-require_explicit_initialization attribute.
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
+> 
 
-Fixes: b6e33443876d ("phy: Add driver for EyeQ5 Ethernet PHY wrapper")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- drivers/phy/phy-eyeq5-eth.c | 1 +
- 1 file changed, 1 insertion(+)
+lazy drive-by comment:
 
-diff --git a/drivers/phy/phy-eyeq5-eth.c b/drivers/phy/phy-eyeq5-eth.c
-index fae147268f5f..69c428a867c8 100644
---- a/drivers/phy/phy-eyeq5-eth.c
-+++ b/drivers/phy/phy-eyeq5-eth.c
-@@ -182,6 +182,7 @@ static const struct phy_ops eq5_phy_ops = {
- 	.power_off	= eq5_phy_power_off,
- 	.set_mode	= eq5_phy_set_mode,
- 	.validate	= eq5_phy_validate,
-+	.owner		= THIS_MODULE,
- };
- 
- static struct phy *eq5_phy_xlate(struct device *dev,
--- 
-2.56.1.839.g22a8290db9-goog
+>  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
+>  arch/arm/include/asm/page-nommu.h           |  4 +-
+>  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
+>  arch/arm/include/asm/pgtable.h              |  2 -
+>  arch/arm64/include/asm/pgtable.h            | 23 --------
+>  arch/loongarch/include/asm/pgtable.h        |  2 +
+>  arch/loongarch/kvm/mmu.c                    | 20 ++++---
+>  arch/mips/include/asm/pgtable.h             |  2 +
+>  arch/openrisc/include/asm/pgtable.h         |  3 --
+>  arch/riscv/kvm/mmu.c                        | 20 ++++---
+>  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
+>  arch/x86/include/asm/pgtable.h              | 14 +++++
+>  arch/x86/kernel/cpu/common.c                |  2 +-
+>  arch/x86/kernel/machine_kexec_64.c          |  2 +-
+>  arch/x86/mm/dump_pagetables.c               | 18 ++++---
+>  arch/x86/mm/init.c                          |  2 +-
+>  arch/x86/mm/pat/set_memory.c                |  6 +--
+>  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
+>  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
+>  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
+>  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
+>  21 files changed, 369 insertions(+), 140 deletions(-)
 
+afaict, this series is an unquantified speed/.text improvement?  That's
+a lot of churn!  What actual benefit are we getting from it?

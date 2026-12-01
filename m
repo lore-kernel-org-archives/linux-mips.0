@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098998;
-	b=i3fK5nWDRgN3H7ILYYXgwAGYaxY16BOxubJe00+6hrwUKUkAOinkFJ9MTISAWcC6dhx9
-	 hkZFly3e8AMEEB0UYtebWfL6WkWzpBUVh+bKn2qrJNGfZc/1QK+O7Xkv5Qbw3hJpjL7kG
-	 pkKmuSzEwKg8WDpiHNDspdk2HVbctKWpjsP1FZ50O9oYAeh7NOX/mILnF4DZV5y3rABW8
-	 wdSVQNODCR/D0t0mzUJfYsauOwInmomXKkVIwj02hUanJFUODCIHksQ6eO+Sy/oY9sGsW
-	 0HnsGwbxgr4RuAPZA6eiRsbYG4Gw2z4sRMPWAdS0JB7zZ+2tw2YwaA1cu5qqnFi/rog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098998;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=R5PurNfiTBDnGzTOBcuLW8y+lyw3x611SDQJP8nM0p0=;
-	b=KGcrilUwgvif7zM053QQNxlerx7RcqDiFeqcXvlMkQcVDHbpro0AWkF6AolIE7D8608B
-	 4vWJSuOuyYhueTFjwtDaOuj45mYyPCxoeaW63AvUlGdem3uSI2pu6S1KjbCz9oliAr6fp
-	 y8Her57zHoC07qtd4l9GOgTw8rw9RbOV6dJdgM7Olt85JB6zLEldmDGLLTNfrLZjRkbBE
-	 /pMYciiZmbR/Vn02x+qTHELGhY0U+D17c5QMCCjtQixX5gZ/yks94J9r3n+qSY1Epgg6X
-	 +Ww6aoZHYCiZasTX06CM4QfMrJJnoEbpDnjjGerbsiJdwOIivDrPx6xzIJlZmq2Y4NA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDiKxAN8;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796108429;
+	b=QfeuH1ZuixeHmE0/AoVVUxO366niBqUnxRJikq1UEIGQnrQ1teOO3ZA2jg1nY7JnnjSJ
+	 AUv+zCdnfMp23FmSOZuhHrfsfljL7xmkKSzbRTEVuC43zWr1QYByDmKRTR+pcCGhOw5vG
+	 yHg9YMTT6g8fkYGzKBSSLMbxD74sp0pjAHw+mE72koOZoiHLSI8nebwUGzuCK0nhz0g5V
+	 SKGLp9KaNCWBtPf02+ko6kCS6fSBTCBgAI1fjh/A+fdmIYu9GqB7knfud8pxmwIRnZOfG
+	 sP2zPSkbYLnHewQdHuRP4S/Ie8CEWvXzwQl9ghPLunUGI+BsCusj29YGjAih19oItnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108429;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ArazswV+VHdeM/NQtkHG9leZFPeYUJN2lZDgzSqZYYE=;
+	b=m3OjrZO6IOQHqslB7zbkQNYMUoMVuTEoX1sXMfHYwuECWvF3oR1MBZqfPtH34Jd8LKQo
+	 aS0g0/MQxdA08/EHwnbSdrJcceARYoK4UZ/oELroAheW4lUzuSn3uT3jwf3D2rM2VQTdX
+	 LFbh1Z0c7OOWgFBbmz1bMo69SZ3cegTHcGeIFnMayi8e/x+asSrN5yb3vrmwCeO8XDGZB
+	 IjYBlQ7SIHmixVnaG5aogTFLX0X6s1q7yxl9IDXK0eFHamKYKOnpJzyBFID3ULIp/Vu75
+	 x5R9HwkHruEcJC38PZYV8Ie54HzQXvWjaRE55tHnl9tGI7gnttlJ6VbZtz9kNI8hhrg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUpEwavj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D0D606A68C;
+	Tue,  1 Dec 2026 07:00:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUpEwavj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796108429;
+	b=avRCHhrKegqFTkF9ppu59QbfbNzPQCkZHLm86fo2Qmgzuh+acIEmhw6h1UCRFqM718Pz
+	 iw3Wmtqx1Uo3uiMPLrJXkno4ed7V6wLID7KWJufFYen7V1fPruk/x4gCAVlnNh+6M3wxF
+	 h17Kns1Y2noQLOcwshQ9TkgHG5PRC9xMOE8ODaQ0hE8xE/1/NehwZQJ49JSk2dCXDo4Ev
+	 ngcopf5FlUWk1JGDP4r4UnYkhXoZzUJ4kZv7zVGJnanZtHs1KRlC1wyBUJaVD2PYfmyGn
+	 z7S7zW7Caa/dgo9brlFnvdu2yT1iG1XTW72U3IDmoZBuDp6wnDnkan2oMcIoUlqswxg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796108429;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ArazswV+VHdeM/NQtkHG9leZFPeYUJN2lZDgzSqZYYE=;
+	b=irPKOL2jLwUpBZBpM3f7uzF2iOXhly/JacQ5JrYk8uIoVKfEmgiEM93un1TZ5y1nKx43
+	 WmgZ0fj6CMQIXSQlHu+LhIlAt5hV74K9FbwsLjPq/fiDIqTaNnK27IeWIA0nMRrSl08am
+	 VeDxazwR/KSiJa/9F9+kn1td26oXRuN0wd68zqyOQklknu2hyICP5pvMsZyrNv68aCNxt
+	 ZPIxbS48JTSjxF87l6I8cFtHdg2ImL9ELiVlI0GQZLmRfKLoUcriirYQwHJGrJomYMteb
+	 aPvU+uo2wzDMGtQLhXnWWTCjVnV3vcrp3KbmAT92xnnTSyeNENEltHMAA5uwVYYRjXQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD7F2606A32E
-	for <linux-mips@vger.kernel.org>; Tue,  1 Dec 2026 04:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD7F2606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDiKxAN8
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso59512705e9.0
-        for <linux-mips@vger.kernel.org>; Mon, 30 Nov 2026 20:23:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796098996; x=1796703796; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R5PurNfiTBDnGzTOBcuLW8y+lyw3x611SDQJP8nM0p0=;
-        b=YDiKxAN8SknXUEVNzYMn056bcrxsAEFz4rm6VlJO4L51aYWiEXId/smUHfYLKBIunm
-         v/AP6x+HTu7zzRlXlHMQHwpXVG19uuSWPCATMl00QgC4NJNzcypLxOmZL2tdxt8tE2Z3
-         Z8S7saZtwFL4YgnmNwbdNjVTU8wBnT5LYjdxydCHpMU0LuaHmTDzz/20luRFjvVg5rRK
-         QdwH/+MK4OnFVKKHR7psRHtdBmSAwrAj6bDOCYXyGbGX2X77dLrr3cTU9L1c8CEtFOWQ
-         0N0PaA+E1AYc/PKhmmgOJYVTgMWO0Gb23Nu7WUfvfrN9CeoVMrDxbV0azvSP+UOZWr3t
-         QPHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796098996; x=1796703796;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R5PurNfiTBDnGzTOBcuLW8y+lyw3x611SDQJP8nM0p0=;
-        b=EY5etkya/d9YwqC0HaLLOidizsc3IhH5sUW/6Wk3y+zOwkKNFNLzelN5ZUOzqWfHl6
-         51yy4BhVhqm9p9E8SEj8P2x1BvxHx7o9cGBUlb5e8lnMQ/K9LP5YlsyUlhZi/+qbVf0o
-         fj/OJgXYHyq13flaL3R8Fv4puz82nZTTbibYBQeSQuWWGqxI4vEuZgQ5KIq29shDmSpq
-         XAFur3KgGYp95IymjkhtauOB/iOZkryjS15ClnNHys9mWQc81Dyz2mrcmBcIvP1JlJi0
-         z78/4Y/LFscmV/VmLzltn53/V1J4FA5FRp2KxqlGQyP0UVl7S4DLECULnmDC+wh9lmyJ
-         +e0A==
-X-Gm-Message-State: APuU4Z88bN2o87HYWsimntyOnR799r0xdvd0LOObdyqyR2jmdkShA8W3
-	biXtBvDu1vZNh0pbTagtNTZrh/HEL6UAvD6NcrSp/CwvC1uM3KgMNnE2
-X-Gm-Gg: AZFdTZfUtRLphN6t5jD2MvnvC6rZq6R5WL/8Sl43MNAEnbGHbqcAPOzN9MGTDx7+snu
-	vhBohEAmLOTOQ/E8QmsdftnGUuZJH/kev4dhAZUR34UGYkadd8QXRs0MOVafdO+SBJRlJh9Cl+s
-	m8+CB0lubViRAgplvc9kxGv84cKrY9r/7KYxiqjRkFwLwDAarU5xb3IjrGMoAQANjbsfhfpzMXR
-	tA1qqGVvLKkZqmzrOqlTXeD9y/Q40De6ptOm2P4v7ZSQlKVGSbNlFQq2c00OTvF19sJPXDeY2rC
-	Qz7HggITjUXfpQorkf+KFh0Yv8oMvKTRS5A81bCaLpUN/IBaaC2CM3B7aMIH6iYUDcL6P3IPivy
-	FHbH2l8uwFY1vgMPmQcwWbj4BoIC65lY2FAY92YLqAI2nAmUxZtMv6rPx2wy1WGsN+zx2y5tOYS
-	NO9dOmpP9l6EIC9k3v6Bmd+XzGlyKjgU7bWQaZzVG9rzOAmli3191NVonUphQ64iNKU9qN3jSPF
-	pY8nxShcuTub8KWoa63YymExm2NZ1z6Yuh3pssUUwAKKmObvyCxPUoqqmve9K2rQ/GTfi2E52qQ
-	63+vKHr+vx1WTz9t5FuB832xA/2R1TbxlmLDQGDXGlxs9dzRxlXV1MYSxHZmeUxBNtnY6YE33yU
-	=
-X-Received: by 2002:a05:600c:848d:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bb8880c7f1mr749696085e9.19.1796098996148;
-        Mon, 30 Nov 2026 20:23:16 -0800 (PST)
-Received: from center.. ([131.189.143.225])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbbaeb1e4csm266360845e9.13.2026.11.30.20.23.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:23:15 -0800 (PST)
-From: Orgad Shaneh <orgads@gmail.com>
-To: tsbogend@alpha.franken.de
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Orgad Shaneh <orgads@gmail.com>
-Subject: [PATCH 2/2] MIPS: OCTEON: keep the second MIX, TWSI and SMI on CN66XX
-Date: Tue,  1 Dec 2026 04:23:12 +0000
-Message-ID: <20261201042313.3010724-3-orgads@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201042313.3010724-1-orgads@gmail.com>
-References: <20261201042313.3010724-1-orgads@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5575D1F00897;
+	Tue,  1 Dec 2026 07:00:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796108429;
+	bh=ArazswV+VHdeM/NQtkHG9leZFPeYUJN2lZDgzSqZYYE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GUpEwavjsqJLzX4vWVQXGdrHSGxrwyLEUB/cyxj2F/QWlHB6ujFTP/t1YlAmllJEz
+	 Rrasb5cXAzDOVdyJA/x/AiZtjTqRiKpglosR2g+4BwxOz7ujyM0/VCfrK6CPYzaMUu
+	 bxrXDEMe7/emB1w5H3GOJQE2QW2f8NDRKxFX9ArgAvbdTEjKt+Y+wUNFd17HO3FItF
+	 7TmwVGbj3+x+OxfcDtIhMNZukOv/hPMevO7UHVVcSWCtkEadGbu+WPcv9pg4SO3rRN
+	 1Y0j33qiGjdq3ceTvxn3KtaRpPjO0sNRcejTPl/avqi91OAS6bQQeSksxFUTQTDVa+
+	 Fg3qFK1VAPldQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D865F4EC21;
+	Tue,  1 Dec 2026 07:00:27 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Tue, 01 Dec 2026 02:00:26 -0500
+Subject: [PATCH net-next v2 2/3] dt-bindings: net: Add Siflower SF19A2890
+ GMAC
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -98,62 +83,215 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-sf19a2890-gmac-v2-2-8d2c513db496@telaak.dev>
+References: <20261201-sf19a2890-gmac-v2-0-8d2c513db496@telaak.dev>
+In-Reply-To: <20261201-sf19a2890-gmac-v2-0-8d2c513db496@telaak.dev>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Richard Cochran <richardcochran@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Jose Abreu <joabreu@synopsys.com>, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Chuanhong Guo <gch981213@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, linux-mips@vger.kernel.org, 
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108426; l=5552;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=Y4tDZmeP9+kIiKEtr2ki+fGAL4Vjg0LyLZt/UFjolQg=;
+ b=LqggZ8BbzwL4zfBON3AdTF5rJYTlImwnzHpo0wivZnhQZYfVpF6OFZxlH463LpyibPKH+LYh5
+ Ay48v165+qvARwCj9q8S/gU9B5MJWQexqFYRYXpLZVW7jkeFbRLBnN4
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
 
-octeon_prune_device_tree() decides from the chip model how many
-management ports (MIX), I2C buses (TWSI) and MDIO buses (SMI) of the
-built-in device tree to keep. CN66XX has two of each, like CN63XX, but
-the three model lists name only CN63XX. On a CN66XX the prune deletes
-mix0, mix1, twsi1 and smi1, so /dev/i2c-1 and the second MDIO bus are
-gone and no management port is probed.
+From: Joseph Telaak <joseph@telaak.dev>
 
-The vendor SDK kernel registered two MIX ports and two MDIO buses on all
-OCTEON II parts and two TWSI buses on CN63XX and CN66XX.
+The Siflower SF19A2890 has a DesignWare GMAC 3.73a whose interface
+type and RGMII clock delays are set in a configuration block of its
+own, next to its clock and reset manager. It takes a fourth clock, the
+RGMII transmit reference.
 
-Add CN66XX to the three lists.
+The delay lines are calibrated per unit at the factory, and the result
+is stored in flash in the lines' own steps, so the delays come from an
+nvmem cell, rgmii-delay. The delay of the TX line at its lowest setting
+is not known, so rx-internal-delay-ps and tx-internal-delay-ps are not
+accepted: a value in picoseconds could not be honored.
 
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
-Tested on a CN6635 (CN66XX) board with a 7.3.7 kernel: both TWSI and
-both SMI buses probe, /dev/i2c-1 is back, and mgmt0 and mgmt1 exist.
-A CN6335 (CN63XX) board is unchanged.
+ .../bindings/net/siflower,sf19a2890-gmac.yaml      | 119 +++++++++++++++++++++
+ .../devicetree/bindings/net/snps,dwmac.yaml        |   1 +
+ MAINTAINERS                                        |   6 ++
+ 3 files changed, 126 insertions(+)
 
-Applies to torvalds/master and mips-next, where this file is the same.
-An LLM helped write this patch.
-
- arch/mips/cavium-octeon/octeon-platform.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/arch/mips/cavium-octeon/octeon-platform.c b/arch/mips/cavium-octeon/octeon-platform.c
-index f53c983..37313dd 100644
---- a/arch/mips/cavium-octeon/octeon-platform.c
-+++ b/arch/mips/cavium-octeon/octeon-platform.c
-@@ -785,7 +785,8 @@ int __init octeon_prune_device_tree(void)
- 		return -EINVAL;
- 	}
+diff --git a/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml b/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml
+new file mode 100644
+index 000000000000..f42276c25d2c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml
+@@ -0,0 +1,119 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/siflower,sf19a2890-gmac.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Siflower SF19A2890 GMAC
++
++maintainers:
++  - Joseph Telaak <joseph@telaak.dev>
++
++description:
++  The Siflower SF19A2890 has a Synopsys DesignWare GMAC 3.73a. Its
++  interface type and RGMII clock delays are set in a configuration block
++  of its own. The delay lines are calibrated per unit at the factory, and
++  the MAC adds the delays only where that calibration is given.
++
++select:
++  properties:
++    compatible:
++      contains:
++        const: siflower,sf19a2890-gmac
++  required:
++    - compatible
++
++properties:
++  compatible:
++    items:
++      - const: siflower,sf19a2890-gmac
++      - const: snps,dwmac
++
++  reg:
++    items:
++      - description: MAC registers
++      - description: Interface configuration registers
++
++  interrupts:
++    maxItems: 3
++
++  interrupt-names:
++    items:
++      - const: macirq
++      - const: eth_wake_irq
++      - const: eth_lpi
++
++  clocks:
++    items:
++      - description: GMAC main clock
++      - description: Peripheral registers interface clock
++      - description: PTP reference clock
++      - description: RGMII transmit reference clock
++
++  clock-names:
++    items:
++      - const: stmmaceth
++      - const: pclk
++      - const: ptp_ref
++      - const: byp_ref
++
++  nvmem-cells:
++    minItems: 1
++    maxItems: 2
++
++  nvmem-cell-names:
++    minItems: 1
++    items:
++      - const: mac-address
++      - const: rgmii-delay
++    description:
++      rgmii-delay is the factory calibration of the RGMII clock delay
++      lines, four ASCII hexadecimal digits giving the TX setting and then
++      the RX setting, in the lines' own steps.
++
++  # The delay of the TX delay line at its lowest setting is not known, so
++  # the delays cannot be given in picoseconds.
++  rx-internal-delay-ps: false
++  tx-internal-delay-ps: false
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-names
++  - clocks
++  - clock-names
++  - resets
++  - reset-names
++
++allOf:
++  - $ref: snps,dwmac.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/interrupt-controller/mips-gic.h>
++
++    ethernet@10800000 {
++        compatible = "siflower,sf19a2890-gmac", "snps,dwmac";
++        reg = <0x10800000 0x200000>, <0x19e04440 0x10>;
++        interrupt-parent = <&gic>;
++        interrupts = <GIC_SHARED 32 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SHARED 34 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SHARED 33 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "macirq", "eth_wake_irq", "eth_lpi";
++        clocks = <&gmac_crm 0>, <&gmac_crm 1>, <&gmac_crm 3>, <&gmac_crm 2>;
++        clock-names = "stmmaceth", "pclk", "ptp_ref", "byp_ref";
++        resets = <&gmac_crm 0>;
++        reset-names = "stmmaceth";
++        phy-mode = "rgmii-id";
++        nvmem-cells = <&macaddr>, <&rgmii_delay>;
++        nvmem-cell-names = "mac-address", "rgmii-delay";
++
++        fixed-link {
++            speed = <1000>;
++            full-duplex;
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/net/snps,dwmac.yaml b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+index 69d88a9b1925..225aa597a012 100644
+--- a/Documentation/devicetree/bindings/net/snps,dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+@@ -99,6 +99,7 @@ properties:
+         - rockchip,rk3588-gmac
+         - rockchip,rv1108-gmac
+         - rockchip,rv1126-gmac
++        - siflower,sf19a2890-gmac
+         - snps,dwmac
+         - snps,dwmac-3.40a
+         - snps,dwmac-3.50a
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9336fa93ce38..c279b28bce86 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -25820,6 +25820,12 @@ N:	sifive
+ K:	fu[57]40
+ K:	[^@]sifive
  
--	if (OCTEON_IS_MODEL(OCTEON_CN52XX) || OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (OCTEON_IS_MODEL(OCTEON_CN52XX) || OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+	    OCTEON_IS_MODEL(OCTEON_CN66XX))
- 		max_port = 2;
- 	else if (OCTEON_IS_MODEL(OCTEON_CN56XX) || OCTEON_IS_MODEL(OCTEON_CN68XX))
- 		max_port = 1;
-@@ -831,6 +832,7 @@ int __init octeon_prune_device_tree(void)
- 	/* I2C */
- 	if (OCTEON_IS_MODEL(OCTEON_CN52XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+	    OCTEON_IS_MODEL(OCTEON_CN66XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN68XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN56XX))
- 		max_port = 2;
-@@ -863,6 +865,7 @@ int __init octeon_prune_device_tree(void)
- 		max_port = 4;
- 	else if (OCTEON_IS_MODEL(OCTEON_CN52XX) ||
- 		 OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN66XX) ||
- 		 OCTEON_IS_MODEL(OCTEON_CN56XX))
- 		max_port = 2;
- 	else
++SIFLOWER SF19A2890 DWMAC GLUE LAYER
++M:	Joseph Telaak <joseph@telaak.dev>
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml
++
+ SILEAD TOUCHSCREEN DRIVER
+ M:	Hans de Goede <hansg@kernel.org>
+ L:	linux-input@vger.kernel.org
+
 -- 
-2.47.0
+Git-155)
+
 

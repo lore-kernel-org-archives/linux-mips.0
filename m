@@ -1,111 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215067;
-	b=YYlwDF9hC5d7XhWwtBmyA6zkWD91ciHNb7jdcFTcvp2yv3ynaa1nkigAo5gD5PxX0ouJ
-	 1YjWAEXKWLAGhp38n9YUAo4yHZqOZET4Bt/C3PsgaQ1gA8lcal05k4YHjvAIJL96y9rji
-	 xNA+VT61SQ9xLC+lmzQcT13s2ba1ofxMA+/7y+mSITKIU2c3APeSi0eGOWod8FeSO9Qob
-	 FAvjEkXKFzb/ShGCVujU8f3CPqgHwAzNo22pzhlWxWf6ua0AX4d3UoIfxyrG8WN6OgBY+
-	 g6q9AZTwX+zTd4biNe4ogdxzQmmHLCIcTLJ5ujyN+15GNrWthNnyUiMg7wGZayNIdcg==
+	t=1796217319;
+	b=Po3+e3z/HcyUehmOzIfu+f0BHF1qV/Y6HfRHoF7vgVl3LDd6/v8d3bXlC2oKzwzRbvtL
+	 DupX/STgtczC3Bbu835+lrCJI2GpMewBD2DQmt5kO6bwsvUmg/LGAPQCN9c6AI1yVhhmK
+	 181mpVBTBMR4WezLKHSsTqhGc4aDRvAvN6KDb+JDUFki1UN3C202BqNl7TjCba4PhBB6G
+	 +6ywe5spw+aYHSOSg/UYkAEkyajl4my1FwUaCTCzTv88+bSaMXsXNxOF6hS9wYSO/DV2P
+	 Y5iWoy5N6yJzNbXWonxTHLY8Bjq+pao+/Rpt+eE0TA4L4GWVu2jenYcuTYDCn70oUCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215067;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=;
-	b=iZLCSt6SLRG46K23NAM7n2FhjTTlLKcU3i4SxU2/o13TjfC113fiST+YDcMCg76A8ulX
-	 TwDz3RpwxCA/m5CdZh/lhs+24eX48PNE483/SY5fsLf0jY2/hYTH5v7T5eBkw2OL9RJ1N
-	 HQtjrFalSMbB8Ae9Q5S6ptHBfoVfrBv51y3SHdEKKUYxanUF0hV7M8l8S4zzbzAQgZGUe
-	 nD5oKqaDO8sMsVeC/fHt+Wi0QBpzC8RuilyTWDVZaKoRuG6HwVkVikwB0EburlqOzJAPO
-	 WIpLnVDuhD2mlxAqi+CwrJem5AFFHJ9xBMwyRKkMLogmyvm0jLKX59/uZHdse8uUyAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217319;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=I8AiFwtlt9+3RYMoqa8lB0/gaXMJhaC20N0eDzeqFyc=;
+	b=JtMN+ZRkUJLDwg/HT28HJGjdWTT5cGvw7k+4pigpEGgW3xivJeD2+B7iOFFGBXT85pKR
+	 VqPejCsIrE94dLRfjAtJvYxMjOKYZP+VHqOPNWg95cKO3yx/0kUYpWmEFOuVroeMuEbCn
+	 1vV7tXWDIu88OZfrCaZMOjOV+Co5XpG0olt1VkJgJjGp7Or+exYW8sXi1kTL+yf7SFEzb
+	 MaS9lPikVc8M06H6RNQcHBqlZdveg7Xj/bQFaNPcZUoKv1udFfhiE+l7WOh1PNzDmpBtL
+	 FTYphCmFeGAL5rdS02CfhEGTXEOynRj4BibfzE5NdCt/vLTF1m92eWZOJstlrwiWNAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flygoat.com;
-	spf=pass smtp.mailfrom=flygoat.com;
-	dkim=pass header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm1 header.b=FeP6TH6m;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=nC8qyjn7;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RwxWtkHp;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF6C606A32C
-	for <linux-mips@vger.kernel.org>; Wed,  2 Dec 2026 12:37:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF6C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=flygoat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flygoat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E87A606A323
+	for <linux-mips@vger.kernel.org>; Wed,  2 Dec 2026 13:15:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E87A606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm1 header.b=FeP6TH6m;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=nC8qyjn7
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 7B82D14000EB
-	for <linux-mips@vger.kernel.org>; Wed,  2 Dec 2026 07:37:46 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 07:37:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flygoat.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796215059;
-	 x=1796301459; bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=; b=
-	FeP6TH6mSdw9Vao7Fb2fXsTlsjLvtNW+ea2ZVWHX/vQZIVFWhI2VtU9y4nqpBM65
-	ukKDGrpHM89jkh2aZWkUBwQcA3wejDKTBO+7/n1VW1rFDFTLOkaB6wYHopJfbWIB
-	/zwGcxjKmP/+g35C88rQ54W/cAjdw/ETLtDswLvt7IyNjgpA9UaZfC3eTLWu74RJ
-	Oaen6fEjEvkjiCnqP4ZdsBdaTsBv3af27uWohHoFk19KIz2EgK4g+CIatN/tvikY
-	dA0qvqdupcBBj23lNAR/CBWNZleKxIHYGSz+2QfJuuJyr60cDBYoNIsTV4OSKBpc
-	p/BEhVdsRvq49JdYT6lo5w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796215059; x=
-	1796301459; bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=; b=n
-	C8qyjn7IMMaqpKasaoAkFjaAidamjzq0IKcDs+wj4PJ5GURZXxwbQy3DKM34f6VQ
-	ByeVy0NaqHQo2qmdIV1KAQ4+me8ISa9K+tj0jmdM7dz5JPc7SrpsIlF69Gz0dRvb
-	ThcncmiXdnG5uN+idmkFqu1vJkjqEVniJo00g5xiqSGobidUuyvsx2fN9RS8f69v
-	58VLboUorBF/IRYPTFmJPdIDPJp9wimgh83YjVST8bcLs9X8I3NLoubVuEF5HgaG
-	FnI0+Xacb5oeiJcmQCZsbg3+y4HLqWyW6UYPxATUA6lRtrguGDtAztWuA/lPE2xc
-	3xXwVWOXKZTpZNFGVKNeQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flygoat.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796215059; d=flygoat.com;
-	mf=PGppYXh1bi55YW5nQGZseWdvYXQuY29tPg==;
-	rt=PGxpbnV4LW1pcHNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:rzP8SDiKblWRwc19ZYSUk7YSLsqW9kh9/MfJsRPNJ663eT0
-	tABm5RDcDxdHlnRSrWJxullGx3DdqstWpDyeJ629pyp3EkppY2gWXvgzYmc6g0WF
-	XYKy7YL2djVniv4vhlBhLuCN/byw/xnn4029rsrariqPLpUKAiWJXfBQ0prfd6vp
-	ehWbm0GvjE9fZwjDQWmTsJwGUh6FHS1zxGfW9/QA3Uc3Bt5vJsihBrpB30rw9D0S
-	VkuSvMK0iqylotB2p9pmQIV7pwJZtz+GSZmFgfwkwGSNkiqGovhjUJjtqpqhFMNH
-	5WUCM2ifzDrZ6CI+DA61p+4Zdtgu1iG1DxDEWow==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:TuMA72abL+UiZ+q+J8256pRArhSv6JH+Bk+YhT2D0hg=:yYJTw17BPwEgAURcUNWf2cyWinT2lQM4w1XEZpZJlZo=;
-X-ME-Sender: <xms:CxEQa0glRXnUnZQRU54Y4B_95xVB3ouIIWRlvLow61GumvYwSAjmlw>
-    <xme:CxEQa31j3muLktIlKEGlHlo9dl8M8hfchDu1mmzLAK8TcGbKfHM0x0Kzz6HCVQtPH
-    LufPsbNa41OxBCSjCl3c0HGVmdH_lmRGk-dG34wLC17DxXMxCpSvvn0>
-X-ME-Proxy-Cause: dmFkZTEbQr+OtH6Zig2EbpubS5BaUePfsv6czcsC/WFVhYncdjGe4CTYc0Pbhq8YsSBS2x
-    /WVp4U79kPxTTewmw7kZ52loXEWLfNSqqDKQBssGLyXZCpKDcKMcCMT5XJxfuOWgBKW+pQ
-    ZOQ5Krrl9TxwB+bwTlS28ViTSS0IUznbU45tXoRhz1KIGkUnh1H9YvL8HeuVpK418lt5/P
-    fjpCM52SfUzYGbQ2O/0q06kBQlCvnIjC9mtL6/ZUrpuQ6vTFMKY1AetMJySfcF5Mh41/EX
-    0m2yjnhixtZFioEkofEdSUHBMn/7pewyUnNhrtHKT9ql6Lv3eGo+wScsUUXU1cUnMO1UAx
-    SAJdLohV9OTnkYT/SZv5BQ3qdEUga9BJoysKEptGDLyQKyYW4q9/Ggg93CTegj+IjT9JTX
-    s7zBYYtt7QNoHmaTDm2XXk1G6PZouK/+fI5NEHqtB2f3sAwL0hnb7y4CC+e6xZwYHEkCoq
-    r7w0c3ZaWeqEjEV3ottrC0reymAT3PrDOB6UItha4NwQsHdV6PtsqDCTx/jm1l0Q0FOV4d
-    CG0M3dWUdCQ1p8iF+TLBPRNrFdNvkpQGu2G1dkJsPFtAU41dXypJoc1NPoQZTbWk0TcH0Q
-    EvfxxL3tw9c+2qLK24aR1Atp1ei0OEshS031Dy65gWlrv3zUw2I5YI9c5bUA
-X-ME-Proxy: <xmx:DhEQa3GQ7J9q2YRukc4N0iqK7LFhI61fEq0d2UrjKzxvQHp9jkqo7w>
-    <xmx:DhEQa9Gh02QMv8Tm6BpgU9T2nAd45qV_O8w3hJ3tM9N1CZbsAwq28A>
-    <xmx:DhEQa33LyMZ3BILvG6m5H5Ue-eZ1ayq_-PrBCZ4LxSxUzci8nOAT3g>
-    <xmx:DhEQa3eJp2l0K2xW9UtlNfaELEAO21cS5dp4zWPGjkKQ5j1qz0d9ng>
-    <xmx:ExEQa1ocoqCCWxZBvd2AaB4fRhQLMh09bD_PYg-zP62yn5m6My-PSxjf>
-Feedback-ID: ifd894703:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 95EAC2F8005B; Wed,  2 Dec 2026 07:37:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RwxWtkHp
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso132384685e9.1
+        for <linux-mips@vger.kernel.org>; Wed, 02 Dec 2026 05:15:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796217318; x=1796822118; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I8AiFwtlt9+3RYMoqa8lB0/gaXMJhaC20N0eDzeqFyc=;
+        b=RwxWtkHpbM8hFxsdZ3ZEus1KhonltKEkevVSUl9O8AkMEU+8kG2anxaHZvcFhlruDd
+         Wm/dfbgN93moZ7wV4lCDgadGPO83j+hFvSpC46qTpi22bkvFoUSxN4DZ0YS6DCpQhTML
+         NXnN7mjBNANYHP0ytQPZQxNf3fVdV7aQJ6AjqYkODVJgIIKtYsqpBZYVflBqiYkoTuKu
+         4h6wRerNwARCcrnOauGPg3izqON1fmaH4nQOeXGyOjh8axHU9F2gKAdHFHJzh9lmH1Vg
+         SoF3xHtDud4c0TNfXDWiynHR2LfxoMvf6UzXsQkDbSmkOsfQtv6LOGkHT9tVNZxt3jnN
+         M/Nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796217318; x=1796822118;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I8AiFwtlt9+3RYMoqa8lB0/gaXMJhaC20N0eDzeqFyc=;
+        b=rk6uOcxYsTACAcz+2cPL3KS6HlwUJDGNov7vEPpq9Q5+KSjzf1s57uovRVX46/ngis
+         5Y11Y/sUbwUH4hnIsAR6I/554K1lx4i3C2mPGtAEyiEIcPBckg0Ky9ER3KxSwEWTJGI+
+         RnEt7p6DVUzTSvk3UJ7kiOjArmFdD9rQpaUP90ehnD9K5S0QCdQeUQABT2qpUvxGauiT
+         vmTC4T3n9UWC/U9WzJeNgZsWQ9E3dF8L5KLgyA+MZCxQuYSyS/Qy/v18HiOiVCyfhiil
+         NJgvSF8zcAcBpAYeNHLEBDFt4bFFjNi8iR9F7aGcGtN1pU9RRsQGAzeGGqMKMbXi98yH
+         1UwA==
+X-Gm-Message-State: APuU4Z8VzgMSGuB2Lla3LaoWymokats4WXa7twwvRJIEXjtMGthvHuhh
+	fyFGzts9U8npRVuUb84wcvqJuunI1+hEWVyWVFx6BMhItolZSfi9oy3H
+X-Gm-Gg: AZFdTZdBng2GjlRCFksP5nGInaXHVGSP7uPD3d3mr9icvEfnE2b7VYnSGi6GByxwPx9
+	fm4R+23BY57TBzr1WQPGY97uuFnkBJKl3clXb9ld6QvRv0z2R3J43XS1nEqYSvOWFIiTJG+l3WF
+	vrzFCcGIg62fXLM9EulN9TpLgSY0D0Bm+EE8XB8lrqVUIyXKMpegihqwO7l4wEYl7c6ZrLhHrFN
+	8erJdB4FICeH2IYL6ALFk7i80cUio4EiE8bo9synQBCCBEYwT8eFtV7vv+rtQDStJbYgDxnBNB6
+	lJ7KkLkdZ1Xk4A8w9c2BJCvvBOJeeWiMHjDOE22Ujz8ZIFmBLTmtbsT9fPlqyFo0CKd7Kuw5CDS
+	07+sfF0Z2uYSPfInG5aupHNH51RDljaGdrWD5VGiFmTAVkRyPeVP7a8u+WYWogRWlDPV4CDZRw8
+	I2DuiXiczC0BJAhkKH3Rk5fIEfDZBj/E2ytl9TtPHsmpcmlEOU4K3iGVZ/XTzWBNk0hSWlPLEUn
+	ZrxQJPfkXykyx/+KQFrJTXu7nN3RP4mzzq3cQFZsEbS5bHaTu1rb3ytjFKMVnNcRFYwCvCSWoby
+	TqikoWrxwtu+UnPyGw9B+uC3/ZTnfrZUj3yYYYkMylJ4ilgV3JeyXQ==
+X-Received: by 2002:a05:600c:4f4b:b0:49f:fd2d:23c7 with SMTP id 5b1f17b1804b1-4bb888226c0mr994472265e9.27.1796217317771;
+        Wed, 02 Dec 2026 05:15:17 -0800 (PST)
+Received: from center.. ([131.189.143.225])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906d6a13sm676358975e9.3.2026.12.02.05.15.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:15:17 -0800 (PST)
+From: Orgad Shaneh <orgads@gmail.com>
+To: tsbogend@alpha.franken.de
+Cc: linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Orgad Shaneh <orgads@gmail.com>
+Subject: [PATCH v2 0/2] MIPS: OCTEON: PKO_REG_QUEUE_MODE on CN63XX and CN66XX
+Date: Wed,  2 Dec 2026 13:15:13 +0000
+Message-ID: <20261202131515.3630964-1-orgads@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -115,59 +93,34 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AWZluF2aSLz-
-Date: Wed, 02 Dec 2026 12:37:11 +0000
-From: "Jiaxun Yang" <jiaxun.yang@flygoat.com>
-To: "Rong Zhang" <rongrong@oss.cipunited.com>,
- "Kelvin Cheung" <keguang.zhang@gmail.com>,
- "Wim Van Sebroeck" <wim@linux-watchdog.org>,
- "Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "Huacai Chen" <chenhuacai@kernel.org>
-Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>,
- "Icenowy Zheng" <uwu@icenowy.me>,
- "linux-mips@vger.kernel.org" <linux-mips@vger.kernel.org>,
- linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Conor Dooley" <conor@kernel.org>
-Message-Id: <b0541def-c5f0-4207-b0e5-8eef20e331ec@app.fastmail.com>
-In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-Subject: Re: [PATCH v4 0/7] MIPS: Loongson64: Add Loongson-7A watchdog support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+cvmx_pko_initialize_global() sizes the PKO's local command storage from
+the number of queues in use. It leaves CN63XX and CN66XX out, and it
+counts the queues before the interfaces are probed.
 
+1/2 takes the count from the fixed queue map, which does not depend on
+the probe.
 
-On Wed, 2 Dec 2026, at 11:19 AM, Rong Zhang wrote:
-> The Loongson-7A has a watchdog compatible with the one on Loongson
-> 2K0300. It uses an internal 50MHz clock source of the PCH, which is also
-> shared among other miscellaneous peripherals in the PCH.
->
-> Add a 50MHz fixed-clock node with label "pch_misc_clk" to represent the
-> miscellaneous clock, and migrate existing miscellaneous peripherals
-> (namely, ls7a_uart*) to use it rather than clock-frequency.
->
-> With that, add "loongson,ls7a-wdt" compatible to dt-bindings and the
-> corresponding watchdog node to ls7a-pch.dtsi. Afterward, enable
-> LOONGSON1_WDT in defconfig to make it work by default.
->
-> Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
->
-> Since the series modifies ls7a-pch.dtsi here and there, it also fixes
-> the weird semi-dec-semi-hex style in ranges and reg properties and add
-> the missing #address-cells = <0> properties to interrupt-controller
-> nodes.
->
-> Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+2/2 adds CN63XX and CN66XX. Without it, the PKO on a CN6635 (CN66XX)
+stopped sending under heavy load.
 
-For the whole series:
+Changes since v1:
+https://lore.kernel.org/r/20261201042313.3010724-1-orgads@gmail.com
+- v1 1/2 is now two patches; the count fix (1/2) is new.
+- v1 2/2, the device-tree prune fix, is unrelated and is sent on its
+  own.
 
-Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
+Applies to torvalds/master and mips-next, where this file is unchanged.
+An LLM helped write these patches.
 
-Thanks a lot for your effort!
+Orgad Shaneh (2):
+  MIPS: OCTEON: size PKO_REG_QUEUE_MODE from the fixed queue map
+  MIPS: OCTEON: set PKO_REG_QUEUE_MODE on CN63XX and CN66XX
 
-[...]
+ arch/mips/cavium-octeon/executive/cvmx-pko.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
 -- 
-- Jiaxun
+2.53.0
+

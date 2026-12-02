@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210466;
-	b=WUyvCtOVXEefWWYyLX5TiDmaX+YxdWCgz6EocK+2BAwEXaV3RygzErXkbFpxzjxwmmK/
-	 1ZBR0kKbWrDEsTU9ZOpYu5hc9Du5RIqrY5cq6umAR9zVmYLRWkh4ZV2YKdLFIVU+8C2bz
-	 xYNKbLaFDTlbSRBmMP23hw3zD0ivRNglRM4EYEveSwWW4ss3aBRc4aMGfCPMMfSNd+PEq
-	 UKNCLxexTBCgidF6znxx6oJ8847sevT/sDE0tiBEgHH+NfRBMsO29GOpiJ3UUGOloHHHE
-	 +XvSUm07ycgK5IwUOSWqhMNq6WVRbgs7vD28gE7A6bFPm9OSuj+XpkuBy8yho0tEOJA==
+	t=1796210985;
+	b=XzDhxd3/H8ipPJWpTkIFfW833jQcEgHKD4fP2yeTgGpmnmOHVrbDA2yiHMJKf/Nv3rlc
+	 YjBZoAR5Dd2zyG/3jM++MWVBbZjYlJQ7IXq/Ii67StwjCgEHHvmVvZkZlrneD3ZufuMI/
+	 +l0nnVoXMVNCyd6Vw+Yb/DpYOWHmdhXfkMha59z7cNbz8+jIFmTpA5lWiy2zNsh+6Ei+/
+	 qQYv9LYt9lO5t5KwkinocuL6P4Mskv2g7GfD14whorKShMvHO3e0UKPuhVtC/wfhwW1tx
+	 c0PLc+sx1uFdbSu0EXQ9C8bEtgtWma7gCtlugMwQ1QF9kL+NWDes4seucHaaVXDpL6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210466;
-	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:
-	 Content-Transfer-Encoding:To:In-Reply-To:X-Original-From:X-Mailer:
-	 References:Content-Type:Subject:Message-Id:From:Mime-Version:Received:
-	 Cc:Date;
-	bh=Hx9ycWhbTIn7Xgvg5k3iHKhms/avTNC2TMXeb54Q1lE=;
-	b=SCfe+q89rBMJepW919MVBWh9X5U3T4FYmpYpnYJC8qh7Pp+IROHUIO784juXYQRuOL4s
-	 ofi0BMRc2eOBfgcxCSmp+7eagZNf1ozkqOmqJF+adk+RVVCK98SknyecRQM2tzVoKV8mM
-	 ejhVoKfpbVEGuqpLIgT4I5gAvs3GO4Ibo5/7yKKt/eoNt5umWmYzSJZVA7K2g2G3dCKhZ
-	 vhWY1T0ksjUQiBcdxMGiOoOWhVXud209Vwea/UeXQVL5kefqwCcA0hOEJTjWg72WhsX7n
-	 JQnOStELFuxUtwaYMW3RKoPXto2XQGRLLHtZRWjl+idPydHAdil/MWZQplq3L3yuZ/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210985;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=XTBD0f9iOC54+RJmXvMLURutRcsRQSvk2LFyT8LGOgE=;
+	b=uCmRYh+IHlxCmmBoglfdHCAn84QpzqHiDzbemzf+BMhb5/nI7SXKBqjIfeVt2Yl+Z20J
+	 9t1nkidKiHj0dlFStRRaHKw8gh7xyXlqNhYViZM3ZsvbZ2vor3rQMXk7ONC1ZL3ksuDK3
+	 eC6gaK+BDU0YFXjhW9/CShPq93Nk9MtolJBgWa69BSrkwjzVUB4mN8ok7JgtjErO1P9nG
+	 FJTZZZ3sRtQzy5LfzymVtk4GDxU9/K9nvvhBiIn6yzbmzOwbi8QBp2b4cTgQVOC5f7G60
+	 h5x2qY8d9uHx+nG6DUwbzKf8aH2S4yQWkNFbFRVYs+rZWyGZmJtBhtabezMaI5rxZKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.cipunited.com;
-	spf=pass smtp.mailfrom=oss.cipunited.com;
-	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=bJe2mHXq;
-	arc=none smtp.remote-ip=209.127.231.44
-Received: from va-2-44.ptr.blmpb.com (va-2-44.ptr.blmpb.com [209.127.231.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=aW57yOgf;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA53F606A33C
-	for <linux-mips@vger.kernel.org>; Wed,  2 Dec 2026 11:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA53F606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFAA606A325;
+	Wed,  2 Dec 2026 11:29:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CFAA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=bJe2mHXq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2303200042; d=oss.cipunited.com; t=1796210460;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=Hx9ycWhbTIn7Xgvg5k3iHKhms/avTNC2TMXeb54Q1lE=;
- b=bJe2mHXq3+N10QBreKp5cWmaJLhL+hJlzubizShm0Gu/bZ9wkBx4voSbVGek4jhmHmYgKE
- I72OOOmoGLJjyqSdKiuUIfQIcuPbUaAsPbfRaGV4S5nc2B8JnkPJOT+3A/TTm0FnT3PNhu
- xg38122RSnXWWOFgW10wmN/MYp5YxyP2kmXeW3mvG9WvnHDeGXq09jTStKrhSI21QR5TTF
- IZo9x3G5G1x8iIFQFjoSI0PQTDYv7WIe+46f6k2fPiqpMt6AIBwMdc7Ohuv92fSuWB/CRN
- 9tAaYc2gHmd07kOQrWKlcILvDZUY9IfzcQ778ebEriRY9u2ToA6kuAeMeX/u3A==
-X-Lms-Return-Path: <lba+26b0fff1a+574c7c+vger.kernel.org+rongrong@oss.cipunited.com>
-Content-Transfer-Encoding: 7bit
-To: "Keguang Zhang" <keguang.zhang@gmail.com>, 
-	"Wim Van Sebroeck" <wim@linux-watchdog.org>, 
-	"Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>, 
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
-	"Conor Dooley" <conor+dt@kernel.org>, 
-	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
-	"Huacai Chen" <chenhuacai@kernel.org>, 
-	"Jiaxun Yang" <jiaxun.yang@flygoat.com>
-In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
-X-Mailer: b4 0.17-dev-ce4c1
-References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH v4 7/7] MIPS: loongson3_defconfig: Enable LOONGSON1_WDT by default
-Message-Id: <20261202-mips-ls7a-wdt-v4-7-4f98cc1fa3ec@oss.cipunited.com>
-From: "Rong Zhang" <rongrong@oss.cipunited.com>
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=aW57yOgf
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56d4c0574;
+	Wed, 2 Dec 2026 19:29:38 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: florian.fainelli@broadcom.com,
+	tglx@kernel.org
+Cc: bcm-kernel-feedback-list@broadcom.com,
+	radu@rendec.net,
+	cernekee@gmail.com,
+	linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] irqchip/bcm7038-l1: Fix potential stale handlers on probe failure
+Date: Wed,  2 Dec 2026 19:29:37 +0800
+Message-ID: <20261202-85cdeb22ca-irqchip-bcm7038@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -70,161 +57,82 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:57 +0800
-Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
-	"Icenowy Zheng" <uwu@icenowy.me>, <linux-mips@vger.kernel.org>, 
-	<linux-watchdog@vger.kernel.org>, <devicetree@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, 
-	"Rong Zhang" <rongrong@oss.cipunited.com>
-Date: Wed, 02 Dec 2026 19:19:58 +0800
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa236846e3b03a1kunm933d63c957fb2a
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSB5LVkNNGEwYSEgdTU5OGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=aW57yOgftKodcfZXfbjHh0k5eVZJpkfMTbikgCTArpC8a8VGUNkmslt8unxfF4ebjXAN79N89RUEGtWIf9Yhion1JmOEL9iHS8qKCsJ34ymqNAeV8WOeGvDu+1u5e2U6DbnKPlSI02nEzS4CSHgpTavsgsrdpt4QjePemIn7mvU=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=XTBD0f9iOC54+RJmXvMLURutRcsRQSvk2LFyT8LGOgE=;
+	h=date:mime-version:subject:message-id:from;
 
-The Loongson-7A has a watchdog compatible with the one on Loongson
-2K0300. With the relevant node added to ls7a-pch.dtsi, enable
-LOONGSON1_WDT in defconfig to make it work by default.
+IRQ-domain creation can fail after the per-CPU parent handlers have been
+installed. Freeing the controller without clearing those handlers leaves
+them referencing freed storage.
 
-This basically mirrors commit 5e73ad3ffceb ("MIPS: Loongson1: Add
-watchdog support for Loongson1 board") except that the driver is built
-as a module, since some LOONGSON64 platforms are not LS7A-based.
+Track each installed parent IRQ and detach its handler before releasing
+the controller. Also unwind partially initialized CPU resources.
 
-The defconfig file is outdated, so this also refreshes it with
-savedefconfig.
+This issue was found by our static analysis tool under development.
 
-Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
-
-Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+Fixes: 5f7f0317ed28 ("IRQCHIP: Add new driver for BCM7038-style level 1 interrupt controllers")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
- arch/mips/configs/loongson3_defconfig | 54 ++++++-----------------------------
- 1 file changed, 9 insertions(+), 45 deletions(-)
+ drivers/irqchip/irq-bcm7038-l1.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/arch/mips/configs/loongson3_defconfig b/arch/mips/configs/loongson3_defconfig
-index 12cb1a6a1360..00c591f21938 100644
---- a/arch/mips/configs/loongson3_defconfig
-+++ b/arch/mips/configs/loongson3_defconfig
-@@ -66,7 +66,6 @@ CONFIG_NF_CONNTRACK_SNMP=m
- CONFIG_NF_TABLES=m
- CONFIG_NFT_CT=m
- CONFIG_NFT_NAT=m
--CONFIG_NETFILTER_XT_TARGET_CHECKSUM=m
- CONFIG_NETFILTER_XT_TARGET_CLASSIFY=m
- CONFIG_NETFILTER_XT_TARGET_MARK=m
- CONFIG_NETFILTER_XT_TARGET_NFQUEUE=m
-@@ -91,33 +90,11 @@ CONFIG_NF_TABLES_ARP=y
- CONFIG_IP_NF_IPTABLES=m
- CONFIG_IP_NF_MATCH_AH=m
- CONFIG_IP_NF_MATCH_ECN=m
--CONFIG_IP_NF_MATCH_RPFILTER=m
- CONFIG_IP_NF_MATCH_TTL=m
--CONFIG_IP_NF_FILTER=m
--CONFIG_IP_NF_TARGET_REJECT=m
--CONFIG_IP_NF_NAT=m
--CONFIG_IP_NF_TARGET_MASQUERADE=m
--CONFIG_IP_NF_MANGLE=m
--CONFIG_IP_NF_TARGET_ECN=m
--CONFIG_IP_NF_TARGET_TTL=m
--CONFIG_IP_NF_RAW=m
--CONFIG_IP_NF_SECURITY=m
--CONFIG_IP_NF_ARPFILTER=m
--CONFIG_IP_NF_ARP_MANGLE=m
- CONFIG_NF_TABLES_IPV6=y
- CONFIG_IP6_NF_IPTABLES=m
--CONFIG_IP6_NF_MATCH_RPFILTER=m
--CONFIG_IP6_NF_FILTER=m
--CONFIG_IP6_NF_TARGET_REJECT=m
--CONFIG_IP6_NF_MANGLE=m
--CONFIG_IP6_NF_RAW=m
--CONFIG_IP6_NF_SECURITY=m
--CONFIG_IP6_NF_NAT=m
--CONFIG_IP6_NF_TARGET_MASQUERADE=m
- CONFIG_NF_TABLES_BRIDGE=m
- CONFIG_BRIDGE_NF_EBTABLES=m
--CONFIG_BRIDGE_EBT_T_FILTER=m
--CONFIG_BRIDGE_EBT_T_NAT=m
- CONFIG_IP_SCTP=m
- CONFIG_L2TP=m
- CONFIG_BRIDGE=m
-@@ -189,7 +166,6 @@ CONFIG_VIRTIO_NET=m
- # CONFIG_NET_VENDOR_ATHEROS is not set
- # CONFIG_NET_VENDOR_BROADCOM is not set
- # CONFIG_NET_VENDOR_CHELSIO is not set
--# CONFIG_NET_VENDOR_CIRRUS is not set
- # CONFIG_NET_VENDOR_CISCO is not set
- # CONFIG_NET_VENDOR_DEC is not set
- # CONFIG_NET_VENDOR_DLINK is not set
-@@ -250,9 +226,9 @@ CONFIG_SERIAL_8250=y
- CONFIG_SERIAL_8250_CONSOLE=y
- CONFIG_SERIAL_8250_NR_UARTS=16
- CONFIG_SERIAL_8250_EXTENDED=y
--CONFIG_SERIAL_8250_MANY_PORTS=y
- CONFIG_SERIAL_8250_SHARE_IRQ=y
- CONFIG_SERIAL_8250_RSA=y
-+CONFIG_SERIAL_8250_MANY_PORTS=y
- CONFIG_SERIAL_OF_PLATFORM=y
- CONFIG_SERIAL_NONSTANDARD=y
- CONFIG_VIRTIO_CONSOLE=y
-@@ -263,11 +239,14 @@ CONFIG_GPIO_LOONGSON=y
- CONFIG_SENSORS_LM75=m
- CONFIG_SENSORS_LM93=m
- CONFIG_SENSORS_W83627HF=m
-+CONFIG_WATCHDOG=y
-+CONFIG_WATCHDOG_NOWAYOUT=y
-+CONFIG_WATCHDOG_SYSFS=y
-+CONFIG_LOONGSON1_WDT=m
- CONFIG_MEDIA_SUPPORT=m
- CONFIG_MEDIA_USB_SUPPORT=y
- CONFIG_USB_VIDEO_CLASS=m
- CONFIG_DRM=y
--CONFIG_DRM_RADEON=m
- CONFIG_DRM_AMDGPU=m
- CONFIG_DRM_AMDGPU_SI=y
- CONFIG_DRM_AMDGPU_CIK=y
-@@ -276,6 +255,7 @@ CONFIG_DRM_AMD_ACP=y
- CONFIG_DRM_AMD_DC_SI=y
- CONFIG_DRM_AST=m
- CONFIG_DRM_QXL=y
-+CONFIG_DRM_RADEON=m
- CONFIG_DRM_VIRTIO_GPU=y
- CONFIG_FB=y
- CONFIG_FB_RADEON=y
-@@ -288,27 +268,12 @@ CONFIG_SND=m
- CONFIG_SND_SEQUENCER=m
- CONFIG_SND_SEQ_DUMMY=m
- # CONFIG_SND_ISA is not set
--CONFIG_SND_HDA_INTEL=m
- CONFIG_SND_HDA_PATCH_LOADER=y
--CONFIG_SND_HDA_CODEC_REALTEK=m
--CONFIG_SND_HDA_CODEC_REALTEK_LIB=m
--CONFIG_SND_HDA_CODEC_ALC260=m
--CONFIG_SND_HDA_CODEC_ALC262=m
--CONFIG_SND_HDA_CODEC_ALC268=m
--CONFIG_SND_HDA_CODEC_ALC269=m
--CONFIG_SND_HDA_CODEC_ALC662=m
--CONFIG_SND_HDA_CODEC_ALC680=m
--CONFIG_SND_HDA_CODEC_ALC861=m
--CONFIG_SND_HDA_CODEC_ALC861VD=m
--CONFIG_SND_HDA_CODEC_ALC880=m
--CONFIG_SND_HDA_CODEC_ALC882=m
-+CONFIG_SND_HDA_INTEL=m
- CONFIG_SND_HDA_CODEC_SIGMATEL=m
--CONFIG_SND_HDA_CODEC_HDMI=m
--CONFIG_SND_HDA_CODEC_HDMI_GENERIC=m
--CONFIG_SND_HDA_CODEC_HDMI_INTEL=m
--CONFIG_SND_HDA_CODEC_HDMI_ATI=m
--CONFIG_SND_HDA_CODEC_HDMI_NVIDIA=m
- CONFIG_SND_HDA_CODEC_CONEXANT=m
-+CONFIG_SND_HDA_CODEC_REALTEK=m
-+CONFIG_SND_HDA_CODEC_HDMI=m
- # CONFIG_SND_USB is not set
- CONFIG_HIDRAW=y
- CONFIG_HID_A4TECH=m
-@@ -406,7 +371,6 @@ CONFIG_PRINTK_TIME=y
- CONFIG_STRIP_ASM_SYMS=y
- CONFIG_MAGIC_SYSRQ=y
- CONFIG_DEBUG_FS=y
--# CONFIG_SCHED_DEBUG is not set
- CONFIG_FUNCTION_TRACER=y
- CONFIG_FTRACE_SYSCALLS=y
- CONFIG_CMDLINE_BOOL=y
+diff --git a/drivers/irqchip/irq-bcm7038-l1.c b/drivers/irqchip/irq-bcm7038-l1.c
+index 54a8557ef557..5cf1fd8e8b3b 100644
+--- a/drivers/irqchip/irq-bcm7038-l1.c
++++ b/drivers/irqchip/irq-bcm7038-l1.c
+@@ -48,6 +48,7 @@ struct bcm7038_l1_chip {
+ };
+ 
+ struct bcm7038_l1_cpu {
++	unsigned int		parent_irq;
+ 	void __iomem		*map_base;
+ 	u32			mask_cache[];
+ };
+@@ -267,6 +268,7 @@ static int bcm7038_l1_init_one(struct device_node *dn, unsigned int idx,
+ 	if (of_property_read_bool(dn, "brcm,irq-can-wake"))
+ 		enable_irq_wake(parent_irq);
+ 
++	cpu->parent_irq = parent_irq;
+ 	irq_set_chained_handler_and_data(parent_irq, bcm7038_l1_irq_handle,
+ 					 intc);
+ 
+@@ -408,7 +410,7 @@ static int bcm7038_l1_probe(struct platform_device *pdev, struct device_node *pa
+ 			if (idx)
+ 				break;
+ 			pr_err("failed to remap intc L1 registers\n");
+-			goto out_free;
++			goto out_unmap;
+ 		}
+ 	}
+ 
+@@ -440,12 +442,18 @@ static int bcm7038_l1_probe(struct platform_device *pdev, struct device_node *pa
+ 		struct bcm7038_l1_cpu *cpu = intc->cpus[idx];
+ 
+ 		if (cpu) {
++			if (cpu->parent_irq) {
++				irq_set_chained_handler_and_data(cpu->parent_irq, NULL, NULL);
++				synchronize_irq(cpu->parent_irq);
++				if (of_property_read_bool(dn, "brcm,irq-can-wake"))
++					disable_irq_wake(cpu->parent_irq);
++				irq_dispose_mapping(cpu->parent_irq);
++			}
+ 			if (cpu->map_base)
+ 				iounmap(cpu->map_base);
+ 			kfree(cpu);
+ 		}
+ 	}
+-out_free:
+ 	kfree(intc);
+ 	return ret;
+ }
 
--- 
-2.55.0
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244

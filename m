@@ -1,89 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217319;
-	b=Po3+e3z/HcyUehmOzIfu+f0BHF1qV/Y6HfRHoF7vgVl3LDd6/v8d3bXlC2oKzwzRbvtL
-	 DupX/STgtczC3Bbu835+lrCJI2GpMewBD2DQmt5kO6bwsvUmg/LGAPQCN9c6AI1yVhhmK
-	 181mpVBTBMR4WezLKHSsTqhGc4aDRvAvN6KDb+JDUFki1UN3C202BqNl7TjCba4PhBB6G
-	 +6ywe5spw+aYHSOSg/UYkAEkyajl4my1FwUaCTCzTv88+bSaMXsXNxOF6hS9wYSO/DV2P
-	 Y5iWoy5N6yJzNbXWonxTHLY8Bjq+pao+/Rpt+eE0TA4L4GWVu2jenYcuTYDCn70oUCg==
+	t=1796217320;
+	b=b5xBi/l6XzhFvd9Fg0r68D9OLhzuCdQHSFwuS8ul4NQfClYCBugdPJV0m1iXAnESMPwY
+	 dGkiMoawG/abhtCkyrHCf+sRmRLSZt8f77ykWnUoVuxLGPHyr4GON9UDbtnyGa1MrQmql
+	 /fulCkmNrorAhsSLoyvxFcqVt1ZtrWuMYpjS0xnd/qF6wuZO1ZrZe2b0/Uzaxc1ASiNSl
+	 +Gy6De5f98hyc9mC/DBN3ruPwB/gpFJDDBrqSJ6WeJGNq02LXcojKnkX9YK3FarDkCPxY
+	 no05VTORTZtB41xTinX5uETNuvDoVx4P9LnbMp6cHOcJqU5IpWdRUEWiZGKD8toeFiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217320;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=I8AiFwtlt9+3RYMoqa8lB0/gaXMJhaC20N0eDzeqFyc=;
-	b=JtMN+ZRkUJLDwg/HT28HJGjdWTT5cGvw7k+4pigpEGgW3xivJeD2+B7iOFFGBXT85pKR
-	 VqPejCsIrE94dLRfjAtJvYxMjOKYZP+VHqOPNWg95cKO3yx/0kUYpWmEFOuVroeMuEbCn
-	 1vV7tXWDIu88OZfrCaZMOjOV+Co5XpG0olt1VkJgJjGp7Or+exYW8sXi1kTL+yf7SFEzb
-	 MaS9lPikVc8M06H6RNQcHBqlZdveg7Xj/bQFaNPcZUoKv1udFfhiE+l7WOh1PNzDmpBtL
-	 FTYphCmFeGAL5rdS02CfhEGTXEOynRj4BibfzE5NdCt/vLTF1m92eWZOJstlrwiWNAg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YP+x/QwD7+r1ToH4LqFHxBfjHNt4K8PXBDoY8cz86hc=;
+	b=Tcen9vvn6OTQGjKPWBcDl3PB/FvgzzfaEz3Hnl7/AlPN2Th9UOJ8FF42Do8E3vX/Ui/8
+	 F+eyL9oMvPj6vttpKwfS0sHpTCotpxigJj6dpLkrC+ct2/TH9XpFrmdIhJm85mqZyykRw
+	 4/ESILHcigKHY53EddDUR8r9079z2fUqQbf3qcEIUiio0i7SPyEABpSrK2h4y+yQuxL1S
+	 1ZYy+F06hDMqFv+1dm3r8yxvS0s5hBeRV9GbNx20njf91mLIuf3TLADsFbqrTMiEViVs/
+	 A+Yhp6J5tQJ23Kzublxku2iteNonIYB7LCQwlmXpFgd/AHwqI0bO60caZJWCXlw7LKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RwxWtkHp;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5rqWMn2;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E87A606A323
-	for <linux-mips@vger.kernel.org>; Wed,  2 Dec 2026 13:15:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E87A606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE59606A32A
+	for <linux-mips@vger.kernel.org>; Wed,  2 Dec 2026 13:15:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE59606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RwxWtkHp
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso132384685e9.1
-        for <linux-mips@vger.kernel.org>; Wed, 02 Dec 2026 05:15:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5rqWMn2
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso11657074f8f.2
+        for <linux-mips@vger.kernel.org>; Wed, 02 Dec 2026 05:15:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796217318; x=1796822118; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I8AiFwtlt9+3RYMoqa8lB0/gaXMJhaC20N0eDzeqFyc=;
-        b=RwxWtkHpbM8hFxsdZ3ZEus1KhonltKEkevVSUl9O8AkMEU+8kG2anxaHZvcFhlruDd
-         Wm/dfbgN93moZ7wV4lCDgadGPO83j+hFvSpC46qTpi22bkvFoUSxN4DZ0YS6DCpQhTML
-         NXnN7mjBNANYHP0ytQPZQxNf3fVdV7aQJ6AjqYkODVJgIIKtYsqpBZYVflBqiYkoTuKu
-         4h6wRerNwARCcrnOauGPg3izqON1fmaH4nQOeXGyOjh8axHU9F2gKAdHFHJzh9lmH1Vg
-         SoF3xHtDud4c0TNfXDWiynHR2LfxoMvf6UzXsQkDbSmkOsfQtv6LOGkHT9tVNZxt3jnN
-         M/Nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217318; x=1796822118;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796217319; x=1796822119; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=I8AiFwtlt9+3RYMoqa8lB0/gaXMJhaC20N0eDzeqFyc=;
-        b=rk6uOcxYsTACAcz+2cPL3KS6HlwUJDGNov7vEPpq9Q5+KSjzf1s57uovRVX46/ngis
-         5Y11Y/sUbwUH4hnIsAR6I/554K1lx4i3C2mPGtAEyiEIcPBckg0Ky9ER3KxSwEWTJGI+
-         RnEt7p6DVUzTSvk3UJ7kiOjArmFdD9rQpaUP90ehnD9K5S0QCdQeUQABT2qpUvxGauiT
-         vmTC4T3n9UWC/U9WzJeNgZsWQ9E3dF8L5KLgyA+MZCxQuYSyS/Qy/v18HiOiVCyfhiil
-         NJgvSF8zcAcBpAYeNHLEBDFt4bFFjNi8iR9F7aGcGtN1pU9RRsQGAzeGGqMKMbXi98yH
-         1UwA==
-X-Gm-Message-State: APuU4Z8VzgMSGuB2Lla3LaoWymokats4WXa7twwvRJIEXjtMGthvHuhh
-	fyFGzts9U8npRVuUb84wcvqJuunI1+hEWVyWVFx6BMhItolZSfi9oy3H
-X-Gm-Gg: AZFdTZdBng2GjlRCFksP5nGInaXHVGSP7uPD3d3mr9icvEfnE2b7VYnSGi6GByxwPx9
-	fm4R+23BY57TBzr1WQPGY97uuFnkBJKl3clXb9ld6QvRv0z2R3J43XS1nEqYSvOWFIiTJG+l3WF
-	vrzFCcGIg62fXLM9EulN9TpLgSY0D0Bm+EE8XB8lrqVUIyXKMpegihqwO7l4wEYl7c6ZrLhHrFN
-	8erJdB4FICeH2IYL6ALFk7i80cUio4EiE8bo9synQBCCBEYwT8eFtV7vv+rtQDStJbYgDxnBNB6
-	lJ7KkLkdZ1Xk4A8w9c2BJCvvBOJeeWiMHjDOE22Ujz8ZIFmBLTmtbsT9fPlqyFo0CKd7Kuw5CDS
-	07+sfF0Z2uYSPfInG5aupHNH51RDljaGdrWD5VGiFmTAVkRyPeVP7a8u+WYWogRWlDPV4CDZRw8
-	I2DuiXiczC0BJAhkKH3Rk5fIEfDZBj/E2ytl9TtPHsmpcmlEOU4K3iGVZ/XTzWBNk0hSWlPLEUn
-	ZrxQJPfkXykyx/+KQFrJTXu7nN3RP4mzzq3cQFZsEbS5bHaTu1rb3ytjFKMVnNcRFYwCvCSWoby
-	TqikoWrxwtu+UnPyGw9B+uC3/ZTnfrZUj3yYYYkMylJ4ilgV3JeyXQ==
-X-Received: by 2002:a05:600c:4f4b:b0:49f:fd2d:23c7 with SMTP id 5b1f17b1804b1-4bb888226c0mr994472265e9.27.1796217317771;
-        Wed, 02 Dec 2026 05:15:17 -0800 (PST)
+        bh=YP+x/QwD7+r1ToH4LqFHxBfjHNt4K8PXBDoY8cz86hc=;
+        b=m5rqWMn23RkrTDVswVR2tAJc3gXP3i5q2NooFK2+ygYCRgdSdUzeGDwRBOGU1ggobh
+         8C7k8gVvQm/uwMVUIs03uBk2ypQjehHAZvKpjqshMgB5wesIjG3iIgf0PBdSZsizWeNM
+         kDuelpzkgpEdpJdrBYz8823BQbMG14nHPeDYfebQ2DF2uJBvnwC/YqrvJCr025DC2MCF
+         X8b+PtQmbA5t20JyswRlGE8psazhY41qr9VW3IfwQ1uKI0vdvmS7T86e/niyorEYrLIL
+         MjB/wkBPp0S+rtqlHmk01w7VihXW59uPrC7Xh3Tz+Hm2CS/tYu3QLASydmgKqCxxhHUi
+         icIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796217319; x=1796822119;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YP+x/QwD7+r1ToH4LqFHxBfjHNt4K8PXBDoY8cz86hc=;
+        b=umIFE40MUIoYwqbzuwsBy+gLjqBSof0GOl3/nTaQif9OR+jEBPMxEtiUawUY+Wd4qv
+         H+2WcmcxSAmWOKb0CZbcxxLvL1ilzMbArRuOKlmIcPuD0agT4TFk3fj0fqxA0aJU1Csh
+         9xrDYS+XO8ntP41D1Gg7q62OjoLEe+mWOZTzKBW35Y8BI2glynngmMcxJVmGzy+rcfPd
+         +XktaSPXz7c+88yDhIBspAhr87Sz4S3W+ui1tDRiKVSW0uUIIRti3iwpuqwwiSvOvdh1
+         oElLPxLUkSaif0nt7reTJZLmNkXRS+he+1qbgld56d8EcS5WD4SE6672O9cL7Dqnkaux
+         igwA==
+X-Gm-Message-State: APuU4Z+Zh7sVyeG5y6+ZueTfwqUgtdpaqEakx12y3+diuDTtE+Fvh8aj
+	GG8S/My3wkxOUBtuwEKK9QsPAhESwYJ/nANW7gvpBVMQU1WA8hlaWUvJ
+X-Gm-Gg: AZFdTZdB8v/e/TkmEPk20TzpzYUbcf8aUwjvyW2k51rkmkXeawXvTF2luDyVGTVp2y0
+	/IGn3q2V6atmLd4n/dMAXQn7xQ5xh+1HLoNZfHH6Zqziwr0HFLAm2GVPg44vZOL0dTGxM/lHhct
+	3ohvhg5tUfQESM4C0wYbId0TY0OmrLHP5ZVGB7KObZe/a8+Ba6HmPYo84GTMrmWoiuMjSGQ9ZWq
+	Iyhd4WDblq0d02MpybaiayLVlsAum4uyLxJrA0JDVNCb+xysvjgR4mMSe9KcpMRKgMJ0mJw6Vuf
+	RgjDiJG+2ZyIOdQ1R5VtKofHX/wPIXZgVnb2ZHnJ0fZ1ztIa6D/ZpBzNXDnz4FMJ8d6ODSURBdL
+	z3gJBqcecZx1Sez02MonOBPXUdMiVHlcLwHoZQq+Vbiwhe1r1j3t+I6RQK3v/2bprKDcFJpAMPs
+	auO+/b6NeH6JQr63Qlksv3ZTGfptpA2EpNSUP1MTNR/Qr8EpPC8UiHnvTidAx5/Ph2dkfAqO0+F
+	zRCdlCxSFvWRR9oZ1BGvoUdDN/Q+B0hgUEp/Pgfkq8s0Q5OyFjPkVVbDUPKfwyIGhnG8zW1Da3U
+	Em6JSvjCxuF6SqoHdB09ef6sXM8+fNgYtsIq5FCah5iDvWQKXlXaFQ==
+X-Received: by 2002:a05:600c:5493:b0:4a2:8c5:5e5 with SMTP id 5b1f17b1804b1-4bb8881c734mr878804205e9.7.1796217318620;
+        Wed, 02 Dec 2026 05:15:18 -0800 (PST)
 Received: from center.. ([131.189.143.225])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906d6a13sm676358975e9.3.2026.12.02.05.15.16
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906d6a13sm676358975e9.3.2026.12.02.05.15.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:15:17 -0800 (PST)
+        Wed, 02 Dec 2026 05:15:18 -0800 (PST)
 From: Orgad Shaneh <orgads@gmail.com>
 To: tsbogend@alpha.franken.de
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Orgad Shaneh <orgads@gmail.com>
-Subject: [PATCH v2 0/2] MIPS: OCTEON: PKO_REG_QUEUE_MODE on CN63XX and CN66XX
-Date: Wed,  2 Dec 2026 13:15:13 +0000
-Message-ID: <20261202131515.3630964-1-orgads@gmail.com>
+Subject: [PATCH v2 1/2] MIPS: OCTEON: size PKO_REG_QUEUE_MODE from the fixed queue map
+Date: Wed,  2 Dec 2026 13:15:14 +0000
+Message-ID: <20261202131515.3630964-2-orgads@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202131515.3630964-1-orgads@gmail.com>
+References: <20261202131515.3630964-1-orgads@gmail.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -95,32 +99,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cvmx_pko_initialize_global() sizes the PKO's local command storage from
-the number of queues in use. It leaves CN63XX and CN66XX out, and it
-counts the queues before the interfaces are probed.
+cvmx_pko_initialize_global() sets PKO_REG_QUEUE_MODE from the number of
+queues in use, taken from the last port of the last interface. It runs
+before the interfaces are probed, so every port count is still 0 and
+the queues of the last interface are not counted.
 
-1/2 takes the count from the fixed queue map, which does not depend on
-the probe.
+The queue numbers come from a fixed map, so take the count from the
+last PKO port instead.
 
-2/2 adds CN63XX and CN66XX. Without it, the PKO on a CN6635 (CN66XX)
-stopped sending under heavy load.
+CN38XX now counts its PCI ports too, and gets the 64-queue mode instead
+of the 32-queue one. CN58XX, CN56XX and CN52XX keep their mode.
 
-Changes since v1:
-https://lore.kernel.org/r/20261201042313.3010724-1-orgads@gmail.com
-- v1 1/2 is now two patches; the count fix (1/2) is new.
-- v1 2/2, the device-tree prune fix, is unrelated and is sent on its
-  own.
+Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+---
+v2:
+- New patch, split out of v1 1/2. v1 kept the old count, from the last
+  port of the last interface, which is read before the interfaces are
+  probed.
 
-Applies to torvalds/master and mips-next, where this file is unchanged.
-An LLM helped write these patches.
+CN38XX is by inspection only.
 
-Orgad Shaneh (2):
-  MIPS: OCTEON: size PKO_REG_QUEUE_MODE from the fixed queue map
-  MIPS: OCTEON: set PKO_REG_QUEUE_MODE on CN63XX and CN66XX
+ arch/mips/cavium-octeon/executive/cvmx-pko.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
- arch/mips/cavium-octeon/executive/cvmx-pko.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
+diff --git a/arch/mips/cavium-octeon/executive/cvmx-pko.c b/arch/mips/cavium-octeon/executive/cvmx-pko.c
+index b0199d5cb551..b1b0a8a985d9 100644
+--- a/arch/mips/cavium-octeon/executive/cvmx-pko.c
++++ b/arch/mips/cavium-octeon/executive/cvmx-pko.c
+@@ -209,9 +209,13 @@ void cvmx_pko_initialize_global(void)
+ 	if (OCTEON_IS_MODEL(OCTEON_CN38XX) || OCTEON_IS_MODEL(OCTEON_CN58XX)
+ 	    || OCTEON_IS_MODEL(OCTEON_CN56XX)
+ 	    || OCTEON_IS_MODEL(OCTEON_CN52XX)) {
+-		int num_interfaces = cvmx_helper_get_number_of_interfaces();
+-		int last_port =
+-		    cvmx_helper_get_last_ipd_port(num_interfaces - 1);
++		/*
++		 * This runs before the interfaces are probed, so their
++		 * port counts are still zero here. The queue numbers come
++		 * from a fixed map, so size the mode from the last PKO
++		 * port: no queue in use lies beyond that port's queues.
++		 */
++		int last_port = CVMX_PKO_NUM_OUTPUT_PORTS - 1;
+ 		int max_queues =
+ 		    cvmx_pko_get_base_queue(last_port) +
+ 		    cvmx_pko_get_num_queues(last_port);
 -- 
 2.53.0
 

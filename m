@@ -1,89 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217324;
-	b=FdMPhMElQElWNRnAj4XSHG+FR1PQT7iVtbrykVbupBoV8fvJIiCGKqr0bM+kqSdII0Ka
-	 zDsHSGtySfCVH259oPEkIzfOwIG4f7Oejq71BqeSDdKmW2sB7pNeLn37UzIziq4rOwTXG
-	 ZaQP7gWZy5WXZxvfRqt3aRuRv9wezaXEWCkFkqDX58ryZDnj3OQI90ZAQFNhY1TkKKW7y
-	 N+9jTXyh02u0rBqHRcURJlXDlzjQsyOlidcEHhPUUDp9ynsDjuIKAB00q4Clg4coyBYXY
-	 pZB7mitYbsjpWau7RHqdApeoWdc8ijQonO1rna+xhbXYkxurJrzNLMDDgfkc0IOxTpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217324;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796222216;
+	b=Xi7Zg66SFDAkQreH/jRr95cy1GCwxxV1a8tmbcPLIh2xgnel7Wz0hTYMXjGuovr9vPj3
+	 XCucGpZL2oTD7x9jrsSsnkUsBV71WRVfe9bTLaWdx0Vr+CYX94p+ahsr6kMwByHhieDZl
+	 GuH4XrZdipmkL1EegNmA2cWlD+qbABgQjBJbsw0MepBLxYLIUKXIgij+GK0kF/qy/v8gl
+	 SuebU+1PL7lNtW6gJHiPdgJjFDndx6dYJdyLUlPbod2Iah2Hl0x+eUUtj93cCg3wQB2wP
+	 +lIeEPZ+snJ+k34cEaqcIsNizMH3dgmAXWctYzhLWIhKN8pmr1on8WmLbpmom1wllVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222216;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=bGXUEV63m6jz/W1mvuQQXqUKJZkEtzCTXaYlmedWIgU=;
-	b=mhZsS3kdd8alAKXgfqfMLx4HiLVu5SveD/8oQySdLaRtWT0/c/ZUjw0bF/QYhuwHeNcP
-	 Zh7pVX8gr9qowogrJDamfyT1AS8DPSnKNDyOdStjQo8ZXmhO0LPTLJ5kCa+ZXW5gVttZs
-	 FZO0AbcCrMadcNJYtlgDXxcL0r+frrai3tdQ+pVsVxCCilJ4m/ZnR5Es9lAFDOHTXTV4P
-	 zP19chr4S9Vtup0DdLmQlp312aEn0zAbCN9RTWN0lHd+7+2L7M/qmkaTiO+ZGLMyJ1rvw
-	 IGA8uv6RVpg/yOgA+e/0IzJH13ls19LeBLR3fBalsOwxg2ZqeJez1cEq6zdk03ikr8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGm7QUj6;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uvmoN7SzOHwUJRHk83+Jje2b0oi9CllS8Th2tQe7slc=;
+	b=iwfOP4GSfseHsHMn1Aw4sZzg6Jf62Rc6k2oX87ikh8fDaVoUAcefiqlIJwOeut6jqk96
+	 EY6Ajnr9mjAql1zti0QGMUmW6qr24u3fvS+iZcsv2P7FBHH9CHShH6FBgWgmBRbRfeNsv
+	 HdU4KLtSqHUtUaunEnxNXqB/m0t7jGDkLjJj3oBwwyHKXQ8l+tSdDI7ud6twc4c3CTogy
+	 9BpLL+5YKxTYiTecaklX36SRS8jn7jvwf/APzUhwd/sMb7RiO19MlMX506fDH6V/Ime7k
+	 k/WeHcVC9UShW/gMX1IRYSblImiBg3WYlJMztwE4rwlqF8WhDbn/f+4jx+w5ciK3Gag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=ZlDTa7KI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E068E606A327
-	for <linux-mips@vger.kernel.org>; Wed,  2 Dec 2026 13:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E068E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C43606A32C
+	for <linux-mips@vger.kernel.org>; Wed,  2 Dec 2026 14:36:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C43606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGm7QUj6
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so101325395e9.2
-        for <linux-mips@vger.kernel.org>; Wed, 02 Dec 2026 05:15:23 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=ZlDTa7KI
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-491846221ffso11524606f8f.3
+        for <linux-mips@vger.kernel.org>; Wed, 02 Dec 2026 06:36:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796222214; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hPBBXHw0AYzvekN3lTeOuKP5SDyr/a9TbFMbH4d6dgZAoIVP80D8iSXFXJnMNyslA1
+         CkuZQ3jDJJIwPTj7kr4bmEosuCI1p28HDxgMZvrI2+DHYZuDbnwh6p6KJobLoakEfAtR
+         raKq/ij66TdxvdXKrg89tBIK+5ClGZn5p6Qd0vsNY6Vgl+dJuc8zrz5etmi6d0eFbyJQ
+         hZbMsc2tfKi0yboC+xFZiN4023Eyu3vltvImrXab2HVBxD6zcBIq1HmJcnACjbLgCJ+G
+         4ofDzqchnnffoc+8zHc6++uL3VzqwKTqOm9NCJg29SPDlcMJHyKcaG4sUa3zNqil5gfj
+         m/uQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uvmoN7SzOHwUJRHk83+Jje2b0oi9CllS8Th2tQe7slc=;
+        fh=Dl3HClLejOwZrngOViP4/IIbPuGCdBb1YfkfjjuC2Bc=;
+        b=eJMDv1WDL9QjV+da2lWU5/aZ9VSwMQsiOQaK5nJrSZPaYSW/LAFB2em5G7To0rDUQl
+         HCmTaJqUebhyDX4Bfiy+HwvLGSKCpqmq1aYtFuo+tv4yyZNzuzAfZ4fdevrly6KbCBrr
+         o3gsKfDenEeUgCD788mml0VxQg6cMXfJgi+qm1QUG8rkURiMjN15tz7eYwQWBviLrAlh
+         GurUKlJOpPDbcMJ5Lu3GWGgMGeLKuuZ/aEf0emVg7y9k1IQYrGStnPUuSDyMOI1VJBE6
+         FIa2zLbggXQvR/Zdk6M6RQtj6RqPGhfr40btpcJZOgOqxkybgtfBKmqEnIAW/S00wcAw
+         DhBg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796217322; x=1796822122; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bGXUEV63m6jz/W1mvuQQXqUKJZkEtzCTXaYlmedWIgU=;
-        b=KGm7QUj61TTbZ7+wba/NcSOoNr3SqKqIYm/QhoYGctV+O/w+10WGPiwhuL7xDMjeBe
-         FPIL88sL11Z/FX7Se37JAswGy0nxxdaFGRa7o8Jyeitz/1gLqg2VqS7VlbGhtOttYwYG
-         ZV4aLEBuTCKAp7/nC4V66fbl3Zp1xwgi2t+DTTWnLO9fIKKevsOwGF/dkVxbxqeQnMck
-         D4PGunl2FqOE0e4LMDkfpeU1PSVmzVAQgsXmx2Gz2dvml20jqp1nR3Bg+jL+1weI5Mmu
-         VRztMv+eNrN8hKO7vtDbaxih9o7y/2csmT/md72MkSo9xF/BCS+jX8jWE/UpojbabKmX
-         EQmA==
+        d=brainfault.org; s=google; t=1796222214; x=1796827014; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uvmoN7SzOHwUJRHk83+Jje2b0oi9CllS8Th2tQe7slc=;
+        b=ZlDTa7KIu+eeSRtbSPGbuH4qvwnyOCtF9ZOR3/+b7BlsU293nWqC8c1K8RVZ/IxYzJ
+         0aD1Gy+yk9fsNplmALPhD5HlHMk28TEp2oABD38C6NnTGYr9vVN4UzUoVmIyaHHznPzM
+         pG7fS6XOIYAJm6xZTOzCENBXvWTCw1pPPFCw63YBBnzv0b02+tbDCbNjNN0oTjpi7F+j
+         t1SUxw/mEB68M7Ds9f3Zgim+puauPCD0T/IjrD0PfDG3UMVuLK7ON49zLL8H2axlHcCl
+         8/7T0rLhlVdYgZBpgrmsap+myzdiP+sPmS9CU0w1WWDK72ipwmI8m7vGdp+CfURqHHHQ
+         OESQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217322; x=1796822122;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bGXUEV63m6jz/W1mvuQQXqUKJZkEtzCTXaYlmedWIgU=;
-        b=l3Gwtie8a2sCmLBFQyS9XtqmDSm4W1Eo1K4zEsOJUimmeTZVfCD55I8aJx34OaAWco
-         hrbcNfQBiUTTmf+9O5/BOGyIE/Fas+ZjAX4ZMdcT8I5vhV7KliloOHvUU9IevbvLEXOf
-         rhHgXVHgR7PdsM0XIHKEfOoILe0c3gITKigyOg3s6M+FxeMrO5FByrR6OOuFgbd+VgDF
-         bsvujCgU+6Lc9Lw7qj1MM5NUK05VlfwShIDeXXUezl3LrmgXhZuZfL2GbaOZ6jk2S2yp
-         rV/7KNCq0GZE4n/yhn1mjQOuk6nUzPSw8SB6OM84R44qQ7P/QkfzkmKXddRx+cF0i5aX
-         GxQQ==
-X-Gm-Message-State: APuU4Z+iOeJbXAL+Z3iT9vl00Pr5Gkzl15HpNaqfa6sYSpMpSLzsf7p9
-	lq2df8fQpi7dSeDd6Ni5BrRnz6bEnLYyLAnxabH1ID4VzxYO76hwkR+0
-X-Gm-Gg: AZFdTZd8e/gDeJNHtKQeVyoOz3CbFd6/2/t0TIAq+51Vkawpj6TrTxeFrmbVrLRiMNj
-	5ixfe7a8pCDFrwpEBYCKhbGnu2J4uSXO5R2DslwgATdcbwr6MXPhFTxX+i2YpGfLVvZsmpHvOk/
-	I1aN4EZSmvUkkM5JweIBCUcXDY1lB1/pKquTirmwLImZgjKqvCjIqSqfFe6JiZBl6NZcW5dBoiP
-	yL4Kzh1kuU6dsXOfjKDwgwNZOaqAgfrCGi7Lv8lUhLi5+4svXiIMqqtRFP34UGFd64H20Iixwln
-	MqNcSY3G7dzAPJItXvbSKmWXe3S/x9iX+pG5lXC9TdyQtg7dFljpt8FQeNXQhGpFnjD7ZTleGlH
-	FhkP9pblmPuRKmlbmVgI8ElMcsXKxSDM4C2EbTKZI38olQplrKEv7uulv6abhOvd+/g04khw6KB
-	dgdch8143TxarFnFfzG4vr1nn1k4sni9wLY+5DTynAKzivLyJonNNRL4lwEtyoaU76QPCqqwJcy
-	f6GZnJow4B6SAXX9qfBUV0kB3NTuT2HhRcL/JpPtrTx4Si/TlbeUNpZor5bFMH+CAdqCWXIZx6+
-	Vb21K7zpOr63aQf/wYhUNU7Lnq7t5ID3G3jtcw5sicttAumV+S+3Zg==
-X-Received: by 2002:a05:600c:6290:b0:4a3:59c9:a743 with SMTP id 5b1f17b1804b1-4bb8882a21amr746134275e9.27.1796217322076;
-        Wed, 02 Dec 2026 05:15:22 -0800 (PST)
-Received: from center.. ([131.189.143.225])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb85399d52sm1025596225e9.6.2026.12.02.05.15.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:15:21 -0800 (PST)
-From: Orgad Shaneh <orgads@gmail.com>
-To: tsbogend@alpha.franken.de
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Orgad Shaneh <orgads@gmail.com>
-Subject: [PATCH v2] MIPS: OCTEON: keep the second MIX, TWSI and SMI on CN66XX
-Date: Wed,  2 Dec 2026 13:15:20 +0000
-Message-ID: <20261202131520.3630987-1-orgads@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        d=1e100.net; s=20260707; t=1796222214; x=1796827014;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uvmoN7SzOHwUJRHk83+Jje2b0oi9CllS8Th2tQe7slc=;
+        b=0NtxA5//8t3ve4px8y6sjPRQllJlp1gu7Jn8rPuf0PUfeaPyN/Mq0HeCCbrnp6MBYf
+         J5cpiiXFcqazAJ0f0zhdZs7+Kclx0EbcWrrRUZmMsIGSCAdkhhBaxEQp8sHViPb7JUEM
+         UCuxiHym+TYvJfJC4xCHfZsh70L5qrTZVZEj29lrdt9cBfOClxhONmfdF2DSj6D2G5YZ
+         dLSRA7L1tem0kgdED9gzIk/1grpoU5LJ74HVY2XtAw2p+29U2FFjeYXgza1ZIeIVuAio
+         p50B0czDUyUX24SYKRK87qmreCVJ2YoKnrH04Zz3tmVWH9ZWMCqD8WxWTMjpow23Cqed
+         X7mQ==
+X-Forwarded-Encrypted: i=1; AL+hErGdG3Amz2b2QnpR1Q8Xx/lcisDULgGC+kMvNn7m1PBvJ0sIuX7PI05IYfB/Mg1fI9iQARsFzysw7Uah@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wcBB66+nXwMuPRT76tuKNw8i1q3pZWseoia/BfWQ7kRuO3jvq
+	YVccOFc6Or7SVZuY6dnJ0j1hlBy3uHH5cfzwgr7YumqKnaPMJap7oiopu0VpkFMYyVw+tGTWkAI
+	MXzx1zMqu+117TupIl4PY0pB1hNtMG1QCLtNlFy5AqA==
+X-Gm-Gg: AZFdTZdsynVnSsWcfbffzR+x6mrlIbGPYuut/apm3QtC0yNqlWbaj4GhmSzSStWN9fX
+	6W0Gs29RnjlfF8YUEVfZi/N8cpllWaaFPPguv3B3K9MtQHJTOTe/z1fubMfAwZjiCMAEthqoRWi
+	1bCbbgGWWcWdKF78iCPySBUg5pqsJ21tA8hAJPhk3bEnP9/8QaoBY+Xh43V2/239i9pvF0LznD6
+	qwM6ZSuBDlIuQsazE8y5vH3Tja8kLmpqkcqqFYuhKuL9Fe5AfS5YZDUqAm+rkKqCkK/pLEvZpLL
+	IGI35tO7FcbtycZvcnC9o/RHADqLiSpxqmHuNbmLj+BU4Zrr1UOcLVH7w9cgcnInlAUH900i0t4
+	PcoreAJ+j+ZEhx3Kpc/AKp199xNWcAQSlaF7lrhkneAXqSLX122UkKhFFiosA+KlIC7oHu9hCew
+	nAOPagi7iN+xCYD87ldccSZxkDh4QQCPofSRJNbP3GlkcReuj6BIGn7g==
+X-Received: by 2002:a05:600c:64c7:b0:4bb:68b9:f610 with SMTP id
+ 5b1f17b1804b1-4bb887ffee2mr767556035e9.9.1796222213652; Wed, 02 Dec 2026
+ 06:36:53 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -93,64 +105,122 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com> <20261201-dummy_ptxp3-v4-9-9dec1da6a49a@arm.com>
+In-Reply-To: <20261201-dummy_ptxp3-v4-9-9dec1da6a49a@arm.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Wed, 2 Dec 2026 20:06:42 +0530
+X-Gm-Features: Aa3M54pao9K9wql_N45GKeyc0PHc-VugHBlfJcqDzi-GKBAvUpWGWCjBhnlcoDI
+Message-ID: <CAAhSdy3LNa884g5rLf6azM2VdU_oat04kwxtqdTeAS-8iifczw@mail.gmail.com>
+Subject: Re: [PATCH v4 09/20] RISC-V: KVM: Don't pass stack copies of pXd to pXd_offset()
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+	Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>, 
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Jonas Bonn <jonas@southpole.se>, 
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, Stafford Horne <shorne@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-octeon_prune_device_tree() keeps two management ports (MIX), I2C buses
-(TWSI) and MDIO buses (SMI) on CN63XX, but not on CN66XX, which has two
-of each as well. There the prune deletes mix0, mix1, twsi1 and smi1: no
-management port is probed, and /dev/i2c-1 and the second MDIO bus are
-gone.
+On Tue, Dec 1, 2026 at 10:38=E2=80=AFPM Yeoreum Yun <yeoreum.yun@arm.com> w=
+rote:
+>
+> The behaviour of pXdp_get() will change with generic compile-time folded
+> page tables. To prepare for that, rework get_hva_mapping_size() to avoid
+> passing the address of a stack copy of a pXd to pXd_offset(), so that
+> the folded entries' value is ignored.
+>
+> Replace these uses of stack-based pXd values with pXd_offset_lockless().
+> There should be no functional change.
+>
+> Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c=
+9@kernel.org/
+> Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
+> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 
-Add CN66XX to the three lists.
+LGTM.
 
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
----
-v2:
-- No code change. The commit message is shorter and no longer cites
-  the vendor SDK kernel, whose lists are the same as mainline's.
-- Sent on its own; v1 was 2/2 of a series with an unrelated PKO fix:
-  https://lore.kernel.org/r/20261201042313.3010724-3-orgads@gmail.com
+Reviewed-by: Anup Patel <anup@brainfault.org>
 
-Tested on a CN6635 (CN66XX) board with a 7.3.7 kernel: both TWSI and
-both SMI buses probe, /dev/i2c-1 is back, and mgmt0 and mgmt1 exist.
-A CN6335 (CN63XX) board is unchanged.
+Regards,
+Anup
 
-Applies to torvalds/master and mips-next, where this file is the same.
-An LLM helped write this patch.
-
- arch/mips/cavium-octeon/octeon-platform.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/arch/mips/cavium-octeon/octeon-platform.c b/arch/mips/cavium-octeon/octeon-platform.c
-index f53c983..37313dd 100644
---- a/arch/mips/cavium-octeon/octeon-platform.c
-+++ b/arch/mips/cavium-octeon/octeon-platform.c
-@@ -785,7 +785,8 @@ int __init octeon_prune_device_tree(void)
- 		return -EINVAL;
- 	}
- 
--	if (OCTEON_IS_MODEL(OCTEON_CN52XX) || OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (OCTEON_IS_MODEL(OCTEON_CN52XX) || OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+	    OCTEON_IS_MODEL(OCTEON_CN66XX))
- 		max_port = 2;
- 	else if (OCTEON_IS_MODEL(OCTEON_CN56XX) || OCTEON_IS_MODEL(OCTEON_CN68XX))
- 		max_port = 1;
-@@ -831,6 +832,7 @@ int __init octeon_prune_device_tree(void)
- 	/* I2C */
- 	if (OCTEON_IS_MODEL(OCTEON_CN52XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+	    OCTEON_IS_MODEL(OCTEON_CN66XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN68XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN56XX))
- 		max_port = 2;
-@@ -863,6 +865,7 @@ int __init octeon_prune_device_tree(void)
- 		max_port = 4;
- 	else if (OCTEON_IS_MODEL(OCTEON_CN52XX) ||
- 		 OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN66XX) ||
- 		 OCTEON_IS_MODEL(OCTEON_CN56XX))
- 		max_port = 2;
- 	else
--- 
-2.47.0
-
+> ---
+>  arch/riscv/kvm/mmu.c | 20 ++++++++++++--------
+>  1 file changed, 12 insertions(+), 8 deletions(-)
+>
+> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+> index 738d9ee1eac9d..5d5225f006ee5 100644
+> --- a/arch/riscv/kvm/mmu.c
+> +++ b/arch/riscv/kvm/mmu.c
+> @@ -450,10 +450,10 @@ static int get_hva_mapping_size(struct kvm *kvm,
+>  {
+>         int size =3D PAGE_SIZE;
+>         unsigned long flags;
+> -       pgd_t pgd;
+> -       p4d_t p4d;
+> -       pud_t pud;
+> -       pmd_t pmd;
+> +       pgd_t *pgdp, pgd;
+> +       p4d_t *p4dp, p4d;
+> +       pud_t *pudp, pud;
+> +       pmd_t *pmdp, pmd;
+>
+>         /*
+>          * Disable IRQs to prevent concurrent tear down of host page tabl=
+es,
+> @@ -469,15 +469,18 @@ static int get_hva_mapping_size(struct kvm *kvm,
+>          * value) and then p*d_offset() walks into the target huge page i=
+nstead
+>          * of the old page table (sees the new value).
+>          */
+> -       pgd =3D pgdp_get(pgd_offset(kvm->mm, hva));
+> +       pgdp =3D pgd_offset(kvm->mm, hva);
+> +       pgd =3D pgdp_get(pgdp);
+>         if (pgd_none(pgd))
+>                 goto out;
+>
+> -       p4d =3D p4dp_get(p4d_offset(&pgd, hva));
+> +       p4dp =3D p4d_offset_lockless(pgdp, pgd, hva);
+> +       p4d =3D p4dp_get(p4dp);
+>         if (p4d_none(p4d) || !p4d_present(p4d))
+>                 goto out;
+>
+> -       pud =3D pudp_get(pud_offset(&p4d, hva));
+> +       pudp =3D pud_offset_lockless(p4dp, p4d, hva);
+> +       pud =3D pudp_get(pudp);
+>         if (pud_none(pud) || !pud_present(pud))
+>                 goto out;
+>
+> @@ -486,7 +489,8 @@ static int get_hva_mapping_size(struct kvm *kvm,
+>                 goto out;
+>         }
+>
+> -       pmd =3D pmdp_get(pmd_offset(&pud, hva));
+> +       pmdp =3D pmd_offset_lockless(pudp, pud, hva);
+> +       pmd =3D pmdp_get(pmdp);
+>         if (pmd_none(pmd) || !pmd_present(pmd))
+>                 goto out;
+>
+>
+> --
+> 2.43.0
+>

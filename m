@@ -1,52 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210461;
-	b=kQ4eeKt7TFOaQXytAWIXE74r9Evsa45p7QatQgmQ0mbseQWuIMf+zgd9IE85cOiF0o/O
-	 I0pIPrbZUZH8wzYfTlpTOnZN1bTTGGhZjLF9xGGYpK1EcSQrMBaxSN3Kny7S0l3GtF9P+
-	 9fpTEUJSLAE4dlHSoQshhNATXVeeHDloJie+OwVnuo7dLoHtnTR0mz3968j3kXWQftXv2
-	 cQ9UX2ZmguFl3YyyFAfIPy3591B440H7Pkm7QIm7lE12jbplg4bnXYfs4wJrudl6Wd4Pd
-	 e3YpVXtyF6dUEZKCfCwAa8RnFTJyTz9Nxq/z5PiZwqr32sAMLXJQu/YkYled5UrMooA==
+	t=1796210462;
+	b=Lu0JMclcjeWzNdofzrFzQqTlbM+yWxJb2Zq4rPnxTqB1m76TDJmI8JVlZJwke5YJg+cJ
+	 SIL98FqXDQg0pOzI0/7CCPOJJVL7rB2YpSpxZsdldncJp2wJGQ8+1OWpwarGFrZIPQlg8
+	 KQSW7hdWy7K3O6QtGPNXYWVuxAAzYfYDn3RnkZ/6tkxCkCKa011CjOFyEKrwPGT0TI4Si
+	 IIR7XkfOmq8SzE9Meq+SAzB3RosaPddUzOXLAy4U4qALXhYKEXCRNHBirTGgJkYHFzI9l
+	 qirWmA+ow7Z3yZ0P2GpBLmPSXpfNBXT7b+JIPwLMQT7X826nu7VOOtdWve3jdXbA1Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210461;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:Date:X-Mailer:
-	 Subject:Mime-Version:X-Original-From:References:Cc:From:Received:
-	 X-Lms-Return-Path:To:Message-Id:In-Reply-To:Content-Type;
-	bh=dmlWsIfK94l7FBlpTzky13BPux8k7be+bf3sy++HLbg=;
-	b=pVcHlJ57F7KSDRitxOlHk4hGIgqEoE0k2WJzCwItZbim4YB53Wvcm1flsYhVrUmWOkZt
-	 LQ7aMcrn6rOXY6RL44qqa5Alq6wNlQUFH8vVSzP8moe1O6PjAlA44iK/FP5FhEzVgnkWL
-	 XO5FcBUJyR53KGgWdLaZhGRBkxPoB71gQV3hhNYnyhsyx764XEvVupEr9XW9ISdacxqX0
-	 xCiQhpjeXT5fr8JD4natHMBfbhzavgsdgYmTIrKI+QHk91qxvdx9UW/J6kQr36C1Ya6qX
-	 Y/twaR/lOBUO5OMH7r/JqTV7YbuFaffQYGbwvunxa/VOIh8UFqsml3LUZGO3IHDXSBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210462;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:Received:
+	 X-Mailer:Content-Type:From:Mime-Version:X-Original-From:References:To:
+	 Subject:Date:X-Lms-Return-Path:Cc:Message-Id:In-Reply-To;
+	bh=kyzcH7OEm9qH69hTk2g+cM04IIkTQFLrBW0deCIlbzc=;
+	b=2/jBWaewYfdNFM/pMt2nTTaNN/4H9alDLIKV7GgiGnOHMtxJRVbwoymTK8HtJpH+3iPx
+	 qAzqKz9xd7jStTZEU1CbGz9C0BDDzWFGojgltaiezeLW/5jGajWs5cj+gkaCO6ZQrUYdH
+	 0bK/2DZg9aYP0mVuw4LyK5lwKkpjisIUFX4ajUe044HyWJSEVU1qLbhBVNuQUrIqps1uD
+	 N8z83YEp+BPhuOP+FyX+pEcFm4T6QguviRU78NNywGRPpHhu2qaI4cU1YtgNEnP1y8oqi
+	 JF9bmxHfnn0E1aNh6W8pCsLDSTWgKJ/Kg2iqakzysJpYR2M9UInJWXroyNHVjjBMt9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.cipunited.com;
 	spf=pass smtp.mailfrom=oss.cipunited.com;
-	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=GT0FXELv;
-	arc=none smtp.remote-ip=209.127.231.58
-Received: from va-2-58.ptr.blmpb.com (va-2-58.ptr.blmpb.com [209.127.231.58])
+	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=7ILclXt8;
+	arc=none smtp.remote-ip=209.127.231.56
+Received: from va-2-56.ptr.blmpb.com (va-2-56.ptr.blmpb.com [209.127.231.56])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9246C60A2618
-	for <linux-mips@vger.kernel.org>; Wed,  2 Dec 2026 11:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9246C60A2618
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4844B606A68B
+	for <linux-mips@vger.kernel.org>; Wed,  2 Dec 2026 11:21:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4844B606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=GT0FXELv
+	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=7ILclXt8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2303200042; d=oss.cipunited.com; t=1796210456;
+ s=feishu2303200042; d=oss.cipunited.com; t=1796210458;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=dmlWsIfK94l7FBlpTzky13BPux8k7be+bf3sy++HLbg=;
- b=GT0FXELvCLWnFtIJGLl/zWQqWZ5pZP/uy9Z0S6mHgpdXlNNVuo5O/6ryYJ9on5/BR60Hpx
- EW7cyq6uYmruwR80yZ4xmV7jcqoN8vAqj2QaAjdq7EINKWMDFOt3uC706gpxKni7iDzzZE
- T8ceK21TKUSMBzvIDwHXeR4mpLfs1wEXbCW141gVpq9KsA4x2u3gGUqX63nwSq1/4pltZX
- czV7NSv5cg1/ZS+sxXf+NaK7d4nCOXhoA/oSUi6cQqU0DUyOvQ5aayskOTsPJDjI8fMCSO
- irVXqeHLd1DfUlDjwgTlt4bl3g1nfp8ipXNl9q2hmk5ISCPt+t6DZCGBmEiYCA==
+ bh=kyzcH7OEm9qH69hTk2g+cM04IIkTQFLrBW0deCIlbzc=;
+ b=7ILclXt8hi33ytOTIWetnJ6oqCgoT6+9CI4RL/6swTwgsjc4QiC/riGxXoGpsWjdUudmib
+ /cxsajVejG4QKcTtqhnwXM8u18WlejEjBtROvSMt+OmVNtMYcDbGxWcH17eiHchBFYRSbZ
+ GQ28ZtNGQU/8RueI9X5DdeQVk4UWwZKLwojJ3lhSmIhihczJRS69IC43rAi04kFpx+7s3P
+ LDZx9s7bBIGVnBwZbWEBQoOBbhSJsk5AwKwLs6oDNRzZ0Xf7j4+GwMqLCyumrnBaE9TaPY
+ YVhtg/RKLiJMG1TMZYjEiLSyowm/NYvN/AupwkBXNCndK3fIl89Zs++iWFY9aA==
 Content-Transfer-Encoding: 7bit
-Date: Wed, 02 Dec 2026 19:19:56 +0800
+Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:55 +0800
 X-Mailer: b4 0.17-dev-ce4c1
-Subject: [PATCH v4 5/7] MIPS: Loongson64: dts: ls7a-pch: Bind UART nodes to miscellaneous clock
+Content-Type: text/plain; charset=UTF-8
+From: "Rong Zhang" <rongrong@oss.cipunited.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -58,15 +59,6 @@ Precedence: list
 Mime-Version: 1.0
 X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
 References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
-	"Icenowy Zheng" <uwu@icenowy.me>, <linux-mips@vger.kernel.org>, 
-	<linux-watchdog@vger.kernel.org>, <devicetree@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, 
-	"Rong Zhang" <rongrong@oss.cipunited.com>, 
-	"Conor Dooley" <conor@kernel.org>
-From: "Rong Zhang" <rongrong@oss.cipunited.com>
-Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:53 +0800
-X-Lms-Return-Path: <lba+26b0fff16+e56ec3+vger.kernel.org+rongrong@oss.cipunited.com>
 To: "Keguang Zhang" <keguang.zhang@gmail.com>, 
 	"Wim Van Sebroeck" <wim@linux-watchdog.org>, 
 	"Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>, 
@@ -75,65 +67,46 @@ To: "Keguang Zhang" <keguang.zhang@gmail.com>,
 	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
 	"Huacai Chen" <chenhuacai@kernel.org>, 
 	"Jiaxun Yang" <jiaxun.yang@flygoat.com>
-Message-Id: <20261202-mips-ls7a-wdt-v4-5-4f98cc1fa3ec@oss.cipunited.com>
+Subject: [PATCH v4 6/7] MIPS: Loongson64: dts: ls7a-pch: Add watchdog node
+Date: Wed, 02 Dec 2026 19:19:57 +0800
+X-Lms-Return-Path: <lba+26b0fff18+6decc6+vger.kernel.org+rongrong@oss.cipunited.com>
+Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
+	"Icenowy Zheng" <uwu@icenowy.me>, <linux-mips@vger.kernel.org>, 
+	<linux-watchdog@vger.kernel.org>, <devicetree@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, 
+	"Rong Zhang" <rongrong@oss.cipunited.com>
+Message-Id: <20261202-mips-ls7a-wdt-v4-6-4f98cc1fa3ec@oss.cipunited.com>
 In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-Content-Type: text/plain; charset=UTF-8
 
-The Loongson-7A's UART controllers are driven by an internal 50MHz clock
-source called miscellaneous clock. The clock is nonconfigurable for
-board manufacturer and software.
+The Loongson-7A has a watchdog compatible with the one on Loongson
+2K0300.
 
-Therefore, the LS7A UART nodes don't need to be fixed up by
-lefi_fixup_fdt_serial(), and can safely use clocks nodes rather than
-clock-frequency ones.
+Add a watchdog node with appropriate compatible strings to wire it up.
 
-Suggested-by: Conor Dooley <conor@kernel.org>
-Link: https://msgid.link/20261111-oboe-shack-11c3e3ce0830@spud/
+Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
+
 Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
 ---
- arch/mips/boot/dts/loongson/ls7a-pch.dtsi | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ arch/mips/boot/dts/loongson/ls7a-pch.dtsi | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/arch/mips/boot/dts/loongson/ls7a-pch.dtsi b/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
-index 1369f4f65a93..7e269688743b 100644
+index 7e269688743b..4757e8c382e5 100644
 --- a/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
 +++ b/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
-@@ -38,7 +38,7 @@ lpc: interrupt-controller@10002000 {
- 		ls7a_uart0: serial@10080000 {
- 			compatible = "ns16550a";
- 			reg = <0x0 0x10080000 0x0 0x100>;
--			clock-frequency = <50000000>;
-+			clocks = <&pch_misc_clk>;
- 			interrupt-parent = <&pic>;
- 			interrupts = <8 IRQ_TYPE_LEVEL_HIGH>;
+@@ -74,6 +74,12 @@ ls7a_uart3: serial@10080300 {
  			no-loopback-test;
-@@ -48,7 +48,7 @@ ls7a_uart1: serial@10080100 {
- 			status = "disabled";
- 			compatible = "ns16550a";
- 			reg = <0x0 0x10080100 0x0 0x100>;
--			clock-frequency = <50000000>;
+ 		};
+ 
++		watchdog: watchdog@100d0030 {
++			compatible = "loongson,ls7a-wdt", "loongson,ls2k0300-wdt";
++			reg = <0x0 0x100d0030 0x0 0xc>;
 +			clocks = <&pch_misc_clk>;
- 			interrupt-parent = <&pic>;
- 			interrupts = <8 IRQ_TYPE_LEVEL_HIGH>;
- 			no-loopback-test;
-@@ -58,7 +58,7 @@ ls7a_uart2: serial@10080200 {
- 			status = "disabled";
- 			compatible = "ns16550a";
- 			reg = <0x0 0x10080200 0x0 0x100>;
--			clock-frequency = <50000000>;
-+			clocks = <&pch_misc_clk>;
- 			interrupt-parent = <&pic>;
- 			interrupts = <8 IRQ_TYPE_LEVEL_HIGH>;
- 			no-loopback-test;
-@@ -68,7 +68,7 @@ ls7a_uart3: serial@10080300 {
- 			status = "disabled";
- 			compatible = "ns16550a";
- 			reg = <0x0 0x10080300 0x0 0x100>;
--			clock-frequency = <50000000>;
-+			clocks = <&pch_misc_clk>;
- 			interrupt-parent = <&pic>;
- 			interrupts = <8 IRQ_TYPE_LEVEL_HIGH>;
- 			no-loopback-test;
++		};
++
+ 		rtc0: rtc@100d0100 {
+ 			compatible = "loongson,ls7a-rtc";
+ 			reg = <0x0 0x100d0100 0x0 0x78>;
 
 -- 
 2.55.0

@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310605;
-	b=1Iod9OFoie66UB+sEZLx3F/3vsGoiDkhwcJyNFXJAMIsttgxdz1KsrRa0PLC9BzHWmwA
-	 2aMJrJRJFyPwD9QKvMokz0UYBXpJxo563Sv3SYVCUpZr4v767iaeAZRcerJUdnDRyJqk8
-	 IxnAaxou90m0xreTzQrieKBVOBF2PNguEC+XVBREzoG2lDBozJ8otXY9AwwigV35DwBD2
-	 a/6bW7EIRaehjNjWduoLa52NR8FoJUBGHUbVpUSBf+30uxWr1ExnTLPHaLH/oV5lVgHRF
-	 qCq0ofrY3bGiRUYo3LdoZFkBjvDFRfUTvT7Ay7oNgxbzUWr5bupeRGjkhQT2iMxe9mQ==
+	t=1796310612;
+	b=lJa/f5qlHAMv1LRUCNf1eN0lJFo6djxsCPa2KSyBpEfcuyCTBKqw8UgRgriIQbX6juNB
+	 VgXK7ez1PRaF7RBIjzpaCq2Yn6jkJD2BkxkhiNeRXpmKS3vZfWP+9Zu/hecRCeRPPuA4H
+	 9ERTgr80hmAoTOVskk18C4q6BXgUoBtCuI1iS02offgV6y1IDurBuomtIYKfWo8NOWw+w
+	 6nFlbTQWjojEyfKepQCXTZ3kS8R0oQ4rB3VmmU8/H/JcYXDBwMHGw4/p8vPNeZWKaBFD7
+	 qQ3xaob+6FSUOFmtny5C7Arv73c+FCqzogpEezdBC9JR+uUyxCYl4KsPfePqFpoX+kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310612;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=uL8zUdscsuzLSxH3TIBRtn5i906XKgs83xavzgt4D5c=;
-	b=lIEartZav1VVYOlFh/qOXiXrx+6+avY1Pyh6EAZHE+PiMuMZCfg/poJL6Eq3mafxDn+l
-	 m1J402GPzYW1tS2z2S97kOV6z1ZgAAJIhNZV0mIrT0rL3KhHPkol9Spp8oT7paFvZvnsa
-	 zBJlSuDIevVToTm06hE3NJAPmfPv4XLiAI8RhMQxWyJpnTkGNkt0c8XhVI4badDpk/BT0
-	 EoHmGH/oDvw4XHfZxRZXL/t6lXCFEVm4WrvQWGaIKUfHcexlooZnLrF4BRivjcY1LK5nZ
-	 ork6X6SG9yaCSg+AtQ4hj9ojUugqCAZkiO2Hb1eC+KIN3DWt1J10EUO8/DNRht+hs9w==
+	bh=yB+Y+QKHGAvCEVrpt7TeJ96/bN6rCAbYdC/mhU2/7h4=;
+	b=X0SFs/tAISEe9Ttn4OB6z3Ta7/GFZIhgV7tNkOx23gQKDlmEv9xCROXcqyDWSaxBW7Lg
+	 CZ9flMWmmC/IJDJzTeCxcl2L+2RITL2eE9MaL9F7dcG23pktMO5y98A759m/pXg9ftpk+
+	 Kxu/AxilMm00VHW17GxV3EwWM0bX9PuTcuD+wgfel0yPajNuKbr0iPsb+KOVWHLs8GqvU
+	 pFKxtoa1+T/+5hvZfs5EEgJhy7XIwUj7OfGc9d4zRPGzlBZzz1QeSeGBOMFvvhx6qsHJu
+	 ajKMhy8zua/HBq9GvTRFcEtQo3pqaWSVkxWcJAL0OZig8v93BFN63PJsNmoNg0bUBMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="YCNJ/ZqH";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XbutloOV;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBAFA606A338
-	for <linux-mips@vger.kernel.org>; Thu,  3 Dec 2026 15:10:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBAFA606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A487606A330;
+	Thu,  3 Dec 2026 15:10:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A487606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YCNJ/ZqH
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XbutloOV
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id C3AE51A18F3;
-	Thu,  3 Dec 2026 15:10:03 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 2F93BC0009F;
+	Thu,  3 Dec 2026 15:10:22 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 91A87604ED;
-	Thu,  3 Dec 2026 15:10:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 60D2011EA18AC;
-	Thu, 03 Dec 2026 16:09:56 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B6156604ED;
+	Thu,  3 Dec 2026 15:10:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2877311EA18B7;
+	Thu, 03 Dec 2026 16:10:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796310598; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796310605; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=uL8zUdscsuzLSxH3TIBRtn5i906XKgs83xavzgt4D5c=;
-	b=YCNJ/ZqHk5RceYu4Wkyp3dztzE2AfcEOf3BgBM+YJ09jS2vyHaFinN3ka5f6sPyTIIiN1Y
-	jq9412BP6LZgHBqL71skQSEctKkkjAmhW9pTYnnR2BuGKoF2K54THH3BjDS1vWJwexDsLX
-	KRCtxyZRYMbF9CyBFGe4aE/Y0akJ2LeTFx9qTuy5ELhbLjRK43EJ/LUWekpWgf/jZR05ST
-	Qw4XMLezi1XL3sMywr+tKEghcQm4YvKj3D47GYwanfP5h5cp54JzKvWwM33WS6fVB4rAMQ
-	fixQjtvNPaJLfI5REiNB4EWY5ldiGafN1OggQJnlOwR7aoJAA6XP3WROGPKQmg==
+	bh=yB+Y+QKHGAvCEVrpt7TeJ96/bN6rCAbYdC/mhU2/7h4=;
+	b=XbutloOVRgo17Wuyf2Nm0bpUrVukMh/Q2Ztwt7K0ERro7qfrZXkZQSPOE3dSzkBfbeqTx2
+	qPk+Qvs+awzu9Cf5H75XyD8awIethtlm0AD4+6aVI3OjtOa+u3HRxzUijQ8nMMo8GoTf2b
+	5sJeE8jH63l42VU8SlwdyR+ZINxotb4m8XIMqWORN6+qLXKHsoiylscQu6mmuMtoilaoFI
+	M1w1z+fZVAnFOOBihxBffpHlOaPsItelfKEM4URSPTmimkiV+CKTdzGWHkLkyfYIxHjgZI
+	ypGilntbXRS24l3QrSea4Yn9qRJ1mtBG5YYaiHEJs9+cg4uxwqDiHaJqCRLKaA==
 From: Gregory CLEMENT <gregory.clement@bootlin.com>
-Date: Thu, 03 Dec 2026 16:09:45 +0100
-Subject: [PATCH v6 1/5] dt-bindings: interrupt-controller: add Mobileye
- EyeQ5 PCIe MSI controller
+Date: Thu, 03 Dec 2026 16:09:46 +0100
+Subject: [PATCH v6 2/5] irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI
+ controller driver
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-eyeq5_msi-v6-1-8ffe74494bd2@bootlin.com>
+Message-Id: <20261203-eyeq5_msi-v6-2-8ffe74494bd2@bootlin.com>
 References: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
 In-Reply-To: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
 To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
@@ -82,96 +82,521 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Add binding for the Mobileye EyeQ5 PCIe MSI controller.
+Each EyeQ5 PCIe port has its own MSI controller. The controller snoops the
+MSI write TLPs that the port receives. It raises an interrupt when a write
+targets the doorbell window. A port supports a maximum of 4 MSI vectors.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+The driver supports two roles, selected by the GCSR mode. In root complex
+mode, it registers a PCI MSI parent. In endpoint mode, it registers a
+platform MSI parent. The driver chains the snooper domain to one GIC
+interrupt.
+
 Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
 ---
- .../interrupt-controller/mobileye,eyeq5-msi.yaml   | 76 ++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
+ drivers/irqchip/Kconfig         |   5 +
+ drivers/irqchip/Makefile        |   1 +
+ drivers/irqchip/irq-eyeq5-msi.c | 465 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 471 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/mobileye,eyeq5-msi.yaml b/Documentation/devicetree/bindings/interrupt-controller/mobileye,eyeq5-msi.yaml
+diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
+index 90daedb7554ae..5d5a2e31d5eab 100644
+--- a/drivers/irqchip/Kconfig
++++ b/drivers/irqchip/Kconfig
+@@ -827,6 +827,11 @@ config APPLE_AIC
+ 	  Support for the Apple Interrupt Controller found on Apple Silicon SoCs,
+ 	  such as the M1.
+ 
++config EYEQ5_MSI
++	bool
++	select IRQ_DOMAIN
++	select IRQ_MSI_LIB
++
+ config MCHP_EIC
+ 	bool "Microchip External Interrupt Controller"
+ 	depends on ARCH_AT91 || COMPILE_TEST
+diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
+index eb539d41251e2..4b96194e70b72 100644
+--- a/drivers/irqchip/Makefile
++++ b/drivers/irqchip/Makefile
+@@ -132,6 +132,7 @@ obj-$(CONFIG_MACH_REALTEK_RTL)		+= irq-realtek-rtl.o
+ obj-$(CONFIG_WPCM450_AIC)		+= irq-wpcm450-aic.o
+ obj-$(CONFIG_IRQ_IDT3243X)		+= irq-idt3243x.o
+ obj-$(CONFIG_APPLE_AIC)			+= irq-apple-aic.o
++obj-$(CONFIG_EYEQ5_MSI)			+= irq-eyeq5-msi.o
+ obj-$(CONFIG_MCHP_EIC)			+= irq-mchp-eic.o
+ obj-$(CONFIG_SOPHGO_SG2042_MSI)		+= irq-sg2042-msi.o
+ obj-$(CONFIG_SUNPLUS_SP7021_INTC)	+= irq-sp7021-intc.o
+diff --git a/drivers/irqchip/irq-eyeq5-msi.c b/drivers/irqchip/irq-eyeq5-msi.c
 new file mode 100644
-index 0000000000000..e41a92aec3b8e
+index 0000000000000..3d50f13d7c9dd
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/interrupt-controller/mobileye,eyeq5-msi.yaml
-@@ -0,0 +1,76 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/interrupt-controller/mobileye,eyeq5-msi.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/irqchip/irq-eyeq5-msi.c
+@@ -0,0 +1,465 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Mobileye EyeQ5 MSI interrupt controller
++ *
++ * Copyright Mobileye (2026)
++ */
 +
-+title: Mobileye EyeQ5 PCIe MSI controller
++#define pr_fmt(fmt) "eyeq5-msi: " fmt
 +
-+maintainers:
-+  - Gregory CLEMENT <gregory.clement@bootlin.com>
++#include <linux/bitfield.h>
++#include <linux/bitmap.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/irq.h>
++#include <linux/irqchip.h>
++#include <linux/irqchip/chained_irq.h>
++#include <linux/irqchip/irq-msi-lib.h>
++#include <linux/irqdomain.h>
++#include <linux/msi.h>
++#include <linux/of_address.h>
++#include <linux/of_irq.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
 +
-+description: |
-+  The Mobileye EyeQ5 PCIe MSI controller snoops the MSI write TLPs of a
-+  PCIe port. The controller signals the parent interrupt controller when a
-+  vector is pending. The memory-region property gives the base address of
-+  the doorbell window. A port supports a maximum of 4 MSI vectors.
++/*
++ * The snooper decodes the vector number from TLP address bits [4:3], so a
++ * port can serve at most 4 vectors.
++ */
++#define EYEQ_MSI_MAX_VECTORS		4
 +
-+  This node is an MSI parent for the PCIe port. The driver chains the
-+  controller interrupt to the parent interrupt controller.
++/*
++ * Vector n is raised by a write to the doorbell base + n * 8.
++ */
++#define EYEQ_MSI_VECTOR_STRIDE		8
 +
-+allOf:
-+  - $ref: /schemas/interrupt-controller/msi-controller.yaml#
++/*
++ * Maximum number of loops in the ISR: each vector may be handled twice, then
++ * we stop. A device that keeps setting a vector that is still active must not
++ * hold the CPU in the ISR. The level-triggered parent IRQ calls the handler
++ * again for any status bits still pending.
++ */
++#define EYEQ_MSI_MAX_DRAIN		(EYEQ_MSI_MAX_VECTORS * 2)
 +
-+properties:
-+  compatible:
-+    const: mobileye,eyeq5-msi
++#define GCSR_CONFIG			0x00
++#define GCSR_CONFIG_RC			BIT(0)
 +
-+  reg:
-+    items:
-+      - description: GCSR block of the PCIe port
-+      - description: MSI vector control block
++#define GCSR_IRQSTATUS			0x0a
++#define GCSR_IRQSTATUS_MASK		GENMASK(15, 12)
 +
-+  interrupts:
-+    maxItems: 1
++#define GCSR_IRQMASK			0x0c
++#define GCSR_IRQMASK_MASK		GENMASK(15, 12)
 +
-+  msi-controller: true
++#define MSI_BASE_LO			0x00
++#define MSI_BASE_HI			0x02
 +
-+  '#msi-cells':
-+    const: 0
++#define MSI_CTRL			0x04
++#define MSI_CTRL_EN_OVERRIDE		BIT(15)
++#define MSI_CTRL_BAR_MATCH_MODE		BIT(10)
++#define MSI_CTRL_BAR_COMPARE		GENMASK(9, 7)
 +
-+  memory-region:
-+    maxItems: 1
-+    description:
-+      Reserved-memory region. The hardware uses its base address as the MSI
-+      doorbell window.
++#define VECTOR_ADDR_LO			GENMASK_ULL(20, 5)
++#define VECTOR_ADDR_HI			GENMASK_ULL(36, 21)
 +
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - msi-controller
-+  - '#msi-cells'
-+  - memory-region
++struct eyeq_msi {
++	raw_spinlock_t			lock;
++	struct irq_domain		*msi_domain;
++	DECLARE_BITMAP(used, EYEQ_MSI_MAX_VECTORS);
 +
-+additionalProperties: false
++	void __iomem			*gcsr_base;
++	void __iomem			*msi_base;
 +
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/mips-gic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
++	phys_addr_t			vector_phys;
 +
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
++	u16				mask_cache;
 +
-+        msi-controller@5840000 {
-+            compatible = "mobileye,eyeq5-msi";
-+            reg = <0x0 0x05840000 0x0 0x10>,
-+                  <0x0 0x05840040 0x0 0x20>;
-+            interrupt-parent = <&gic>;
-+            interrupts = <GIC_SHARED 7 IRQ_TYPE_LEVEL_HIGH>;
-+            msi-controller;
-+            #msi-cells = <0>;
-+            memory-region = <&pci0_msi_reserved>;
-+        };
-+    };
++	int				irq;
++};
++
++static void __eyeq_msi_mask_irq(struct eyeq_msi *msi, unsigned int bit)
++{
++	u16 value;
++
++	lockdep_assert_held(&msi->lock);
++
++	value = READ_ONCE(msi->mask_cache);
++	value &= ~FIELD_PREP(GCSR_IRQMASK_MASK, BIT(bit));
++	WRITE_ONCE(msi->mask_cache, value);
++	writew(value, msi->gcsr_base + GCSR_IRQMASK);
++}
++
++static void __eyeq_msi_unmask_irq(struct eyeq_msi *msi, unsigned int bit)
++{
++	u16 value;
++
++	lockdep_assert_held(&msi->lock);
++
++	value = READ_ONCE(msi->mask_cache);
++	value |= FIELD_PREP(GCSR_IRQMASK_MASK, BIT(bit));
++	WRITE_ONCE(msi->mask_cache, value);
++	writew(value, msi->gcsr_base + GCSR_IRQMASK);
++}
++
++static void __eyeq_msi_ack_irq(struct eyeq_msi *msi, unsigned int bit)
++{
++	lockdep_assert_held(&msi->lock);
++
++	/* Write-one-to-clear the status bit. */
++	writew(FIELD_PREP(GCSR_IRQSTATUS_MASK, BIT(bit)),
++	       msi->gcsr_base + GCSR_IRQSTATUS);
++}
++
++static void eyeq_msi_mask_irq(struct irq_data *data)
++{
++	struct eyeq_msi *msi = irq_data_get_irq_chip_data(data);
++
++	guard(raw_spinlock)(&msi->lock);
++	__eyeq_msi_mask_irq(msi, data->hwirq);
++}
++
++static void eyeq_msi_unmask_irq(struct irq_data *data)
++{
++	struct eyeq_msi *msi = irq_data_get_irq_chip_data(data);
++
++	guard(raw_spinlock)(&msi->lock);
++	__eyeq_msi_unmask_irq(msi, data->hwirq);
++}
++
++static void eyeq_msi_compose_msg(struct irq_data *data, struct msi_msg *msg)
++{
++	struct eyeq_msi *msi = irq_data_get_irq_chip_data(data);
++	phys_addr_t address;
++
++	memset(msg, 0, sizeof(*msg));
++
++	address = msi->vector_phys + data->hwirq * EYEQ_MSI_VECTOR_STRIDE;
++
++	msg->address_lo = lower_32_bits(address);
++	msg->address_hi = upper_32_bits(address);
++	msg->data = data->hwirq;
++}
++
++/*
++ * Runs under desc->lock, which serializes with irq_disable(). Leave the
++ * status bit latched while disabled so unmask retriggers it.
++ */
++static void eyeq_msi_ack_irq(struct irq_data *data)
++{
++	struct eyeq_msi *msi = irq_data_get_irq_chip_data(data);
++
++	if (irqd_irq_disabled(data))
++		return;
++
++	guard(raw_spinlock)(&msi->lock);
++	__eyeq_msi_ack_irq(msi, data->hwirq);
++}
++
++static struct irq_chip eyeq_msi_irq_chip = {
++	.name			= "EyeQ5-MSI",
++	.irq_mask		= eyeq_msi_mask_irq,
++	.irq_unmask		= eyeq_msi_unmask_irq,
++	.irq_ack		= eyeq_msi_ack_irq,
++	.irq_compose_msi_msg	= eyeq_msi_compose_msg,
++#ifdef CONFIG_SMP
++	.irq_set_affinity	= irq_chip_redirect_set_affinity,
++#endif
++};
++
++static void eyeq_msi_isr(struct irq_desc *desc)
++{
++	struct irq_chip *parent_chip = irq_desc_get_chip(desc);
++	struct eyeq_msi *msi = irq_desc_get_handler_data(desc);
++	void __iomem *status_reg = msi->gcsr_base + GCSR_IRQSTATUS;
++
++	guard_chained_irq(parent_chip, desc);
++
++	for (int i = 0; i < EYEQ_MSI_MAX_DRAIN; i++) {
++		unsigned long mask, pending;
++		unsigned int bit;
++
++		pending = FIELD_GET(GCSR_IRQSTATUS_MASK, readw(status_reg));
++		if (!pending)
++			break;
++
++		/*
++		 * Masked vectors stay latched so that unmask re-asserts the
++		 * parent interrupt.
++		 */
++		mask = FIELD_GET(GCSR_IRQMASK_MASK, READ_ONCE(msi->mask_cache));
++		pending &= mask;
++		if (!pending)
++			break;
++
++		for_each_set_bit(bit, &pending, EYEQ_MSI_MAX_VECTORS) {
++			if (generic_handle_demux_domain_irq(msi->msi_domain, bit))
++				continue;
++
++			/* Silence an interrupt for an unmapped vector. */
++			guard(raw_spinlock)(&msi->lock);
++			__eyeq_msi_mask_irq(msi, bit);
++			__eyeq_msi_ack_irq(msi, bit);
++		}
++	}
++}
++
++static int eyeq_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
++				 unsigned int nr_irqs, void *args)
++{
++	struct eyeq_msi *msi = domain->host_data;
++	unsigned long bit;
++
++	if (WARN_ON_ONCE(nr_irqs != 1))
++		return -EINVAL;
++
++	scoped_guard(raw_spinlock_irqsave, &msi->lock) {
++		bit = find_first_zero_bit(msi->used, EYEQ_MSI_MAX_VECTORS);
++		if (bit >= EYEQ_MSI_MAX_VECTORS)
++			return -ENOSPC;
++
++		set_bit(bit, msi->used);
++
++		/*
++		 * Drop a stale latch left by a previous owner so the new
++		 * owner does not receive a spurious MSI on unmask.
++		 */
++		__eyeq_msi_ack_irq(msi, bit);
++	}
++
++	irq_domain_set_info(domain, virq, bit, &eyeq_msi_irq_chip, msi,
++			    handle_edge_irq, NULL, NULL);
++
++	/* Mask on the first disabled edge; the state-aware ack keeps it latched. */
++	irq_set_status_flags(virq, IRQ_DISABLE_UNLAZY);
++
++	return 0;
++}
++
++static void eyeq_msi_domain_free(struct irq_domain *domain, unsigned int virq,
++				 unsigned int nr_irqs)
++{
++	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
++	irq_hw_number_t hwirq;
++	struct eyeq_msi *msi;
++
++	if (WARN_ON_ONCE(nr_irqs != 1))
++		return;
++
++	if (WARN_ON_ONCE(!data))
++		return;
++
++	msi = irq_data_get_irq_chip_data(data);
++	hwirq = data->hwirq;
++
++	guard(raw_spinlock_irqsave)(&msi->lock);
++
++	if (!test_and_clear_bit(hwirq, msi->used)) {
++		pr_warn("attempt to free unused hwirq %lu\n", (unsigned long)hwirq);
++		return;
++	}
++
++	__eyeq_msi_mask_irq(msi, hwirq);
++	__eyeq_msi_ack_irq(msi, hwirq);
++}
++
++/*
++ * The same callbacks serve the PCI MSI parent (root complex mode) and the
++ * platform MSI parent (endpoint mode).
++ */
++static const struct irq_domain_ops eyeq_msi_domain_ops = {
++	.alloc	= eyeq_msi_domain_alloc,
++	.free	= eyeq_msi_domain_free,
++	.select	= msi_lib_irq_domain_select,
++};
++
++#define EYEQ_MSI_FLAGS_REQUIRED		(MSI_FLAG_USE_DEF_DOM_OPS |	\
++					 MSI_FLAG_USE_DEF_CHIP_OPS |	\
++					 MSI_FLAG_PCI_MSI_MASK_PARENT)
++
++#define EYEQ_MSI_FLAGS_SUPPORTED		(MSI_FLAG_PCI_MSIX |		\
++					 MSI_GENERIC_FLAGS_MASK)
++
++static const struct msi_parent_ops eyeq_msi_parent_ops = {
++	.required_flags		= EYEQ_MSI_FLAGS_REQUIRED,
++	.supported_flags	= EYEQ_MSI_FLAGS_SUPPORTED,
++	.chip_flags		= MSI_CHIP_FLAG_SET_ACK,
++	.bus_select_token	= DOMAIN_BUS_NEXUS,
++	.bus_select_mask	= MATCH_PCI_MSI,
++	.prefix			= "EYEQ-",
++	.init_dev_msi_info	= msi_lib_init_dev_msi_info,
++};
++
++/*
++ * In endpoint mode the snooper is a platform MSI controller: the host writes
++ * the doorbell and the snooper raises a local interrupt. Expose it as a
++ * platform MSI parent so endpoint functions can allocate doorbells.
++ */
++static const struct msi_parent_ops eyeq_msi_platform_parent_ops = {
++	.required_flags		= EYEQ_MSI_FLAGS_REQUIRED,
++	.supported_flags	= EYEQ_MSI_FLAGS_SUPPORTED,
++	.chip_flags		= MSI_CHIP_FLAG_SET_ACK,
++	.bus_select_token	= DOMAIN_BUS_NEXUS,
++	.bus_select_mask	= MATCH_PLATFORM_MSI,
++	.prefix			= "EYEQ-P-",
++	.init_dev_msi_info	= msi_lib_init_dev_msi_info,
++};
++
++static int eyeq_msi_create_domain(struct eyeq_msi *msi, struct device_node *node, bool is_rc)
++{
++	const struct msi_parent_ops *parent_ops = is_rc ?
++		&eyeq_msi_parent_ops : &eyeq_msi_platform_parent_ops;
++	struct irq_domain_info info = {
++		.fwnode		= of_fwnode_handle(node),
++		.ops		= &eyeq_msi_domain_ops,
++		.host_data	= msi,
++		.size		= EYEQ_MSI_MAX_VECTORS,
++		/*
++		 * The composed doorbell address does not depend on affinity,
++		 * as required by platform MSI doorbell consumers.
++		 */
++		.domain_flags	= is_rc ? 0 : IRQ_DOMAIN_FLAG_MSI_IMMUTABLE,
++	};
++
++	msi->msi_domain = msi_create_parent_irq_domain(&info, parent_ops);
++	if (!msi->msi_domain)
++		return -ENOMEM;
++
++	return 0;
++}
++
++static int eyeq_msi_parse_vector_region(struct eyeq_msi *msi, struct device_node *node)
++{
++	struct device_node *memory_node;
++	struct resource resource;
++	int ret;
++
++	memory_node = of_parse_phandle(node, "memory-region", 0);
++	if (!memory_node) {
++		pr_err("missing memory-region property\n");
++		return -EINVAL;
++	}
++
++	ret = of_address_to_resource(memory_node, 0, &resource);
++	of_node_put(memory_node);
++
++	if (ret) {
++		pr_err("failed to parse MSI vector memory region: %d\n", ret);
++		return ret;
++	}
++
++	msi->vector_phys = resource.start;
++
++	return 0;
++}
++
++static void eyeq_msi_program_hardware(struct eyeq_msi *msi, bool is_rc)
++{
++	u16 control, value;
++	u32 match_bar;
++
++	guard(raw_spinlock_irqsave)(&msi->lock);
++	value = readw(msi->gcsr_base + GCSR_IRQMASK);
++	value &= ~GCSR_IRQMASK_MASK;
++	WRITE_ONCE(msi->mask_cache, value);
++	writew(value, msi->gcsr_base + GCSR_IRQMASK);
++	writew(GCSR_IRQSTATUS_MASK, msi->gcsr_base + GCSR_IRQSTATUS);
++
++	/*
++	 * The register holds address bits 5..36.
++	 */
++	writew(FIELD_GET(VECTOR_ADDR_LO, msi->vector_phys), msi->msi_base + MSI_BASE_LO);
++
++	writew(FIELD_GET(VECTOR_ADDR_HI, msi->vector_phys), msi->msi_base + MSI_BASE_HI);
++
++	/*
++	 * RC mode uses BAR 2 as the no-translation BAR, endpoint mode uses
++	 * BAR 3 as the MSI BAR.
++	 */
++	match_bar = is_rc ? 2 : 3;
++
++	/*
++	 * MSI_ADDR_MASK is left to zero: the vector region only differs from
++	 * its base on address bits [4:3], which hardware excludes from the
++	 * comparison since they hold the vector number.
++	 */
++	control = MSI_CTRL_EN_OVERRIDE | MSI_CTRL_BAR_MATCH_MODE |
++		FIELD_PREP(MSI_CTRL_BAR_COMPARE, match_bar);
++
++	writew(control, msi->msi_base + MSI_CTRL);
++}
++
++static int eyeq_msi_probe(struct platform_device *pdev, struct device_node *parent)
++{
++	struct device_node *node = pdev->dev.of_node;
++	struct eyeq_msi *msi;
++	bool is_rc;
++	int ret;
++
++	msi = devm_kzalloc(&pdev->dev, sizeof(*msi), GFP_KERNEL);
++	if (!msi)
++		return -ENOMEM;
++
++	raw_spin_lock_init(&msi->lock);
++	bitmap_zero(msi->used, EYEQ_MSI_MAX_VECTORS);
++	msi->irq = -1;
++
++	msi->gcsr_base = of_iomap(node, 0);
++	if (!msi->gcsr_base) {
++		pr_err("failed to map GCSR registers\n");
++		return -ENOMEM;
++	}
++
++	msi->msi_base = of_iomap(node, 1);
++	if (!msi->msi_base) {
++		pr_err("failed to map MSI registers\n");
++		ret = -ENOMEM;
++		goto err_unmap_gcsr;
++	}
++
++	ret = eyeq_msi_parse_vector_region(msi, node);
++	if (ret)
++		goto err_unmap_msi;
++
++	msi->irq = of_irq_get(node, 0);
++	if (msi->irq <= 0) {
++		ret = msi->irq ?: -EINVAL;
++		pr_err("failed to obtain parent IRQ: %d\n", ret);
++		goto err_unmap_msi;
++	}
++
++	is_rc = FIELD_GET(GCSR_CONFIG_RC, readw(msi->gcsr_base + GCSR_CONFIG));
++
++	eyeq_msi_program_hardware(msi, is_rc);
++
++	ret = eyeq_msi_create_domain(msi, node, is_rc);
++	if (ret) {
++		pr_err("failed to create IRQ domain: %d\n", ret);
++		goto err_dispose_irq;
++	}
++
++	/*
++	 * Install the chained handler only once the domain and hardware are
++	 * ready, otherwise an interrupt could arrive unhandled.
++	 */
++	irq_set_chained_handler_and_data(msi->irq, eyeq_msi_isr, msi);
++
++	pr_info("%s: initialized in %s mode with %u vectors, parent IRQ %d\n",
++		of_node_full_name(node), is_rc ? "root-complex" : "endpoint",
++		EYEQ_MSI_MAX_VECTORS, msi->irq);
++
++	return 0;
++
++err_dispose_irq:
++	irq_dispose_mapping(msi->irq);
++
++err_unmap_msi:
++	iounmap(msi->msi_base);
++
++err_unmap_gcsr:
++	iounmap(msi->gcsr_base);
++
++	return ret;
++}
++
++IRQCHIP_PLATFORM_DRIVER_BEGIN(eyeq5_msi)
++IRQCHIP_MATCH("mobileye,eyeq5-msi", eyeq_msi_probe)
++IRQCHIP_PLATFORM_DRIVER_END(eyeq5_msi)
 
 -- 
 2.53.0

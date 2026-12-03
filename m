@@ -1,113 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332880;
-	b=XnyU+MeUXVfeKB2ZBfwNJ8U6NYz6LqTLzgIbT7yzIFKlJvEIfvuH8ChoitsyAwZTd3Dh
-	 K12hLgID3TL2akp5TyICmHe40sfuo7IcS97qeWbq8s/gfRY3QPm/uZoSK6RmI2qZuOaPv
-	 EHws8kG7rkSwtGorpiKgERHegCWBgPi5fgEoAz8eEbOPawHFbNKgDq3+b0JX9IsVq3lt4
-	 9HDcSiN2HmnZyLd7LKsl/TUNQVvaTD1tx4IxrHnVUWPml58bvt81phPBD7w+imgmTQ8fI
-	 CUuXyVc/6I5PjVJFCFeqQXqsWc5wlvy10ZPvhvh9ZkiIdLsGLOq5xlzxzAdl+dGjVlQ==
+	t=1796335276;
+	b=4bTEr2geAHy4xmSaNTFa1aw/Hu4c2vzjpogU5N6cMnDmmEa7zvTCY6pNUIA75OcVuVWU
+	 AoppVi2iH7uw16sCQ07pzpJEMV1sm91OKZBSN+c2Y5N3DvJqseLzKRVR5cyl4x4fso8Qs
+	 F+EPo5dvImRX6Ez/uYSJdhjFDpjZGr8mVS3I+4L8ciQRqBx/EGE3HAmrY6PinY3U89rfI
+	 8+lZ2ZZg4bn6k+F2HSFbtL1VsoYq/pk32vs51Ozs/VCo4IqWAcPOvmYefgwAbUttR3i8W
+	 qVGlBkSGvHB8EJBxJXbWwhZeEB/4FX29pfuPLdSLjmQSiXuZP8d3EF3s+i6rS3OSXcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332880;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
-	b=F/pYjD+JqyHzJtYpfhVriY1bJ22fhWs/I5l/8nK+CBvcYpXXRKg0dYsRKLt5ifPQOGxo
-	 rUvDwPnjomAlX++Bqg/jG5A2SriXrt0OoyNJL4aaOtFoDWhidZp3bTKS0oQeTKccOEwIy
-	 8oTkX2+AivnlGEMbr4q2/CfkdVZjOcI4tC70u4PW31fuN4wJMWGpcFaX4CjxWAynLJtN9
-	 10/nrcZMwhcrj03gmpqA/DlZjmRBfO331+hxOcEp01ty0IIjDU9uef7kilqD38sLQTuXU
-	 0tTZcJ9Qq/CAOfpm9CwXINWmkZOPvmiOkUFX4O17az2Efz5l0y3GcbWTj/qX1JhsjJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335276;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ul9rDg9U/9RZ5dkOJMbba1q3vMBTmJnj6vyAuoJ1HUo=;
+	b=yGic8p+ZFNMLT1IsWSnaZk4lrBGnKN7Iut3ar+87ofDh2NnYkVQxY0SeZVoFrICUvT2O
+	 CBp8/q6aC1xLfFOWTVMwwNf2mfmEsiyciIO2bSUSLPrP9ewZA4ENtg8kQhb/QxS+nYmWv
+	 ORsYW1l1qfbgwD3IlyKC5H1u6pKw+WSZZGnp/ILn/Xu+sGS/4medTnyZaQSOSyo1/xf1n
+	 tHzOx5CI4A+sCRx4/a2Gd4A9WKr2A3eVZ8b5zeUPnlnAH+aPl03lGkBoGDwOBr5xb9r5o
+	 eCJxMcM0w+GjivD71dn9g7pwiQ4OPeQh3ylolvJXKpGoaGmHxcL4CJ8FWNxlguS+HRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDFv1oB2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525D8606A337;
-	Thu,  3 Dec 2026 21:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525D8606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D7C606A322;
+	Thu,  3 Dec 2026 22:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E8CD9C026C3;
-	Thu,  3 Dec 2026 21:21:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2FAAA60767;
-	Thu,  3 Dec 2026 21:21:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 045DE11EA18E7;
-	Thu, 03 Dec 2026 22:20:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796332866; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
-	b=q3xlPRvM4Fz2wVO9C7Mcvu7oJF9ymjNjHsy4qMEBJkM8NSvOM7a+nrv0tz+IaB+8rqiv2C
-	sjsdMrfd3RQxxMqESG01pstraqlac7IzufUURLioevwM6tjTsjtZkYFd5G//dCsLb54IQQ
-	zEVSuNgelKsQRpG4plIQw+fUjr0kFv+zFCuogk3e896ka4PNDtscUc3Oy3QjOfQJdk8Zzb
-	0wn6YePEm3BilLlnKq80hdiRc/0QZS+BS9+7ilKU0K5GOaA6je18ekBtQpFgHY+JBlKS8P
-	+02ko48axBbPVzsVE56BW3kKdnA+xihnrz4Zj41OK51nPrUSdPWN1qGiGl9CUg==
-Date: Thu, 3 Dec 2026 22:20:27 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek
- <michal.simek@amd.com>, Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay
- Shah <tanmay.shah@amd.com>, Tejas Patel <tejas.patel@xilinx.com>, Rajan
- Vaja <rajan.vaja@xilinx.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Abhyuday Godhasara
- <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, Palmer
- Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
- Ghiti <alex@ghiti.fr>, Heinrich Schuchardt
- <heinrich.schuchardt@canonical.com>, Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre
- Torgue <alexandre.torgue@foss.st.com>, Chris Packham
- <chris.packham@alliedtelesis.co.nz>, Markus Stockhausen
- <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla
- <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, "Rafael J.
- Wysocki" <rafael@kernel.org>, Christian Loehle <christian.loehle@arm.com>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, Suzuki
- K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, James
- Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, Alexander
- Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun
- <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJu?=
- =?UTF-8?B?IFTDtnBlbA==?= <bjorn@rivosinc.com>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>, Etienne Carriere
- <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>,
- Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian
- Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han
- <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
- <agordeev@linux.ibm.com>, Christian Borntraeger
- <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer
- Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, Prasanna Kumar T S
- M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <20261203222027.2f964fe6@bootlin.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
-	<20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDFv1oB2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50B5D1F00931;
+	Thu,  3 Dec 2026 22:01:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796335275;
+	bh=ul9rDg9U/9RZ5dkOJMbba1q3vMBTmJnj6vyAuoJ1HUo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fDFv1oB24kJ4QYwKsCNaRNqBruaFW3vxRETnjfloexATk1Tm/ax7dtpwhhYY2FMKE
+	 GrLNhrlt3iCelu4L1aee/6EOX7JUyNxxGkDp9g3L3if3Zzv2zEx1wcwxEr/cLZn5vX
+	 NJD3uYyV+TTWNo1YVeaBO6XRupaefkLmJk+DRcTQ40KyOp7jpginOeAk9DnUZBRuKH
+	 kgC0La7RV+OYMg+OIoX6mG2ftAyRlsXhETElOeAbo91AwOz7lc6BnbpSmbwDpZJuhy
+	 LQHvHmXwNSkVPjdcpMGqW1hoMbObxRl/HM1VwlhYts2xacNAEQPzhDeiSxIpjNyscq
+	 co0Qz/Sf71/dg==
+Subject: Re: [PATCH net-next v2 1/3] dt-bindings: net: ethernet-controller:
+ Allow a device-specific nvmem cell
+From: netdev-bot+sashiko@kernel.org
+To: joseph@telaak.dev
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, richardcochran@gmail.com, alexandre.torgue@foss.st.com,
+ joabreu@synopsys.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, gch981213@gmail.com, linux@armlinux.org.uk,
+ linux-mips@vger.kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Date: Thu, 03 Dec 2026 22:01:13 +0000
+Message-ID: <179633527382.3146.12751374093521833744@kernel.org>
+In-Reply-To: <20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev>
+References: <20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -117,49 +68,145 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Srivatsa,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On Fri, 04 Dec 2026 00:46:36 +0530
-"Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu> wrote:
+Low priority / nit picks for your consideration:
 
-> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
-> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
-> Conversely, the Realtek Otto timer labels
-> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
-> 
-> Use ':online' for the ONLINE states and ':starting' for the STARTING
-> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
-> makes the hotplug state names describe the actual callback execution
-> sections.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Fixes: 3b4c33ac87d0 ("clocksource/drivers: Add EcoNet Timer HPT driver")
-> Fixes: bee33f22d7c3 ("clocksource/drivers/nxp-pit: Add NXP Automotive s32g2 / s32g3 support")
-> Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Module for the s32gx platforms")
-> Fixes: 4bdc3eaa102b ("clocksource/drivers/realtek: Add timer driver for rtl-otto platforms")
-> Fixes: 435167b4f301 ("clocksource/drivers: Add support for the Renesas RZ/N1 timers")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->  drivers/clocksource/timer-econet-en751221.c |  6 +++---
->  drivers/clocksource/timer-nxp-pit.c         |  6 +++---
->  drivers/clocksource/timer-nxp-stm.c         |  6 +++---
->  drivers/clocksource/timer-rtl-otto.c        |  2 +-
->  drivers/clocksource/timer-rzn1.c            | 10 +++++-----
->  5 files changed, 15 insertions(+), 15 deletions(-)
-> 
+- [Low] Commit "dt-bindings: net: ethernet-controller: Allow a device-
+  specific nvmem cell" loosens the common schema in…
+- [Low] The common schema in ethernet-controller.yaml (and the Siflower
+  binding added later in the series, which copies it) fixes `mac-…
+- [Low] dt-bindings: net: nvmem-cells enumerates entries in free-form
+  description
 
-Mainly for timer-rz1 but also for others:
+--
 
-Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+dt-bindings: net: ethernet-controller: Allow a device-specific nvmem cell
 
-Best regards,
-Hervé
+This commit relaxes nvmem-cells and nvmem-cell-names in
+ethernet-controller.yaml so that a second nvmem cell, specific to the
+device, can follow the mac-address cell. The first user is the Siflower
+SF19A2890 GMAC, which keeps per-unit RGMII delay calibration in nvmem.
+
+> diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> index 30b2a335116e9..da27ff8012eba 100644
+> --- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> +++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> @@ -22,12 +22,17 @@ properties:
+>        Specifies maximum speed in Mbit/s supported by the device.
+>  
+>    nvmem-cells:
+> -    maxItems: 1
+> +    minItems: 1
+> +    maxItems: 2
+>      description:
+> -      Reference to an nvmem node for the MAC address
+> +      Reference to an nvmem node for the MAC address, then optionally to a
+> +      cell that the device's own binding describes
+>  
+>    nvmem-cell-names:
+> -    const: mac-address
+> +    minItems: 1
+> +    items:
+> +      - const: mac-address
+
+[Severity: Low]
+The nvmem-cells description now lists both entries in prose. It also
+restates that the second entry is optional, which minItems: 1 already
+says.
+
+nvmem-cell-names below becomes an items list with a fixed position for
+each entry. Would it be clearer to describe nvmem-cells the same way,
+with one description per entry? For example:
+
+    nvmem-cells:
+      minItems: 1
+      items:
+        - description: MAC address
+        - description: Cell named by the device's own binding
+
+That keeps nvmem-cells and nvmem-cell-names in step. The text for each
+entry also stays accurate when a device binding narrows the list, as
+siflower,sf19a2890-gmac.yaml does later in this series.
+
+Bindings normally use items with per-entry descriptions when each
+entry has a fixed position. maxItems with a single free-form
+description is meant for lists of interchangeable entries, and that
+is not what this property is any more.
+
+This has no runtime effect. It is only about how the schema documents
+the property.
+
+[Severity: Low]
+With mac-address fixed at index 0, how can a node use the device-specific
+cell when the MAC address is not stored in nvmem? Take a SF19A2890 board
+that has only the calibration cell:
+
+    nvmem-cells = <&rgmii_delay>;
+    nvmem-cell-names = "rgmii-delay";
+
+This would fail validation, because item 0 must be const: mac-address. The
+MAC could still come from mac-address or local-mac-address set by the
+bootloader.
+
+At runtime both cells are optional and looked up by name. This is in
+drivers/net/ethernet/stmicro/stmmac/dwmac-sf19a2890.c, added later in this
+series:
+
+	cell = devm_nvmem_cell_get(dev, "rgmii-delay");
+	if (IS_ERR(cell)) {
+		if (PTR_ERR(cell) == -ENOENT)
+			return 0;
+
+and this is in of_get_mac_address_nvmem() in net/core/of_net.c:
+
+	cell = of_nvmem_cell_get(np, "mac-address");
+
+So only the schema needs the fixed position. To pass dtbs_check, a board
+would have to add a mac-address nvmem cell it doesn't otherwise use. That
+cell would not override a MAC set by the bootloader, because
+of_get_mac_address() checks the DT properties before it falls back to
+nvmem.
+
+siflower,sf19a2890-gmac.yaml, added later in the series, uses the same
+order. The commit message says "Allow a second cell after mac-address", so
+the order seems deliberate, but it doesn't handle this case.
+
+Would an items: enum: list, as used in qcom,ath10k.yaml, work better here?
+
+> +      - description: Named by the device's own binding
+
+[Severity: Low]
+This entry has only a description, with no const, enum or pattern, and
+nvmem-cells now allows maxItems: 2. Does that mean any binding that
+references ethernet-controller.yaml without narrowing these properties now
+accepts any second nvmem cell?
+
+For example, fsl,fec.yaml passes both properties through unchanged:
+
+  nvmem-cells: true
+
+  nvmem-cell-names: true
+
+nxp,dwmac-imx.yaml, microchip,lan95xx.yaml and marvell,prestera.yaml do the
+same. The switch port bindings also inherit this through
+ethernet-switch-port.yaml.
+
+On those nodes, this now passes dt_binding_check and dtbs_check:
+
+    nvmem-cells = <&a>, <&b>;
+    nvmem-cell-names = "mac-address", "anything";
+
+Before this patch, const: mac-address rejected it. The drivers for these
+nodes never read a second cell. The generic consumer,
+of_get_mac_address_nvmem(), only looks up "mac-address" by name.
+
+Later in the series, siflower,sf19a2890-gmac.yaml pins this entry to
+const: rgmii-delay, so the Siflower binding is constrained. Every other
+binding that uses the common schema has no constraint on the second name.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-sf19a2890-gmac-v2-0-8d2c513db496%40telaak.dev

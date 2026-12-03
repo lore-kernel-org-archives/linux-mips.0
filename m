@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281652;
-	b=YSOE6yofVXk710IBbk93N1HRVC7d90QWityc4x3aJcZyQqxLZ7Vu6UOidjKo5Cxehj4C
-	 SPhl+nXw5vczQLHBBCZVNijeL+agVmkV7j5TO1ySKVgiw67RSi7UKhMTvH1+xvb6f/DNP
-	 9gCbUDlqxNNT2hRkZHUBnq7n+w4itm9zRopexBJ5INskc9b4hHIQDub7ctjg40gwb6Cyn
-	 440rAF7KaohMrYXOqeTyOSn5Y5tSn4TsbSlgROAkWsb6tsn840X586aWJ4QXN07TVDByT
-	 kcnfPkFY6mw0KMH68ueQPRht4QOd9KHEzLIlgXu4HOqsbaeQEZOIiCiw1LFfMNIe1Dw==
+	t=1796284461;
+	b=ZfhxpX6ddzSRMSL6RpVZVDI38IWbf+ddKxu3PCRv/ZgkLnL5ctUDkBCv5OgsWnVae6Wx
+	 UbH77YzUR/xzAD2aXvZgvXPcR1VyD62LbN3qepXJSXMeDTHnu3mii+lJA3MdhWVAT2xwu
+	 v3VhpKqVxCXqZ4pCc7CswrOeifGPZCQL89MNhdacHIpqwe7thFTbz194iRk8wLTIhEGmD
+	 sT5s8BczC5ee/P4aGNRQRNRUnRBMqFu2sMfpfTUXnU1iCkzj9oXwix+Sc4IMazlI1yecL
+	 didYdWJ67jfmIfK+HtdRnU7IeiDFzsYO0nZM7URXUKgl9D563zCbKOBrj5Hz5kqPv7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281652;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=XZSg78lBO4ti4+lfp65UJzDpddIYiFDEQ41Lg5+CwA8=;
-	b=sr/tUm+TbG2YOMRqjZB8W2tAHSHrhylbfwNK2ERkY3viXrLnzAffscI19XwujhC+mP7X
-	 vixwjF7lHbwWCFAqiv0CoSJ23hsPg9lmK7/BuZmIc4UqbDuRwkXcHjNWssvuY8LJiW4F3
-	 ZiapaOqtER3agnsqAZFOMHReVzrrb7HhzvOi4Jw/lek/+umfSKMpiQBKX98f3FaKmJ60d
-	 mdXiToif6+P6h3oaTf8Ko5pFp6HLVWv+23raMbMZUxzWdCWkTjfeIu26h+483+SJxSFrE
-	 uGGV7U91xjvNOQZ5ayvfyrRewMpWEz3X59XaCQZ1cLylzFEnL134yX4XXitP0iSIo0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284461;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vwgX/90pP4p1TuP2IOdPupO8Rtzp2BYVyfX4iAmMHgc=;
+	b=V6WB4QVp8fEuJuMx3ZXFK42QEGTmBERwH5WtSSpsT3qDcYwtGMT33qzmSnFhuaUJ9i6S
+	 eda2XwWqKRslmIoJ/5ALyLKok1GpVuyriCyKmtqeKXN4bgzI25pCy/OxYrIK4SNyadXO9
+	 zck+xRtlJilFn+NduQNHqjkBmfM5ztQ6g4TR+tGESNhGal6sVZFxFQlZY0DmTAdOjxHnk
+	 ntSMOFHzJQEyWbYvDcsJwvByqLjbNMbA4TEUmdxql6T7ItzLvgqLPRP/wMpbqfA5uy/0P
+	 8YTEK+iWhypwwaLIuGjlNPlYZUsKNiQuDm1gJNHkREeUCdiPmqfqtug4VHGOd29iC0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=f6qfADce;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="/7xkeSB4";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRI1fhfL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09F2606A32C;
-	Thu,  3 Dec 2026 07:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F09F2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E890606A322
+	for <linux-mips@vger.kernel.org>; Thu,  3 Dec 2026 07:54:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=f6qfADce;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=/7xkeSB4
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796281649;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=XZSg78lBO4ti4+lfp65UJzDpddIYiFDEQ41Lg5+CwA8=;
-	b=f6qfADcekjI3cFG5KmWvSTTbbUbfFAaBDsJLeWyaLbEmVMXS3qTqrvbmemw0k/as3HFEay
-	kp6U6R0tKbcUDknWGJwq2Kyw5DJ/jI2gc/qRAK1s0Q+tneeYgGpSKO6shhf+C1tuNXwQBy
-	hGqmR3vScGOdTldyk6DRETtW52/3xByCOAmzTHlxh3OGEmOu4UloO1ai5WuwkGTXbQL3hS
-	Jm3HqNNNqVHow6F22I2SmoxFEzo+E/Z0OQPspjRYYWygPWpB8xuZzCkTFZ7GLojXg7gUqU
-	O2arn1pzi/NDdMgiIxXX4wU+judVnjU7GnCGplSx+ma2LcHVQSGXHVnnPrxNVw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796281649;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=XZSg78lBO4ti4+lfp65UJzDpddIYiFDEQ41Lg5+CwA8=;
-	b=/7xkeSB4mm0DRc/IEnCKaZLGzL5WH95i0bv2S+JgnpCXNs7C30zEJHWbkAMN/mAnfnTuCh
-	/5EM/kfPE0vpRBCA==
-Date: Thu, 03 Dec 2026 08:06:18 +0100
-Subject: [PATCH] clocksource/drivers/mips-gic-timer: Remove remaining
- CONFIG_GENERIC_GETTIMEOFDAY ifdeffery
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRI1fhfL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5656A1F000C1
+	for <linux-mips@vger.kernel.org>; Thu,  3 Dec 2026 07:54:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796284461;
+	bh=vwgX/90pP4p1TuP2IOdPupO8Rtzp2BYVyfX4iAmMHgc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=YRI1fhfL+1wKS7vQc/PiwdQtBHvtxjm7dIjj8xHqUQCljWnWUoFlAPLGzWMUbW75R
+	 Sg8gFUP/aBmRf/2zJC32Dnvo/HSBRcHg9D8v39c+RHLJ2lMB036xfwkDsB8Qc3vkkC
+	 WEyT1OteaNyIXV4pooI9dnxwJ6f3A2Hdyli6uGU/xMK4NVXEtLa02Vwz5aDAdQiXfY
+	 fDq7UXzAADzCfKsJJ6L+5hc3Wu+cV0iZ0eFlms5UAghyHaLIoOgoRRZeS+sMAPwqiY
+	 gc1YzfolSp49il5TxQ7zJX+9wl6DFMgz8lqbZtjt/x+8GkKt5AjLZSx2otbqv7nZDy
+	 UTGUZBmrUoXcw==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso3581083e87.3
+        for <linux-mips@vger.kernel.org>; Wed, 02 Dec 2026 23:54:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHBZxJny24/o8KYNPMOvbK2lPeIpSIleBNePn6kn8o93Ksj5L/7mQLEjBE2q7EjGyO7Gdiw6m5JOrZ7@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KqpApvSxHFDWx9ENLyA1G3nePBkbbD32/OZjeBSx66kvyzKLQ
+	cKAgoQHKoVtqe/c20wHffeIBBc2OJZ4l0v8h6r374HCh82W/nJmQaKrx0OM7f87Y0oDpJsX7iO3
+	T8qvLzAhGYj5Vf/zhKc2QhtZzGVUUfyM=
+X-Received: by 2002:a05:6512:3d0b:b0:5c1:5bc8:ddb9 with SMTP id
+ 2adb3069b0e04-5c1bc8215b4mr11914199e87.33.1796284460137; Wed, 02 Dec 2026
+ 23:54:20 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -68,61 +59,60 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-vdso-generic-gettimeofday-mips-v1-1-bdb73a8655e3@linutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2NQQqEMAxFryJZG2gryDhXEReliZqFrTQiinj3C
- bN6vMX7/wHlKqzwbR6ofIpKySa+bSCtMS+MQuYQXOh9cB2epAUXzpYl43HIxmWmeOMmu6J3n46
- J0sBxABvZK89y/Q/G6X1/J8uvEXAAAAA=
-X-Change-ID: 20261203-vdso-generic-gettimeofday-mips-1083eddc9ea9
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796281647; l=1220;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=tDa0MeqsdAjZabjsaRe+v3KDePQUcd2/sidaWvEv2aU=;
- b=hPCIlzJ9xB2vdRa0LGsZz23OeqlVHhAD2mFeE34v4kvGNwbxPgzG0Ds8Cb+ZgIrn4qHc8Zxr4
- 9TjQqvWM7xQD48Me6CMbSuWTrKVd/TzVXvFv1fRvEPTpYkoyeHBiCh3
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+References: <20261123-sf19a2890-pinctrl-v2-0-a10af32bc844@telaak.dev>
+In-Reply-To: <20261123-sf19a2890-pinctrl-v2-0-a10af32bc844@telaak.dev>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 3 Dec 2026 08:54:07 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkRXJT9-mvk=h=LS3asQ5sjWLvLfqOjVqkWOLkkmT+7Gg@mail.gmail.com>
+X-Gm-Features: Aa3M54pxiC1rXPG_PYkiSHn1aVSAl1e3iGkU83mAE-IpSD1VEopjRSMgCElCUx0
+Message-ID: <CAD++jLkRXJT9-mvk=h=LS3asQ5sjWLvLfqOjVqkWOLkkmT+7Gg@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] pinctrl: Add the Siflower SF19A2890 pin controller
+To: joseph@telaak.dev
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Chuanhong Guo <gch981213@gmail.com>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	linux-mips@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Since commit 1bafc1f65972 ("vDSO: Make clockmode constants available
-without CONFIG_GENERIC_GETTIMEOFDAY") the clockmode constants are always
-available.
+On Tue, Nov 24, 2026 at 5:42=E2=80=AFAM Joseph Telaak via B4 Relay
+<devnull+joseph.telaak.dev@kernel.org> wrote:
 
-Setting the member won't have any impact if no vDSO is available,
-but the code is simpler.
+> This series adds a binding and a driver for the pin controller of the
+> Siflower SF19A2890, a MIPS SoC for home routers. Each of its 49 pins has
+> a register pair of its own: one for bias, input enable, Schmitt trigger
+> and drive strength, one for the mux.
+>
+> The driver is based on Chuanhong Guo's OpenWrt driver, which exposed the
+> four mux modes as functions "func0" to "func3". Here the functions are
+> named after the peripheral they connect, and each lists the pins it can
+> use with the mode that selects it there. The tables cover the functions
+> that the vendor firmware and the OpenWrt port use; the other modes are
+> not documented.
+>
+> checkpatch warns about -ENOTSUPP twice. That is what pinconf expects
+> from pin_config_get() and pin_config_set() for a parameter the hardware
+> lacks.
+>
+> The SoC support itself (MACH_SIFLOWER_MIPS) goes through the MIPS tree;
+> until then the driver builds with COMPILE_TEST.
+>
+> Tested on a GL.iNet GL-SFT1200: pinmux-pins gives every pin its owner:
+> SPI, UART0, I2C0, RGMII and MDIO, and the GPIOs for the switch reset, the
+> mode switch, the SPI chip select and the reset button. The console, the
+> SPI NAND, the ET6326 on I2C and Ethernet work with the mux this driver
+> sets. For all 49 pins, the bias, input enable, Schmitt trigger and drive
+> strength in debugfs pinconf-pins match the pin configuration registers
+> read with devmem; this board uses 6 and 27 mA, the two ends of the drive
+> strength field.
 
-Drop the ifdeffery.
+The driver looks good and compact, the bindings are standard compliant,
+Sashiko is just saying nonsense I don't care about.
 
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
----
- drivers/clocksource/mips-gic-timer.c | 3 ---
- 1 file changed, 3 deletions(-)
+Patch applied so it gets some rotation in linux-next, if there is some prob=
+lem
+with it we can always pull it out.
 
-diff --git a/drivers/clocksource/mips-gic-timer.c b/drivers/clocksource/mips-gic-timer.c
-index fc97b31f0adb..f3e9f55effff 100644
---- a/drivers/clocksource/mips-gic-timer.c
-+++ b/drivers/clocksource/mips-gic-timer.c
-@@ -283,10 +283,7 @@ static void gic_clocksource_promote(struct work_struct *work)
- 		return;
- 
- 	WRITE_ONCE(gic_use_local_counter, true);
--
--#ifdef CONFIG_GENERIC_GETTIMEOFDAY
- 	gic_clocksource.vdso_clock_mode = VDSO_CLOCKMODE_GIC;
--#endif
- 
- 	if (mips_cm_revision() >= CM_REV_CM3 || !IS_ENABLED(CONFIG_CPU_FREQ)) {
- 		sched_clock_register(mips_cm_is64 ?
-
----
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-change-id: 20261203-vdso-generic-gettimeofday-mips-1083eddc9ea9
-
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
-
+Yours,
+Linus Walleij

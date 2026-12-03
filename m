@@ -1,90 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796281070;
-	b=QgWsbKhQIMm/KVdQUQrGVA9vXS0xZZuitl87oUfuNSLy51na7VbRj/e1F0Rs3+zocT7H
-	 +eOxCvmAHMJCjP0DWPOqFLg35Q4wgt1uCnVE9qhO2LXahudp2oKs0WVWXfeVDRpPyNrbH
-	 aRDu3/6xMwfw/GLMhzerHV3f58Im5v6vcgjQxGSePLGR2ML7zprpH+wgZV6GTCYGfc8MC
-	 RonVqB2jbNzY31BXwZtKkoc60psq94xmokb6+mAK0g5gvxd5YzZ12C/ofiDToPLHHe7Hp
-	 bTF9ceBH/dp0sjoGnQEnE89DPAGL4CiVWv2K0H9Wdo1dKmyFciAHZyEvzDPgsE2Jbdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281070;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-	b=LcfjwVbB0Qa2Lx7T/0H4KRa6EDpNyCHP2PoGZuXTTddufBZSX0Y8LDUZFR3Hr91s6uIU
-	 Le3PvCB8U49QTy0x7n8lMRuSXuXPscYOOfKEne0bGZhfN8AbLGUxFaMDFXKjTIS/1wk/X
-	 fqczB6K5UgUOmJWNmWSx+ymFcS/TTZQAZzVUBEAxEDfEvnMZTJRUr8MVUILFIkfbxhiru
-	 BqHdLADUaKvVYfr2+KoVBNaIgIU2V3pqsmQlbTj9b3auAMSm31j7pxIapiZPRtawU2pK8
-	 sTODmfXGhpCtIieGazMHYTHKqIdsJsDdY+oG/PTc840FOOJQMRM7pTcuOZ2K4NnwzKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=C43bykq3;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=JBgzF9XO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.53
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796281652;
+	b=YSOE6yofVXk710IBbk93N1HRVC7d90QWityc4x3aJcZyQqxLZ7Vu6UOidjKo5Cxehj4C
+	 SPhl+nXw5vczQLHBBCZVNijeL+agVmkV7j5TO1ySKVgiw67RSi7UKhMTvH1+xvb6f/DNP
+	 9gCbUDlqxNNT2hRkZHUBnq7n+w4itm9zRopexBJ5INskc9b4hHIQDub7ctjg40gwb6Cyn
+	 440rAF7KaohMrYXOqeTyOSn5Y5tSn4TsbSlgROAkWsb6tsn840X586aWJ4QXN07TVDByT
+	 kcnfPkFY6mw0KMH68ueQPRht4QOd9KHEzLIlgXu4HOqsbaeQEZOIiCiw1LFfMNIe1Dw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281652;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=XZSg78lBO4ti4+lfp65UJzDpddIYiFDEQ41Lg5+CwA8=;
+	b=sr/tUm+TbG2YOMRqjZB8W2tAHSHrhylbfwNK2ERkY3viXrLnzAffscI19XwujhC+mP7X
+	 vixwjF7lHbwWCFAqiv0CoSJ23hsPg9lmK7/BuZmIc4UqbDuRwkXcHjNWssvuY8LJiW4F3
+	 ZiapaOqtER3agnsqAZFOMHReVzrrb7HhzvOi4Jw/lek/+umfSKMpiQBKX98f3FaKmJ60d
+	 mdXiToif6+P6h3oaTf8Ko5pFp6HLVWv+23raMbMZUxzWdCWkTjfeIu26h+483+SJxSFrE
+	 uGGV7U91xjvNOQZ5ayvfyrRewMpWEz3X59XaCQZ1cLylzFEnL134yX4XXitP0iSIo0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=f6qfADce;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="/7xkeSB4";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1626D606A322;
-	Thu,  3 Dec 2026 06:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1626D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09F2606A32C;
+	Thu,  3 Dec 2026 07:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F09F2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=C43bykq3;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=JBgzF9XO
-ARC-Seal: i=1; a=rsa-sha256; t=1796281046; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=qfcvn+8T8HxyzgadP3CdtJ7i5URzou6zw6Zc/ZWL1ySulLpXgAcYNc+mEC3k/zVYY8
-    NkdO8Oq766RiZuw3klmU9gEmm3mQqXjYmRAV/Bg372ckuvCG+xYNNDRe7iPg0PXxjQrl
-    n6bYB/R4zXSbyNbeeMSjmpyPK63kPXBnojqPZb/6y6xzmxB5KXyGOlb5+8hX5/oO4TrK
-    vCLugPx0KrA1RNdV77lbZ2hwN3fm0y0GjU9Ota1TZsjjJk357dXCMOb3AKx8FdoCExo2
-    eld/UmH8Oh/jOccTdwMi2/Imwae6Fenfg2JlHOjXfKxDmnHcvqMV72POwkFhYutb/rJ5
-    32Rw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796281046;
-    s=strato-dkim-0002; d=strato.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-    b=MODRvyl1Em+si8K7ABAFRDEQEhdpKFvzzhkGHRIQfBIhP4/QZwyUbupgll3jXDFkBJ
-    0Yp33xw7cLctmt5bISY8sNwN3pYZOEv19ZsYaK77/2152V7W90dcgn99FzMP4o0FuMzK
-    KrVlYTL2kC6aioW8gVAJ4Il90oda9Rh6PGVcg6kYV2nU7wM/DYMkpXdZpCMrouD7j71Z
-    BR8nGVofvYWnNxjsz67Y7oJOG08joh8EtUvdnCWmZ+TaIw3PPLXnsgrODFrZMpP1woSk
-    W+zHqdl9iOaJNP1X3S9Tsd8psFx1Ab7nOcNwQLw8ZlKryaxC8kyOEo14gCgdY0l/CCpF
-    FR/Q==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796281046;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-    b=C43bykq3FEdhTsgnTnphU5yI5T95HGhN8UPjwNQaUalRAebide8CGDoKcsCKhIseTr
-    XqBuEEKGAYFrl6oZbX+jrmoIRcJPOwBKM3t9OBokPmXOpH0FdrhS88Q3C1gnyzZDo4GN
-    OMF5o3OEh1L/fKph2FIG+pHRIIM6igYkTGnsZfpboLxq51li2Z8gJawiKokZ3stXZnNE
-    Uf0aY47OA4XzcuKamPhKssiwS36VlsyOPNXLjhWRVyThl2oTdAJJPUikqbp3RtZ9lcx1
-    aJwIIFvKTNcQ2spoYrcxkNn2/lBzxRaKYNfcZfcoZ+g36kvH2v1PQ2Pb+SN1gaJfjeHR
-    F6ag==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796281046;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=aH7EEbedGGyurk1tQDk5osClE8cZ9kZxDg2xSneWax0=;
-    b=JBgzF9XOXMOjdkXaqBUbBqrMTQjWGgCRDNn4HJKv1GIY+e+kd5hogvX/LztYxaOJFN
-    I2Q5tPYn2sdg3wuLvbAw==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrTj5oLn8iNPJZ4z+Dxgr7D4ObTOAm888gGlw=="
-Received: from smtpclient.apple
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22B36vPg9p
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
-	(Client did not present a certificate);
-    Thu, 3 Dec 2026 07:57:25 +0100 (CET)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=f6qfADce;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=/7xkeSB4
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796281649;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=XZSg78lBO4ti4+lfp65UJzDpddIYiFDEQ41Lg5+CwA8=;
+	b=f6qfADcekjI3cFG5KmWvSTTbbUbfFAaBDsJLeWyaLbEmVMXS3qTqrvbmemw0k/as3HFEay
+	kp6U6R0tKbcUDknWGJwq2Kyw5DJ/jI2gc/qRAK1s0Q+tneeYgGpSKO6shhf+C1tuNXwQBy
+	hGqmR3vScGOdTldyk6DRETtW52/3xByCOAmzTHlxh3OGEmOu4UloO1ai5WuwkGTXbQL3hS
+	Jm3HqNNNqVHow6F22I2SmoxFEzo+E/Z0OQPspjRYYWygPWpB8xuZzCkTFZ7GLojXg7gUqU
+	O2arn1pzi/NDdMgiIxXX4wU+judVnjU7GnCGplSx+ma2LcHVQSGXHVnnPrxNVw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796281649;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=XZSg78lBO4ti4+lfp65UJzDpddIYiFDEQ41Lg5+CwA8=;
+	b=/7xkeSB4mm0DRc/IEnCKaZLGzL5WH95i0bv2S+JgnpCXNs7C30zEJHWbkAMN/mAnfnTuCh
+	/5EM/kfPE0vpRBCA==
+Date: Thu, 03 Dec 2026 08:06:18 +0100
+Subject: [PATCH] clocksource/drivers/mips-gic-timer: Remove remaining
+ CONFIG_GENERIC_GETTIMEOFDAY ifdeffery
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -93,77 +67,62 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
-Subject: Re: [RFC] pinctrl: ingenic: impossible MACH_* guards can drop OF
- match data
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-In-Reply-To: <20261203040116.70981-1-pengpeng@iscas.ac.cn>
-Date: Thu, 3 Dec 2026 07:56:54 +0100
-Cc: Paul Cercueil <paul@crapouillou.net>,
- Linus Walleij <linusw@kernel.org>,
- linux-mips@vger.kernel.org,
- linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Discussions about the Letux Kernel <letux-kernel@openphoenux.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <748476AF-0736-4E73-96AD-577BC8EF17EB@goldelico.com>
-References: <20260625060959.17290-1-pengpeng@iscas.ac.cn>
- <DFFC2DF8-358D-4FA4-BCF1-9AF608940090@goldelico.com>
- <20261203040116.70981-1-pengpeng@iscas.ac.cn>
-To: Pengpeng Hou <pengpeng@iscas.ac.cn>
-X-Mailer: Apple Mail (2.3826.700.81.1.11)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261203-vdso-generic-gettimeofday-mips-v1-1-bdb73a8655e3@linutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2NQQqEMAxFryJZG2gryDhXEReliZqFrTQiinj3C
+ bN6vMX7/wHlKqzwbR6ofIpKySa+bSCtMS+MQuYQXOh9cB2epAUXzpYl43HIxmWmeOMmu6J3n46
+ J0sBxABvZK89y/Q/G6X1/J8uvEXAAAAA=
+X-Change-ID: 20261203-vdso-generic-gettimeofday-mips-1083eddc9ea9
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796281647; l=1220;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=tDa0MeqsdAjZabjsaRe+v3KDePQUcd2/sidaWvEv2aU=;
+ b=hPCIlzJ9xB2vdRa0LGsZz23OeqlVHhAD2mFeE34v4kvGNwbxPgzG0Ds8Cb+ZgIrn4qHc8Zxr4
+ 9TjQqvWM7xQD48Me6CMbSuWTrKVd/TzVXvFv1fRvEPTpYkoyeHBiCh3
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-Hi Pengpeng,
+Since commit 1bafc1f65972 ("vDSO: Make clockmode constants available
+without CONFIG_GENERIC_GETTIMEOFDAY") the clockmode constants are always
+available.
 
-> Am 03.12.2026 um 05:01 schrieb Pengpeng Hou <pengpeng@iscas.ac.cn>:
->=20
-> Hi Nikolaus,
->=20
-> Comparing the OF match data in pinctrl-ingenic.c with the MACH entries
-> in arch/mips/ingenic/Kconfig, the names I can't find in that Kconfig
-> are JZ4730, JZ4750, JZ4755, JZ4760, JZ4775, X1500, X1600, X2000 and
-> X2100 (all with the MACH_ prefix).
->=20
-> That is a list of missing upstream configuration entries, not a list
-> of unsupported chips. In particular your Letux configuration is a
-> counterexample to calling JZ4730, X1600 or X2000 impossible.
+Setting the member won't have any impact if no vDSO is available,
+but the code is simpler.
 
-As a distribution kernel it is adding the missing entries to upstream =
-Kconfig.
+Drop the ifdeffery.
 
-> Removing
-> the guards would also take away the size choice you described. I'm
-> not proposing that change.
+Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+---
+ drivers/clocksource/mips-gic-timer.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Yes, not all configs that the driver assumes are selectable in upstream =
-kernels.
+diff --git a/drivers/clocksource/mips-gic-timer.c b/drivers/clocksource/mips-gic-timer.c
+index fc97b31f0adb..f3e9f55effff 100644
+--- a/drivers/clocksource/mips-gic-timer.c
++++ b/drivers/clocksource/mips-gic-timer.c
+@@ -283,10 +283,7 @@ static void gic_clocksource_promote(struct work_struct *work)
+ 		return;
+ 
+ 	WRITE_ONCE(gic_use_local_counter, true);
+-
+-#ifdef CONFIG_GENERIC_GETTIMEOFDAY
+ 	gic_clocksource.vdso_clock_mode = VDSO_CLOCKMODE_GIC;
+-#endif
+ 
+ 	if (mips_cm_revision() >= CM_REV_CM3 || !IS_ENABLED(CONFIG_CPU_FREQ)) {
+ 		sched_clock_register(mips_cm_is64 ?
 
-Some of the missing configs (x1600, x2000, x2600, jz4730) are (will be) =
-fixed by:
+---
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+change-id: 20261203-vdso-generic-gettimeofday-mips-1083eddc9ea9
 
-=
-https://lore.kernel.org/all/887d9b55de3804fa798781ca03b99402040cf833.camel=
-@crapouillou.net/
-=
-https://lore.kernel.org/all/a8706b933ed64eee14bcceaccda292a7e2ddf0a2.camel=
-@crapouillou.net/
+Best regards,
+--  
+Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 
-Several entries in pinctrl were added years ago by multiple authors and =
-likely some
-patch to arch/mips/ingenic/Kconfig was forgotten back then.
-
-I'd suggest to wait until the new pinctrl series is merged and then you =
-can add
-the missing MACH_ definitions to Kconfig.
-
-As a side-note: I think the entries for=20
-
-.compatible =3D "ingenic,x1000e-pinctrl",
-.compatible =3D "ingenic,x2000e-pinctrl",
-
-could be removed since the "e" suffix denotes a different RAM size but =
-not to add
-different pinmux controller and they share the same chip_info anyways.
-
-BR and thanks,
-Nikolaus=

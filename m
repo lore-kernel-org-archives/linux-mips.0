@@ -1,66 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.135.140.105
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423039;
-	b=G6sXGAOyz8anas9Dnu9h27YbVVU8cPt9nMf/5GV5MBWSAetZ/OxPwa0CywROfPsfS1+I
-	 0z+TpSoy9PJwtNruJUQM9FFSaVRVQiqz/xYx7uV6KH0TYI4Ro5q0nRMSEKGbuVhrsgCWO
-	 KlUgud3myG9GuErnYHwjA68YSU1eKK/+LqNDykQjWeYCJfsA1/0tH/361OH2GEz2dFJoX
-	 Gj6dqyqSvodXCgsnNuik9+beIdyPESMZ0PiZXtvAm+s1i2OzHY7IGxLMfVUWdLQvjlD7A
-	 VSiJZ7Slme0OZQTPs1NGi6OecRRioX0EN6XrxqqOPRmM5ZzzsoOhN5t+arYdpydpFuA==
+	t=1796425961;
+	b=ZnCLZ5jU+vzNc/0iWjPT08CGLDl4sf5o/p+fgzeEgYyR/KdLPikNgZo+got4cRhXCZjF
+	 hgCWmZlsx0b6bcZeyuP6Mg+TNBs3UYYiuFXk476IKiVmcRuiv7jYGA7Rws+002PuGkT+d
+	 lrjrDgVOeyb9VWiL6xsBp1p9n4i+R5jleoLbKbeuC5xIYjrCL55kloS97xED+VnFmGDft
+	 6C/t9gkbTOpxBJoPQuvKt3EIiiuYMK36QPPztcqn69JlWV/t+Ewr+XdeIwfhkpgC4UDLV
+	 DM+TFQQW/ZX/qacpFPq4IG/49jFTIYGugzOLtKAfYd1TraHDjPa9edAcpkqMevQoXaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423039;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-Id:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=DAxqwqdMRnlc/xOoIYWHFEcslEmyDOsu3cQpjlwNjY4=;
-	b=w5lags+GsuayyzWyjRNIuRyN6lgiRpil6z64kr02VWITOV3jN0prRE+qheTmlJFTAMrw
-	 +FA68ZMwenqMcQWep1xZCJ1ZgDYGl6Wgkyv91Nq6DHUSGVXxb2RVmj6FlGfthgkXNA0G2
-	 eGPIbBR8w1KtqUDXMbPZO7w1o6u4mr9v2fYPKiTBb0q1YG+f0868KjIGKEnt14fuQNGXN
-	 r8bXLJbV5iidOPggumxN4ifLkEEV2PXbz1BfeVMfm1+fystEgdAohiQ+KtmE3afJIhq6a
-	 GLqeb1vr6Z2DKRJx2BcW0czfumJuA9P6l1h8X23caeuMvpuw+foT4X3KppSjZgdu2Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425961;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Patchwork-Hint:Organization;
+	bh=FXAVSUUMPn2QIYseUfalE/Q7Gb+d8RpvlGzXp9VhnAk=;
+	b=T34kQea4hmO0ZCT6zmH9bfb6G4k76DcHTBQGRIGNsVyH/k6rm4M6SNjIS7aSCFDSH/2v
+	 axxDDggsJtpqELIYRXYBny+zoRg3+5mRhDPtDNdR25+EVMPpEIKUbFvtDlr9P4jjkYcRf
+	 Zwxr9UdAO7tvRjHwM5cyBbK0vc2Lr6Q3n7cSNuIjmIoNxGeNennV+gCenBgfmCym+yk6y
+	 2nCT7pxssbnf+zDOevGzP4BycO4YRLQXiOn5g2X3USWXSQR7c7a07r+rXMK9YeT5wQ9HK
+	 PV4jPc0W1xTPKScljLzAoO9NXesfu8VrhGTsoC9wrQji+e+JCkEQNMT4D7frVNYfDhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cjdns.fr;
-	spf=pass smtp.mailfrom=cjdns.fr;
-	dkim=pass header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=enG0nrwT;
-	arc=none smtp.remote-ip=5.135.140.105
-Received: from mail.cjdns.fr (mail.cjdns.fr [5.135.140.105])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="WO/jOls1";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD5A606A69F;
-	Fri,  4 Dec 2026 22:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD5A606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cjdns.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cjdns.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 891DA606A32C;
+	Fri,  4 Dec 2026 23:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 891DA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=enG0nrwT
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 607296EE198;
-	Fri,  4 Dec 2026 23:23:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cjdns.fr; s=dkim;
-	t=1796423036; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=DAxqwqdMRnlc/xOoIYWHFEcslEmyDOsu3cQpjlwNjY4=;
-	b=enG0nrwTEUGspq6xfg36IL3mcKMAzu+CrcgmqX41MkLCvzlVo3fmUbCOYxV+v+yQIQoHpV
-	j1H0faZVEYXJQhwry01eSL4074+LxGy1DmfC7jaSNUUrLQ5kEgpBM/aR1yE0KQ1YUgXmiz
-	307lp4QTK8h8kFPEW28vNJCB5uYFBFn8RUOJakQtQkZDEjC/+/3bxtotxOYLUeMeOdXhpD
-	Jxmg2rq3k94Rt+BAm3g9uce9PYZ9u/niAYaFgzwEPSCOH+QcDulVTe4Q2u4xqk3DuKdECK
-	lO60B61jLe7LlIN18wg0Lcq7ARwYjAywIlycQ0TWDTETkmluwoUiDsDHY8ulvg==
-From: Caleb James DeLisle <cjd@cjdns.fr>
-To: linux-mips@vger.kernel.org
-Cc: conor+dt@kernel.org,
-	daniel.lezcano@kernel.org,
-	devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	linux-kernel@vger.kernel.org,
-	naseefkm@gmail.com,
-	robh@kernel.org,
-	tglx@kernel.org,
-	grandmaster@al2klimov.de,
-	Caleb James DeLisle <cjd@cjdns.fr>
-Subject: [PATCH RESEND v12 5/5] clocksource/timer-econet-en751221: Do not use NR_CPUS for resource array size
-Date: Fri,  4 Dec 2026 22:23:34 +0000
-Message-Id: <20261204222334.1085123-6-cjd@cjdns.fr>
-In-Reply-To: <20261204222334.1085123-1-cjd@cjdns.fr>
-References: <20261204222334.1085123-1-cjd@cjdns.fr>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WO/jOls1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796425961; x=1827961961;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=FXAVSUUMPn2QIYseUfalE/Q7Gb+d8RpvlGzXp9VhnAk=;
+  b=WO/jOls136JIRXwilewzksHmOtShkLP/F+2t/oA0KLFEEOdCLYbIZct7
+   ge00u2b2AZTy8tzuDLg5XQ+GAVxyfk7XG/1df91L+V9NZydFyEX6Kd2NH
+   Z35jcXPwgYkeqBHTBKyvpxxmSKRW5UDR5jX9n9+xY/Q1jPMUBqng4nvpD
+   VX8Bz1FxMbTVt1QUZ5CWmNIVR5MlHxnT4v0nG3X6nqjXPh8HeHWl0c8Zs
+   nVNGLXjATFXoum2AXd8yp4YGk9DYKsQaxg6vehbFzaBMSq/Y4Wc/0jLdE
+   ZQ20fG7kX1+kXlY85+plCgiq5BIh/WIR0S89WBNr6AltZgsg/5vhiXRgE
+   A==;
+X-CSE-ConnectionGUID: rvTFG8XCTwq0CIq59bbeWg==
+X-CSE-MsgGUID: B00XT1IuQmCZWOP6HJMuqw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5428424"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5428424"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 15:12:40 -0800
+X-CSE-ConnectionGUID: ncQA5seXROOAphdbiNIa/g==
+X-CSE-MsgGUID: 0+owvK/yRp6XB8exo6BO0g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14520857"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.245.100])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 15:12:32 -0800
+Date: Sat, 5 Dec 2026 01:12:29 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: mripard@kernel.org, maarten.lankhorst@linux.intel.com,
+	airlied@redhat.com, airlied@gmail.com, simona@ffwll.ch,
+	admin@kodeit.net, gargaditya08@proton.me, paul@crapouillou.net,
+	jani.nikula@linux.intel.com, mhklkml@zohomail.com,
+	zack.rusin@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
+	harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
+	alexander.deucher@amd.com, rodrigo.vivi@intel.com,
+	joonas.lahtinen@linux.intel.com, tursulin@ursulin.net,
+	javierm@redhat.com, dmitry.osipenko@collabora.com,
+	gurchetansingh@chromium.org, olvaffe@gmail.com,
+	dri-devel@lists.freedesktop.org, linux-hyperv@vger.kernel.org,
+	intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+	linux-mips@vger.kernel.org, virtualization@lists.linux.dev,
+	amd-gfx@lists.freedesktop.org
+Subject: Re: [PATCH v5 07/15] drm/damage-helper: Do not alter damage clips on
+ modeset, but ignore them
+Message-ID: <axNGjVDqcPbrEbxf@intel.com>
+References: <20260610152505.260172-1-tzimmermann@suse.de>
+ <20260610152505.260172-8-tzimmermann@suse.de>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -70,99 +93,126 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+In-Reply-To: <20260610152505.260172-8-tzimmermann@suse.de>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 
-Each pair of VPEs has one timer block, so the number of blocks is half
-the number of CPUs on the hardware. However, since NR_CPUS is a
-configuration, it is possible that it will be less than the number of
-actual CPUs on the hardware which will cause the array to be too small
-for the specified DT.
+On Wed, Jun 10, 2026 at 05:18:23PM +0200, Thomas Zimmermann wrote:
+> User space supplies rectangles for damage clipping in a plane property.
+> For full mode sets, drivers still require a full plane update. In this
+> case, leave the information as-is and set the ignore_damage_clips flag
+> instead. The damage iterator will later ignore any damage information.
+> 
+> Leaving the damage information as-is might be helpful to drivers that
+> benefit from this information even on full modesets (e.g., for cache
+> management). It will also help with consolidating the damage-handling
+> logic.
+> 
+> Also add a new unit test that evaluates the ignore_damage_clips flag. It
+> sets two damage clips plus the flag and tests if the reported damage
+> covers the entire framebuffer.
+> 
+> v5:
+> - clear ignore_damage_clips in a separate patch (Javier)
+> v4:
+> - slightly reword the commit description
+> 
+> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+> Acked-by: Zack Rusin <zack.rusin@broadcom.com>
+> ---
+>  drivers/gpu/drm/drm_damage_helper.c           |  6 ++--
+>  .../gpu/drm/tests/drm_damage_helper_test.c    | 28 +++++++++++++++++++
+>  2 files changed, 30 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/drm_damage_helper.c b/drivers/gpu/drm/drm_damage_helper.c
+> index 74a7f4252ecf..945fac8dc27b 100644
+> --- a/drivers/gpu/drm/drm_damage_helper.c
+> +++ b/drivers/gpu/drm/drm_damage_helper.c
+> @@ -78,10 +78,8 @@ void drm_atomic_helper_check_plane_damage(struct drm_atomic_commit *state,
+>  		if (WARN_ON(!crtc_state))
+>  			return;
+>  
+> -		if (drm_atomic_crtc_needs_modeset(crtc_state)) {
+> -			drm_property_blob_put(plane_state->fb_damage_clips);
+> -			plane_state->fb_damage_clips = NULL;
+> -		}
+> +		if (drm_atomic_crtc_needs_modeset(crtc_state))
+> +			plane_state->ignore_damage_clips = true;
 
-Switch to an allocated buffer for storing the iomem resources, as is
-done for the IRQs.
+OK, so this part I like in that it stops clobbering the uapi state.
 
-Signed-off-by: Caleb James DeLisle <cjd@cjdns.fr>
----
- drivers/clocksource/timer-econet-en751221.c | 29 ++++++++++++++-------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+However what I was suggesting earlier that you could take this further
+and just store the final merged damage into plane_state, at
+which point drivers could just stop calling the merge() function
+themselves. But maybe there's some reason that doesn't work for some
+driver. Shrug.
 
-diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
-index edb3db3125ce3..9f28cc238372c 100644
---- a/drivers/clocksource/timer-econet-en751221.c
-+++ b/drivers/clocksource/timer-econet-en751221.c
-@@ -19,11 +19,10 @@
- #define ECONET_BITS			32
- #define ECONET_MIN_DELTA		0x00001000
- #define ECONET_MAX_DELTA		GENMASK(ECONET_BITS - 2, 0)
--/* 34Kc hardware has 1 block and 1004Kc has 2. */
--#define ECONET_NUM_BLOCKS		DIV_ROUND_UP(NR_CPUS, 2)
- 
- static struct {
--	void __iomem	*membase[ECONET_NUM_BLOCKS];
-+	void __iomem	**membase;
-+	int		num_membase;
- 	int		*irqs;
- 	int		num_irqs;
- 	bool		is_percpu;
-@@ -37,6 +36,10 @@ static DEFINE_PER_CPU(struct clock_event_device, econet_timer_pcpu);
-  */
- static inline void __iomem *reg_ctl(u32 timer_n)
- {
-+	/* reg_ctl() is used to check if a clock exists */
-+	if (timer_n >> 1 >= econet_timer.num_membase)
-+		return NULL;
-+
- 	return econet_timer.membase[timer_n >> 1];
- }
- 
-@@ -202,11 +205,6 @@ static int __init timer_init(struct device_node *np)
- 		       num_irqs);
- 		return -EINVAL;
- 	}
--	if (num_blocks > ARRAY_SIZE(econet_timer.membase)) {
--		pr_err("%pOFn: Too many regs: max %zd got %d\n", np,
--		       ARRAY_SIZE(econet_timer.membase), num_blocks);
--		return -EINVAL;
--	}
- 	if (num_blocks == 0) {
- 		pr_err("%pOFn: At least one reg block must be provided\n", np);
- 		return -EINVAL;
-@@ -227,6 +225,15 @@ static int __init timer_init(struct device_node *np)
- 	if (!econet_timer.irqs)
- 		return -ENOMEM;
- 
-+	econet_timer.num_membase = num_blocks;
-+	econet_timer.membase = kcalloc(num_blocks,
-+				       sizeof(*econet_timer.membase),
-+				       GFP_KERNEL);
-+	if (!econet_timer.membase) {
-+		ret = -ENOMEM;
-+		goto out_kfree_irqs;
-+	}
-+
- 	for (i = 0; i < num_blocks; i++) {
- 		econet_timer.membase[i] = of_iomap(np, i);
- 		if (!econet_timer.membase[i]) {
-@@ -305,13 +312,17 @@ static int __init timer_init(struct device_node *np)
- 			irq_dispose_mapping(econet_timer.irqs[i]);
- 	}
- out_membase:
--	for (int i = 0; i < ARRAY_SIZE(econet_timer.membase); i++) {
-+	for (int i = 0; i < num_blocks; i++) {
- 		if (econet_timer.membase[i]) {
- 			iounmap(econet_timer.membase[i]);
- 			econet_timer.membase[i] = NULL;
- 		}
- 	}
- 
-+	kfree(econet_timer.membase);
-+	econet_timer.membase = NULL;
-+
-+out_kfree_irqs:
- 	kfree(econet_timer.irqs);
- 	econet_timer.irqs = NULL;
- 
+Regardless this one is
+Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+
+But for i915/xe I think we'll want to just hand roll it all. The
+uapi damage is just a very early starting point for us, after which
+the path forks into two completely separate directions (FBC vs. PSR),
+each of which operate in various different hardware coordinate spaces.
+Or that's my plan anyway, the current state of the code is not great.
+
+>  	}
+>  }
+>  EXPORT_SYMBOL(drm_atomic_helper_check_plane_damage);
+> diff --git a/drivers/gpu/drm/tests/drm_damage_helper_test.c b/drivers/gpu/drm/tests/drm_damage_helper_test.c
+> index 0df2e1a54b0d..64f038a62ffe 100644
+> --- a/drivers/gpu/drm/tests/drm_damage_helper_test.c
+> +++ b/drivers/gpu/drm/tests/drm_damage_helper_test.c
+> @@ -603,6 +603,33 @@ static void drm_test_damage_iter_damage_not_visible(struct kunit *test)
+>  	KUNIT_EXPECT_EQ_MSG(test, num_hits, 0, "Should not return any damage.");
+>  }
+>  
+> +static void drm_test_damage_iter_damage_ignore(struct kunit *test)
+> +{
+> +	struct drm_damage_mock *mock = test->priv;
+> +	struct drm_atomic_helper_damage_iter iter;
+> +	struct drm_property_blob damage_blob;
+> +	struct drm_mode_rect damage[2];
+> +	struct drm_rect clip;
+> +	u32 num_hits = 0;
+> +
+> +	set_plane_src(&mock->old_state, 0, 0, 1024 << 16, 768 << 16);
+> +	set_plane_src(&mock->state, 0, 0, 1024 << 16, 768 << 16);
+> +	/* 2 damage clips, but ignore them. */
+> +	set_damage_clip(&damage[0], 20, 30, 200, 180);
+> +	set_damage_clip(&damage[1], 240, 200, 280, 250);
+> +	set_damage_blob(&damage_blob, &damage[0], sizeof(damage));
+> +	set_plane_damage(&mock->state, &damage_blob);
+> +	mock->state.ignore_damage_clips = true;
+> +	drm_atomic_helper_damage_iter_init(&iter, &mock->old_state, &mock->state);
+> +	drm_atomic_for_each_plane_damage(&iter, &clip) {
+> +		if (num_hits == 0)
+> +			check_damage_clip(test, &clip, 0, 0, 1024, 768);
+> +		num_hits++;
+> +	}
+> +
+> +	KUNIT_EXPECT_EQ_MSG(test, num_hits, 1, "Should return full-framebuffer damage.");
+> +}
+> +
+>  static struct kunit_case drm_damage_helper_tests[] = {
+>  	KUNIT_CASE(drm_test_damage_iter_no_damage),
+>  	KUNIT_CASE(drm_test_damage_iter_no_damage_fractional_src),
+> @@ -625,6 +652,7 @@ static struct kunit_case drm_damage_helper_tests[] = {
+>  	KUNIT_CASE(drm_test_damage_iter_damage_one_outside),
+>  	KUNIT_CASE(drm_test_damage_iter_damage_src_moved),
+>  	KUNIT_CASE(drm_test_damage_iter_damage_not_visible),
+> +	KUNIT_CASE(drm_test_damage_iter_damage_ignore),
+>  	{ }
+>  };
+>  
+> -- 
+> 2.54.0
+
 -- 
-2.39.5
-
+Ville Syrjälä
+Intel

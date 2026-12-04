@@ -1,55 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351478;
-	b=hfhSQLgdQM7k+zBWmcj0I3Seq1fmhGZj2Uo7rE625Sbyebqo5mUDSwVTvdOWbDn5pL2a
-	 FJg+IMjm7stv+YsZpnxrpUjN2uo4DV/7gjG++UvUwufP7PEtsv01NmPZ1YV227kRYtweJ
-	 KIa1shanwUC/r0KdcpMTvqvWTRbGbueZB7fY2SaDqcVxr90vLQ8bEhRyS7TpddLHe9P8R
-	 IfsoXQ72du6C/uk6Zq9MMXDDehF5nq0MjQH5xFRk4imTJ+rnpHbsqATdtGEpEFn8Z94iX
-	 lPVYu2YWo4WQ+uTnLRoA1+Zw/tIZG90e3GN4G4hdr2NxDPxmaPFGx0gowe0RVSDx+sA==
+	t=1796355413;
+	b=LzBkBr/KUY2YO/mVP1Dn/xh4fG+EzYWzZM0jmoUrXPbjh+Rmol4oDvh+D2gb7Lo/cVyN
+	 QnSmljkXINwHJyIefscobSFSg9EbQj+h1gbCCIRGzJLyLDyV+8R6SoOKZIB9adqUn7jYQ
+	 baUIBvThEKu9rMHsbty1y7da1CF9tH3FkTPbIyPzYejNYRa7JCFLleKjmBm16fNwTxgCi
+	 ITzX4rT3lMJDwSx7IinbGlVuqS80adzRRTdCyOJVALV2cHWYYkLF+/lG85GCbEqyZbXgQ
+	 EoQsH6BKxjphtzYEPXKprmoVbxYciSKHtX3maBWZkP0zBTUv8jZsAZk9tHH7bQPYZXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351478;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=l6uaQv7/xVyUVnF947VMGF9xbD5OgoS1wUPjJJdKjGc=;
-	b=ZBD/LHlwerHemmeXMwRl/g/eI109gWShAJEtMvbxsJN1Nkf4D1PyJdWj+POEthZuzIsk
-	 BYJTlrL6FwW0a9+bhwjlC0JVMlIthRrwr5rj5Q1pnyBZUNF5xza3WUJUXDqd9/7fbDknp
-	 /IQUgpkOfjOsBcsNQ12cr/EH8c3qDPoIIwUXND0iJkwX+z9E3s3hSzNXrs1H9ekbT7Vws
-	 IqFwWO+Yxo8JGAgJ9PaPQNYbmA7MFVgn3YikCeKYoUzczNSVCu/Ue+ix5rzxSLK2g7qLf
-	 gruoFiOeAeCUBTNfiueJjsZ98LiyNd2VzySO8rtW4d/3j6PGXVJ7WzArhfW8LJ1ms5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355413;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
+	b=XE0xM304gmO7KZi7S3L/p00shtWP0FKl2LldHwftgsBvEDViOn9GwQoLtecNnnkGrHJr
+	 VbISyrSI5XJa1M+xc1EaYiV5qRSxv99UIIrTZTY2xvQttv1wJXgSDtRcigZxdRm1TacHd
+	 Y1QJpPaxHu+Ri2bd2pEFYu/bofCXpbXE6aluLQF+PaVMuCD+BONb66DJO5BHzL3BQgvYp
+	 toS56nFyfPiuZCLmpcZsBCarOPOjtqgUncIAitNnVPOHh2xwS8OdLbF+CY+Wd18xU8/Gj
+	 //DK8z/cKluulR+0XK3F+TUH/+Xb1ZfPjuSmkOumg8aZbDaKUuCvGrF8saVmeOP+bmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f0qwiNNs;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614EC606A322
-	for <linux-mips@vger.kernel.org>; Fri,  4 Dec 2026 02:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614EC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f0qwiNNs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=l6
-	uaQv7/xVyUVnF947VMGF9xbD5OgoS1wUPjJJdKjGc=; b=f0qwiNNsBQSpnZupzd
-	fjQzBNTXuh8lZqhchI7GODwe/J6y4TwQHMLqKNwSaKXvVhpP0C6Vz/0vy035qcCQ
-	8esWgyvyD/62+ssx4uwLsXOLus6Pvg6EhQDW2+C7ftNWVoTmWO3juYNua0VW+xu3
-	DAVLrcSyc+D+PFLbYmlSv5tLY=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDniZPoJRJrq_kAJw--.37020S2;
-	Fri, 04 Dec 2026 10:31:05 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] MIPS: malta: use IS_ENABLED(CONFIG_BLK_DEV_FD) for floppy activation
-Date: Fri,  4 Dec 2026 10:31:02 +0800
-Message-ID: <179635146281.74470.806921509153881113@163.com>
-X-Mailer: git-send-email 2.50.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA28B606A685
+	for <linux-mips@vger.kernel.org>; Fri,  4 Dec 2026 03:36:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA28B606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94960131b30so40020585a.0
+        for <linux-mips@vger.kernel.org>; Thu, 03 Dec 2026 19:36:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796355407; x=1796960207; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
+        b=m13MSw3uXDlyZRuJYpmDlap8AOOzu1SvH7kSFsUzdFg/klrgA9abskZp1+P4nDPZUk
+         OVYTx7xr++NKc+j9xWuR/iKkTLdKEPtmSuHEpU97+eEXr/68GaUjh9f9oIaJYGwtV8Kg
+         2xDpCTlrsdwmPHO3Hcphy8ZG6UN3Fy49TaH98NIRGEqHTSH1TCxQX7ydBJdEfwyP7W0I
+         3rXPP38/bQaxOJ2YMNjhu9fOibT8BPbcKpBHQV2WO0ZcpPSQWzsvhUwDCzOvmPxcI2lq
+         4WSo3MS7lX21q4seS/u+ZHRr+hoqoOnlnNwYMFYJahx88Utj26QHez+2fVfNR51KnyZv
+         W3Jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796355407; x=1796960207;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6yLebVXJp/ePLhL0uuPU2fmdYrSuDfYSef8WY/aeNXE=;
+        b=A1UrLN0E+KPpqGQaIHe5k1CbnO01GI/XrQu35CNijUkeHCussnYFdxlaSVKNuEcFwX
+         q2nKBS8IssfIV9PJpcCCPr0XXFGH8hCXM1/nCOUo+kc3WLMavFRZP0A6i2JCu/AfFnuU
+         JBjOfeodFsY8Peu1Mboxqlv5l8UhC6MpjtvVv80zDGODXZ3vfQat7IwErFdyR+bLTC0f
+         zFiEfkHFyhI6rQyINJ5HlFVZmHcCErTdQ9mMhFUqWEN3Qj0yeTedDlc+8MsjPwBYvI0+
+         9HHZSvwoy6tBRInXg5EnpukURRpTXaQMGjFQFeJlyU+wJ31BTBmTFp7Cq95VglFwXQKH
+         71FA==
+X-Forwarded-Encrypted: i=1; AL+hErFjx0a/TW32PgFkt58vfDie6GdhDhCY8NYsJNZ+pI9u3g7FD5XeF72tafd2WLiF7s8o0Dpbh9QJ6sRc@vger.kernel.org
+X-Gm-Message-State: APuU4Z+LhQOtukZ4XOQKKQ9pNEf4ogdj3mfbp01chiY5fjkHRtKw4dDR
+	CuJ0tpkMzqs2GOvak/yZkcfn2zvyzQRjcC90MFoeig/PFXLJzeFR0Hn4Ns7LxjtZzkI=
+X-Gm-Gg: AZFdTZecXokmAfgRmCk01JoREU3q6RNDa+MbUGqwAC/UrUyGk+DqWTtAME9KnjmrCx/
+	WkmSLw6TtOiCmS/Pk3epmg8o0I71kYRCQ1riO0RVe2+zTCZMMy+C4JYHxk0iOynRxxMGC2M7FRs
+	pU5JJkJp3JlCBLkIo07gZiJI83ZZ4TmgUFFM8sHLwGssFytBxjPvJtoMlvq0+kU3blL/BQlSr8N
+	JwBZb14Z3C22BEKDuXp66zWldc/BI6jf4jzmKwUDaoJcVpy5PDeReSRP8MXeRFh8IoIJkt8zEP9
+	VsJvRm/L7f3Wi4l6o/E1FeLQXgdnakIKPxFRfe00djYTWgTAelWQGq4nyY6WU0qUVoOarDoZveu
+	xu//7dagyCDFKQugY834uzPmorRpE37YD2CTJMAKZgk0cDLVVTOTrONKljhH1KzDD3svcyTHaTG
+	9e2Sjt7yTAQE0+H8D0dCdmKiNli+WC+n4nyBFcLiJP2VF/8P9r2felcFpQE+jN2dSGz999aV/Jb
+	aeyObDw2UcPm6jBEJREqS+LB4TYx/EGXFYsRU01i16I8GCRSt1e+bnP55gnf5YKPtPy3t+fRCfW
+	7GlJBDUFp/4mmz1+Hbtu7kgF32FaAMKloy65FviOXOWPTMsCXHHlRuZxa04x7ynfIvg3uyVoczm
+	ppZEU6OQ=
+X-Received: by 2002:a05:620a:4889:b0:93c:a191:88fe with SMTP id af79cd13be357-94a82690380mr117680885a.8.1796355406678;
+        Thu, 03 Dec 2026 19:36:46 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f5166c5sm131422285a.37.2026.12.03.19.36.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 19:36:46 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -59,62 +86,112 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDniZPoJRJrq_kAJw--.37020S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kryxur13Aw4rKw4fuw4rXwb_yoW8Cr18pF
-	Waga1UKw4DGFyj9ayxZay8Z34rZ3Z3Jry2ga1aywsrZa1YvryIy3yftrnrAF1UJFWvq3Wr
-	ua40gF17ZF45Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUhvtXUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gniq2sSJenVsAAA3+
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 11/11] nodemask: add cpumask-style operation size
+ bounds
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
+ linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ "Liam R. Howlett" <liam@infradead.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yury Norov <yury.norov@gmail.com>
+In-Reply-To: <aw9f3BAkEtF3-4TF@yury>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-12-ynorov@nvidia.com>
+ <179606877701.412063.14508847057119050581.b4-reply@b4>
+ <aw9f3BAkEtF3-4TF@yury>
+Date: Thu, 03 Dec 2026 22:36:45 -0500
+Message-Id: <179635540504.2841792.2005044088717378533.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-The Malta board setup that activates the floppy controller is compiled
-out when the floppy driver is modular. Some firmware already enables it,
-but the board code exists for systems that still need that step.
+On 2026-12-01 19:01 -0500, Yury Norov wrote:
+> > This breaks cpuset.mems :
+> > 
+> > 2 node host - {0,1}
+> > 
+> > echo 0-3:1/4 > cpuset.mems 
+> > before: succeeds - result: {0}
+> > now: ERANGE
+> 
+> Here user explicitly refers non-existing nodes 2 and 3. So, as for the
+> patch #3, it's unclear, do we erroneously accept the invalid input? 
+>
 
-Apply the same IS_ENABLED condition to the helper and its call. No
-floppy module entry point is invoked by early setup.
+You assume they're non-existing.  They're not presently hotplugged.
 
-The issue was found by our static-analysis tool and manually reviewed.
+cpuset.mems can contain valid but empty nodes, and this is allowed.
 
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-The original Git import already contains the built-in-only guards on
-both the helper and the call; no specific introducing commit is known.
+> Any example with explicit boundaries is vulnerable. The above 0-3:1/4
+> would work fine for 2-node machine with MAX_NUMNODES == 1024. But if I
+> will recompile my kernel with MAX_NUMNODES == 2, it will return ERANGE.
+> It already happens on master, and nobody complains. 
+> 
+> > echo 0-1:1/_ > cpuset.mems
+> > before: succeeds - result: {0}
+> > now: {0,1}
+> 
+> Did you mean 0-1:1/N? 
+> 
+> I'm one of those who invented that N notation, and I'm pretty
+> confident that "2 nodes and 0-1:1/N" simply means all node".
+>
 
-The patch was prepared with Gemini and revised with Codex assistance
-(Assisted-by: gpt 5).
+Before the patch, cpuset.mems parsed range endpoints against
+MAX_NUMNODES, then checked which nodes the pattern actually selected.
 
-Built malta-setup.o for MIPS with Clang 18.1.3 and W=1, using
-malta_defconfig and BLK_DEV_FD=m. With the same resolved configuration,
-fd_activate was absent from the preprocessed setup code before the
-change and present afterwards. No floppy controller or old YAMON
-firmware was exercised.
+After the patch, it rejects anything in [nr_node_ids, MAX_NUMNODES)
+before applying the pattern.
 
- arch/mips/mti-malta/malta-setup.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For example MAX_NUMNODES=1024 and nr_node_ids=2, 0-3:1/4 used to succeed
+and selected only {0}.  Now it fails with ERANGE because the endpoint on
+the range is 3.
 
-diff --git a/arch/mips/mti-malta/malta-setup.c b/arch/mips/mti-malta/malta-setup.c
-index 816570514c37dbc73a2172f4ab6698aa59a20f4b..db8e296c486037dea0b7a9caf0a97707b8a991f2 100644
---- a/arch/mips/mti-malta/malta-setup.c
-+++ b/arch/mips/mti-malta/malta-setup.c
-@@ -68,7 +68,7 @@ const char *get_system_type(void)
- 	return "MIPS Malta";
- }
- 
--#ifdef CONFIG_BLK_DEV_FD
-+#if IS_ENABLED(CONFIG_BLK_DEV_FD)
- static void __init fd_activate(void)
- {
- 	/*
-@@ -227,7 +227,7 @@ void __init plat_mem_setup(void)
- 
- 	pci_clock_check();
- 
--#ifdef CONFIG_BLK_DEV_FD
-+#if IS_ENABLED(CONFIG_BLK_DEV_FD)
- 	fd_activate();
- #endif
- 
+Maybe we want that, maybe we don't.  We should be open about the change.
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+Another scan, this can also affect the tmpfs mpol= mount option.
+
+At the very least, please note this in the changelog and make it
+obvious. I will likely test this all a bit further.
+
+> I asked AI to find an example of using N in the group part of nodelist
+> description, and it found nothing deployed. I asked to check all distros
+> and major apps that would immediately observe this switch to runtime
+> nr_node_ids, and it found nothing again.
+>
+
+"clanker says this breaks nothing in distro code" is not good evidence
+because we don't know else is using these interfaces.
+
+It's good data, but not itself an argument to go forcefully changing the
+ABI without discussion.
+
+I'm otherwise ok with the overall direction of this, I just don't want
+to overlook these rough edges.
+
+-- 
+~Gregory
 

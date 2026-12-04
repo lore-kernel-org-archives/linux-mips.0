@@ -1,109 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386840;
-	b=uSeY2xK0qZMy4qdGwAL0uc0JkSt4uBTYdqlEkJHzG05RW6nzwh/QbsbFouNroUPq1BzT
-	 TkXBX45neK4wkWjncrTyWV4YP3a51dkYlVPiTRN68PNBNVgukYT+BlPkDbGYOsbSIGEAL
-	 l9migBpoSAT520IXnQPhMGwmIwyd+PcjBoFBu/P2sUe/bAqavz/vI5VNtzJjXKvzRTSvS
-	 Ib21MQujyN5U8xzyZjDTjYafErYJFG9htYPlYLVKsVxbFXDUs/muHMCW+dJpn9hUipkX/
-	 TF+mcPkbKMmBPQQbbXmAHzc7o9J8XIbshYrn/3YWjedQiycH0gSpVaGgv22j+goRJhg==
+	t=1796387994;
+	b=17KUP7bzy+dH4q8Wj+fx5/+4/FI7Rqw81Gsiha0F3zGWoO9v9XRmA5mZnlmCBg52e13Q
+	 HF/P7gyqTz75BTGzufYQgtrAPoVHPUNmGHKwmew6d+eSe8wU3y0j1BuBxK4G7vyJ+VETm
+	 9IFceGxpIvJLgn0gqTOT8zovQ0h2d/AW5iPhGGzgNaHKMosV+2ncjNyLwLDSTW+A9prGz
+	 e2oUqNhfwt69EYfid5nCcEQeIzvGrFtJEYqrtyyfEpdbk2R6gR+GmBb1TzObov6VG3g0N
+	 v2JJXLCKuuY4OSebvFm7+Mu+jHsJ/WmK8hlLPzqUY3bY9n/ofQGaz+CqrUrburL7Iaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386840;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
-	b=G/Wa352tye/v1KiclYX42PtiM9OBHk5qraseTPwaTZMIei+vIgMywv6+XcjLO+0FtzSV
-	 VNt6EomV6JQ9ZDH2WEdF87pXxekRCm9YA7BFym+B3rHVDoLNDxzo1TBVXLR+vuJoJRaSI
-	 eLqOjqjdqIftm9D9X3FCQHD3jIajySS+nZW4qSF2cCNs6wE1WqIt/CbskhedGoYIW6AXu
-	 M4V6vHd+Ex/3UvoRqAkFyZB+4giwFAj8vZ6HLqj3sOcamXESPXSFrWcplv4l2CU9Rqidy
-	 Xj3gVHnl/7rLIrkQrDKd/uTMJfW4QkwkRCpxNlQwhgZrlnQ6FX1F7D0hwwQznT2Vx7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387994;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
+	b=es6iw4b79U+sR6NFKV6wR2qtCIK0t8Paxx0tJ1QG8oup4KXckmd7UtzgxHN6b2q6XzpM
+	 +2fpnzFV95j5x2DY+M4b2dbqEr7NSBHO7KTJGfX5zH1UNd/dVA0koggcDcsHkGQ61CQ/m
+	 npwRcuIQ8uk2eULlAPI3yN8x2ARKIH2Pd2ynW7vLkaHE8jFPqyiFvsySfhk4Ev4KEkTAv
+	 6sA30df0CHzx6JzItjlVfrM/Ea0a74rGIS6MSnt8knm4qkk5zel/ZEvMTt43ACTlxGH1R
+	 DSpaDsp/bFNnET0vDPr/kaupTZWEEGW0P9hy+TuGX3PFANj/8AVjp/jnWmVvkaI0dVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdifTza2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGY7tK6r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8886606A33A;
-	Fri,  4 Dec 2026 12:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84A6606A33C
+	for <linux-mips@vger.kernel.org>; Fri,  4 Dec 2026 12:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdifTza2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B63A1F00897;
-	Fri,  4 Dec 2026 12:20:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGY7tK6r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A3FF1F00935
+	for <linux-mips@vger.kernel.org>; Fri,  4 Dec 2026 12:39:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386840;
-	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UdifTza262FmGXtgshj5eQdROe2aQlwCzmb9ddCmcl8KDx3k1pfszFRssr5MDbWBz
-	 W7PYzg4iekSaBH0wuXPecQ1gyeDNvakIHyZSbxUSrmUAY1KdzClpocTXr1i8Zz0VA/
-	 Oje6QznRn9EU0cido0ilaY3km6kl7dKsQJaDGPFEluF680QwYA1QA46VwkLgPt1TYJ
-	 nevX05TVjc5YOobF2t7DveeXRZLZq9lWInj9pP2lWEaoiObtc/4EhmxktNj9QnSO/l
-	 LlY17Ov4E750nUTdxIYuOuyX3TFGhZFYD71ENPk/g1uupHae1k4YiYvMOqehO8CVnx
-	 /tgAEtzq7gJew==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org,
-	stable@vger.kernel.org,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
-Date: Fri,  4 Dec 2026 13:20:24 +0100
-Message-ID: <179638673541.10322.9211891217991517574.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+	s=k20260515; t=1796387994;
+	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ZGY7tK6rrwgrw3RtbJCp5D1133CsBu5egqVCpHoO1Ipn/R5lphxK++TycomIpfNtW
+	 I3WJjrE9Vse2mSStP63E/V2BVS6fEl79AI7UAo59NsNuVID8ijpL2H9DVCFNMIQcgy
+	 0QBnpo0EfUM/8VbZZgGYvgciSaKUTCQbOeSuHzGV4iP+ltjrhZu7P+K5qmIz5jc/5i
+	 B/BSTSt6hAprpWFpMEy+PalElTTbNMBWEodlBHQsxrlxYeLYvnWYs7ilKBy2cCoZex
+	 NviWvfztUQz8mY5aoxOGxN9SqJEU+kwHSu3jiNdsE/j3UkNSxrENy1SOoUA7GIx2O6
+	 ILwGZPWOqd2Tw==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so679934e87.1
+        for <linux-mips@vger.kernel.org>; Fri, 04 Dec 2026 04:39:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEWjxaQU1vnI2Z//IhAEfJ0mZ1DGMzER80Ral2Akj9C/nDlsNv0uuD0X127UTgONdoYGV+4QiQ+h0I4@vger.kernel.org
+X-Gm-Message-State: APuU4Z+d9dTnY8A6Cy+wxiomILdLU6jXVsPiShq5g7NK0xwdU7wRdnpy
+	/bsOkj9trCIYJbdaHKJDEPg3BWJM3AEVeDcbXwD3O7DXwTbR4VDLMckIMqMbukt+8BZAX0fDrVS
+	aiPN8YI+50R8eCN3SImv52gVRyk77SfM=
+X-Received: by 2002:a05:6512:3c92:b0:5c1:4974:c15e with SMTP id
+ 2adb3069b0e04-5c3861c9e26mr561455e87.52.1796387992758; Fri, 04 Dec 2026
+ 04:39:52 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -113,97 +59,165 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 13:39:39 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
+X-Gm-Features: Aa3M54rIIP06jYka1nodIcMnd9jQiS99LO3HOgJF5Y_Q686NBBlf4SHoHehmnIk
+Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
+Subject: Re: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
+	Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+	Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+	Anup Patel <apatel@ventanamicro.com>, Conor Dooley <conor.dooley@microchip.com>, 
+	Caleb James DeLisle <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Herve Codina <herve.codina@bootlin.com>, 
+	Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+	Markus Stockhausen <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Christian Loehle <christian.loehle@arm.com>, Anup Patel <anup@brainfault.org>, 
+	Atish Patra <atishp@rivosinc.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>, 
+	Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>, 
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+	Etienne Carriere <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>, 
+	Mete Durlu <meted@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+	linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 01 Dec 2026 17:07:02 +0000, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expand to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing further code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
-> 
-> [...]
+On Thu, Dec 3, 2026 at 8:18=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
+<srivatsa@csail.mit.edu> wrote:
+>
+> The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
+> CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
+> This state belongs to the STARTING section, whose callbacks run with
+> interrupts disabled, not to the ONLINE section.
+>
+> Change both suffixes to ':starting', following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
+>
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+>
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+>
+> Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarch=
+ical model")
+> Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
 
-Applied, thanks!
+These two drivers are maintained by different people, so it would be
+good to send separate patches for them unless you want the series to
+be routed together.
 
-I fixed up some more patch descriptions:
-
-- * #1: fixed the subject (p4d|pud|pmd) and the Fixes: tag
-- * #10: fixed a typo in the subject
-- * #12: fixed two typos
-- * #16: minor wording tweaks
-- * #17: fixed the example (pmd_offset()) and a typo
-- * Only kept the link to Christophe's report in #16
-
-@Levi, your SoB was missing on the patches from Dave and me that you sent
-(#1-#7, #12, #15-#17, #20), so I added it.
-
-Please shout if you disagree.
-
-
-tree: mm/core.git
-branch: core-7.5.folded
-
-Applied patches will appear soon in mm-next, followed by linux-next.
-
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
-
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-        https://git.kernel.org/mm/core/c/76a63570
-[02/20] ARM: mm: make nommu pgd_t a scalar
-        https://git.kernel.org/mm/core/c/de21e5a2
-[03/20] ARM: mm: make 2-level pgd_t a scalar
-        https://git.kernel.org/mm/core/c/88243a1d
-[04/20] ARM: mm: remove custom pgdp_get()
-        https://git.kernel.org/mm/core/c/871f447e
-[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/28d67fd4
-[06/20] MIPS: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/c6d9c3be
-[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
-        https://git.kernel.org/mm/core/c/e051d1ab
-[08/20] LoongArch: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/fcb4277a
-[09/20] RISC-V: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/9e6637be
-[10/20] RISC-V: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
-        https://git.kernel.org/mm/core/c/f78ab32f
-[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascending order from PGD
-        https://git.kernel.org/mm/core/c/d12f330b
-[12/20] x86/mm: Introduce helper for checking direct map 1G page support
-        https://git.kernel.org/mm/core/c/30c870af
-[13/20] x86/mm: Use pgtable_level enum in effective_prot_pXd()
-        https://git.kernel.org/mm/core/c/88b129b3
-[14/20] x86/mm: Carve out the generic compile-time folded pgtable case in effective_prot()
-        https://git.kernel.org/mm/core/c/eabd8260
-[15/20] openrisc: mm: drop __pmd_offset()
-        https://git.kernel.org/mm/core/c/356d139f
-[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
-        https://git.kernel.org/mm/core/c/5a5dc605
-[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
-        https://git.kernel.org/mm/core/c/60d391ea
-[18/20] mm/pgtable: disallow pXd_page() and friends with folded dummy values
-        https://git.kernel.org/mm/core/c/88b2b135
-[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
-        https://git.kernel.org/mm/core/c/7f1e5a45
-[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
-        https://git.kernel.org/mm/core/c/7bd327d2
-
--- 
-Cheers,
-
-David
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>  drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
+>  drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
+>  2 files changed, 10 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psc=
+i.c
+> index 3c48876aef85..fbb349a53591 100644
+> --- a/drivers/cpuidle/cpuidle-psci.c
+> +++ b/drivers/cpuidle/cpuidle-psci.c
+> @@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct=
+ cpuidle_device *dev,
+>         return __psci_enter_domain_idle_state(dev, drv, idx, true);
+>  }
+>
+> -static int psci_idle_cpuhp_up(unsigned int cpu)
+> +static int psci_idle_cpu_starting(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
+>
+> @@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
+>         return 0;
+>  }
+>
+> -static int psci_idle_cpuhp_down(unsigned int cpu)
+> +static int psci_idle_cpu_dying(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
+>
+> @@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
+>         int err;
+>
+>         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+> -                                       "cpuidle/psci:online",
+> -                                       psci_idle_cpuhp_up,
+> -                                       psci_idle_cpuhp_down);
+> +                                       "cpuidle/psci:starting",
+> +                                       psci_idle_cpu_starting,
+> +                                       psci_idle_cpu_dying);
+>         if (err)
+>                 pr_warn("Failed %d while setup cpuhp state\n", err);
+>  }
+> diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidl=
+e-riscv-sbi.c
+> index eacffd4c02fe..94e9c54ebdd6 100644
+> --- a/drivers/cpuidle/cpuidle-riscv-sbi.c
+> +++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
+> @@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct =
+cpuidle_device *dev,
+>         return __sbi_enter_domain_idle_state(dev, drv, idx, true);
+>  }
+>
+> -static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
+> +static int sbi_cpuidle_cpu_starting(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
+>
+> @@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
+>         return 0;
+>  }
+>
+> -static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
+> +static int sbi_cpuidle_cpu_dying(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
+>
+> @@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
+>                 return;
+>
+>         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+> -                                       "cpuidle/sbi:online",
+> -                                       sbi_cpuidle_cpuhp_up,
+> -                                       sbi_cpuidle_cpuhp_down);
+> +                                       "cpuidle/sbi:starting",
+> +                                       sbi_cpuidle_cpu_starting,
+> +                                       sbi_cpuidle_cpu_dying);
+>         if (err)
+>                 pr_warn("Failed %d while setup cpuhp state\n", err);
+>  }
+>
+> --
+> 2.43.0
+>

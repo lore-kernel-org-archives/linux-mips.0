@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388068;
-	b=YqLLnzIlqlcno6INFVYpLuZ3DgmsYwrPx4jynlt6X2NU4uj+WFxPxoqEv1XuD//FkJPC
-	 QXAA+O6buv3uS9/jhSxeOruw/C8o/LY2W64W/3KdNb7MayQpflhAoQteRnu/ZY/Rliju3
-	 f+3aMnDLEPYFZCNEV5BR2D8tSOAPnkA+4be669GVfxAgsK1GPfSesujdkgyI9cME+Eoy8
-	 GLyUgK+wprlP83Zk0qwcjNXGL14Xt/hzAXLyW2x0g+AYkdid1bieFhph3bSObE4v5l+N7
-	 AOsWKoGEUfOVG1AkF+a1/TMTBNNmmAKb+cAadwuR5Fdg6qnRfAq4laqQAbDYfUB5dfA==
+	t=1796391853;
+	b=fhDXqaVm2t/6jAIjClCnhBslcH067N3P20/8ISZt1UkozddKdHH6+9xlox8qhrARFqkL
+	 6h3WkxZC2H2f/M6wxIAilcMXumZs8HIr9hv2J9Wzb2Sw6kfF/alac+d3mh7V359oxCuvO
+	 bwY6AQ0zfnY6SZrJrH4k7HgIGQbbdk1pYHBaITOh8fQWSW94/4G0Mjs9SD3oonrXfA9Mk
+	 ttbKndb6RbxM2tbVhw/ZJPoFogvrdFXzXEVBsbobICoVw1ZFyP0MpAlMD/NX49seXMHHE
+	 U8Rbo2A14gvMJxwhNiNu0mye4oaCuyRdRKZG1KOHBJqvBLPqDs6AM7nyDfj5IXRS0sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388068;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5MfehjmdMvEVtctrRL/CR5+rel/vJQxQpe/RfvLLAJM=;
-	b=ffFP7gF4A1YXEMxodqblzUUK8ER9wQdKa1+N745AG3g9TFZt4jTMV1lAMG6xLG1dLuQ/
-	 DLB/HnEd4NwLuzYO//XbUoWc9EeUN3sO1Nb4Hq//SZ/mOPKkDVHZU0yjPnw6PXEHK8pvr
-	 t7fUUbfc2dq8ZVrfoJBxqflf/7FpdB11iqIuT0oBFpHFILb0qfijs2bg6iHip8xdIsQqr
-	 cCUVYuL2DLIeLQeg/ML3t7wFtT56Y3776e2YbvJaBtCj3U1zdwikWbDGWmNupDBv7xi7T
-	 PYpkLlWallBZZ5i+r5/AgxImLtKMalhfthpbP8mB3MDY/EVRtidm8Xbw8za3fSqG00Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391853;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
+	b=MKOmRnrTRtZqYxChFcZMvlIx/zFCgHg0rAOWXzVULcvOLhx0bEM7wI1YXoV/n1eX+mxv
+	 cpaifcDygTB9iGtq7zfB0ahYzOPnv0Driq7+I4/mU7YpLeK6hB0uDl0SM4KEXBUdvKNEu
+	 gnR4rytCBMBvg7jqt7INgYfLhT947QLn4JJi/uj9Gdc61tmGqgM1EQthT8v0WOy44BUQu
+	 1TqwuJ4t2WukSfP+VQF1D6I94JAQcN1ITlOqaQTkPzD0K1si2HGwIiGy8b9zwqpaBGrQ1
+	 hPRWi52hMTQkOo8HOgbCV5z7h2U1AlZJEwrMxh0r22ALvTMSjF8gakaCQG0e9cg5HyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8AEYKzj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HTi9oZ1H;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVCYbynl;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA3F1606A330
-	for <linux-mips@vger.kernel.org>; Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698BA606A334;
+	Fri,  4 Dec 2026 13:44:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 698BA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8AEYKzj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 810921F00939
-	for <linux-mips@vger.kernel.org>; Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388068;
-	bh=5MfehjmdMvEVtctrRL/CR5+rel/vJQxQpe/RfvLLAJM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=a8AEYKzjA6l2UQS6IF4O1qQsI7pt8tfTmZrfOhI2cgtYlWnPJRJb5GjkTbgL5cZPE
-	 vHmB9+pURkJG7WcqvxYNjX9c7JP8VFS8VQM+wMEYjbPJ4cQRBZj+ARJgCdknL3sZNC
-	 tnqYXAWkx+nA4eIIsJFAaX7VYzNbNCynnCx35tjLx8GG2EjPj9AoKazSaUh0rxNtLH
-	 fRLy4xcu9OSBssDMaZUHpzpU4Cl03dMvGOdvQeVOKHpHiEYLOeyyaOFRmbxI/UPcd3
-	 X3cChoyt1cDMg6AO39C+fzw/5T0Qi9DigtSEq20mOkSR7Db8et1lDJzsSeGW3mW2ed
-	 uMxvp3qPIF6GA==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ab3b29a1d4so6662291fa.1
-        for <linux-mips@vger.kernel.org>; Fri, 04 Dec 2026 04:41:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFJaWvP7IgaAJt2qhi8bH2nAmVYhj82GXjRuQLkmH9/5wDd76C7eECYpPsUK/HWcy6bPQC3rRYs8MWX@vger.kernel.org
-X-Gm-Message-State: APuU4Z/b4IBVjdzEoiA0jf8FpLEL1iXp6Bp6e5hLaxrGWX6K3id/z+EK
-	FTvVIjNv0zV3as4jhVX+NFsnVJEtWqHOGbYionmxSgInQxFQWUbLOYi0KvtEyY5eE3GoD9I98xC
-	pspIWkuD/BdN9LRCzVdFyZxtTjAW4iTw=
-X-Received: by 2002:a05:6512:3d0d:b0:5c0:3996:4cef with SMTP id
- 2adb3069b0e04-5c38615b2c6mr481253e87.19.1796388066847; Fri, 04 Dec 2026
- 04:41:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HTi9oZ1H;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVCYbynl
+Date: Fri, 4 Dec 2026 14:44:06 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796391848;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
+	b=HTi9oZ1HsGvWtMd+8OgezOGOaUdGfaCTQBb2oYIwQx4TR2jkxKdO7f7GUrTTxtwKdbmCz4
+	fn1CeovbT6v1nm5mjPXcUmOh6A9qRTw597QJsPMeMpVfZEOs3AjMVRw2LPwdSCOpmICYNX
+	g/1KDG57mgkZydb7qGLWyVEW+Dv73e0/056YQ2RYERWwe3kONeWSGkRlvHc4dXMnDnnWLD
+	qhsX9n22885eynD4a8KApkgzHdZ14HqM9/izXJ2GaMyZa/xEaGRw2o2Gj1hsuDZTWQW/aR
+	QRE+XZCOJ7B6nwS/faLPTd3aCf3MqDMTcfIqyaoByPScyfZ+LslcWJeT+6puAw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796391848;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
+	b=hVCYbynlY0kPX/oaWYt8RKgfXuLShOe6S4LylUHt9aMdTEJ5ln/4tbhtmnSqz68US2lBfb
+	wXTTr5XNU5ZEa9CQ==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-csky@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+	linux-mips@vger.kernel.org, linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH 5/9] powerpc/vdso: Directly include the generic vDSO
+ implementations
+Message-ID: <20261204143910-6ee50294-fa7c-48aa-9255-efd93d548322@linutronix.de>
+References: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
+ <20261204-vdso-generic-include-v1-5-8f4ed31bfbbd@linutronix.de>
+ <c8d58f15-a47d-4774-a519-b4399d806f0e@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -59,115 +78,51 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 13:40:54 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pgWOtQQ21c-GgqHLx8BNK6iSc_JwycCWEEaT_jh45R3qjBln2cKvpTcAg
-Message-ID: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
-Subject: Re: [PATCH 10/14] powercap/dtpm_cpu, hotplug: Update name & callback
- to match the hotplug state
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
-	Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
-	Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
-	Anup Patel <apatel@ventanamicro.com>, Conor Dooley <conor.dooley@microchip.com>, 
-	Caleb James DeLisle <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Herve Codina <herve.codina@bootlin.com>, 
-	Chris Packham <chris.packham@alliedtelesis.co.nz>, 
-	Markus Stockhausen <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, 
-	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Christian Loehle <christian.loehle@arm.com>, Anup Patel <anup@brainfault.org>, 
-	Atish Patra <atishp@rivosinc.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>, 
-	Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>, 
-	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
-	Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
-	Etienne Carriere <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>, 
-	Mete Durlu <meted@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
-	linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c8d58f15-a47d-4774-a519-b4399d806f0e@kernel.org>
 
-On Thu, Dec 3, 2026 at 8:20=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
-<srivatsa@csail.mit.edu> wrote:
->
-> The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
-> at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
-> is misleading because the 'offline' suffix denotes the (teardown-only
-> state within the) ONLINE section, and not the PREPARE section where this
-> callback actually runs.
->
-> Rename it to "dtpm_cpu:dead", following the naming convention documented
-> in Documentation/core-api/cpu_hotplug.rst.
->
-> Also, rename the registered CPU hotplug teardown callback to match the
-> state that it is associated with.
->
-> No functional change intended,
+On Fri, Dec 04, 2026 at 11:28:19AM +0100, Christophe Leroy (CS GROUP) wrote:
+> Le 04/12/2026 ‡ 08:30, Thomas Weiﬂschuh a Ècrit†:
+> > The inclusion of the generic vDSO implementation through compiler
+> > arguments is complicated and non-obvious.
+> > 
+> > Directly include the .c files instead.
+> > 
+> > Signed-off-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
+> > ---
+> >   arch/powerpc/kernel/vdso/Makefile        | 10 +---------
+> >   arch/powerpc/kernel/vdso/vgetrandom.c    |  2 ++
+> >   arch/powerpc/kernel/vdso/vgettimeofday.c |  2 ++
+> >   3 files changed, 5 insertions(+), 9 deletions(-)
+> > 
+> > diff --git a/arch/powerpc/kernel/vdso/Makefile b/arch/powerpc/kernel/vdso/Makefile
+> > index 0d1a49529885..386eb3778934 100644
+> > --- a/arch/powerpc/kernel/vdso/Makefile
+> > +++ b/arch/powerpc/kernel/vdso/Makefile
+> > @@ -11,19 +11,11 @@ obj-vdso64 = sigtramp64-64.o gettimeofday-64.o datapage-64.o cacheflush-64.o not
+> >   obj-vdso32 += getrandom-32.o vgetrandom-chacha-32.o
+> >   obj-vdso64 += getrandom-64.o vgetrandom-chacha-64.o
+> > -ifneq ($(c-gettimeofday-y),)
+> > -  CFLAGS_vgettimeofday-32.o += -include $(c-gettimeofday-y)
+> >   # Go prior to 1.16.x assumes r30 is not clobbered by any VDSO code. That used to be true
+> >   # by accident when the VDSO was hand-written asm code, but may not be now that the VDSO is
+> >   # compiler generated. To avoid breaking Go tell GCC not to use r30. Impact on code
+> >   # generation is minimal, it will just use r29 instead.
+> > -  CFLAGS_vgettimeofday-64.o += -include $(c-gettimeofday-y) $(call cc-option, -ffixed-r30)
+> > -endif
+> > -
+> > -ifneq ($(c-getrandom-y),)
+> > -  CFLAGS_vgetrandom-32.o += -include $(c-getrandom-y)
+> > -  CFLAGS_vgetrandom-64.o += -include $(c-getrandom-y)
+> > -endif
+> > +CFLAGS_vgettimeofday-64.o += $(call cc-option, -ffixed-r30)
+> 
+> Maybe it is time to get rid of this fixed r30 workaround ?
 
-So Fixes: is not applicable AFAICS.
+Sounds like something for you PowerPC folks to decide.
+To me it looks reasonable.
+LLVM does not support -ffixed-r30 anyways.
 
-> except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
->
-> Fixes: 4570ddda4338 ("powercap/drivers/dtpm: Encapsulate even more the co=
-de")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->  drivers/powercap/dtpm_cpu.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
-> index 21355db6419d..39dd07bf0380 100644
-> --- a/drivers/powercap/dtpm_cpu.c
-> +++ b/drivers/powercap/dtpm_cpu.c
-> @@ -167,7 +167,7 @@ static struct dtpm_ops dtpm_ops =3D {
->         .release         =3D pd_release,
->  };
->
-> -static int cpuhp_dtpm_cpu_offline(unsigned int cpu)
-> +static int cpuhp_dtpm_cpu_dead(unsigned int cpu)
->  {
->         struct dtpm_cpu *dtpm_cpu;
->
-> @@ -292,8 +292,8 @@ static int dtpm_cpu_init(void)
->          * callbacks at different moments when the CPU online mask is
->          * consistent with the power numbers we want to update.
->          */
-> -       ret =3D cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:offli=
-ne",
-> -                               NULL, cpuhp_dtpm_cpu_offline);
-> +       ret =3D cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:dead"=
-,
-> +                               NULL, cpuhp_dtpm_cpu_dead);
->         if (ret < 0)
->                 return ret;
->
->
-> --
-> 2.43.0
->
+(...)

@@ -1,74 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391853;
-	b=fhDXqaVm2t/6jAIjClCnhBslcH067N3P20/8ISZt1UkozddKdHH6+9xlox8qhrARFqkL
-	 6h3WkxZC2H2f/M6wxIAilcMXumZs8HIr9hv2J9Wzb2Sw6kfF/alac+d3mh7V359oxCuvO
-	 bwY6AQ0zfnY6SZrJrH4k7HgIGQbbdk1pYHBaITOh8fQWSW94/4G0Mjs9SD3oonrXfA9Mk
-	 ttbKndb6RbxM2tbVhw/ZJPoFogvrdFXzXEVBsbobICoVw1ZFyP0MpAlMD/NX49seXMHHE
-	 U8Rbo2A14gvMJxwhNiNu0mye4oaCuyRdRKZG1KOHBJqvBLPqDs6AM7nyDfj5IXRS0sw==
+	t=1796395607;
+	b=vbZt8EDiE42xIAlR5WKT+MPXdaRHOKbAR+ZDNE5DKeCkd9WDR/CIu/r2tRH0bsgwK97L
+	 zjLRK50eSnIH/QxCgbBvEQQV5CTVwzUSzh7cFapD2thHSCYyAfx7HHfAm82eRCrnPAWdX
+	 EGEfsehKaXf/p3fhgTyVA7qrpfIs/r8Lry25OiFdlY8XrXZWh3ApD4SKNV7XlSwK1F+AL
+	 GB2VQcQlLeeTB7dVrbrELVA69ojG45LeHoh0LXA2g+2HaAMOjfpv6EQ3l+qZufx1fUQZj
+	 fnhnYkFjKDabaLxmMC1Nt1qSgS+3Sx4YA6uOSD4kk6U/f8qB4H+XqzbjzmTQ+2mHwnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391853;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
-	b=MKOmRnrTRtZqYxChFcZMvlIx/zFCgHg0rAOWXzVULcvOLhx0bEM7wI1YXoV/n1eX+mxv
-	 cpaifcDygTB9iGtq7zfB0ahYzOPnv0Driq7+I4/mU7YpLeK6hB0uDl0SM4KEXBUdvKNEu
-	 gnR4rytCBMBvg7jqt7INgYfLhT947QLn4JJi/uj9Gdc61tmGqgM1EQthT8v0WOy44BUQu
-	 1TqwuJ4t2WukSfP+VQF1D6I94JAQcN1ITlOqaQTkPzD0K1si2HGwIiGy8b9zwqpaBGrQ1
-	 hPRWi52hMTQkOo8HOgbCV5z7h2U1AlZJEwrMxh0r22ALvTMSjF8gakaCQG0e9cg5HyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395607;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mWX3RfP+57E/gj3D4hakiwjl2dT2DqXzggDByeoWQw8=;
+	b=VrmTqKDAXotNQTU9TOIUFUIhWSC73UUgkVkJsmkR2zgsEayBij9l7jwcqHhX53JL1Hkh
+	 adr59jcZ6K3lK2xyDNp1pj+33Gvy3mlpw/L6fqLwk/eGQVcCbNrLnuLuPoaXUtbUA/O/k
+	 LBI4RQT406JsQGiR61SYwTG90dvH5uIBqt7ziWXBK4ZIpY6Cz9ldtJQ06VncCemoHkXdA
+	 AqSk2wYEZOR2888FGsWsI3n+Tyu1Qw3k86cOqm7VIuSqZ80sAJ2DrZnKrxnrLQZSxq9AW
+	 B25VfcsYj/xDri0FkVmfkPbq4g5wzv2CwO3GqjskfJItVOcNHqlWxosBxbssPU70LDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HTi9oZ1H;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVCYbynl;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=mgcrea.io;
+	spf=pass smtp.mailfrom=mg-crea.com;
+	dkim=pass header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=J5FNlWwG;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698BA606A334;
-	Fri,  4 Dec 2026 13:44:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 698BA606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0050606A322
+	for <linux-mips@vger.kernel.org>; Fri,  4 Dec 2026 14:46:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0050606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mgcrea.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mg-crea.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HTi9oZ1H;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVCYbynl
-Date: Fri, 4 Dec 2026 14:44:06 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796391848;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
-	b=HTi9oZ1HsGvWtMd+8OgezOGOaUdGfaCTQBb2oYIwQx4TR2jkxKdO7f7GUrTTxtwKdbmCz4
-	fn1CeovbT6v1nm5mjPXcUmOh6A9qRTw597QJsPMeMpVfZEOs3AjMVRw2LPwdSCOpmICYNX
-	g/1KDG57mgkZydb7qGLWyVEW+Dv73e0/056YQ2RYERWwe3kONeWSGkRlvHc4dXMnDnnWLD
-	qhsX9n22885eynD4a8KApkgzHdZ14HqM9/izXJ2GaMyZa/xEaGRw2o2Gj1hsuDZTWQW/aR
-	QRE+XZCOJ7B6nwS/faLPTd3aCf3MqDMTcfIqyaoByPScyfZ+LslcWJeT+6puAw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796391848;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PtsLvGsdkzOOAcIn0f67e++ma6rw8YK2zMlZTVZdYlg=;
-	b=hVCYbynlY0kPX/oaWYt8RKgfXuLShOe6S4LylUHt9aMdTEJ5ln/4tbhtmnSqz68US2lBfb
-	wXTTr5XNU5ZEa9CQ==
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-csky@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
-	linux-mips@vger.kernel.org, linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org
-Subject: Re: [PATCH 5/9] powerpc/vdso: Directly include the generic vDSO
- implementations
-Message-ID: <20261204143910-6ee50294-fa7c-48aa-9255-efd93d548322@linutronix.de>
-References: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
- <20261204-vdso-generic-include-v1-5-8f4ed31bfbbd@linutronix.de>
- <c8d58f15-a47d-4774-a519-b4399d806f0e@kernel.org>
+	dkim=pass (2048-bit key) header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=J5FNlWwG
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so8999465e9.2
+        for <linux-mips@vger.kernel.org>; Fri, 04 Dec 2026 06:46:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mgcrea.io; s=google; t=1796395605; x=1797000405; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mWX3RfP+57E/gj3D4hakiwjl2dT2DqXzggDByeoWQw8=;
+        b=J5FNlWwG+lD4e5UODYPMSGgHC/gAjG5Vfl0xdnnYH38CzxO4szF3b8VjeeDrQhN0g6
+         DzoTEpRItnqH7yIuGeLf6W32LpLjYV0U/qNaBYwYhhUc60Ek3/AQe9TIukq2k6l5SxXP
+         NinmYjFR/07+z5w1SX5eldiDpEw6h4Ip/Yy0E81ja/y97V2vZBhMCEF6zbOfCS8pSyhz
+         KAzZXbW8nhQXPHy9BUngw87c1Ci4VesKqQstmtrIxZRuirRSQ+t1EsFhk/NXfPiaIKuc
+         O1ixsK+MzRt+Y6gGT/PBZIyLcDJ7qCWMFOtC20lZrcdYmjmpPfWtj39ImlN9n7zPuZk3
+         qIDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796395605; x=1797000405;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mWX3RfP+57E/gj3D4hakiwjl2dT2DqXzggDByeoWQw8=;
+        b=V1y2r+RFVtJLqBByBsqXJQ0XjJzB6gD3O1q+uPa710u8HCErqoItlepqH6+yu5sk01
+         jSIo2Mz/mnI8tpXtB52Vdh3pKavs0LiCNXEfHeFPp403Eo8aQNUDHUEwbGYoaIpxM1Db
+         zD8I3Xx8Ejc27cGwCwbH/qSmo1OG2te80UkDnjMULlgCmEQtus9cklq//eZK0MgQDAmi
+         GH8UBPKpwSFCtSvAX11VjPBMp4nWQeZ8K1Q7/+Yv50Biw2mpkDuwADIMNTTPuopfy8Er
+         QJhYIqyg/Qn7EQmfbo+uph57c28DcYlvv4fqG/sbXS3EJPufenBJxpisBMb97lnGzfHy
+         771A==
+X-Forwarded-Encrypted: i=1; AL+hErGE9tOfQr6CphLQN67jUjdKvJoyHCPZYYCCRWCqKRS+apWhTXv/KPcHLh32yOuxOm9mUW62pZy/Qn1h@vger.kernel.org
+X-Gm-Message-State: APuU4Z/lhryq39wg0fWjoeYIMs2/UIBE0oTR600ByWufb6tatFhfh/08
+	UTznzC/O16n4Nc/nuOSA8WmIqP6L9pW+rLMpLffESHjJyHAlODnfnEYqcavLp8YV93gROqUkqhh
+	28T57
+X-Gm-Gg: AZFdTZcXavBa+omzhFPX3BNuRv4WBUsYuaRtMrHVKCRX/VN3Te4elrT92F6cU89oaMP
+	H8lRQKm6bACqPX8lKAFa26zDVm0QY18e3sN+gbnBlfwvBjLQkF7bcwb/srOWFxNtzsM3rdOB00v
+	u//8/HdursMeinEajJSMU9KgKiJaOh4fciTVc2vmMADAN1Zh7rNEGdDeCLmI4BTkU2E3A3ZaSRZ
+	4ce3DNa0bXpXtvVHoxn35q/IeVgWI6znYw80gNACAYxjrJL/qcjEDkFhiHRXpZA0N7ThaTwt2R9
+	cpg0XfN5bnhVr5lMgKakbesLJhcwMFzXYojUCfLyU7nzsnOcg/ncLU2JkVkd5hfQicOvwA2Z/da
+	aaAVBUerqJQyyF72PbRacBENfHlO7ZLu7jXLMdpRd2djUz9/G+ENKzPc4PRZNxFJXSmG2loi7qp
+	RFAv4EBNTXlVarp6RLEx0AMEZKaIFsbrnZdmai1ap166aOHfF85eedwqtK4OyAHYeZ0x11eRr7G
+	iCXtoSef7keMbQHw1Hs04zN8hYwwUWAmrpfywid6Kuy4cs6qeW7iJ4C+mOsdPckPU1AsMzdF5Ik
+	X+9EyDWIvdxpUJ013YHBZnseLXrL54sMiG61cieZn5EanmKQFVOLq4OHh/M=
+X-Received: by 2002:a05:600c:c83:b0:4a2:190f:cf6a with SMTP id 5b1f17b1804b1-4bbeb8f9922mr44211345e9.35.1796395605037;
+        Fri, 04 Dec 2026 06:46:45 -0800 (PST)
+Received: from localhost.localdomain ([2a01:e0a:9d2:5a71:e852:fb1a:4f12:11fc])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cdc0sm62094275e9.4.2026.12.04.06.46.44
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 06:46:44 -0800 (PST)
+From: Olivier Louvignes <olivier@mgcrea.io>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Paul Cercueil <paul@crapouillou.net>,
+	"H. Nikolaus Schaller" <hns@goldelico.com>,
+	linux-sound@vger.kernel.org,
+	linux-mips@vger.kernel.org
+Subject: [PATCH] ASoC: jz4740-i2s: Explain the X1600 capture divider field
+Date: Fri,  4 Dec 2026 15:45:28 +0100
+Message-ID: <20261204144528.84715-1-olivier@mgcrea.io>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -78,51 +98,42 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <c8d58f15-a47d-4774-a519-b4399d806f0e@kernel.org>
 
-On Fri, Dec 04, 2026 at 11:28:19AM +0100, Christophe Leroy (CS GROUP) wrote:
-> Le 04/12/2026 ‡ 08:30, Thomas Weiﬂschuh a Ècrit†:
-> > The inclusion of the generic vDSO implementation through compiler
-> > arguments is complicated and non-obvious.
-> > 
-> > Directly include the .c files instead.
-> > 
-> > Signed-off-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
-> > ---
-> >   arch/powerpc/kernel/vdso/Makefile        | 10 +---------
-> >   arch/powerpc/kernel/vdso/vgetrandom.c    |  2 ++
-> >   arch/powerpc/kernel/vdso/vgettimeofday.c |  2 ++
-> >   3 files changed, 5 insertions(+), 9 deletions(-)
-> > 
-> > diff --git a/arch/powerpc/kernel/vdso/Makefile b/arch/powerpc/kernel/vdso/Makefile
-> > index 0d1a49529885..386eb3778934 100644
-> > --- a/arch/powerpc/kernel/vdso/Makefile
-> > +++ b/arch/powerpc/kernel/vdso/Makefile
-> > @@ -11,19 +11,11 @@ obj-vdso64 = sigtramp64-64.o gettimeofday-64.o datapage-64.o cacheflush-64.o not
-> >   obj-vdso32 += getrandom-32.o vgetrandom-chacha-32.o
-> >   obj-vdso64 += getrandom-64.o vgetrandom-chacha-64.o
-> > -ifneq ($(c-gettimeofday-y),)
-> > -  CFLAGS_vgettimeofday-32.o += -include $(c-gettimeofday-y)
-> >   # Go prior to 1.16.x assumes r30 is not clobbered by any VDSO code. That used to be true
-> >   # by accident when the VDSO was hand-written asm code, but may not be now that the VDSO is
-> >   # compiler generated. To avoid breaking Go tell GCC not to use r30. Impact on code
-> >   # generation is minimal, it will just use r29 instead.
-> > -  CFLAGS_vgettimeofday-64.o += -include $(c-gettimeofday-y) $(call cc-option, -ffixed-r30)
-> > -endif
-> > -
-> > -ifneq ($(c-getrandom-y),)
-> > -  CFLAGS_vgetrandom-32.o += -include $(c-getrandom-y)
-> > -  CFLAGS_vgetrandom-64.o += -include $(c-getrandom-y)
-> > -endif
-> > +CFLAGS_vgettimeofday-64.o += $(call cc-option, -ffixed-r30)
-> 
-> Maybe it is time to get rid of this fixed r30 workaround ?
+The X1600 has a separate receive divider in I2SDIV (bits 24:16), but
+the AIC only uses it in independent clock mode (AICFR.DMODE), which the
+driver never sets. In shared clock mode capture runs from the transmit
+clocks, so field_i2sdiv_capture points at the transmit divider, as in
+the X1000 entry. Say so where the field is set.
 
-Sounds like something for you PowerPC folks to decide.
-To me it looks reasonable.
-LLVM does not support -ffixed-r30 anyways.
+Suggested-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Olivier Louvignes <olivier@mgcrea.io>
+---
+Asked for in the v3 thread:
+https://lore.kernel.org/all/67b465f9-a848-4ce9-b151-40216ab729e5@sirena.org.uk/
 
-(...)
+ sound/soc/jz4740/jz4740-i2s.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/sound/soc/jz4740/jz4740-i2s.c b/sound/soc/jz4740/jz4740-i2s.c
+index ea996d7cd..a9b0671ad 100644
+--- a/sound/soc/jz4740/jz4740-i2s.c
++++ b/sound/soc/jz4740/jz4740-i2s.c
+@@ -412,6 +412,12 @@ static const struct i2s_soc_info x1600_i2s_soc_info = {
+ 	.dai = &jz4740_i2s_dai,
+ 	.field_rx_fifo_thresh	= REG_FIELD(JZ_REG_AIC_CONF, 24, 27),
+ 	.field_tx_fifo_thresh	= REG_FIELD(JZ_REG_AIC_CONF, 16, 20),
++	/*
++	 * I2SDIV has a receive divider in bits 24:16, but it is only used in
++	 * independent clock mode (AICFR.DMODE), which this driver never sets.
++	 * In shared clock mode capture runs from the transmit clocks, so
++	 * both fields point at the transmit divider.
++	 */
+ 	.field_i2sdiv_capture	= REG_FIELD(JZ_REG_AIC_CLK_DIV, 0, 8),
+ 	.field_i2sdiv_playback	= REG_FIELD(JZ_REG_AIC_CLK_DIV, 0, 8),
+ 	.i2sdiv_even = true,
+
+base-commit: 441d6a9067353d1473fd2f22e0cc1bf9c40a5953
+-- 
+2.39.5
+

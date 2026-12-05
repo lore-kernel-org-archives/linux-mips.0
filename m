@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796477617;
-	b=S15SMXWh2+XxvaCd4bTSCgcDa6GKLS+T7yp2nwULKCWpAWu8aBc6kTpDGeinyXr7bb+k
-	 OGQwLZ2kb4ctKXC3uYHknx3V5BxaTASuLgXuOeWZvwHQF6l2FYtjpnnnMAjTRQHLF8ju7
-	 /heQk7CIjCAIr0QX08YWbS2GBrs9yf0/4kqoUm4jgyed7RK5E5L5hTAgWPuU+IKDyJZF9
-	 FvJwywEx05ofUmdHHFmQL5xWC7ico/YIjH56UV4EgeS3JMNCzU7Icu3mjJnD/0HexQsED
-	 626Kv8e80I/WIQB7AJkXdEJxZNqJOSO4JafIpN/7tDAAZ9ECVK7wfwJMkuUAUwkEj8w==
+	b=TPER6nJIA18mk7xbdYX/vMtXs6pNMV7v7RUNcC3MI3c4xkx29uF8FgHVe1pwzFldkmh7
+	 wLdp0VHiyWSJ4wuRPXAPFFnI0SIMVegnrAb88NfsAIqeXCw7lI15IW0bCswtKH9bORaB5
+	 UGb8QsRUPqcwtg3FpbnfuRduON0Eydo5CdOMzRTP+7gFGGg4IC38zJZ+IXVoLUUkfsWGH
+	 sAZFH5m0oh+1fF7RIQKnQ611F/3MepFQUIaMpFXoXucjHt2p1K8OAyTR+mpsQTkQ4U7oh
+	 Jmeh3WzGtmRvsmCNetWmJJjpXXJ/ngxy+isI/vmBNhOU/KvGaZ0sdokjze6ntets3WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796477617;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FqR9geX2BxnMLJCA6T+QnvtVr0KqSzwvtDSw9YyqGD4=;
-	b=Zch/cDP0RscepyT4Gj+rQIdBUw2cXOkufbVc/XqrgvQCwCwQtBnvE5nmG6oeCeW3DB5M
-	 lTrq1bWjqdLpqX+daXuAWxw0eTtbUYczy3WUp3Sc3B8Wg9YQqWTijS71BTCZVJMpvJYls
-	 0r1CeahVL8gK6OfuFvkLVVpkyevX6XJ+0NUA9fMwY18G31wvT5tfN71ntbdQYksGntp9/
-	 bNkYjGuVTX84I99KQ78unCl6n19nPdJnL1od7j9yH5y7IADLMIcW4i3YJIHbXpU3ApFe5
-	 h0OBzueJEcBTjMMFQwRHmEHxqYKoxJyOsVqrywH8kmNgA+1QC/nKqysEwYHuMiwSWZQ==
+	bh=+n5UcyURUiIyOaKafhtzM5gtQaXnS2rw29HqTLLFsT8=;
+	b=3WeWu60JnsV599pN78Rxfsga4Hs9FS6e69qHdYrF3eYvTYcQHi7+jLkW8J9IB+ARPV3v
+	 yarraJLwezSVsfmnmlkvAqpBaH0MTOf1BG60f6p2MV8wBLN9eFzK2cVxlDpl08PfgmQ4J
+	 zgML1lx9uJ/NUKBOqZy2P3YJzMbj/G0OmrLQIii/ndXQaXtOq95J4RC7ZpDATRe0leCP1
+	 y6WBLiswKOfemd+lsB9UC6nLXta+1PxaDkxmjPAc6ATD4vnjPYhqs2VqcZ/7aPOY9d/z+
+	 mCvGyn2ssfy3+y58kg3kDdDbfPdvQy0M28Cmu9O92BDqiBYDHmZLiLaVtOUyy568DJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,25 +24,26 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF26A606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2AF606A335;
 	Sat,  5 Dec 2026 13:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF26A606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2AF606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id BF7AD100494; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
+	id B7AD9100454; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 747F9C0D4D; Sat,  5 Dec 2026 14:32:20 +0100 (CET)
-Date: Sat, 5 Dec 2026 14:32:20 +0100
+	id 3A1BCC081A; Sat,  5 Dec 2026 14:28:20 +0100 (CET)
+Date: Sat, 5 Dec 2026 14:28:20 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 To: Imre Kaloz <kaloz@kernel.org>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH v2 11/53] MIPS: SGI-IP27: fold the dead SN1 arm out of
- klconfig.h
-Message-ID: <axQSZKDzYptycXCJ@alpha.franken.de>
+	Lee Jones <lee@kernel.org>, stable@vger.kernel.org,
+	linux-pci@vger.kernel.org
+Subject: Re: [PATCH v2 01/53] MIPS: PCI: xtalk-bridge: refuse device numbers
+ past the last slot
+Message-ID: <axQRdOS16lOxVDAV@alpha.franken.de>
 References: <cover.1791890466.git.kaloz@kernel.org>
- <ef9cb5852e98daafb7f71b034435c5d0f829cb53.1791890466.git.kaloz@kernel.org>
+ <ab272dadb6186ab7aa3e9c6aad87fe3f08c235da.1791890466.git.kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -54,54 +55,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ef9cb5852e98daafb7f71b034435c5d0f829cb53.1791890466.git.kaloz@kernel.org>
+In-Reply-To: <ab272dadb6186ab7aa3e9c6aad87fe3f08c235da.1791890466.git.kaloz@kernel.org>
 
-On Tue, Oct 13, 2026 at 03:16:31PM +0200, Imre Kaloz wrote:
-> klconfig.h's CONFIG_SGI_IP35 branch is unreachable: that symbol is
-> never selected, and the branch names headers that do not exist in
-> this tree. Fold its shared includes into the CONFIG_SGI_IP27 branch
-> and drop the unreachable rest.
+On Tue, Oct 13, 2026 at 03:16:21PM +0200, Imre Kaloz wrote:
+> Config slots 8 and up alias the type 1 window, so a root bus scan finds
+> phantom copies of whatever device b_pci_cfg selects.  Refuse root bus
+> accesses past the ASIC's last slot.
 > 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  arch/mips/include/asm/sn/klconfig.h | 19 ++-----------------
->  1 file changed, 2 insertions(+), 17 deletions(-)
-> 
-> diff --git a/arch/mips/include/asm/sn/klconfig.h b/arch/mips/include/asm/sn/klconfig.h
-> index 3d1670b3e052..433d2d05aba3 100644
-> --- a/arch/mips/include/asm/sn/klconfig.h
-> +++ b/arch/mips/include/asm/sn/klconfig.h
-> @@ -40,26 +40,11 @@
->  //#include <sys/graph.h>
->  //#include <sys/xtalk/xbow.h>
->  
-> -#elif defined(CONFIG_SGI_IP35)
-> -
-> -#include <asm/sn/sn1/addrs.h>
-> -#include <sys/sn/router.h>
-> -#include <sys/graph.h>
-> -#include <asm/xtalk/xbow.h>
-> -
-> -#endif /* !CONFIG_SGI_IP27 && !CONFIG_SGI_IP35 */
-> -
-> -#if defined(CONFIG_SGI_IP27) || defined(CONFIG_SGI_IP35)
->  #include <asm/sn/agent.h>
->  #include <asm/fw/arc/types.h>
->  #include <asm/fw/arc/hinv.h>
-> -#if defined(CONFIG_SGI_IP35)
-> -// The hack file has to be before vector and after sn0_fru....
-> -#include <asm/hack.h>
-> -#include <asm/sn/vector.h>
-> -#include <asm/xtalk/xtalk.h>
-> -#endif /* CONFIG_SGI_IP35 */
-> -#endif /* CONFIG_SGI_IP27 || CONFIG_SGI_IP35 */
-> +
-> +#endif /* CONFIG_SGI_IP27 */
->  
->  typedef u64  nic_t;
->  
-> -- 
-> 2.47.3
+>  arch/mips/pci/pci-xtalk-bridge.c | 17 ++++++++++++++++-
+>  1 file changed, 16 insertions(+), 1 deletion(-)
 
 applied to mips-next
 

@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796477617;
-	b=nAgMW1pIC/6Kdg+4NtGveOrb4RcD0FlRqH5TjSL55oyhVsGqsVGNUPgUMHMsrXOPJlI6
-	 FiGUna7zjd6VwbD1RCEWjCpdULF6B62mmHgixw9x6zWLbA7raiVBzE1UxJgfk9liB293P
-	 F2hr9I35e2dec8wvtl8YL/4FaWQ6mLGtsANhOp/9172VGfVXSmDEUKr/n1CoAq5Gh06I0
-	 zyI3uP5d+7ij7El6izbJNT2dAYPTO5e6tdK6E5HPG6Jr5jMrUr+khgajs7BZmVs50kVZb
-	 MazZzARKcYfkHbeH8AncI/Xoy0xHIuOjlgbNvPOXO3YVhlVB1SbCKmiM/ABoqr9cpbA==
+	b=EL9uBA/W2TD4vlFk+mHIXUSCfKpX9UwlDHQHMeOSCP1qJx+4gxUGkq/Lf8WqHszgFVfS
+	 r9xm5RKtQevhMKVlbJ6S3PqycCWoznK58RlO+umunJ/y4onwxEn86CSV8dXQTjd03Wsuu
+	 TbwtuqkaHT3dcvmx1+DaAEKrn4A/tLOpWC39oi2nJBth3cGCHbxqUIh2mKpSxRon9Tr23
+	 C6NHozNVPpNXCdAW4IbYe2jKP4gRO1iy2PbtiOXkAylBTmo6Y5SQV52PDkqEOW1PxEc9P
+	 EVj/FT+MucdYpvM6734L8nwXE36jsmXRs8LSRy2WI/uqaCXChjG8XHOQJ8QuLrbEAqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796477617;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6UK/bLehVJyjBDOZQXiRb6oS+9+ZQfMo076hg6Ig8rA=;
-	b=bGT3BrzLsUTAIXfayvLH9b2ZRIRx5UBwjE1xRcXVoDzYs5JpTZ0itjklkRNX1JS3KaBo
-	 rvXtFiP9jmjHNfKWSdNPh5RKktlOjafAAGnnKyC9/RjeivxTlFupWVKSO6BhXXn6X6MG3
-	 V2/qxrrol+T90U7UtG/mYrD+ecpw+pvOZyw8u3v9alSJx75dl363mh2DQuI2Xjyablo+f
-	 6eqCu79+qhg/pKZthlhrAWJtYn8z7miYAfqRPbxwaIPpW68FG9Knhl78EdkfAcwYzX94M
-	 +Y9U/ixGMa5MIUBFrY2i0Z3UA9FAwrTuYJD/PXVdrvBVFYszk68slkkh5a1mo1x4Klw==
+	bh=9NuaCt54ieQBtJIotZDQXwSy5/waO8zCdm4m0PGU0f4=;
+	b=0dqDWFZZIoXme4cfP1KjtR+W1dUsFDAnOt/th1/QgWQH1xRaGlkttl27YB/E/WAXBtiX
+	 Ojio9DNi+H1USbWEi/yAAMW9N24H9aIEafGKJU4ZuHV3DxX9psnY2RY6hFH/IaK+J6u7H
+	 qE3F5ejKbtJ0lC4M00E23rbGNl6V2vMqKstfdoAyemygk4ebY+L09ih4ahwbYXQtJEudH
+	 rYfE+3LySxHTcVpf06a7+NSNy+kfhfzywnt73FFnPs6qOQAGUWSFBkgk8S8Qi49vbYvR/
+	 vzY8w87xsV4WGDk30XARgLEbj889RzBx8JCNQ6Hp+bkyCi8T+CyjDf23+7YYfA2uhyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,25 +24,25 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF112606A332;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF24F606A333;
 	Sat,  5 Dec 2026 13:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF112606A332
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF24F606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id B3C98100458; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
+	id AC04310045C; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 77AF0C0193; Sat,  5 Dec 2026 14:27:46 +0100 (CET)
-Date: Sat, 5 Dec 2026 14:27:46 +0100
+	id CB110C0A51; Sat,  5 Dec 2026 14:30:11 +0100 (CET)
+Date: Sat, 5 Dec 2026 14:30:11 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 To: Imre Kaloz <kaloz@kernel.org>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH v2 13/53] MIPS: SGI-IP27: add the Bedrock hub register
- windows
-Message-ID: <axQRUmXg5T-dloVi@alpha.franken.de>
+	Lee Jones <lee@kernel.org>, linux-pci@vger.kernel.org
+Subject: Re: [PATCH v2 05/53] MIPS: PCI: xtalk-bridge: reassign slots whose
+ devio window maps elsewhere
+Message-ID: <axQR4-MH4W68dlRi@alpha.franken.de>
 References: <cover.1791890466.git.kaloz@kernel.org>
- <b7cfc6e2171c2fdbda2b37fb2b9d3816c297b42c.1791890466.git.kaloz@kernel.org>
+ <c9b11207110efb9df3663aafed9fe900658b104b.1791890466.git.kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -54,58 +54,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <b7cfc6e2171c2fdbda2b37fb2b9d3816c297b42c.1791890466.git.kaloz@kernel.org>
+In-Reply-To: <c9b11207110efb9df3663aafed9fe900658b104b.1791890466.git.kaloz@kernel.org>
 
-On Tue, Oct 13, 2026 at 03:16:33PM +0200, Imre Kaloz wrote:
-> Bedrock places its hub register blocks at different offsets than Hub
-> does. Add a header for them and include it next to the Hub one, since
-> one kernel has to reach either generation's blocks.
+On Tue, Oct 13, 2026 at 03:16:25PM +0200, Imre Kaloz wrote:
+> The PROM may point the devio window covering a BAR elsewhere. On an
+> Octane, window 2 maps the IOC3 while the RAD1 BAR sits in it, so RAD1
+> writes land in the IOC3. Reassign such slots like unconfigured ones.
 > 
 > Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  arch/mips/include/asm/sn/agent.h   |  3 +--
->  arch/mips/include/asm/sn/sn1/hub.h | 15 +++++++++++++++
->  2 files changed, 16 insertions(+), 2 deletions(-)
->  create mode 100644 arch/mips/include/asm/sn/sn1/hub.h
-> 
-> diff --git a/arch/mips/include/asm/sn/agent.h b/arch/mips/include/asm/sn/agent.h
-> index 7e9b3271737a..8873eb34e31b 100644
-> --- a/arch/mips/include/asm/sn/agent.h
-> +++ b/arch/mips/include/asm/sn/agent.h
-> @@ -16,9 +16,8 @@
->  
->  #if defined(CONFIG_SGI_IP27)
->  #include <asm/sn/sn0/hub.h>
-> -#elif defined(CONFIG_SGI_IP35)
->  #include <asm/sn/sn1/hub.h>
-> -#endif	/* !CONFIG_SGI_IP27 && !CONFIG_SGI_IP35 */
-> +#endif /* CONFIG_SGI_IP27 */
->  
->  /*
->   * NIC register macros
-> diff --git a/arch/mips/include/asm/sn/sn1/hub.h b/arch/mips/include/asm/sn/sn1/hub.h
-> new file mode 100644
-> index 000000000000..db41bcb3d34a
-> --- /dev/null
-> +++ b/arch/mips/include/asm/sn/sn1/hub.h
-> @@ -0,0 +1,15 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/*
-> + * SN1 (Bedrock) hub register windows.
-> + *
-> + * Copyright (C) 2026 Imre Kaloz <kaloz@kernel.org>
-> + */
-> +#ifndef _ASM_SN_SN1_HUB_H
-> +#define _ASM_SN_SN1_HUB_H
-> +
-> +#define HUBLBBASE_IP35		0x00600000
-> +#define HUBNIBASE_IP35		0x00680000
-> +#define HUBXBBASE_IP35		0x00700000
-> +#define HUBMDBASE_IP35		0x00780000
-> +
-> +#endif /* _ASM_SN_SN1_HUB_H */
+>  arch/mips/pci/pci-xtalk-bridge.c | 58 ++++++++++++++++++++++++++++++++
+>  1 file changed, 58 insertions(+)
 
-why not the name file bedrock.h ? 
+applied to mips-next
 
 Thomas.
 

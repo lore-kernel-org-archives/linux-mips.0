@@ -1,49 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478063;
-	b=b35bbuC3Ra3y6ZiXsIIQP2whgNuBnG+d7lS+0v93TIxA/Cy08+KvmrcJdRXUW/9UFsJ8
-	 CrqYXyYkAE3ZPN37au9n5WPSq0db1Z9jWK0IagFOn/qNTK0/piEl8VLK7zm6YuQzaziZx
-	 OqVQUZIkMI2V1tQ09+fLwxOocOHwHSaNDDNOwjTeIWqhcZOISfUikf2l5XuTOkxpHlUO0
-	 U26AGIDwDZRg81El39WOanb7VrXKWSxun68yeVFhSLDCwKtUOnlXNoI6M5yJRwrg7uq7R
-	 GinrunbFXf0HwYG7wSNBZK1B7jq1rLePTjFQ475Fvh6eUjOAVpJDZFcTiFTuIcuz1GQ==
+	t=1796482976;
+	b=Ah44+/glzubuZAOF3ieY7DU5WfX8IGQSOHeJlkWmBaZ8CGdj0kuoXMLDaPUZo6qzXvB3
+	 bMpclhcMPfP9IFVsuERTJ8xJM+rO+h9CHZMRFL0Qt7HXxTOo/3s7vTDXR+bW7/oQpODNs
+	 ONJE6b8Z3Ds9sAg9YFdB3x2SlDXhB0Y6j4dj3n1TpOvL0lLlFHTkh8Hgp4k2TsH7CFWwE
+	 UyOK0zH0obywcQ3YvEmzcaRNNfJSDxrjYqf1znqfs735QjHrVhoDkDiwPgQ3YB6HiYMSg
+	 B5Gn7K/CcGo6cJ97Lst7+4mqLt7nopXFo9WJEWCW/tcZ5ajzUdCC7wDs8HMH74iFPVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478063;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G9qrOPPppwZYF7qzHNSTbYyzfoGa/DBdjqCU1PZjXX0=;
-	b=dNQM3tIj1IPCkoVONa7PaQZWQRgVcc3ZH1vz3FZEsNyPVHIgwGtRtbJ78XXxNsaupXUV
-	 BHQVuCeaveX3ofGMxtscv+8FYbRizBwlqzQEG1cO33ZHx0Qp5dZqmA7OTDDkRNuDK4DBo
-	 8OGFQnajwRH5uV2XOQlHDF66ELVKhavMVDNAXg69Un9nuPg6IXV8GB2+W3vMYR5XkoM7Z
-	 FfMe7rl7wtvnXeKE/hzKlRXEu0lkx4lXLt/Kf1o0O5m/IU1b9IuAsBM6OaRKQQYw+lJoE
-	 8PDyIV7d8cDC+oBjMMXLgCGG7rqY5v9UxaUQLEYM6vDkfmB4S7EelMPPixhTXIxb/0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482976;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=lXqktDqzcAxZ7uhblqM5+Xtq4fP1CwEjOwU5fy3iHw8=;
+	b=MNcQ8M2IoRpAw618N1Yx+/7VoM922567xUfs7ZOORuVOXqUKwfZnZxnfFB7RsVihJRxb
+	 GjJHS70MFTo7uiuzzFvRsPpjRxmDuY6mZLruQF+Vk5ghehNwXjrtArvdkd37OVNSbdMWt
+	 Regd6fwHClb10zeQQLu9je75VTO+wdR8XSbvB7Imk5UQul6bPTrjQJfs8Z12w0izFtlW+
+	 Pt+mYbfr0QBE6GqWxuuY8NAe74BlGNg3GoaO9p51MClPkyJqBX9vO5qxBnm/ueN2eYYrx
+	 GrfaY8TPvQ0u3g6l9GiRAAsmO3sUc0ip1A9iBgjtRZg/TBT9KmuGPJeRiscv6Wa06Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alpha.franken.de;
-	spf=pass smtp.mailfrom=alpha.franken.de;
-	arc=none smtp.remote-ip=193.175.24.41
-Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0Tqa5ru;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF22606A322;
-	Sat,  5 Dec 2026 13:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAF22606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id E0CFD100451; Sat,  5 Dec 2026 14:41:00 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id E9D7EC0193; Sat,  5 Dec 2026 14:40:50 +0100 (CET)
-Date: Sat, 5 Dec 2026 14:40:50 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Imre Kaloz <kaloz@kernel.org>
-Cc: linux-mips@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Nicolas Schier <n.schier@fritz.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Kees Cook <kees@kernel.org>, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH] MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link
-Message-ID: <axQUYnYcyxOQHSrt@alpha.franken.de>
-References: <20261130151047.14743-1-kaloz@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6245B606A32F
+	for <linux-mips@vger.kernel.org>; Sat,  5 Dec 2026 15:02:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0Tqa5ru
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80ACE1F00A10;
+	Sat,  5 Dec 2026 15:02:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796482976;
+	bh=lXqktDqzcAxZ7uhblqM5+Xtq4fP1CwEjOwU5fy3iHw8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=h0Tqa5ruMDNkRlyauhFX9K1Whdjs3/+iPQN7vmAqpYe+M9Y3O2VpMOzYq27LiVSJY
+	 sf9Ia+ka7uRWDw4dji5AMNqrfBP6ntUyctRUYSaxR5lORz9Tux9U4H+ytpwk/DiilL
+	 S5jMtRUdZS2juMwz1PhGMk2heq6x5kEZfYYqKXKXmfvvfKcraVh91QG9NT42U1/Q0b
+	 udLvarWf5v4riIANzrqDK0IpgDmqBRcMSr3dVxqvEw1PStIXPUj98+/2e+dnoO7TVE
+	 uKQpvuaOrCZ3Nx3iNmdRhKmAtBQjR5KgQfunmL+W8tXQ9uncqrj0xB9xT9s2LaUxOA
+	 Gb83bbNOJPdCA==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 8966E198003A;
+	Sat,  5 Dec 2026 10:02:53 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Sat, 05 Dec 2026 10:02:53 -0500
+X-ME-Sender: <xms:nCcUa4c5jrESCWTV327xW4r8e4_jwy7ABL_jMm_9Z8vM6G06Qdffkg>
+    <xme:nCcUa1CcQFeREk46LXmDRvSNqdz8RgJ02a2RZe_lqFiKf7Xr3O1b6yiDokYIbx1QG
+    C9fBNysjFn_-xNu_SRByns5oo6uLvOHaTEeCG9G-IllPY_ESBSCcRU>
+X-ME-Proxy-Cause: dmFkZTEP3rkHT8lvoH8FswM7am6Jjqm+ieIPU64jZLg/RystwFc+7dAWVDQRsaOQAqhzYG
+    BjUK8cM8GcsbOnotRTcOcPMHQVFieHUmWQwMb3BSV03v1u0M7EoUvnhAD70wIlSAJEtSyB
+    GwEennm1lTojf300L434wV3DfFtENNW8CHEcwBs1Bbwrrg1HZma05I87QfjZ+ambwh7IYj
+    uB8hjd6qaCV9PqB7nL42X0ll6WNwGpqUZI2RaVnRvRgeMHG9bMVy0zKhW6yjO1dWRODmC4
+    QnBxfnVLG7bv8GWm/FABQylWnxueBAvU2eQl0oDXuKUTYiffCRtUuh33ueCnZu0SHqxomi
+    OICOqYoznAi0FJZ9WoV1zTqsd1XPh/+o1aJqk+2hP3hdDm0pECU8cg3nTtYPdJ83mGdkop
+    06OFeqv7P14y8pA5TsFbvJvdSZEFQaCsK0sOnbgWcw0DllOhirVMmrWPLc2k2BTMnkc3JX
+    PKneOKOFOML3v46IuB210+pOiGMZQnpxDia82vZP/sJp41qWyi9j8cJBNSvpfFQL8of/sJ
+    Vh9nVZNIjvC5+CoIMfpqPI8ozbF8HRnDSzjFietDnYqaahX7DXKevJ57Q/H13QWScqu6T0
+    QMT5VL8CAmhElxt4QmWuxetyY/zV2Z738zcxvbln5+oQvr3Zu58y8Pd0f3Jw
+X-ME-Proxy: <xmx:nScUa1Oj4q5eHEFo1zT-nnxrUMg7Rc-2fZi8eoPGLwNhIAGprCFTDQ>
+    <xmx:nScUa6j8c9JFJZEl92yhkiy5rgSH25GMsR6EmVd0-GTIZJxCoU7yyQ>
+    <xmx:nScUa35YX_LypQkBoDcFNOqFb7RfBPoj2IRQKnlWluwFvXiw9byAhA>
+    <xmx:nScUax2XzsGjBnS_G3ZzNvMJg5mSpcG1PaMfd6z76lyVwXWStY5Zsg>
+    <xmx:nScUayuV9hYrxUtWDz5jNZkk6roqFuejLvV1gzycW40kxX7TzPlSWUjx>
+Feedback-ID: ia3204a8f:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id EE95B2F8005B; Sat,  5 Dec 2026 10:02:51 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -53,29 +77,59 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130151047.14743-1-kaloz@kernel.org>
+X-ThreadId: AYQu_surH_ew
+Date: Sat, 05 Dec 2026 16:02:22 +0100
+From: "Imre Kaloz" <kaloz@kernel.org>
+To: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org, "Nathan Chancellor" <nathan@kernel.org>,
+ "Nicolas Schier" <nsc@kernel.org>, "Nicolas Schier" <n.schier@fritz.com>,
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, "Kees Cook" <kees@kernel.org>,
+ linux-kbuild@vger.kernel.org
+Message-Id: <ffd9e688-58c7-4bc4-ae5e-002252b512a9@app.fastmail.com>
+In-Reply-To: <axQUYnYcyxOQHSrt@alpha.franken.de>
+References: <20261130151047.14743-1-kaloz@kernel.org>
+ <axQUYnYcyxOQHSrt@alpha.franken.de>
+Subject: Re: [PATCH] MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 04:10:45PM +0100, Imre Kaloz wrote:
-> Since commit 8050568e0a46 ("kbuild: only emit vmlinux relocations when
-> required"), MIPS CONFIG_RELOCATABLE builds with zero-sized local
-> objects, such as a lock_class_key without LOCKDEP, fail with
-> "Inconsistent kallsyms data".
-> 
-> gas puts a local common in .sbss when its size is at most -G, so with
-> -G 0 every zero-sized one lands there. ld drops an empty .sbss and its
-> symbols, except in the final link that emits relocations.
-> 
-> Keep .sbss in every link with ". = .", which means open-coding
-> BSS_SECTION(). A non-relocatable vmlinux gains an empty .sbss.
+Hi Thomas,
 
-> Fixes: 8050568e0a46 ("kbuild: only emit vmlinux relocations when required")
+On Sat, Dec 5, 2026, at 14:40, Thomas Bogendoerfer wrote:
+> On Mon, Nov 30, 2026 at 04:10:45PM +0100, Imre Kaloz wrote:
+>> Since commit 8050568e0a46 ("kbuild: only emit vmlinux relocations when
+>> required"), MIPS CONFIG_RELOCATABLE builds with zero-sized local
+>> objects, such as a lock_class_key without LOCKDEP, fail with
+>> "Inconsistent kallsyms data".
+>> 
+>> gas puts a local common in .sbss when its size is at most -G, so with
+>> -G 0 every zero-sized one lands there. ld drops an empty .sbss and its
+>> symbols, except in the final link that emits relocations.
+>> 
+>> Keep .sbss in every link with ". = .", which means open-coding
+>> BSS_SECTION(). A non-relocatable vmlinux gains an empty .sbss.
+>
+>> Fixes: 8050568e0a46 ("kbuild: only emit vmlinux relocations when required")
+>
+> is this a problem in MIPS gas or with the commit ?
 
-is this a problem in MIPS gas or with the commit ?
+A bit of both. The commit relies on the trial links and the final
+link producing the same symbols, with --emit-relocs only on the final
+one. On MIPS that flag decides whether an empty .sbss survives.
 
-Thomas.
+gas puts a local common in .sbss whenever its size is at most -G
+(bss_alloc() in gas/read.c), and gcc emits a zero-sized static as a
+plain .local/.comm pair, so even at -G 0 it lands in .sbss. When .sbss
+holds nothing else, ld drops the empty output section together with
+those symbols, unless --emit-relocs is given. Before 8050568e0a46
+every link of a relocatable vmlinux had --emit-relocs, so it never
+showed.
 
--- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+gas could keep zero-sized commons out of .sbss, but that would only
+help with a new binutils, and the same test is in 2.30, the kernel's
+minimum. Keeping .sbss in the linker script needs no assembler change
+and leaves the final link output unchanged.
+
+
+Thanks,
+Imre

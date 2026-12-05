@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796470554;
-	b=ekGoNcPd0JWYNifpIx5gwNcpvraoc6oJcBmNWjHIf24dF6h70zfmkahnWqI5UCcscryt
-	 01RvuhXos91tfuIB1qAf2pWGko5KkVxcSSxUwjZ1h4J+8We6Nwry/BmNogACU16A5Erih
-	 ka8s01+wjfp/EhJCl01bWDR+LMuKqQxw1C5EircxT1YoI23sZezZNISVdUmBo868aS2H7
-	 FLmLGFXvaFQnlEnmz4s4LgU3lem8cT4Gmt45VQ/3Z59Ro7HXLBMOl0gAB0LkZdjUFgVhA
-	 o+1pzTi2iUHUe1j/8tRBJ5xvZROCTaNQv3q4Y/RtN/atMMJssULGexY2h8xu/w1pHig==
+	b=FOIkCOJUJH0ZFyzIDhx728Dh8YrXJv23eoX3jGlcVH5ehJQAGTynwsvcsa3kzHpNEJJl
+	 aJnMzaz4qnWNBXH+hLcP8R1cBAI2LFmof/iSqO5q8nUFFajc5PGt1IWNzDgs8lRZJvLwy
+	 PECbbLnnvJ2bW9OUwBpavGDt+3190SnUAcTpctpWtOTcjbNrOihZizvZSMEySsDNwJWRP
+	 R9w6c3T30HAcoOdtmbFQivWzcvKn2rhzQKtnyPy1AsQq7ziTlQbUYf8xQ2lyldvbxKvxp
+	 6btRFQCZTH2mq5iQxKqNDnuY35ls2N+Olz/oxAAdf8OLHAGFQxCIDojWLQAyytsFsQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796470554;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O61+039lj4THs8ouOKkadAUkYfc6+RHmanaMDc6nF9w=;
-	b=VHU54Erh/EnJ0stLjq0caT1KJj7zS/rkENTqRmnLMQOhEXTKuEwB+tzz18kJDzFMAThY
-	 PGwwI/bVzqwr6deRum/Rcc5D1z9e1/mu7eXI5mOAwjrqrOnCad7XzaS0FpJrKkWQe4qRQ
-	 rl961g6mojs7kQI+Ccc/Oe8uruk0Xf++5fXhmwTsGLB3HfODBXKJRb/+quRotChs4GKFr
-	 zOu0G3wW49Cp/qonsSWTdmDWrkJXBNWEbHOIktwg0PWkw8yCVEnBKO/NDZC1RFlWIj1GC
-	 RtTj9Et+fw9HNIqRo3dzznG86UITLYSV9H32VAhlMmk7hsHjw25+fZhTe1ETwNZsOBA==
+	bh=e1twW752L6fVS2fT/HZCyFjj/GpxXHf5ZsGIXlUdU/Q=;
+	b=Ms+2u+D41wKcNVrJ4z4lIT7im0CUR7IS7/EPVukzIs/Ti5I8KSm8SMvAcdcRlKaSPwdn
+	 ma8kRZcLgEmFy3FvI34BGL05UsTP06nvKefqmD7prX/sEjnhSHhR/ZvbPX+P9nTGWdrWi
+	 7AqO9m2U5ZojVtIYKwV+ajgVBkl0s9ELQsVEW6swjSldA97g+VXThCULY+wdqySf3jGdf
+	 Q9JHBfXD61gXb482Kg6CyaaCEv2MdTd7H7itSuCgICf5VCUjff656Rta2uZJs0YH35ksd
+	 HYnk33WnWtWkAKKGIgmbkTsDtGI21LDewwxZ9Dvcg/ZC+usWGMdtWbywFcUjeEkyC3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,22 +24,23 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B14606A32F
-	for <linux-mips@vger.kernel.org>; Sat,  5 Dec 2026 11:35:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B14606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A84606A322;
+	Sat,  5 Dec 2026 11:35:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55A84606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 27208100454; Sat,  5 Dec 2026 12:35:51 +0100 (CET)
+	id 2338D100458; Sat,  5 Dec 2026 12:35:51 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 29B49C081A; Sat,  5 Dec 2026 12:30:18 +0100 (CET)
-Date: Sat, 5 Dec 2026 12:30:18 +0100
+	id A8941C0838; Sat,  5 Dec 2026 12:29:47 +0100 (CET)
+Date: Sat, 5 Dec 2026 12:29:47 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: john@phrozen.org, juhosg@openwrt.org, linux-mips@vger.kernel.org
-Subject: Re: [PATCH] MIPS: pci-rt3883: Keep the legacy PCI host bound
-Message-ID: <axP1yjCJfW0QBHNw@alpha.franken.de>
-References: <20261130-7242f82796-u43-0@mail.sdu.edu.cn>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] MIPS: SGI-IP22: Retry the third timer calibration sample
+ on zero
+Message-ID: <axP1qw1igi_BJLet@alpha.franken.de>
+References: <20261128154452.28694-1-kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -51,46 +52,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130-7242f82796-u43-0@mail.sdu.edu.cn>
+In-Reply-To: <20261128154452.28694-1-kaloz@kernel.org>
 
-On Mon, Nov 30, 2026 at 12:29:46AM +0800, Guangshuo Li wrote:
-> The PCI controller list and chained IRQ handler retain the RT3883 host
-> after a manual unbind. Keep the built-in host bound for the lifetime of
-> its PCI controller. Drop the parent interrupt mapping if the PCI IRQ
-> domain cannot be created.
+On Sat, Nov 28, 2026 at 04:44:52PM +0100, Imre Kaloz wrote:
+> The third calibration sample can be 0 and is then averaged in, which
+> sets the Count rate to two thirds of its real value. Loop until it
+> is non-zero, as for the first two.
 > 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 12d14e0edd4e ("MIPS: Add driver for the built-in PCI controller of the RT3883 SoC")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  arch/mips/pci/pci-rt3883.c | 2 ++
->  1 file changed, 2 insertions(+)
+>  arch/mips/sgi-ip22/ip22-time.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
-> diff --git a/arch/mips/pci/pci-rt3883.c b/arch/mips/pci/pci-rt3883.c
-> index 7327d3768904..4393f27aaaf7 100644
-> --- a/arch/mips/pci/pci-rt3883.c
-> +++ b/arch/mips/pci/pci-rt3883.c
-> @@ -214,6 +214,7 @@ static int rt3883_pci_irq_init(struct device *dev,
->  					 rpc);
->  	if (!rpc->irq_domain) {
->  		dev_err(dev, "unable to add IRQ domain\n");
-> +		irq_dispose_mapping(irq);
->  		return -ENODEV;
->  	}
+> diff --git a/arch/mips/sgi-ip22/ip22-time.c b/arch/mips/sgi-ip22/ip22-time.c
+> index 045aa89f28d8..e911bc03f1dd 100644
+> --- a/arch/mips/sgi-ip22/ip22-time.c
+> +++ b/arch/mips/sgi-ip22/ip22-time.c
+> @@ -93,7 +93,9 @@ __init void plat_time_init(void)
 >  
-> @@ -569,6 +570,7 @@ static struct platform_driver rt3883_pci_driver = {
->  	.probe = rt3883_pci_probe,
->  	.driver = {
->  		.name = "rt3883-pci",
-> +		.suppress_bind_attrs = true,
->  		.of_match_table = of_match_ptr(rt3883_pci_ids),
->  	},
->  };
+>  	if (r4k_ticks[0] != r4k_ticks[1]) {
+>  		printk("warning: timer counts differ, retrying... ");
+> -		r4k_ticks[2] = dosample();
+> +		do {
+> +			r4k_ticks[2] = dosample();
+> +		} while (!r4k_ticks[2]);
+>  		if (r4k_ticks[2] == r4k_ticks[0]
+>  		    || r4k_ticks[2] == r4k_ticks[1])
+>  			r4k_tick = r4k_ticks[2];
 > 
-> base-commit: dfe3ece66313fbfebc41a491f0f58b9b51fd8c14
+> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 > -- 
-> 2.43.0
+> 2.47.3
 
 applied to mips-next
 

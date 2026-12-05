@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796482976;
-	b=Ah44+/glzubuZAOF3ieY7DU5WfX8IGQSOHeJlkWmBaZ8CGdj0kuoXMLDaPUZo6qzXvB3
-	 bMpclhcMPfP9IFVsuERTJ8xJM+rO+h9CHZMRFL0Qt7HXxTOo/3s7vTDXR+bW7/oQpODNs
-	 ONJE6b8Z3Ds9sAg9YFdB3x2SlDXhB0Y6j4dj3n1TpOvL0lLlFHTkh8Hgp4k2TsH7CFWwE
-	 UyOK0zH0obywcQ3YvEmzcaRNNfJSDxrjYqf1znqfs735QjHrVhoDkDiwPgQ3YB6HiYMSg
-	 B5Gn7K/CcGo6cJ97Lst7+4mqLt7nopXFo9WJEWCW/tcZ5ajzUdCC7wDs8HMH74iFPVg==
+	t=1796483264;
+	b=qpRu/DgdAcwUpUlAeS7UsqLn2G5uUyAw4ZkI/w5Ej6/lh0PvHjaYRtxqWfJbp/8WtYsF
+	 6m7JoM79jaAHOvKaUbXXJUThQappCjvZifmPkkpIY+qaElco+++rqjACfy8URJ1bhud5E
+	 0BxYvPUKQBR/lu6ss+CWBX4F7/+LhTodFquS2G4ILH1zVXjOslh8mnIVyOhPPiElEvoDd
+	 5jrHJIgy1Pnz7etgvmQM46DLO3TzddD0O9LRgQLMaDABiKLM4vDeByP2XvkYSbqNzwxLK
+	 ehozS49TklfDSP4pBv/Ox/Lw7IkMjpyjUqYs12Eb8CI2CgOli1RIEj/gBhiZF2pfL5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796482976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483264;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=lXqktDqzcAxZ7uhblqM5+Xtq4fP1CwEjOwU5fy3iHw8=;
-	b=MNcQ8M2IoRpAw618N1Yx+/7VoM922567xUfs7ZOORuVOXqUKwfZnZxnfFB7RsVihJRxb
-	 GjJHS70MFTo7uiuzzFvRsPpjRxmDuY6mZLruQF+Vk5ghehNwXjrtArvdkd37OVNSbdMWt
-	 Regd6fwHClb10zeQQLu9je75VTO+wdR8XSbvB7Imk5UQul6bPTrjQJfs8Z12w0izFtlW+
-	 Pt+mYbfr0QBE6GqWxuuY8NAe74BlGNg3GoaO9p51MClPkyJqBX9vO5qxBnm/ueN2eYYrx
-	 GrfaY8TPvQ0u3g6l9GiRAAsmO3sUc0ip1A9iBgjtRZg/TBT9KmuGPJeRiscv6Wa06Ww==
+	bh=dnVw0LPH3gxClOMedDESVZw5+mAYfcM3l61tyXlSkXY=;
+	b=w4NFDgqjML47hJMH4DmS5nm8iqG4Q4FzzKQrdI3lr2ISGaJ6lJ6mfKSs1X/zsMSKqdKq
+	 Nxu3m70jOdfIDnHfcxn/ZHwRSCX8O0dpr9rRt0B8tqgHLo6IDSuR6RugFu588s3Cau+VK
+	 XkHvu8NOI+M3FrzJYNR2ZfIQkPLsobm6UxjPF+q0kx0wS6Ngx8VN6lejaRav5Xg9T+iZL
+	 L8kQNe0gMiMMZkIvG/czCze1Pvm6+U/Auwd8vdePPrnx0Zrjzqz+0sbDf4yPZA7F6A/Dt
+	 GY/enwmAFwyAwzYelD8Yr64ICLeDr4Gdd/Of8kbsbYt/Emlokt7IbIGibwaHS0jYdSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0Tqa5ru;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b49TGWOQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6245B606A32F
-	for <linux-mips@vger.kernel.org>; Sat,  5 Dec 2026 15:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0492D606A333
+	for <linux-mips@vger.kernel.org>; Sat,  5 Dec 2026 15:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0Tqa5ru
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80ACE1F00A10;
-	Sat,  5 Dec 2026 15:02:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b49TGWOQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E8C1F00A10;
+	Sat,  5 Dec 2026 15:07:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796482976;
-	bh=lXqktDqzcAxZ7uhblqM5+Xtq4fP1CwEjOwU5fy3iHw8=;
+	s=k20260515; t=1796483263;
+	bh=dnVw0LPH3gxClOMedDESVZw5+mAYfcM3l61tyXlSkXY=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=h0Tqa5ruMDNkRlyauhFX9K1Whdjs3/+iPQN7vmAqpYe+M9Y3O2VpMOzYq27LiVSJY
-	 sf9Ia+ka7uRWDw4dji5AMNqrfBP6ntUyctRUYSaxR5lORz9Tux9U4H+ytpwk/DiilL
-	 S5jMtRUdZS2juMwz1PhGMk2heq6x5kEZfYYqKXKXmfvvfKcraVh91QG9NT42U1/Q0b
-	 udLvarWf5v4riIANzrqDK0IpgDmqBRcMSr3dVxqvEw1PStIXPUj98+/2e+dnoO7TVE
-	 uKQpvuaOrCZ3Nx3iNmdRhKmAtBQjR5KgQfunmL+W8tXQ9uncqrj0xB9xT9s2LaUxOA
-	 Gb83bbNOJPdCA==
+	b=b49TGWOQrDWuev78lSIXQ9cjQQtArN3hywPzQ7Sx7M38HY7uODIGrNufNBiMMuHuO
+	 j7vWiTOEc/G4UzgwyylutiZHFNPOncFRMj7OMGBDhhj3EraHPa9wvXsdy4jS7FDqLp
+	 4Oeuacl/FEnxsxpeTDjh/hsdX4dViYs915bh9hjRJ8GV2hUPI/Ii5R0agJL74nfJkr
+	 pn2nFXVnQPh6XJ8WRoF9PiUwEHiQDOAZxmrnHvYdId0doOaOpzDc/m6G04jweQux0C
+	 1emw/yfN8+BSbeQ/bko2etgeRQ3uCe7ejNnHBxmFR90cS/8r/khgx8h72A0snzMEoa
+	 14ncecSAcKVeA==
 Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8966E198003A;
-	Sat,  5 Dec 2026 10:02:53 -0500 (EST)
+	by mailfauth.ams.internal (Postfix) with ESMTP id B093B198003A;
+	Sat,  5 Dec 2026 10:07:41 -0500 (EST)
 Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Sat, 05 Dec 2026 10:02:53 -0500
-X-ME-Sender: <xms:nCcUa4c5jrESCWTV327xW4r8e4_jwy7ABL_jMm_9Z8vM6G06Qdffkg>
-    <xme:nCcUa1CcQFeREk46LXmDRvSNqdz8RgJ02a2RZe_lqFiKf7Xr3O1b6yiDokYIbx1QG
-    C9fBNysjFn_-xNu_SRByns5oo6uLvOHaTEeCG9G-IllPY_ESBSCcRU>
-X-ME-Proxy-Cause: dmFkZTEP3rkHT8lvoH8FswM7am6Jjqm+ieIPU64jZLg/RystwFc+7dAWVDQRsaOQAqhzYG
-    BjUK8cM8GcsbOnotRTcOcPMHQVFieHUmWQwMb3BSV03v1u0M7EoUvnhAD70wIlSAJEtSyB
-    GwEennm1lTojf300L434wV3DfFtENNW8CHEcwBs1Bbwrrg1HZma05I87QfjZ+ambwh7IYj
-    uB8hjd6qaCV9PqB7nL42X0ll6WNwGpqUZI2RaVnRvRgeMHG9bMVy0zKhW6yjO1dWRODmC4
-    QnBxfnVLG7bv8GWm/FABQylWnxueBAvU2eQl0oDXuKUTYiffCRtUuh33ueCnZu0SHqxomi
-    OICOqYoznAi0FJZ9WoV1zTqsd1XPh/+o1aJqk+2hP3hdDm0pECU8cg3nTtYPdJ83mGdkop
-    06OFeqv7P14y8pA5TsFbvJvdSZEFQaCsK0sOnbgWcw0DllOhirVMmrWPLc2k2BTMnkc3JX
-    PKneOKOFOML3v46IuB210+pOiGMZQnpxDia82vZP/sJp41qWyi9j8cJBNSvpfFQL8of/sJ
-    Vh9nVZNIjvC5+CoIMfpqPI8ozbF8HRnDSzjFietDnYqaahX7DXKevJ57Q/H13QWScqu6T0
-    QMT5VL8CAmhElxt4QmWuxetyY/zV2Z738zcxvbln5+oQvr3Zu58y8Pd0f3Jw
-X-ME-Proxy: <xmx:nScUa1Oj4q5eHEFo1zT-nnxrUMg7Rc-2fZi8eoPGLwNhIAGprCFTDQ>
-    <xmx:nScUa6j8c9JFJZEl92yhkiy5rgSH25GMsR6EmVd0-GTIZJxCoU7yyQ>
-    <xmx:nScUa35YX_LypQkBoDcFNOqFb7RfBPoj2IRQKnlWluwFvXiw9byAhA>
-    <xmx:nScUax2XzsGjBnS_G3ZzNvMJg5mSpcG1PaMfd6z76lyVwXWStY5Zsg>
-    <xmx:nScUayuV9hYrxUtWDz5jNZkk6roqFuejLvV1gzycW40kxX7TzPlSWUjx>
+  by ams-compute-01.internal (MEProxy); Sat, 05 Dec 2026 10:07:41 -0500
+X-ME-Sender: <xms:vCgUayj5v6vhYCvHA4K4JSOHZGacudbS2CcEEKrvnxmqIrJLxTpU_Q>
+    <xme:vCgUa93ZBddul-b3pW3vI9c-lpKfaFcUFXrMGixPy5ih9qSSl1-5LKXIIqvvZcUCS
+    d27oQy8Q8Mz4H3YB9lB5_GTNIFNMIDCyLfWkf-xi8LeWlMBjJ13Jro>
+X-ME-Proxy-Cause: dmFkZTE2V1mo2XHPb9y4AVrSbqJWIUwga5w6PCjlLngbIU2CKVfpclgvyXbnRLfkeC8doq
+    QkqAXfad9s88VsHumnOh3c6ptulHBkE1/jF54z9MD5tb575Hcg/zi3Z1hECF+2pkSOEHpM
+    m8u5ARs8NFWCD1XTNSmAGh36Di6VuZ5ulNAGbmJABVE6J+DSLRQnDebvWwtQOfLa880v0i
+    DuiNHkb9IGKBGsOnM3ak+zW04CbR2gJbJiUU0ePGg+DA6rOBMNJ5vOe8drcBwLJkWyM55n
+    NxYrbQFwWPZIDtbRWfmgoKsw2HvtaM4lST1SVG5O2vXLzKUFR6V+gsE10nKFYpFMt5LTfh
+    XFLLGn+jc/VCmxVntw0/NrxWdd3ULWjnCOY6d2OOjFZyYrmIG5zZ74S2wSNiKSGL0WA7ev
+    IHEhlf/zq9vMYbOHNVCGn5ZXah77zyYc4l1pR3hymzkqvK4WSYItWaVV2unVV1gutRWL+V
+    C7tU6EwmBo9ufBWtiLALBlRag0yLNUAhtUWzYWGhzQaq57DPXVC97hVLsJYWnd2q0yetf4
+    D6ehr28J7Tsi93+0+94wk6EHa/eX4IiSJ4JEp+clAfGO5en5Hp2rzQBjO9xj7XCYOcCeg0
+    Heuc1IyOIoCvaRUibDygF+RK9PPXI1PDdozootqOZtJlbpBbt+1MrG5NzIhw
+X-ME-Proxy: <xmx:vSgUa8PHg8R5gCfyF-UobicxvMo0bp7qWqOU1ESwaTVK7FrNqvhJBA>
+    <xmx:vSgUa50mhm7e51q0wFxOymXZagPtiJ7hF-Pi2T_ugbhr0gL9-GY0yw>
+    <xmx:vSgUa7kRnvdve4vCGdIzySqEwjHlDJQ2qgLq-Pd2WtF803ZPLZk4fw>
+    <xmx:vSgUawXsZrx9DoNJUuO5NXzMO_BrFOGM5oUZkZu1orgLoOLHeuhxrQ>
+    <xmx:vSgUaxu5kM-KMwc9hxiufO4SfVEqI6sza_V8Pl0kJm6gABbknD6H9b8V>
 Feedback-ID: ia3204a8f:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id EE95B2F8005B; Sat,  5 Dec 2026 10:02:51 -0500 (EST)
+	id A02412F8005B; Sat,  5 Dec 2026 10:07:40 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
@@ -77,59 +77,32 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AYQu_surH_ew
-Date: Sat, 05 Dec 2026 16:02:22 +0100
+X-ThreadId: AYXulGLqK7HZ
+Date: Sat, 05 Dec 2026 16:07:11 +0100
 From: "Imre Kaloz" <kaloz@kernel.org>
 To: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org, "Nathan Chancellor" <nathan@kernel.org>,
- "Nicolas Schier" <nsc@kernel.org>, "Nicolas Schier" <n.schier@fritz.com>,
- "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, "Kees Cook" <kees@kernel.org>,
- linux-kbuild@vger.kernel.org
-Message-Id: <ffd9e688-58c7-4bc4-ae5e-002252b512a9@app.fastmail.com>
-In-Reply-To: <axQUYnYcyxOQHSrt@alpha.franken.de>
-References: <20261130151047.14743-1-kaloz@kernel.org>
- <axQUYnYcyxOQHSrt@alpha.franken.de>
-Subject: Re: [PATCH] MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "Lee Jones" <lee@kernel.org>
+Message-Id: <27fba7a5-0925-46f4-a522-f54f4108b4ca@app.fastmail.com>
+In-Reply-To: <axQRUmXg5T-dloVi@alpha.franken.de>
+References: <cover.1791890466.git.kaloz@kernel.org>
+ <b7cfc6e2171c2fdbda2b37fb2b9d3816c297b42c.1791890466.git.kaloz@kernel.org>
+ <axQRUmXg5T-dloVi@alpha.franken.de>
+Subject: Re: [PATCH v2 13/53] MIPS: SGI-IP27: add the Bedrock hub register windows
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 Hi Thomas,
 
-On Sat, Dec 5, 2026, at 14:40, Thomas Bogendoerfer wrote:
-> On Mon, Nov 30, 2026 at 04:10:45PM +0100, Imre Kaloz wrote:
->> Since commit 8050568e0a46 ("kbuild: only emit vmlinux relocations when
->> required"), MIPS CONFIG_RELOCATABLE builds with zero-sized local
->> objects, such as a lock_class_key without LOCKDEP, fail with
->> "Inconsistent kallsyms data".
->> 
->> gas puts a local common in .sbss when its size is at most -G, so with
->> -G 0 every zero-sized one lands there. ld drops an empty .sbss and its
->> symbols, except in the final link that emits relocations.
->> 
->> Keep .sbss in every link with ". = .", which means open-coding
->> BSS_SECTION(). A non-relocatable vmlinux gains an empty .sbss.
->
->> Fixes: 8050568e0a46 ("kbuild: only emit vmlinux relocations when required")
->
-> is this a problem in MIPS gas or with the commit ?
+On Sat, Dec 5, 2026, at 14:27, Thomas Bogendoerfer wrote:
 
-A bit of both. The commit relies on the trial links and the final
-link producing the same symbols, with --emit-relocs only on the final
-one. On MIPS that flag decides whether an empty .sbss survives.
+> why not the name file bedrock.h ? 
 
-gas puts a local common in .sbss whenever its size is at most -G
-(bss_alloc() in gas/read.c), and gcc emits a zero-sized static as a
-plain .local/.comm pair, so even at -G 0 it lands in .sbss. When .sbss
-holds nothing else, ld drops the empty output section together with
-those symbols, unless --emit-relocs is given. Before 8050568e0a46
-every link of a relocatable vmlinux had --emit-relocs, so it never
-showed.
+I named it after sn0/hub.h, which it sits next to in agent.h, and the
+old IP35 arm there already included sn1/hub.h.
 
-gas could keep zero-sized commons out of .sbss, but that would only
-help with a new binutils, and the same test is in 2.30, the kernel's
-minimum. Keeping .sbss in the linker script needs no assembler change
-and leaves the final link output unchanged.
+I can rename it to bedrock.h in next round if it's preferred.
 
 
-Thanks,
+Thanks,,
 Imre

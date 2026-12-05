@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796469554;
-	b=ixXg22XgJ3lvvbAyYJoabJQ57lu0EjLdfVhfvx2zQi+wZjB+5a4GTJzzssCz+D07mkF/
-	 e4g+jL9F4h5N1Y8K2EU8zmKngBwgEcjZGW5Elu9kxjc02h6OSMZ75sMDcG2gwb1omsn6t
-	 eSr9QAXC5Ki5Cu4ZJLMIOdnjKypdRX/G3iqQhmIkCDtf/u43pDHOK11ANdpaFLs7xep+K
-	 x8dxeZY6Xer0N0QOpgUXSGexpayFYU/4GrgBdbHYTPLt/izL/lwEsIxV/uPQKguZkhHUa
-	 HdUDRTKssppL5RYxWqtDcRjEOUX/wYGvtOdToM3wcVbji0U7NJv128paNvil3EnNiaA==
+	b=yBCvXZGZnibJKiYvCv+wrGHs+baK9G1jzq65Mroj0vyWv9OxGOm+mqLPz6PhVh4B6AwS
+	 5VWpoPiePkSIHazIZLCFqegUhacqcO6S8ro298N4gpBxSysSY/jDJ1qMB4+ExIswCCbB2
+	 kfSz+Td6qui8+wiOxIhIS2Cf3MTDvlurmmGTGeGsEqAw6tUEIBZVO6wDMVjct0LK5s+2P
+	 v1j+QJuH+0/AUayALWHYLXxmQ/qjutqwmYXvrdSNAu2VjZO8H1O28rh9KzQjVqOYfuK0L
+	 0GTL2YaFITf6erwFmGnjIteNddMPPQCEFr0IefbMOkDtjRzgfHtvr6OVh8YxGZdP9qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796469554;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9HvqOVRHRRxUmyDT3lkdmtEiyEeHFsBpomVjjOhK0/Y=;
-	b=PemeRhFKGJtG+0H2tuj6rfB70LcQYcnbSKNOYbIbiOIv3ZXI/L7elDl7OuKMB9TVGpSu
-	 lQJbw+1CDIwEPnwkJLS2tqLz/BSB3gz+jRPMqUk40WDeg7VaLrBY+SMo9tMmHUbuIXrZw
-	 Nm4oADXVbyo0l10FpADbYl3gp32hAIO/+Scb6T8Xw7NC7+cNJwnbgNCGG+FtX3tj3BqE1
-	 FbGvZDfDLesVqTcEaaun3S276qqhK7zwOlaWZKr9zimyK2Gzk4l3eJjf8GMbmcAHqlsNM
-	 +AHKGgUusRmrwEOd9uhXtmnM7T/O5+G9AhpeLjnzxAHDXtvogNHNlzRKI2VYcBeLDYw==
+	bh=/lvuxl7wcef7rG0D/5raWuDFgcNmX4q26EraTNTJ11c=;
+	b=s7OmfWjIbaSTRnxMAXddGiwV6TdLPMiJz2ylG/SsGYI1P6zm53FAPQfK8zZRWVnprD8Z
+	 NVwir5KGcwpvW9Kbj0KbGQVkjp/ED7L67z+eIipEkcwZZVGblr0N799+xb/EDS4F3NyEw
+	 eNwbwglYZN4hXCgeK/tmq/fJRYRqI6JCzUMIu6GUxKILWa+ZbznBOPDq3c/XKW4niVUKM
+	 7Ywm1VdJTqvzWEWwUhNyRRMBzdSNqkVyHwmFwKC1+7stNx9FXcGShWI3QaiZLQWTiw+iy
+	 XMgQ95gPf1+3/xkOx9UpcZn7KvGtHO7nHv8DpNZewv8x4zEy8RNSENOKRyoHMhze0Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,24 +24,24 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1976606A332;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C196B606A330;
 	Sat,  5 Dec 2026 11:19:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1976606A332
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C196B606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id AAFE1100451; Sat,  5 Dec 2026 12:19:11 +0100 (CET)
+	id 9993110042C; Sat,  5 Dec 2026 12:19:11 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id E0EFAC0838; Sat,  5 Dec 2026 11:47:42 +0100 (CET)
-Date: Sat, 5 Dec 2026 11:47:42 +0100
+	id D80F4C081A; Sat,  5 Dec 2026 11:56:33 +0100 (CET)
+Date: Sat, 5 Dec 2026 11:56:33 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Imre Kaloz <kaloz@kernel.org>
-Cc: linux-mips@vger.kernel.org, Kees Cook <kees@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] MIPS: PCI: xtalk-bridge: disable byte swapping for SGI
- RAD1
-Message-ID: <axPrzjc4YykWzxjg@alpha.franken.de>
-References: <20261026131752.7519-1-kaloz@kernel.org>
+To: Florian Fainelli <f.fainelli@gmail.com>
+Cc: linux-mips@vger.kernel.org, macro@orcam.me.uk,
+	Thomas Gleixner <tglx@kernel.org>,
+	open list <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2] MIPS: SiByte: Update effective IRQ affinity
+Message-ID: <axPt4e9RWNra0lVr@alpha.franken.de>
+References: <20261109182627.3517986-1-f.fainelli@gmail.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -53,36 +53,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261026131752.7519-1-kaloz@kernel.org>
+In-Reply-To: <20261109182627.3517986-1-f.fainelli@gmail.com>
 
-On Mon, Oct 26, 2026 at 02:17:52PM +0100, Imre Kaloz wrote:
-> The RAD1 audio DMA engine moves big-endian sample words. With the
-> Bridge byte swap left on for its slot, captured samples arrive
-> byte-reversed and playback feeds the DACs scrambled words.
+On Mon, Nov 09, 2026 at 10:26:22AM -0800, Florian Fainelli wrote:
+> Booting an SB1250 kernel with CONFIG_GENERIC_IRQ_EFFECTIVE_AFF_MASK
+> enabled reports:
 > 
-> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+>   genirq: irq_chip SB1250-IMR did not update eff. affinity mask of irq 2
+> 
+> The interrupt mapper selects the first online CPU in the requested mask,
+> but sb1250_set_affinity() does not update the effective affinity mask.
+> Returning IRQ_SET_MASK_OK makes the IRQ core copy the requested mask to
+> irq_common_data.affinity, but leaves the separate effective affinity mask
+> empty, triggering irq_validate_effective_affinity().
+> 
+> Update the effective affinity with the single logical CPU selected as
+> the hardware target. Apply the same update to the analogous BCM1480
+> callback, and use IRQ_SET_MASK_OK explicitly in both callbacks.
+> 
+> The IRQ core already rejects masks without an online CPU for normal
+> affinity changes, so no additional mask validation is needed here.
+> 
+> Fixes: 421d1563c662 ("mips: Validate online cpus in irq_set_affinity() callbacks")
+> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 > ---
->  arch/mips/pci/pci-xtalk-bridge.c | 3 +++
->  1 file changed, 3 insertions(+)
+> Changes in v2:
 > 
-> diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
-> index cf115abb54e0..1072e70bcd42 100644
-> --- a/arch/mips/pci/pci-xtalk-bridge.c
-> +++ b/arch/mips/pci/pci-xtalk-bridge.c
-> @@ -105,6 +105,9 @@ static void bridge_disable_swapping(struct pci_dev *dev)
->  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_SGI, PCI_DEVICE_ID_SGI_IOC3,
->  	bridge_disable_swapping);
->  
-> +/* The RAD1 audio DMA engine transfers its sample words big-endian. */
-> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_SGI, 0x0005, bridge_disable_swapping);
-> +
->  
->  /*
->   * The Bridge ASIC supports both type 0 and type 1 access.  Type 1 is
-> -- 
-> 2.47.3
+> - update commit message
+> - cover bcm1480, remove the check on nr_cpu_ids
 
-applied to mips-next
+while you removed the nr_cpu_ids check compared to your v1 version,
+you are missing
+
++	irq_data_update_effective_affinity(d, cpumask_of(i));
+
+As I have not reverted the applied v1, I need either a v3 with
+the part the added line above or something which gets mips-next
+fixed correctly. I'm fine with both.
 
 Thomas.
 

@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796470554;
-	b=vjVq0fuLkoWTVb7QtCyyd92CC+otjmFy8kwDR+G33uSqM6/XlH/+tTw6z9Y0VQ+AR5+P
-	 pdQl/5F8DtY65XZ6fT+LCYvMZKl7T977r3l1Kf4uIobZODZOWJORY6gS73gmvqAQnELKX
-	 WHjbLThbuYjob3L6ZB7/qhpMmPdLZbS3FdCr001gkhUto2/ZkJ2nTf8+6fLX7zvwO1THb
-	 dYIs4865GV8vBsvWuCuHxp7Bd17dEffjGUI3OiNZQtSHRdGnjermA8902BRF78uA254zf
-	 wE6mSN4+kG6gKViY5hMR3Jz6kYYuBsKbC1jrjJicyPnClTRKqS8JRA3N9CpwYU6GLTg==
+	t=1796477617;
+	b=nAgMW1pIC/6Kdg+4NtGveOrb4RcD0FlRqH5TjSL55oyhVsGqsVGNUPgUMHMsrXOPJlI6
+	 FiGUna7zjd6VwbD1RCEWjCpdULF6B62mmHgixw9x6zWLbA7raiVBzE1UxJgfk9liB293P
+	 F2hr9I35e2dec8wvtl8YL/4FaWQ6mLGtsANhOp/9172VGfVXSmDEUKr/n1CoAq5Gh06I0
+	 zyI3uP5d+7ij7El6izbJNT2dAYPTO5e6tdK6E5HPG6Jr5jMrUr+khgajs7BZmVs50kVZb
+	 MazZzARKcYfkHbeH8AncI/Xoy0xHIuOjlgbNvPOXO3YVhlVB1SbCKmiM/ABoqr9cpbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796470554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477617;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AIH8YLsC4xxkHDepDbCCnQbfScpNpnCZjkVLy5nhojc=;
-	b=jerd/Kfz2wcsUnDoBbjG2s1m6OokqgSZNOEhoLi2VH3Y/MF645fEe6V34NzD2+jzzFtZ
-	 t2ds1UNDeQfyq9L2OhHQTrXtfCMj3LQBmGAEkOPvMLt3z3caM/BfmEWbbM7VR4TDVgAP+
-	 Yxd5/H7zs5ugQjkgU2GKbbrL+RCGqT42D8dK32uIzRA3SWtKHPMemJHm0xiTilMtUceZn
-	 xuEzA5YrJ0okazeBKUUEmPym/OLUQITInGmQOKW7aHDF0c60k2uTZu+ddsxUvWAGPJAWJ
-	 vHhAlhkvcTdF9AKa6SSZa5iXf11VGsNmKQ2Hp+Lg/rHzIJIgcS+uWXHgiB1sVhnsp7g==
+	bh=6UK/bLehVJyjBDOZQXiRb6oS+9+ZQfMo076hg6Ig8rA=;
+	b=bGT3BrzLsUTAIXfayvLH9b2ZRIRx5UBwjE1xRcXVoDzYs5JpTZ0itjklkRNX1JS3KaBo
+	 rvXtFiP9jmjHNfKWSdNPh5RKktlOjafAAGnnKyC9/RjeivxTlFupWVKSO6BhXXn6X6MG3
+	 V2/qxrrol+T90U7UtG/mYrD+ecpw+pvOZyw8u3v9alSJx75dl363mh2DQuI2Xjyablo+f
+	 6eqCu79+qhg/pKZthlhrAWJtYn8z7miYAfqRPbxwaIPpW68FG9Knhl78EdkfAcwYzX94M
+	 +Y9U/ixGMa5MIUBFrY2i0Z3UA9FAwrTuYJD/PXVdrvBVFYszk68slkkh5a1mo1x4Klw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
 	arc=none smtp.remote-ip=193.175.24.41
 Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B57606A330;
-	Sat,  5 Dec 2026 11:35:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B57606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF112606A332;
+	Sat,  5 Dec 2026 13:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF112606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 1B75B10042C; Sat,  5 Dec 2026 12:35:51 +0100 (CET)
+	id B3C98100458; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id C069AC097F; Sat,  5 Dec 2026 12:32:39 +0100 (CET)
-Date: Sat, 5 Dec 2026 12:32:39 +0100
+	id 77AF0C0193; Sat,  5 Dec 2026 14:27:46 +0100 (CET)
+Date: Sat, 5 Dec 2026 14:27:46 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Cc: Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>,
-	linux-edac@vger.kernel.org, linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] EDAC/octeon: enlarge the L2C error message buffer
-Message-ID: <axP2Vz4eg87Tybol@alpha.franken.de>
-References: <20261114121516.1306-1-chenaibing@cmss.chinamobile.com>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Lee Jones <lee@kernel.org>
+Subject: Re: [PATCH v2 13/53] MIPS: SGI-IP27: add the Bedrock hub register
+ windows
+Message-ID: <axQRUmXg5T-dloVi@alpha.franken.de>
+References: <cover.1791890466.git.kaloz@kernel.org>
+ <b7cfc6e2171c2fdbda2b37fb2b9d3816c297b42c.1791890466.git.kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -53,42 +54,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261114121516.1306-1-chenaibing@cmss.chinamobile.com>
+In-Reply-To: <b7cfc6e2171c2fdbda2b37fb2b9d3816c297b42c.1791890466.git.kaloz@kernel.org>
 
-On Sat, Nov 14, 2026 at 08:15:15PM +0800, Aibing Chen wrote:
-> _octeon_l2c_poll_oct2() builds an error message by prefixing buf1 with a
-> short description.  buf1 holds up to 63 characters and the longest
-> prefix is 33 characters ("Tag Single bit error (corrected):"), so the
-> message needs up to 97 bytes, but buf2 is only 80 bytes.
+On Tue, Oct 13, 2026 at 03:16:33PM +0200, Imre Kaloz wrote:
+> Bedrock places its hub register blocks at different offsets than Hub
+> does. Add a header for them and include it next to the Hub one, since
+> one kernel has to reach either generation's blocks.
 > 
-> Building with W=1 reports a -Wformat-truncation warning for each of the
-> six snprintf() calls, e.g. for "L2D Double bit error (detected):%s" the
-> compiler notes that the output can reach 97 bytes including the
-> terminator, into a destination of size 80.  The printed message then
-> loses the syndrome, type and way information that buf1 carries.
-> 
-> Size buf2 for the worst case.
-> 
-> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  drivers/edac/octeon_edac-l2c.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  arch/mips/include/asm/sn/agent.h   |  3 +--
+>  arch/mips/include/asm/sn/sn1/hub.h | 15 +++++++++++++++
+>  2 files changed, 16 insertions(+), 2 deletions(-)
+>  create mode 100644 arch/mips/include/asm/sn/sn1/hub.h
 > 
-> diff --git a/drivers/edac/octeon_edac-l2c.c b/drivers/edac/octeon_edac-l2c.c
-> index e6b1595a3..5eca6e204 100644
-> --- a/drivers/edac/octeon_edac-l2c.c
-> +++ b/drivers/edac/octeon_edac-l2c.c
-> @@ -62,7 +62,7 @@ static void _octeon_l2c_poll_oct2(struct edac_device_ctl_info *l2c, int tad)
->  	union cvmx_l2c_err_tdtx err_tdtx, err_tdtx_reset;
->  	union cvmx_l2c_err_ttgx err_ttgx, err_ttgx_reset;
->  	char buf1[64];
-> -	char buf2[80];
-> +	char buf2[128];
+> diff --git a/arch/mips/include/asm/sn/agent.h b/arch/mips/include/asm/sn/agent.h
+> index 7e9b3271737a..8873eb34e31b 100644
+> --- a/arch/mips/include/asm/sn/agent.h
+> +++ b/arch/mips/include/asm/sn/agent.h
+> @@ -16,9 +16,8 @@
 >  
->  	err_tdtx_reset.u64 = 0;
->  	err_tdtx.u64 = cvmx_read_csr(CVMX_L2C_ERR_TDTX(tad));
+>  #if defined(CONFIG_SGI_IP27)
+>  #include <asm/sn/sn0/hub.h>
+> -#elif defined(CONFIG_SGI_IP35)
+>  #include <asm/sn/sn1/hub.h>
+> -#endif	/* !CONFIG_SGI_IP27 && !CONFIG_SGI_IP35 */
+> +#endif /* CONFIG_SGI_IP27 */
+>  
+>  /*
+>   * NIC register macros
+> diff --git a/arch/mips/include/asm/sn/sn1/hub.h b/arch/mips/include/asm/sn/sn1/hub.h
+> new file mode 100644
+> index 000000000000..db41bcb3d34a
+> --- /dev/null
+> +++ b/arch/mips/include/asm/sn/sn1/hub.h
+> @@ -0,0 +1,15 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * SN1 (Bedrock) hub register windows.
+> + *
+> + * Copyright (C) 2026 Imre Kaloz <kaloz@kernel.org>
+> + */
+> +#ifndef _ASM_SN_SN1_HUB_H
+> +#define _ASM_SN_SN1_HUB_H
+> +
+> +#define HUBLBBASE_IP35		0x00600000
+> +#define HUBNIBASE_IP35		0x00680000
+> +#define HUBXBBASE_IP35		0x00700000
+> +#define HUBMDBASE_IP35		0x00780000
+> +
+> +#endif /* _ASM_SN_SN1_HUB_H */
 
-applied to mips-next
+why not the name file bedrock.h ? 
 
 Thomas.
 

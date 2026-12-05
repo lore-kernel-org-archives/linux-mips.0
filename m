@@ -1,21 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796466213;
-	b=xLbmAZWkDE0OJqpTdW7G3r3UJcD78RKrQscehekmmZIcEJUt0tf1EMJCoH5vBaQYXOY+
-	 GVQ3C4BODYS86iefAA/vB6hR7UMmRcNFsAfifUCqiOCmcJBj1b3A9dVEFd8mQAtnXN7w3
-	 uPRtK9nRB1AGVX+Ajk/9ZYoLFC3LajuUyuPfehPnkKb0Fuvj8AcPajh0v0FXQSxB/8kxu
-	 Stl6R6isXYiCyX4BUqcnKT7xK0gf5hIPNxe8PEg3O+vYQJxgqu6RPY+ztH+A4nYFLB3V+
-	 0HZTJOyOkL0gUyFBsne77SD6vqMfyLNnMGHpOe2CtCAaS9BIgbyWfwWbPAafnjYI6hA==
+	b=i1iRisDiSn/9EAp9itIFMJTIwjXzHWlYgAHCrW/sjGaD3wLSLmeFjBZbJo10noldAtUS
+	 z58UIQYZ0w2iN6zxrGlISwAdXgex63R6awZ9k6+HVZIflnaDStZ/JUst3skgvIy0Ccks7
+	 F3dhthCmVmFjAOYEChkHtOS14a9UN/CSE37Uy9gOUlsLPIctUZXgX2SYMPcA7QgWIYLQL
+	 G6irpyhcvuWkQ3QI4uROiLTjrgPcSfQ0T47DuRNimH+T4yMjjappO/uJfY39+tjvuzgmK
+	 63OHabPO4mBABVVeL13JfUdS4JsKVMzNmYZSnLIqFvt3kp7F411orKnNeeSFNlzLtUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796466213;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bFz6T0Q8gRy74rjG0qFKnMDro3pE3W9hFAQ/9IEf40g=;
-	b=U7PbltAyq+oU1ZSts4rlOPGvzFLv8dEn0VyUcCpgdqR64SVKa255pV1l2gn2N1fMEc+w
-	 EYPRWgEMxq2RwvxdtNSUWql9vCO3w10rpZQr3oXhIkQfGbAsXLAgS3omYnOAhD2vn7YEM
-	 8E36PJkK4c3WP36XRqtpcjK050xYL4Qb0W4UyzrPpDIlerPvY2wsFcQF2k3OVgrChive+
-	 JyoAlvDuQPT1RlFlcoqu8Tj72rDzOeigmu9H/SGXHV+MqfoR3DQi0j1uWcR8TrtCJLGLm
-	 ifHHKbjETH8B4gzE86eqLAJBsnix84UFSoJG9x+1svd09xt3gOraLUFXERjEql5pEtw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=0r31p4B+hh42Opg2R+wzUFrbZtv5BS2JlqAs1tkdgSs=;
+	b=xWreUGbQ3Jq6DrGh2gG7Ui5p5tgallmQ5M2gJ7eXnQTcBcCLSBY7kitW4mGRnCOlvnqq
+	 z3mfFrcdRkLldIByFmmWiGLf/ysIxCTR5VHwLjiZbgnYf2rrjMDhwz3pyXSCiIcuKaAX/
+	 +iNF0DbQN7xO0CLxEay4j7rBppoo64FhPZ50pNQERPL9UqydMEFwHaKb2sN7d3P7M1Nj/
+	 tbqKzXZ0ib/NoAvWGUUnizjVNiuhuu19msRDvrSKB0pF1oMnc8DEOPZyy+7l7mY3+Etde
+	 04tm66N49sI3XESlF8bj5agUKaJrOddPirE9nBDFWrjJiD7YD9IMGKnhKKZTXs8Lueg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,24 +25,26 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E1B606A69B;
-	Sat,  5 Dec 2026 10:23:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E1B606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E4D606A69C
+	for <linux-mips@vger.kernel.org>; Sat,  5 Dec 2026 10:23:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E4D606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 64AAE100454; Sat,  5 Dec 2026 11:23:21 +0100 (CET)
+	id 6E6AB10045C; Sat,  5 Dec 2026 11:23:21 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 595C7C0193; Sat,  5 Dec 2026 10:35:53 +0100 (CET)
-Date: Sat, 5 Dec 2026 10:35:53 +0100
+	id 2A513C0B3A; Sat,  5 Dec 2026 10:38:37 +0100 (CET)
+Date: Sat, 5 Dec 2026 10:38:37 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Orgad Shaneh <orgads@gmail.com>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] MIPS: OCTEON: size PKO_REG_QUEUE_MODE from the
- fixed queue map
-Message-ID: <axPa-TDr6mnt_rFh@alpha.franken.de>
-References: <20261202131515.3630964-2-orgads@gmail.com>
- <20261203212114.42640-1-orgads@gmail.com>
+To: =?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>
+Cc: Jiaxun Yang <jiaxun.yang@flygoat.com>, linux-mips@vger.kernel.org,
+	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	stable+noautosel@kernel.org
+Subject: Re: [PATCH] mips: drop redundant 'bool' in 'config EYEQ'
+Message-ID: <axPbndwGS4Cfq1ny@alpha.franken.de>
+References: <20261201-mips-kconfig-fix-v1-1-e0318c1f5aaa@bootlin.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -51,19 +54,41 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261203212114.42640-1-orgads@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201-mips-kconfig-fix-v1-1-e0318c1f5aaa@bootlin.com>
 
-On Thu, Dec 03, 2026 at 09:21:14PM +0000, Orgad Shaneh wrote:
-> sashiko's review asked for a Fixes tag on this patch. The count has
-> been read before the interfaces are probed since the driver was added:
+On Tue, Dec 01, 2026 at 12:05:35PM +0100, Théo Lebrun wrote:
+> Drop a stray '<tab>bool' line. It is parsed successfully because its
+> type is the same as 'config EYEQ'.
 > 
-> Fixes: 80ff0fd3ab64 ("Staging: Add octeon-ethernet driver files.")
+> Fixes: 101bd58fde10 ("MIPS: Add support for Mobileye EyeQ5")
+> Cc: stable+noautosel@kernel.org # no need to backport; it fixes nothing
+> Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+> ---
+>  arch/mips/Kconfig | 2 --
+>  1 file changed, 2 deletions(-)
 > 
-> I can send a v3 with it if that is easier.
+> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+> index dac3ec5120a3..fbbce4398a08 100644
+> --- a/arch/mips/Kconfig
+> +++ b/arch/mips/Kconfig
+> @@ -661,8 +661,6 @@ config EYEQ
+>  	help
+>  	  Select this to build a kernel supporting EyeQ SoC from Mobileye.
+>  
+> -	bool
+> -
+>  config MACH_NINTENDO64
+>  	bool "Nintendo 64 console"
+>  	select CEVT_R4K
+> 
+> ---
+> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+> change-id: 20261201-mips-kconfig-fix-6a2f9fa25edb
 
-b4 picks up the Fixes tag, no v3 needed.
+applied to mips-next
 
 Thomas.
 

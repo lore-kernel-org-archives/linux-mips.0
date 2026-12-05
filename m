@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796466211;
-	b=Ul1tKRdn7KHsNQtTR6Vzrz7fB846SPjlD5BtpkQ0MlFnd/mCJrBDyKgYhzCmfm+vi35H
-	 pt4cpkvsWF3xEzyM36VdXXVRJ/s6r2yj1hxbE+zezdXFqBZh/kQgQlff8jEMrH3ZTHAY1
-	 pwW0QsTl4Arqo0VG5pTMGByYjzP/udSmbn6m6+cIAKtfh7Qepv1hScvCBHahjSxYAez2m
-	 5qxdf1O30YH4WGVAgAraYpnFDAT1hCfZZuat1EThqiWSO4BZemeie3eaMTfr8i07LD7IX
-	 le6YBriPsv/+gPjVcGd9QU7pG/tVDDPjKHD/r58y5dhbYk9zpDRrelSZEDpaJ2O9OUg==
+	b=QPeUOacHnTqgqoQxxhu/VuD2oj4LK9vbTm9lqJU84EGoYnbmvNrp6qcUqtkah6132sfD
+	 RuHXytkJlBceLvmxhdF4BCsZNlF6ZqediV4x5gD19iggqGG6Evfh8+G8arg299DEus/LL
+	 iWEKz2BGjkiHxh0dW0IAJjUIO2BVhjMLcbuxpin6yb8CDl2qtyKQJOmzxbP8PCrtODtqY
+	 NEes7jWO0YxJsplUNudtQ2UPfjuCMq8jsUX3y1r+LvouJPbTPXoziTpu/Ya1Z6vRZ8/bs
+	 54FWTztQ++TA/cnHKmZ06vY1EgyCKRfvDQVRpATDywQDiCnOxAdX2jxYMzS4jvfACpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796466211;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hrOZEoWGX470rxKicCKHkfrGBvw/9+8FUAVFoCg5xXg=;
-	b=R7xwRF7QrTuQIefyKnQaYCQSgIMF0fvQDiklmP4nmHPWb/F2/7ASNRDsEMtxg92ApV3D
-	 WiVK3hYIUBlNPJoqL5eNckK8t0zz4/zzVqJv9vji4VXz1q+7hnpa/CkKH0cL4BENaiqB6
-	 BMitMvAajwgK1VskkjR76KQt9FPY+Z1870VSc28N8oUOZmEukgD5ZGU+UI8GqbprbB92w
-	 0+f6Z4VfEXsd1EosJ8TtHdL9hC107Kx6Rf48Cfb8lA1Q2Sm4g0EPnyiFLT/vO+qyutkaT
-	 R43Gm/+9XDfi02NaKS4NuDxCGVwWS8Z9N+NLd4ySgRd4BPGeJ3MoSQx1ra4ijSWWHKw==
+	bh=3OnV0mPN/2E9+kKW1yIuLef1PEG3GnIKR3v9TsEVZLY=;
+	b=qN+N4Dyw1r9AKbW6tf6+Aj2frQoTcfXfeT5y3kb0dKGs1/eDcKSPLSvEuXQIo7jOgwmO
+	 T2iYYlu/+RiMfeMXI/l10/WQQSQWd4xjhnUy6fjRIRaSvVWdE2yH0yxXNr4Q9NinGJQ2u
+	 tOhdrg8cRPV/hr7ob+6NKff9d1gkcw6Zgi0ZFBmeVVcSOY/ntsKnaphXnK3VjiHS15Bcf
+	 RgcleGReXT9dkmw1K1v08oREAy7NXSprKlZt1q3GNyaydJSHx2yOKN/hNL4435vLCrgM7
+	 SwRRQvJV1moEBGyOv4UkRg8rkl3oBnvfIchzd0yEmDoIK6UfJNyNsGtW67FfE/KSHpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,32 +24,23 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B704606A330;
-	Sat,  5 Dec 2026 10:23:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B704606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B775606A333
+	for <linux-mips@vger.kernel.org>; Sat,  5 Dec 2026 10:23:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B775606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 47B7810042C; Sat,  5 Dec 2026 11:23:21 +0100 (CET)
+	id 60C48100458; Sat,  5 Dec 2026 11:23:21 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id BA77AC097F; Sat,  5 Dec 2026 10:36:48 +0100 (CET)
-Date: Sat, 5 Dec 2026 10:36:48 +0100
+	id 2421FC0A51; Sat,  5 Dec 2026 10:37:57 +0100 (CET)
+Date: Sat, 5 Dec 2026 10:37:57 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Rong Zhang <rongrong@oss.cipunited.com>
-Cc: Keguang Zhang <keguang.zhang@gmail.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, Rong Zhang <i@rong.moe>,
-	Yao Zi <me@ziyao.cc>, Icenowy Zheng <uwu@icenowy.me>,
-	linux-mips@vger.kernel.org, linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Conor Dooley <conor@kernel.org>
-Subject: Re: [PATCH v4 0/7] MIPS: Loongson64: Add Loongson-7A watchdog support
-Message-ID: <axPbMOPn7XXsV4lD@alpha.franken.de>
-References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: linux-mips@vger.kernel.org
+Subject: Re: [PATCH] MIPS: malta: use IS_ENABLED(CONFIG_BLK_DEV_FD) for
+ floppy activation
+Message-ID: <axPbdTq1TgsFvKhI@alpha.franken.de>
+References: <179635146281.74470.806921509153881113@163.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -61,76 +52,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+In-Reply-To: <179635146281.74470.806921509153881113@163.com>
 
-On Wed, Dec 02, 2026 at 07:19:51PM +0800, Rong Zhang wrote:
-> The Loongson-7A has a watchdog compatible with the one on Loongson
-> 2K0300. It uses an internal 50MHz clock source of the PCH, which is also
-> shared among other miscellaneous peripherals in the PCH.
+On Fri, Dec 04, 2026 at 10:31:02AM +0800, Pengpeng Hou wrote:
+> The Malta board setup that activates the floppy controller is compiled
+> out when the floppy driver is modular. Some firmware already enables it,
+> but the board code exists for systems that still need that step.
 > 
-> Add a 50MHz fixed-clock node with label "pch_misc_clk" to represent the
-> miscellaneous clock, and migrate existing miscellaneous peripherals
-> (namely, ls7a_uart*) to use it rather than clock-frequency.
+> Apply the same IS_ENABLED condition to the helper and its call. No
+> floppy module entry point is invoked by early setup.
 > 
-> With that, add "loongson,ls7a-wdt" compatible to dt-bindings and the
-> corresponding watchdog node to ls7a-pch.dtsi. Afterward, enable
-> LOONGSON1_WDT in defconfig to make it work by default.
+> The issue was found by our static-analysis tool and manually reviewed.
 > 
-> Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
-> 
-> Since the series modifies ls7a-pch.dtsi here and there, it also fixes
-> the weird semi-dec-semi-hex style in ranges and reg properties and add
-> the missing #address-cells = <0> properties to interrupt-controller
-> nodes.
-> 
-> Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 > ---
-> Changes in v4:
-> - pch_misc_clk: Move `compatible' on top (thanks Yao Zi)
-> - Link to v3: https://patch.msgid.link/20261117-mips-ls7a-wdt-v3-0-2e88f7e1d6c5@oss.cipunited.com
+> The original Git import already contains the built-in-only guards on
+> both the helper and the call; no specific introducing commit is known.
 > 
-> Changes in v3:
-> - Do not add #address-cells to the lpc node (thanks Sashiko)
-> - Strip applied material (rebase on top of watchdog-next)
-> - Link to v2: https://patch.msgid.link/20261113-mips-ls7a-wdt-v2-0-e8abd6b2f77c@oss.cipunited.com
+> The patch was prepared with Gemini and revised with Codex assistance
+> (Assisted-by: gpt 5).
 > 
-> Changes in v2:
-> - Add a fixed-clock node to represent the clock source for miscellaneous
->   peripherals instead of introducing a new clock-frequency node (thanks
->   Guenter Roeck, Conor Dooley)
-> - With the above change, "loongson,ls7a-wdt" is now compatible with
->   "loongson,ls2k0300-wdt" (ditto)
-> - Replace pre-existing clock-frequency nodes by utilizing the new
->   fixed-clock node (thanks Conor Dooley)
->   - Suppress warnings in lefi_fixup_fdt_serial() when the UART has a
->     clocks node
-> - Fix weird semi-dec-semi-hex style addresses and ranges (ditto)
->   - Also fix pre-existing ones, as their context (clock-frequency) is
->     touched by the series due to the previous change
-> - Rephrase commit messages (ditto)
-> - Add missing #address-cells to interrupt controllers, as its absence
->   causes a flood of warning when verifying my changes
-> - Link to v1: https://patch.msgid.link/20261110-mips-ls7a-wdt-v1-0-968bb85122e6@oss.cipunited.com
+> Built malta-setup.o for MIPS with Clang 18.1.3 and W=1, using
+> malta_defconfig and BLK_DEV_FD=m. With the same resolved configuration,
+> fd_activate was absent from the preprocessed setup code before the
+> change and present afterwards. No floppy controller or old YAMON
+> firmware was exercised.
 > 
-> ---
-> Rong Zhang (7):
->       MIPS: Loongson64: env: Don't warn if UART has clocks node when fixing up FDT
->       MIPS: Loongson64: dts: ls7a-pch: Add missing #address-cells to pic node
->       MIPS: Loongson64: dts: ls7a-pch: Use hex in ranges and reg properties
->       MIPS: Loongson64: dts: ls7a-pch: Add miscellaneous clock node
->       MIPS: Loongson64: dts: ls7a-pch: Bind UART nodes to miscellaneous clock
->       MIPS: Loongson64: dts: ls7a-pch: Add watchdog node
->       MIPS: loongson3_defconfig: Enable LOONGSON1_WDT by default
+>  arch/mips/mti-malta/malta-setup.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
->  arch/mips/boot/dts/loongson/ls7a-pch.dtsi | 49 +++++++++++++++++-----------
->  arch/mips/configs/loongson3_defconfig     | 54 ++++++-------------------------
->  arch/mips/loongson64/env.c                |  6 ++++
->  3 files changed, 46 insertions(+), 63 deletions(-)
-> ---
-> base-commit: df146790ce61af674924e65a80b71a98484cfc7a
-> change-id: 664fad58-mips-ls7a-wdt-1e614643b33d
+> diff --git a/arch/mips/mti-malta/malta-setup.c b/arch/mips/mti-malta/malta-setup.c
+> index 816570514c37dbc73a2172f4ab6698aa59a20f4b..db8e296c486037dea0b7a9caf0a97707b8a991f2 100644
+> --- a/arch/mips/mti-malta/malta-setup.c
+> +++ b/arch/mips/mti-malta/malta-setup.c
+> @@ -68,7 +68,7 @@ const char *get_system_type(void)
+>  	return "MIPS Malta";
+>  }
+>  
+> -#ifdef CONFIG_BLK_DEV_FD
+> +#if IS_ENABLED(CONFIG_BLK_DEV_FD)
+>  static void __init fd_activate(void)
+>  {
+>  	/*
+> @@ -227,7 +227,7 @@ void __init plat_mem_setup(void)
+>  
+>  	pci_clock_check();
+>  
+> -#ifdef CONFIG_BLK_DEV_FD
+> +#if IS_ENABLED(CONFIG_BLK_DEV_FD)
+>  	fd_activate();
+>  #endif
+>  
+> 
+> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
-series applied to mips-next
+applied to mips-next
 
 Thomas.
 

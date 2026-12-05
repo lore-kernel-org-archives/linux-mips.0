@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796477617;
-	b=EL9uBA/W2TD4vlFk+mHIXUSCfKpX9UwlDHQHMeOSCP1qJx+4gxUGkq/Lf8WqHszgFVfS
-	 r9xm5RKtQevhMKVlbJ6S3PqycCWoznK58RlO+umunJ/y4onwxEn86CSV8dXQTjd03Wsuu
-	 TbwtuqkaHT3dcvmx1+DaAEKrn4A/tLOpWC39oi2nJBth3cGCHbxqUIh2mKpSxRon9Tr23
-	 C6NHozNVPpNXCdAW4IbYe2jKP4gRO1iy2PbtiOXkAylBTmo6Y5SQV52PDkqEOW1PxEc9P
-	 EVj/FT+MucdYpvM6734L8nwXE36jsmXRs8LSRy2WI/uqaCXChjG8XHOQJ8QuLrbEAqg==
+	b=e9MTPNSYNcCEdOBDjbPEbNZA1FNBDHz05pb73m2GRO0Q2HmrTtrkFCembKtPP4CPVeA0
+	 hSJsKkog63eCcy5SQUNJnpf7unDC2M/rumpK2zxg3PvZSReTwDUPUmzCxpziKH79S7TF0
+	 HVYi6BvRfB2S6EzjEOJFnUc3pWgAOmm74+znzc7oagD9BXk1HHNSdo38EK0Z11rgdgJXN
+	 mZ3GhIIDxTIjRgl+sk8C+lqi3e7pC+j1X4VpFJ3X12q3UB45Trglx3z2/blPhNIUDgVvT
+	 0Ndj7uvNaQnn2hsEcr7lOkROSEYG16K/UPWWe3ZWSFssJMiDTHJxOR0llv2T1z+iXzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796477617;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9NuaCt54ieQBtJIotZDQXwSy5/waO8zCdm4m0PGU0f4=;
-	b=0dqDWFZZIoXme4cfP1KjtR+W1dUsFDAnOt/th1/QgWQH1xRaGlkttl27YB/E/WAXBtiX
-	 Ojio9DNi+H1USbWEi/yAAMW9N24H9aIEafGKJU4ZuHV3DxX9psnY2RY6hFH/IaK+J6u7H
-	 qE3F5ejKbtJ0lC4M00E23rbGNl6V2vMqKstfdoAyemygk4ebY+L09ih4ahwbYXQtJEudH
-	 rYfE+3LySxHTcVpf06a7+NSNy+kfhfzywnt73FFnPs6qOQAGUWSFBkgk8S8Qi49vbYvR/
-	 vzY8w87xsV4WGDk30XARgLEbj889RzBx8JCNQ6Hp+bkyCi8T+CyjDf23+7YYfA2uhyg==
+	bh=p4QrPq23AlUCYyddpgOT6IRf/k/8p2qHxPLtQZwCt+w=;
+	b=13R6QSION4LFban5dE22xLOQiGxe9C5xuEzz6Yd2Em4zNlDYlSuWZeCUnIoDqygYhiW+
+	 Fkv8btwrf89XrL1lXyxzEOPu30cFSDxPn26de+ZNQsq+N16IG1dMAL7udZlNAqrwiFqyv
+	 Mv+F2ELP7qkr4cDFaMdgW/4CS69IOxRCJB+Xp4Ma3wXubvxFXcQB4vpf4sns3PZ+ryjTX
+	 E5lb6e1oDZCGWfiQelIbk2TlUe1XfcwQicNMUAi8c+XKYtwsm7p33ZAbYbMdr/vaMsVh2
+	 mPurhI5+PshYR7F7t7vvkVp7evdmeAGR1hjLmvDEi6seEU0Bd2fUV3hwwMN4xSmS2ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,25 +24,25 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF24F606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2D4606A336;
 	Sat,  5 Dec 2026 13:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF24F606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2D4606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id AC04310045C; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
+	id A8338100492; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id CB110C0A51; Sat,  5 Dec 2026 14:30:11 +0100 (CET)
-Date: Sat, 5 Dec 2026 14:30:11 +0100
+	id 01144C0D78; Sat,  5 Dec 2026 14:32:37 +0100 (CET)
+Date: Sat, 5 Dec 2026 14:32:37 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 To: Imre Kaloz <kaloz@kernel.org>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Lee Jones <lee@kernel.org>, linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2 05/53] MIPS: PCI: xtalk-bridge: reassign slots whose
- devio window maps elsewhere
-Message-ID: <axQR4-MH4W68dlRi@alpha.franken.de>
+	Lee Jones <lee@kernel.org>
+Subject: Re: [PATCH v2 12/53] MIPS: SGI-IP27: choose the node address layout
+ at runtime
+Message-ID: <axQSdcFwBx3ToTYD@alpha.franken.de>
 References: <cover.1791890466.git.kaloz@kernel.org>
- <c9b11207110efb9df3663aafed9fe900658b104b.1791890466.git.kaloz@kernel.org>
+ <1e1fece5f99e35fa13de2b4a241e66b807171e3f.1791890466.git.kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -54,17 +54,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <c9b11207110efb9df3663aafed9fe900658b104b.1791890466.git.kaloz@kernel.org>
+In-Reply-To: <1e1fece5f99e35fa13de2b4a241e66b807171e3f.1791890466.git.kaloz@kernel.org>
 
-On Tue, Oct 13, 2026 at 03:16:25PM +0200, Imre Kaloz wrote:
-> The PROM may point the devio window covering a BAR elsewhere. On an
-> Octane, window 2 maps the IOC3 while the RAD1 BAR sits in it, so RAD1
-> writes land in the IOC3. Reassign such slots like unconfigured ones.
+On Tue, Oct 13, 2026 at 03:16:32PM +0200, Imre Kaloz wrote:
+> A Bedrock node owns twice the address space a Hub node does, putting
+> the nasid one bit higher. Take the shift and the node size from the
+> generation detected at boot; head.S runs before that and keeps Hub's
+> values.
 > 
 > Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  arch/mips/pci/pci-xtalk-bridge.c | 58 ++++++++++++++++++++++++++++++++
->  1 file changed, 58 insertions(+)
+>  arch/mips/include/asm/sn/addrs.h     | 12 +++++++++++-
+>  arch/mips/include/asm/sn/sn0/addrs.h |  8 ++++----
+>  arch/mips/include/asm/sn/sn1/addrs.h | 22 ++++++++++++++++++++++
+>  3 files changed, 37 insertions(+), 5 deletions(-)
+>  create mode 100644 arch/mips/include/asm/sn/sn1/addrs.h
 
 applied to mips-next
 

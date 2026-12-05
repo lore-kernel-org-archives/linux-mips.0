@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796469554;
-	b=yBCvXZGZnibJKiYvCv+wrGHs+baK9G1jzq65Mroj0vyWv9OxGOm+mqLPz6PhVh4B6AwS
-	 5VWpoPiePkSIHazIZLCFqegUhacqcO6S8ro298N4gpBxSysSY/jDJ1qMB4+ExIswCCbB2
-	 kfSz+Td6qui8+wiOxIhIS2Cf3MTDvlurmmGTGeGsEqAw6tUEIBZVO6wDMVjct0LK5s+2P
-	 v1j+QJuH+0/AUayALWHYLXxmQ/qjutqwmYXvrdSNAu2VjZO8H1O28rh9KzQjVqOYfuK0L
-	 0GTL2YaFITf6erwFmGnjIteNddMPPQCEFr0IefbMOkDtjRzgfHtvr6OVh8YxGZdP9qQ==
+	b=F5tINxzAbEejIaMz2kVUZ2z65AsBA9RQvSazk4SjgCtFsMoTveQZqwJ7iB/Vqg21dU7M
+	 sDMRAdHQbWzSJfMxG9UBNL+3J4Z6dXj176OOorgiuoMOeJxYBlsph1xgStE6r33PE/vWk
+	 BBUfVGqbp26EAmN/5nxP/HDXyYk80METu3P4nqnVCcf6/Bcr8tXYICaCARgH1xve1LSbE
+	 d8dbASPzl1rjDq8+mygVSeybD7o9AH2ulTVn7iuOFL77ZS04+70eoBuZohq51yd7uVbn9
+	 GznbaduKZaFaHZw4+MxtyODgTIc2e1jUtCkufKKr84rvDxxqKxwkVS9MfulySGUusKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796469554;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/lvuxl7wcef7rG0D/5raWuDFgcNmX4q26EraTNTJ11c=;
-	b=s7OmfWjIbaSTRnxMAXddGiwV6TdLPMiJz2ylG/SsGYI1P6zm53FAPQfK8zZRWVnprD8Z
-	 NVwir5KGcwpvW9Kbj0KbGQVkjp/ED7L67z+eIipEkcwZZVGblr0N799+xb/EDS4F3NyEw
-	 eNwbwglYZN4hXCgeK/tmq/fJRYRqI6JCzUMIu6GUxKILWa+ZbznBOPDq3c/XKW4niVUKM
-	 7Ywm1VdJTqvzWEWwUhNyRRMBzdSNqkVyHwmFwKC1+7stNx9FXcGShWI3QaiZLQWTiw+iy
-	 XMgQ95gPf1+3/xkOx9UpcZn7KvGtHO7nHv8DpNZewv8x4zEy8RNSENOKRyoHMhze0Ug==
+	bh=fmtV1MkPL/RHAmCF2U3rY5E8F4yjz79Suv+Ld725DAc=;
+	b=5KI+95yxpB1RWCNs3a5s21PM/jGXCE4ZVVi2I2q2QSjQw+uHduFyOYSFWMijyBSQsdMC
+	 of4Fk3+n/JcJF1hOMN5FD5GSjvX4foSevB6ac3XWraeUmS2GX2LmoC0IdWvxffU9HCxeT
+	 khZh/lWrjNFgGD+lZ0bROdkIHG/o6B4OXgxfyn1YhOqg5lmxIChevvcnbjdjQEApl/aVt
+	 de9ycf9GQtIab4cMeNO3ymTtFOJvzTULqG7BRJVf60EUv5fkpxYZJgWl+nZb4OKP18LEe
+	 hEfzRpQFOnYN78cJyJC+rt4o9QvVKDSVDuvbZ6zlEN2OJk6mU+OzxV5Fdyv65ot+wfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,24 +24,23 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C196B606A330;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19B8606A333;
 	Sat,  5 Dec 2026 11:19:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C196B606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C19B8606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 9993110042C; Sat,  5 Dec 2026 12:19:11 +0100 (CET)
+	id B2C98100458; Sat,  5 Dec 2026 12:19:11 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id D80F4C081A; Sat,  5 Dec 2026 11:56:33 +0100 (CET)
-Date: Sat, 5 Dec 2026 11:56:33 +0100
+	id 2F9BBC081A; Sat,  5 Dec 2026 12:08:31 +0100 (CET)
+Date: Sat, 5 Dec 2026 12:08:31 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Florian Fainelli <f.fainelli@gmail.com>
-Cc: linux-mips@vger.kernel.org, macro@orcam.me.uk,
-	Thomas Gleixner <tglx@kernel.org>,
-	open list <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] MIPS: SiByte: Update effective IRQ affinity
-Message-ID: <axPt4e9RWNra0lVr@alpha.franken.de>
-References: <20261109182627.3517986-1-f.fainelli@gmail.com>
+To: "Michael C. Pratt" <mcpratt@pm.me>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH] mips: vdso: fix uninitialized warning for genvdso
+Message-ID: <axPwr9GgWqZ5ANHl@alpha.franken.de>
+References: <20261111024520.17905-1-mcpratt@pm.me>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -53,43 +52,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261109182627.3517986-1-f.fainelli@gmail.com>
+In-Reply-To: <20261111024520.17905-1-mcpratt@pm.me>
 
-On Mon, Nov 09, 2026 at 10:26:22AM -0800, Florian Fainelli wrote:
-> Booting an SB1250 kernel with CONFIG_GENERIC_IRQ_EFFECTIVE_AFF_MASK
-> enabled reports:
+On Wed, Nov 11, 2026 at 02:46:05AM +0000, Michael C. Pratt wrote:
+> On older versions of GCC such as GCC 10.2.1,
+> it is possible that a "maybe-uninitialized" warning is triggered
+> for the pointer variables in the header's inline functions
+> when all warnings are enabled.
 > 
->   genirq: irq_chip SB1250-IMR did not update eff. affinity mask of irq 2
+> Resolve this warning by initializing all the pointers to NULL.
 > 
-> The interrupt mapper selects the first online CPU in the requested mask,
-> but sb1250_set_affinity() does not update the effective affinity mask.
-> Returning IRQ_SET_MASK_OK makes the IRQ core copy the requested mask to
-> irq_common_data.affinity, but leaves the separate effective affinity mask
-> empty, triggering irq_validate_effective_affinity().
-> 
-> Update the effective affinity with the single logical CPU selected as
-> the hardware target. Apply the same update to the analogous BCM1480
-> callback, and use IRQ_SET_MASK_OK explicitly in both callbacks.
-> 
-> The IRQ core already rejects masks without an online CPU for normal
-> affinity changes, so no additional mask validation is needed here.
-> 
-> Fixes: 421d1563c662 ("mips: Validate online cpus in irq_set_affinity() callbacks")
-> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+> Signed-off-by: Michael C. Pratt <mcpratt@pm.me>
 > ---
-> Changes in v2:
+>  arch/mips/vdso/genvdso.h | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
 > 
-> - update commit message
-> - cover bcm1480, remove the check on nr_cpu_ids
+> diff --git a/arch/mips/vdso/genvdso.h b/arch/mips/vdso/genvdso.h
+> index 9bfb874038b0..112f51e2e546 100644
+> --- a/arch/mips/vdso/genvdso.h
+> +++ b/arch/mips/vdso/genvdso.h
+> @@ -7,9 +7,9 @@
+>  static inline bool FUNC(patch_vdso)(const char *path, void *vdso)
+>  {
+>  	const ELF(Ehdr) *ehdr = vdso;
+> -	void *shdrs;
+> -	ELF(Shdr) *shdr;
+> -	char *shstrtab, *name;
+> +	void *shdrs = NULL;
+> +	ELF(Shdr) *shdr = NULL;
+> +	char *shstrtab = NULL, *name = NULL;
+>  	uint16_t sh_count, sh_entsize, i;
+>  
+>  	shdrs = vdso + FUNC(swap_uint)(ehdr->e_shoff);
 
-while you removed the nr_cpu_ids check compared to your v1 version,
-you are missing
+I don't see why the compiler thinks any of them are uninitialized.
 
-+	irq_data_update_effective_affinity(d, cpumask_of(i));
+> @@ -58,10 +58,10 @@ static inline bool FUNC(patch_vdso)(const char *path, void *vdso)
+>  static inline bool FUNC(get_symbols)(const char *path, void *vdso)
+>  {
+>  	const ELF(Ehdr) *ehdr = vdso;
+> -	void *shdrs, *symtab;
+> -	ELF(Shdr) *shdr;
+> -	const ELF(Sym) *sym;
+> -	char *strtab, *name;
+> +	void *shdrs = NULL, *symtab = NULL;
+> +	ELF(Shdr) *shdr = NULL;
+> +	const ELF(Sym) *sym = NULL;
+> +	char *strtab = NULL, *name = NULL;
+>  	uint16_t sh_count, sh_entsize, st_count, st_entsize, i, j;
+>  	uint64_t offset;
+>  	uint32_t flags;
 
-As I have not reverted the applied v1, I need either a v3 with
-the part the added line above or something which gets mips-next
-fixed correctly. I'm fine with both.
+following line is
+
+	shdrs = vdso + FUNC(swap_uint)(ehdr->e_shoff);
+
+so shdrs is always initialized. But with sh_count the others might be
+uninitialized, but then the function exists early.
+
+I'm not going to apply this as the code is correct, IMHO.
 
 Thomas.
 

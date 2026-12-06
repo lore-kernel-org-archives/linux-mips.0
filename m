@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508036;
-	b=CdEldrTILDuU8Q+jFEYjCDO3RNtnumNMZDA4tBxTBNv6//qHPjA0MySVfKgs1zt5zGe4
-	 ZRrU/ZYZE/FczQn6w0KVKxb40clPi6UjkCiiuN5agSmSnds0l9n6VnFXMgdj+mQJq0FHN
-	 Bp+t3WoIcsAsbO7b4lU4Nt2qhYknQijIk3D6XOXltkdIoUX2v5WLsZWZo1+DCVeACy2N4
-	 3rI3YhZ+6kdOyscOyEcTu8f2ri4SiN11+9P4xTB2SCh51LewuNWkUNHKIGQH8S6p/h5gQ
-	 ErheplmpbCSJquy+uNbnDxLEOgd28an1RSFWIO/jxQxOKW/+pS0thQqZFKUN4vjhPVQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508036;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=MXebZbNY4TqiqtoZYR2u7KFvaglQVpyZ0fU+ijsm2ms=;
-	b=sTjuAQLdragF/0JEgNE3oMO1VRLvFQrmSvabRRJaA1H29u9ijbvNuY+VSrjryGS5NO6Y
-	 gYE1A4JLpVGsZwpo8Kijbm9AqvQC15dSrDnYHUt+E4E6FqJ1E7LjXFWkK7uQBs17xFQG4
-	 qCFngGUakrO4KNlKtOX7Py6XazYl8+rvcFvrW5DtQwAPXlqffyJnVzwhtQo44Bw0LeG9B
-	 9+CBTYkTwoKnlI/3q1l1fiW5RVwlvFQeevFZZX6flEbSIw5YY96OTbwxkj+YQXTMDBANd
-	 2nrqkWPMrTIbpDCu+1DG61+Ly+oJrK1gpPDdvJdIDm9ZPVEVJfrXQajoxC8O9kDakkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="J/S3j6Di";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.135
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796515845;
+	b=E24O4pHjA4a7mj+bUIms9ML24k32pCTsH0M+kQfPGKuoSDI0mQQ/F5brhZAc56sXv7wS
+	 qbr4eg3vPiVXyj4TvEJ4hYZZUoIPCFmKVtK4QJ18dI0kTcx4pOrTtNF0XPpUAq7vpQx1Y
+	 jNQwzBLwPSQchoeHo9eaX+X5Kc84ZaPyH8VUhEZ9vrIOJiJzJx+V/K+VB4GW2NUu37sSw
+	 ahBqhAMRxPoRUDETBxTLxdecY6ffVrOg7bw9BG7WQwXPeStKhFq2+D8Lw5pg6CXDSwioC
+	 Ii49ua7C3fc8YPPgITUht1wrPZqOWREu7Bo8qsJG8sJfI6xYAosc/RcZQlxii0usFyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796515845;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5GSPQIOn5ftOGcsenXhwPAwFh96KQAqlgm8Ul4FPeaM=;
+	b=crNlFukrnz7WmKiqcr7AJD+LrbDX1ICZhxugd5iPI+m6EGLQ07ELqD4xBJKCY0gcftge
+	 ORnwkM+PkJVUvOHYBUtOFRCZQsPyZC77p3h/DutgCFnk/X7RNLfwu+Nw3fRqSEtFLjkGi
+	 jdcluc0ZitnXh6qfMhqM+NBHhqgI6flVuxjXDBzLtTiMHak/VyQlOAVeqQp/kwQbrb70D
+	 GLKEe11THfTK8Ivo/MrhV7huTsrFroEs1p1KMFIdDNnsRHqq4Db0G0/koLvt6sX92w4y3
+	 If7WGBi/I2T6vc/aRJKOiyFMsjYjgPYeF5vk5NqmH4QeOID2wmazTFh+FOnZg5/1AEg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rR9Axhxa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.135
+Received: from mail-qv2-f7.google.com (mail-qv2-f7.google.com [74.125.230.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B6BF606A31F;
-	Sat,  5 Dec 2026 22:00:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B6BF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB996606A31F
+	for <linux-mips@vger.kernel.org>; Sun,  6 Dec 2026 00:10:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB996606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=J/S3j6Di
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 4E55740E0262;
-	Sat,  5 Dec 2026 22:00:33 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id wRbJ6A2z7DCL; Sat,  5 Dec 2026 22:00:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796508030; bh=MXebZbNY4TqiqtoZYR2u7KFvaglQVpyZ0fU+ijsm2ms=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=J/S3j6Dit7tH+CpyonThKGwkcAHOLX1gIFnZOvh79NC3QoqGwTA+mAaQ6T588nRrz
-	 cFAtmPExEwioykuj7apQXVFHOajmY04waXjUx91rhjfeqrtCMaZYFwzlqD9wBHHppR
-	 c33HzN06Rn3qjGCXMDpaKTyBSdrrdO+I6oi8mAntrIvBwV+36PAe9o4qwTeejSQ5Zg
-	 hKw5cmVtIPk43Ngw5an4PB5kZVL30fK9TFuYTdUT7e0gtZ97jtNfihUbI21XvfyqKO
-	 +qzt7vzFzE6noEVQZ87UXBqBSTg7dx0Z/wI1VtkCCWgXegJP1Qoc09QaCa2yKFWZpY
-	 gXqupNq+20GwZyI/b9BajeUVo7wHrSgvmdXwU8NRts9xN7Yoo3hC7m+qBTjbDjYLHp
-	 roFV8GAodpWY93hmMIX4CzDRhrElP+7VKb12kDA4UbYI+k+m/VD4VsTtR2rGPltN3E
-	 YCn7C14WpkP/YPRrgHL13am4OCMumkHqzzaICUXf0Pp05WxPq16tKZgJBXUvu6OtKL
-	 s7v8DH6lWZSXibFZPQrr/DG2TD40hiXQnDBkbjGPHI6VQ6i2Nl1Xlacx/HDQpO0tIC
-	 VjPI+h/tAzF8cWiXVaJNQOHragwJc9qZNBOZFS1/4CC0NPkcsCVEB9CRNzR9GviHGI
-	 l1cQBJaJzCHw0JqLYDlfHVc4=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 736DE40E021A;
-	Sat,  5 Dec 2026 22:00:23 +0000 (UTC)
-Date: Sat, 5 Dec 2026 14:00:20 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] EDAC/octeon: enlarge the L2C error message buffer
-Message-ID: <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
-References: <20261114121516.1306-1-chenaibing@cmss.chinamobile.com>
- <axP2Vz4eg87Tybol@alpha.franken.de>
- <20261205181924.GAaxRVrOE5VXIlb8n1@fat_crate.local>
- <axRsZT8JY1vsCps4@alpha.franken.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rR9Axhxa
+Received: by mail-qv2-f7.google.com with SMTP id 6a1803df08f44-921df3fcd6dso14889486d6.1
+        for <linux-mips@vger.kernel.org>; Sat, 05 Dec 2026 16:10:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796515844; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Tdyh/COAX+sFU8KtBwUfUam1+z39BA+E2p2RQa9uaRTPk5mRPFosQj2204xJhJJd1h
+         aaw4JSVPF03hCEb8UKHlv1EubCw3k2KZGQZM7m3Nz6hHPR5+1QOR3KKb2EgEtVTE4v1o
+         ORQUrFFnJGGjc6Mi0H5iJk6wdAbadop4vFKIOC0b7VjWri7IoL0x7K4JSHKP2F3You5z
+         zB5EovhyxnRL47A1A4eCiybVAaI5cTlYbw73HpeTd5yWsrge4EYGPnFZer69DoMxh/Pj
+         iRU1F646gfWEZiAQE1GE9FEuqzprF+fUj9PatBTgBPvOU5fHtZygMh94ShRfLJsoAnrj
+         BK8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5GSPQIOn5ftOGcsenXhwPAwFh96KQAqlgm8Ul4FPeaM=;
+        fh=Zc5OuRaMofBeF89GqEmN16QNV3BTie1BHS3KcHV7q4M=;
+        b=VbgwT6/tqWMUGgqDn++ujMOZxGjY70ihdgrqjBaHJy4QrCVTeMu8+EVJceor89d+MZ
+         yawud/Y2ydr3LvUr71qJaYKc3iqH+TfoE8baVv4EGnThFYx+TC39n23ympA1YG/hspvg
+         t32/wzRt/5usKh/X6Noai7JHMbjIzaq2SHIwSKGxkXbhzLBWckRfBZ1gHZAl0tsIZFb0
+         GgmVMjsGNhJHB/844MVp1aQBotUkAa3CB2ayptiNBcGelqr+uHVkgigxmJe220Fy+Qy3
+         xWHFRCvMa4PfpJ/P2F33OK0INxCdwR40pPkz/lrdtNQhYrW9STt1xcP0T0Vs00f0gf14
+         oXIA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796515844; x=1797120644; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5GSPQIOn5ftOGcsenXhwPAwFh96KQAqlgm8Ul4FPeaM=;
+        b=rR9Axhxa6Si6zh/P9rTL2bqGrdzZtLdZLiIb53Iw05atBuWWrhvpMLOZ1Qx6q4lFjp
+         XH2zMjEfG1dkvULbyJdytd6lNDPlxlZDDp/++jHn2G+VQicgcngUa7E/s/mdF20ey1hX
+         /LC+oSpNiSIi+rH+iSabTJ4kX83pvg2YS5r/mvhvOdv1MIwE+Z6dF9C2ufDl90TBztw2
+         zf0viq/NjOsiuZZpqkvTSsvX+mg25i9inFOwHlmPKyd9onOToTv+Ij4hgJftooAmHypD
+         UEj3zaMMVoS2oOnD9TSlA2qPJqcTmN5xc+fKJOjdtNFOLU9W3TN9hSTqXEJt0ZEWDli2
+         eZtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796515844; x=1797120644;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5GSPQIOn5ftOGcsenXhwPAwFh96KQAqlgm8Ul4FPeaM=;
+        b=m2ZUJS1wzwni36i5h87hHFTRt/1DyDx+lPpFCFMaAaL6rqX3VS/JMPfi0llh3d4VWW
+         hsaWzThQIGrrmz7bIgjHMsMx4e9OY9Vkh4li2jmCQEXEmI9vetOyOdfOGwdL0AKyNcN0
+         DlAM4oBH39Q8/FshhO2FVh66kaVbZgIjSyI1c4jrfjk75bjBtSqWvAGoUTQq/0uqR9c7
+         tg49CFBAHu9oapsJ2iRm4TGmZ8su/UNmw3HFC6kWIxtB7OHau3Y2fOzj5bSd8T1XjhhR
+         g3a07h7F842h5UF0yW5sFPjE9sDA0BRQtHPYmHHYt+3iSuBL+QR4HjBW3LwXnJA1HtCb
+         y/lw==
+X-Gm-Message-State: AB4q+uFXwh5Ii1ckZknk3sHTWnM/zI0Tg/8D/I15KqAFAPZpHu/UEUCf
+	rU8BWI3zV9ueKFQ24KfKYCqhGsdRTbt1RMAH+Wi1tV4sf/LW/TJA31ceP6nc2bJf+Func/AgWOC
+	4VqAiqm/GoSt+6trS4UOwwJcnktx2aMTCvyr8
+X-Gm-Gg: AZFdTZeEydDIh8RyNSd/dJBcUCBKfYj33HjjUQTKGk78ykAGjPKcXIiCsSITe4aCEiN
+	dAINl6bNSg2QT9bp7/LebcPHX4r+DEc9DDmFGBm/qn8Z9L5X7KuT8YkbgOk0hiVGig8KY/bM18d
+	hpr4tOOpRBm4pLxmUsfm+2Ce3Tzhr9/Jsj4KL6cNn1ZARqewmBfGJb9rMk1K8CkMQhkgUtzgnAh
+	mQcMc5yE5TOTvq+3QtQmT/u0EXtTMzYqgflYmUt/7K/4g3u5qGlMm3ht8DDCzsVtybSa4Fl0mxX
+	LCtKhYSPzInVWtIYmQ+qWCUAeVUkj00hL7QmmD+lpQ3yT126k23nm8Hn30iRUOyvgavvkueifeO
+	DqHsWGZPefkUNI/NxzuKKQdFrB8SU5gkDna26GnAgb1Da0oD6mqkZhiYEmR+di3+Wo00vZoaZ9N
+	TwJeAPfbs0JQqmX46noEUbwpo=
+X-Received: by 2002:a05:6214:20a7:b0:91e:f3ad:b744 with SMTP id
+ 6a1803df08f44-921e24631d3mr105414926d6.32.1796515843703; Sat, 05 Dec 2026
+ 16:10:43 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -83,23 +104,25 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <axRsZT8JY1vsCps4@alpha.franken.de>
+References: <20260918035850.568217-1-enelsonmoore@gmail.com> <areS6cdgsL6UJqUH@alpha.franken.de>
+In-Reply-To: <areS6cdgsL6UJqUH@alpha.franken.de>
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Date: Sat, 5 Dec 2026 16:10:32 -0800
+X-Gm-Features: Aa3M54piPRModchTn14JUy4EKdWGjXiXYQ_myZKbt-3jcC-GusMc6Ytfpbhs1Ek
+Message-ID: <CADkSEUgsaEoO3AQLc5kPUL-_UQPL9mg2qTg5Ju8Q8V=3AEJNMA@mail.gmail.com>
+Subject: Re: [PATCH] MIPS: sibyte: remove several unused headers
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 05, 2026 at 08:56:21PM +0100, Thomas Bogendoerfer wrote:
-> I've reverted it.
+Hi, Thimas,
 
-Thanks!
+On Sat, Sep 26, 2026 at 2:51=E2=80=AFAM Thomas Bogendoerfer
+<tsbogend@alpha.franken.de> wrote:
+> while they are unused at the moment, they contain hardware information
+> otherwise not available in public. So I'm not applying this patch.
 
-Btw, I'm still open about fixing this buffer thing properly if it is actually
-a problem but not based on some heuristic only.
+That makes sense to me. Thanks for explaining.
 
-Alternatively, we can deprecate those drivers if no one uses them. There's no
-point in wasting energy with them...
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Ethan

@@ -1,66 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525201;
-	b=gW7Jh45v868r/nYN/dsZDa3EulRGkvomaMVfocrZpEZ2YbNUBewd4ag1tIzZuZVXJsOS
-	 tQ+Ry70erFyqmpu/8Bo7NNjOfK2hr7Hs9XMI6sU/wlWZ7eZB1SbzUh3ac6fpfUuL1mwzw
-	 PCKASeVaJ7k5jJoLpL85ptSB0QQ4wjGgvusxz1nd7B7P4ICnBCOAlAk0pMhjovTFY7haa
-	 HCicTZabdwbV8JBX3jsBI1REmEaFLxYgHW5pFgbJsj+NTUeHWmbrqoKDcPQyaROTj5uuE
-	 ho3tJmQkWKn0i4lzDQQYGzViPqLc8gqKEMIVjyPjHSG+Kr5MBu/4ixN7mHR/gIiDA5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525201;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=qA7LHjIPNQnEV49v2KWBhCjoXiJfLGpag32rhrsaceE=;
-	b=Z5L84f05GGAhzxHcoI5Y3mhvlAzmjrX9dLsIhEyy00lNvwsgOgMj/Sl0XevpLQjx15hz
-	 61GAFbKKWbHCeZMNKEPGg4Afe/1Nq2t/j/GZQUjKx2D+HkNeiH8bj3NwPU2Ac0bm2xmSo
-	 q7/Vyn9bEUdbSew/kszi1jllMPl9KrANu1zMOGvgv0bImKA4ibCI5So6zpOhkVRWz+ZaR
-	 l60bSXaevA6sNfG4nG9TFcQwhHraxFBduJ14THoO3VXhB8wLFvJtG2NbYShRyat6jU3I6
-	 1YMZneyk32+evM789OC3eZ9tXKfd0V6V3995dHV8Z+N6iEuCpa7trSWWhCA17evhpiA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=tWGhKUM1;
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796540785;
+	b=D/I60Cuo7gEoq6Gi2uGw6z6E0CPLnpo2ciiBmj6P4anHs30+bmh/P4qPJOZcoc0Pr7/9
+	 Dy5XQEQ7/5USsaoJeKbZVV8VsqzPRfeVNdf1hcM8UopgWHcjqpE0Iq21i3HN2iou2AR57
+	 eSUmx1nuFkXgvyIwWDaXPGhnp6+cKFhPChkdloy8U8SkziZI6Iooi5221QJ8CV4f6Nz9q
+	 j9sP8ye9X8F/51sMBSK8aqGx9Yr+eMWktDQgLZnVd/wqk9Hq1+pwv2L+UdXOAiH17wGZ4
+	 djq4aN+lB+QEzWezhd2H6UsuJgRgB+itvszYjM1JEfSTvo6rAmQcBLYSBFIPWLZDwiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540785;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=HzppWyy2JA+1ChMiFTFNfHEhZSffpxAhR8c4Lp/k/4Q=;
+	b=Ycp0UFbrLEJViFAnQ2JAq6f/nKQ9Fzd1SVVeX6ZiV/WAuxSUcILJix0+xathrsas+sWD
+	 P5/fRlpjusGPwcwdAzFaD2007drbX0v9RF8exvhZdZWlZnf5Cpl4Flp+OPL+bYN6k0vPg
+	 arTPGg5Cthn4Y1w14jdc8E8641ErfVweV5CyRKqVit5rMN5RzX/f5iRickMljPuBPklKU
+	 r4iQUqMCTuyf7pBY9msBeUXsMunjYkGd1+EdUr61fmAVOLu+rzH7PIeZZET4N/cxnX/CB
+	 u3x8YOuJExTUqroa84QIl/6aEaPBXgnOtaCu+FPXHDZRf7oXNeyZ82mhTSr6GDdugFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=RZ2D2QJH;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=7JRs2Izr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13645606A31F;
-	Sun,  6 Dec 2026 02:46:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13645606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E9A606A31F;
+	Sun,  6 Dec 2026 07:06:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53E9A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=tWGhKUM1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796525198;
-	bh=jUHpcopyChQZuMO1/BsgOLaNdvnwS104Ysy9ZunXuP0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=tWGhKUM15IbKZmT1ZyFMobHzPofXD48tOWrKARditzIOfe3AyXN/lReUTyz40X9hj
-	 WFjgI8mIqXxjvlTnXgs6RFQdL963U3JkpTSU5SuNdLaIcX3/pyLzQ9Xc9aG1iXgZtF
-	 L3CNx/TQi9BllIJ44BWCN48hV04UoUjVVgp7nkM2hrOcO62lTA6FAoNC4lR+i0wr5p
-	 QqnhSEzg/gOxyB/LwV51DpN3XQD87J9ebZF96AKeSDIQZCzE60unPeCx5v32u5xEM0
-	 /07ym72Ofkeui5AuHYaNPQxIpGg0D3eXoU4hTVn9Y3B6z2S76U1P1WYuPGQNNS6rjK
-	 pT4TNLb2I4J8g==
-Received: from [172.16.1.1] (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 256901C00FA;
-	Sun, 06 Dec 2026 04:46:37 +0200 (EET)
-Message-ID: <c9a846f8146ac412f1c3033bd3f6b5be6f04023a.camel@rendec.net>
-Subject: Re: [PATCH] irqchip/bcm7038-l1: Fix potential stale handlers on
- probe failure
-From: Radu Rendec <radu@rendec.net>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
- florian.fainelli@broadcom.com, 	tglx@kernel.org
-Cc: bcm-kernel-feedback-list@broadcom.com, cernekee@gmail.com, 
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
-Date: Sat, 05 Dec 2026 21:46:35 -0500
-In-Reply-To: <20261202-85cdeb22ca-irqchip-bcm7038@mail.sdu.edu.cn>
-References: <20261202-85cdeb22ca-irqchip-bcm7038@mail.sdu.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=RZ2D2QJH;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=7JRs2Izr
+ARC-Seal: i=1; a=rsa-sha256; t=1796540760; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=KYGwF6nXbgkjWARRFtq5rembKXotg1AGD2mZWpL5d/fHZaZAFZy/GTR6TJrdUymu3S
+    TyBKjehixRKDs+SjkC5M87JNLGffPTxqcHtYEdLI7twsJaF/vV2nnjFUFFE2pvkTuv/v
+    EV3XNr+koP3/6VDJdZbxFGAJK3JKyOeTCNtix6bIYw1uOach2duy4ZuoHGKzctzAD0Uu
+    A67mbWq8Yo7Rl5IUTHocTVgvhl24Z77Ew9F5VHbW+zSS4y9GFCZC+ZYE4LIw2nRGPa5u
+    QruoDdKMSsU8E6eRBy26gjIWgGNE3PnElpBn2QHhNyA879BKw3IiZTQkKA972NCRmVAG
+    QiQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796540760;
+    s=strato-dkim-0002; d=strato.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=HzppWyy2JA+1ChMiFTFNfHEhZSffpxAhR8c4Lp/k/4Q=;
+    b=C6Xrkp96cBAAT1U7MlO00n+KswtTFJMKmdStc5Ro8xyuaItVd0ao9fPaAZmyjh0il5
+    WZIbRIApYmDEnjgh7YM/u5rSQVRECLquRpyq4DMrEbr9+RUh6r53fLl2C6kBblFCqLzN
+    09qAAzVTYMqEOF/Y3p0fTQsWmHu0adBKY1CkjooClxoZk1WuFqhXqIbVmBPMgJjG5FMP
+    oDS1wz5ERiFZZSNZLKKp0s5LlFSws3zxm5i6vpzZSJkeThk1fvzuZ/ZqayZnCacrBslj
+    eOSbcp5ss7jyxGrbuRKk+37hbeU1cMvkPM1DrzWg0ESZqZXJiTLFnPnx/KI9ZvKCNhZc
+    SwBA==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796540760;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=HzppWyy2JA+1ChMiFTFNfHEhZSffpxAhR8c4Lp/k/4Q=;
+    b=RZ2D2QJHnqbAsrCz2tM7jm0rNR08ZGyIale6V1vlVh8CuWGTWjDjp6T5iI6xXTsY+/
+    0FO67Q28r3xSnAgxOCqwClyr9oMQdQBTtciLy9pRMJqJPYkaWVUrV605/YwD9feO295C
+    uSg8DvYf9PnsMXPW9csL1vOkFXgmS8KrfC4b8uozTDTmy2KNWtFMvz0fQL0Fr0VMGOal
+    d/RiWibYU1DPWdgr/lOv/NBN+hqnwhrmdqjmehcK2XbgP9tE8zAvjREvfXuca8IIXi7V
+    ag7npbXDKZdtQe/dptQm1s1vfmarESJ7LmrDovRZTtzTkk3/lq1+9DxvcB0MDhssx58s
+    mPrQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796540759;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=HzppWyy2JA+1ChMiFTFNfHEhZSffpxAhR8c4Lp/k/4Q=;
+    b=7JRs2IzrJJTvqNbOIpDyboYLJIwH5wh7vgBkl0h4XX9ZILeV+ic2wSWKMox8UULDoR
+    oZXQ3kc8pL+VezO3RmBQ==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrS2JoMmsiNASEHg902U7CwF9u7ujScEnOV2g=="
+Received: from smtpclient.apple
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Qb56a22B675wss8
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
+	(Client did not present a certificate);
+    Sun, 6 Dec 2026 08:05:58 +0100 (CET)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -69,80 +93,82 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
+Subject: Re: [PATCH v3 8/8] MIPS: Ingenic: Expand Kconfig by MACH_JZ4730
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+In-Reply-To: <axPcHvvn17dTTW0t@alpha.franken.de>
+Date: Sun, 6 Dec 2026 08:05:27 +0100
+Cc: Hunter Laux <hunterlaux@gmail.com>,
+ Paul Cercueil <paul@crapouillou.net>,
+ Paul Burton <paulburton@kernel.org>,
+ Pengpeng Hou <pengpeng@iscas.ac.cn>,
+ Takashi Iwai <tiwai@suse.de>,
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+ David Heidelberg <david@ixit.cz>,
+ Paul Boddie <paul@boddie.org.uk>,
+ "Maciej W. Rozycki" <macro@orcam.me.uk>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>,
+ linux-mips@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ letux-kernel@openphoenux.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <4D81BABF-A4F7-43E9-8E04-24582943907F@goldelico.com>
+References: <cover.1795886445.git.hns@goldelico.com>
+ <fb77b09fe64aab86a81aa139e3dfe30d955cc07f.1795886445.git.hns@goldelico.com>
+ <a8706b933ed64eee14bcceaccda292a7e2ddf0a2.camel@crapouillou.net>
+ <179606858453.2075982.13438930379264622106@gmail.com>
+ <034CDC5A-2A58-494B-B2E2-568FECD96711@goldelico.com>
+ <axPcHvvn17dTTW0t@alpha.franken.de>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+X-Mailer: Apple Mail (2.3826.700.81.1.11)
 
-On Wed, 2026-12-02 at 19:29 +0800, Guangshuo Li wrote:
-> IRQ-domain creation can fail after the per-CPU parent handlers have been
-> installed. Freeing the controller without clearing those handlers leaves
-> them referencing freed storage.
->=20
-> Track each installed parent IRQ and detach its handler before releasing
-> the controller. Also unwind partially initialized CPU resources.
->=20
-> This issue was found by our static analysis tool under development.
->=20
-> Fixes: 5f7f0317ed28 ("IRQCHIP: Add new driver for BCM7038-style level 1 i=
-nterrupt controllers")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
-> =C2=A0drivers/irqchip/irq-bcm7038-l1.c | 12 ++++++++++--
-> =C2=A01 file changed, 10 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/irqchip/irq-bcm7038-l1.c b/drivers/irqchip/irq-bcm70=
-38-l1.c
-> index 54a8557ef557..5cf1fd8e8b3b 100644
-> --- a/drivers/irqchip/irq-bcm7038-l1.c
-> +++ b/drivers/irqchip/irq-bcm7038-l1.c
-> @@ -48,6 +48,7 @@ struct bcm7038_l1_chip {
-> =C2=A0};
-> =C2=A0
-> =C2=A0struct bcm7038_l1_cpu {
-> +	unsigned int		parent_irq;
-> =C2=A0	void __iomem		*map_base;
-> =C2=A0	u32			mask_cache[];
-> =C2=A0};
-> @@ -267,6 +268,7 @@ static int bcm7038_l1_init_one(struct device_node *dn=
-, unsigned int idx,
-> =C2=A0	if (of_property_read_bool(dn, "brcm,irq-can-wake"))
-> =C2=A0		enable_irq_wake(parent_irq);
-> =C2=A0
-> +	cpu->parent_irq =3D parent_irq;
-> =C2=A0	irq_set_chained_handler_and_data(parent_irq, bcm7038_l1_irq_handle=
-,
-> =C2=A0					 intc);
-> =C2=A0
-> @@ -408,7 +410,7 @@ static int bcm7038_l1_probe(struct platform_device *p=
-dev, struct device_node *pa
-> =C2=A0			if (idx)
-> =C2=A0				break;
-> =C2=A0			pr_err("failed to remap intc L1 registers\n");
-> -			goto out_free;
-> +			goto out_unmap;
-> =C2=A0		}
-> =C2=A0	}
-> =C2=A0
-> @@ -440,12 +442,18 @@ static int bcm7038_l1_probe(struct platform_device =
-*pdev, struct device_node *pa
-> =C2=A0		struct bcm7038_l1_cpu *cpu =3D intc->cpus[idx];
-> =C2=A0
-> =C2=A0		if (cpu) {
-> +			if (cpu->parent_irq) {
-> +				irq_set_chained_handler_and_data(cpu->parent_irq, NULL, NULL);
-> +				synchronize_irq(cpu->parent_irq);
-> +				if (of_property_read_bool(dn, "brcm,irq-can-wake"))
-> +					disable_irq_wake(cpu->parent_irq);
-> +				irq_dispose_mapping(cpu->parent_irq);
-> +			}
-> =C2=A0			if (cpu->map_base)
-> =C2=A0				iounmap(cpu->map_base);
-> =C2=A0			kfree(cpu);
-> =C2=A0		}
-> =C2=A0	}
-> -out_free:
-> =C2=A0	kfree(intc);
-> =C2=A0	return ret;
-> =C2=A0}
->=20
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Hi Thomas,
 
-Reviewed-by: Radu Rendec <radu@rendec.net>
+> Am 05.12.2026 um 10:40 schrieb Thomas Bogendoerfer =
+<tsbogend@alpha.franken.de>:
+>=20
+> On Mon, Nov 30, 2026 at 09:38:41PM +0100, H. Nikolaus Schaller wrote:
+>> Oh great!
+>>=20
+>> It is just a little misplaced in this patch (jz4730 kconfig, and my =
+fault to add it to the notes here during editing).
+>>=20
+>> Will check and we can write an update patch (or the whole series??).
+>=20
+> So should I wait for a new series ?
+>=20
+
+No, please go ahead with v3 as it in addition solves some concerns =
+raised
+a while ago by Pengpeng [1, 2] about missing MACH_ definitions for =
+pinctrl.
+
+The misplaced notes in patch 8/8 belong to patch 5/8 and do not affect =
+the
+actual patches.
+
+Hunter's benchmark results are very helpful. In the meantime, our =
+ongoing
+investigations into XBurst II and X2600 stability have also provided =
+some
+additional insights into the CCA settings and their hardware-specific =
+semantics.
+
+I think it is better to investigate this separately and submit a =
+follow-up
+patch once we have a sufficiently understood and tested solution, rather
+than delay the current series.
+
+Many thanks to Paul for reviewing the patches and to Hunter for the =
+additional
+measurements!
+
+BR and thanks,
+Nikolaus
+
+[1] =
+https://lore.kernel.org/all/20260625060959.17290-1-pengpeng@iscas.ac.cn/
+[2] =
+https://lore.kernel.org/all/20261203040116.70981-1-pengpeng@iscas.ac.cn/=

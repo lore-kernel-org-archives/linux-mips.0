@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796554831;
-	b=iVCLsnu+Tj98S5u2HVOMd8zmxCEcWEXZSZ8ZpgYQDpGnR3/Q27TXjanB3nY2EET+PNEB
-	 pr7bamJ5mu/g5Sinz6tDjCREJx1EuO3Hpx7xur3C83aHvetKW+HbXlMoZexv+1vZJOdR2
-	 akKLblPYaVpXgVFoiaLL982irX4Zau7GKW8aIWH+QEK2ZpEgvqVPGnhJQ1+MsBc+jqKAs
-	 f4IIni34+AN7uo6ykH2i3GFqPoc9SW+o6r8TiM6J4ttdrwXi2uCtaQj/Y4p23y8j15rjS
-	 ldjkorXoqPzIQrVJ6Rig0zm+tB3z8pBzkiUlZCUgFWpGV70ZKQoeWRFyNF/ZQ+MJqEA==
+	t=1796555387;
+	b=kuzN9VvYe1q4ecJO4hFTSsQITGm8/rr/E/cmCb6sWiGdDc+wsJJuOig0kun1myyf7J2f
+	 1U6agAArBDje+nEmzEQAa0RHIE39SwotAjykp+Zj+GiSh1CfFYKXhPbU8jfXxeYY9k9Gn
+	 rSxn82a4Zk5YXCKUJaxGCDuF66WoUzhNB0kho11z58oi+kdk4cz5bTc5MqhfhuG+wJhtZ
+	 3tejkfGEtMI7U5Iaca2kmV3dglcE56dFs2sh6P1ImdnoPk44gx8NyN+lMhz+5f1gyhLxX
+	 ROW6r4Ph+0lOluCr7Bybio9F19sYS0nmv6/Bc+sO+ohQ67yyAOYV5OjuGjGOqZo0SKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555387;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Zpg5yyAhPXWNgtDGNgjusrldMjyAwlCIDP+BTHGPlVg=;
-	b=CEumKy2rVF2DMJAajxPMAmQe50z7uBtNkdvmkAXfC0mIRf8g00HiuxhCIszFgr+UEk1o
-	 rCrTEWobvyy0TJwObKsBC9i+P0a8axu92z5i0KI/s8bObVR/5R9hcfutif6zluq19Fxd2
-	 zTiJQY60A6fJGgFOrAbxfmJUphaNR9XjQ+vbFe83S76WeZ39oYr2wJCgSxXybe1D8jwmG
-	 YHaYuTualDWIb3h/rSPWrzK+6e5ODz0EB1QaYpsprHmLQiaQO6MBrScg6ZepOxROFJh4+
-	 4J4frHp3gdy0VoK8fSExSYJIcsmHWUxOwKnRC/MiX4vGPbriwx0mX3WSc4KxAfeQUXg==
+	bh=684T+KG+xg51hR10joiAS83DMiBOagaQDyOzlI1z92I=;
+	b=qUCwMpYyZ13v9MhmNBZkrgBmK6HChioCEDb/3PYXvhCVM2Pry534fmohpc9tzBmbdaXB
+	 yJ8yu6LnIe6/y0+2Y9qyNvI9ZxmxWU8ZER5WSLzXF+Zo0TTeRP9LNbN0ahCY+ENgkAKFd
+	 1W38pViWbBLXq6A9g279hXEGDYDxpmj5jpgxQaDHGN6eXUcahXgsAc2whaaZY2p4ns+j4
+	 2sVUp78mqEDOz4tiwdiCP0Z2AliNS3mL+YGAzkcwqRCcM218xohz6qzSQkUrKorbiIbpf
+	 EVvTq2QJ7DMgbpRSeJwi5lAp0YwdGQJ+WK5ATTmbPfqOg2YdPIUVB9P8uQaf2mSGpzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
 	arc=none smtp.remote-ip=193.175.24.41
 Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97AC606A31F;
-	Sun,  6 Dec 2026 11:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97AC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7A0606A31F;
+	Sun,  6 Dec 2026 11:09:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B7A0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id F33E3100460; Sun,  6 Dec 2026 12:00:21 +0100 (CET)
+	id 0500710045F; Sun,  6 Dec 2026 12:09:44 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id B2AD3C0193; Sun,  6 Dec 2026 12:00:09 +0100 (CET)
-Date: Sun, 6 Dec 2026 12:00:09 +0100
+	id 3FB3FC0193; Sun,  6 Dec 2026 12:09:35 +0100 (CET)
+Date: Sun, 6 Dec 2026 12:09:35 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Imre Kaloz <kaloz@kernel.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH v2 13/53] MIPS: SGI-IP27: add the Bedrock hub register
- windows
-Message-ID: <axVAORrsIw-tIZFr@alpha.franken.de>
-References: <cover.1791890466.git.kaloz@kernel.org>
- <b7cfc6e2171c2fdbda2b37fb2b9d3816c297b42c.1791890466.git.kaloz@kernel.org>
- <axQRUmXg5T-dloVi@alpha.franken.de>
- <27fba7a5-0925-46f4-a522-f54f4108b4ca@app.fastmail.com>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Aibing Chen <chenaibing@cmss.chinamobile.com>,
+	Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] EDAC/octeon: enlarge the L2C error message buffer
+Message-ID: <axVCb8cPgDKIr-3u@alpha.franken.de>
+References: <20261114121516.1306-1-chenaibing@cmss.chinamobile.com>
+ <axP2Vz4eg87Tybol@alpha.franken.de>
+ <20261205181924.GAaxRVrOE5VXIlb8n1@fat_crate.local>
+ <axRsZT8JY1vsCps4@alpha.franken.de>
+ <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -56,24 +57,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <27fba7a5-0925-46f4-a522-f54f4108b4ca@app.fastmail.com>
+In-Reply-To: <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
 
-On Sat, Dec 05, 2026 at 04:07:11PM +0100, Imre Kaloz wrote:
-> Hi Thomas,
+On Sat, Dec 05, 2026 at 02:00:20PM -0800, Borislav Petkov wrote:
+> On Sat, Dec 05, 2026 at 08:56:21PM +0100, Thomas Bogendoerfer wrote:
+> > I've reverted it.
 > 
-> On Sat, Dec 5, 2026, at 14:27, Thomas Bogendoerfer wrote:
+> Thanks!
 > 
-> > why not the name file bedrock.h ? 
+> Btw, I'm still open about fixing this buffer thing properly if it is actually
+> a problem but not based on some heuristic only.
 > 
-> I named it after sn0/hub.h, which it sits next to in agent.h, and the
-> old IP35 arm there already included sn1/hub.h.
-> 
-> I can rename it to bedrock.h in next round if it's preferred.
+> Alternatively, we can deprecate those drivers if no one uses them. There's no
+> point in wasting energy with them...
 
-as everything talks about bedrock, please use bedrock.h. Maybe instead
-of HUB*_IP35 using BEDR* defines would express the same. But I have
-not hard feelings about that, so depends on the amount of work needed
-for changing.
+[    4.656628] EDAC MC: Ver: 3.0.0
+[    5.024039] EDAC DEVICE0: Giving out device to module octeon-cpu controller cache: DEV octeon_pc_edac (INTERRUPT)
+[    5.034536] EDAC DEVICE1: Giving out device to module octeon-l2c controller octeon_l2c_err: DEV octeon_l2c_edac (POLLED)
+[    5.045544] octeon_lmc_edac octeon_lmc_edac.0: Disabled (ECC not enabled)
+
+while it's disabled in this box, I do have (offline) machines with ECC.
 
 Thomas.
 

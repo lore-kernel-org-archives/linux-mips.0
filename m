@@ -1,137 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638304;
-	b=PTESd1HpwSy069npj5H2tcvJ1pozLfBNnh/5FYQDIY88hoMBQumFHqA27L5Tl5JHrV62
-	 6SgNnS0Klo/LtSq6XJLBD4/rOik5iiDR/3NeIsaSU4yjE4v+66ZPa+yyYpauR7SLG06Kx
-	 3CIc2ClyEl5McL+ybo20idbL8dqVNTPGyqe48y4rZXJoFTeV7p34izEAGaFLITlzZgsND
-	 20Y+4mMv0PmlKC89LbNn7XilhPaFsUw/XhTwLlBGCvQXTTE0M/kLQEy5wRnEVFvNIdeYH
-	 AY/6I0RXz+juPKKGB82rgz8ZMRbQt/oSHXbNklyDWbpTKBdkk6r71W7/CkZnu2NSqPA==
+	t=1796640072;
+	b=L2NI9YqW0jOuF7A5OjaxflSi83itMfDikA5Xjl0VFv6TfMy48t5MaT/N78XIAKeM1+JZ
+	 yaAxyH6CfRKwJY8Ht1PlTEDqoY13fYxoZN5ZTWq1HnFT6X22+qysDN3KMQNPVpA2Fb/WI
+	 duj3QOYSaJTzteq3mI5o4gnwVw09cAxHs6K8EVBc/uvogtYTnAaAQWQwN8hO9Bph3F5la
+	 shpLvkHbeYQRlaWwSx44tr3pDpVk+X8ELjRj+9kWrL3GzliXbh7Kf9sjmTMACpCG0z1bS
+	 SUnzYq+9NDzSoBI0l16M8CtaeEp3GYEZjmKuXr3p317gDVPWrmta+L/mjvfuXCnH6rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638304;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=GI0qfV9Ld6HmLeEica6V3ADkzInI4K9/3Mwd1A5Q274=;
-	b=CKSP8Rg0i03478Irkvv/9DLKbsVyPSuN8G06ToI8XSCZuukivqFQX1pPnDKG/ipQ/e8l
-	 R/GsN9ibY9hWJw9Z8LLygcltFQ92iILVuXz6CUR590RIXdzz9BHqKVU7LpNxd4JUFMRp9
-	 lOOPj0PhtDbC6grp100CnHK790u4hRQu847hwFa99wzaIhHCivXcMhlRzMjwSYhtNY7tC
-	 nLGWD3NQykjNcLnvgsG8beKAR5aTlpe7CfnjL72bc/u2hwQBi3izJoo93Vcgn9aiNWrsU
-	 GjDUcRjGRZKb248/hE0MP+grriDbjC9ra5FOxWhvAqBLD0A999r98h9KTBUvfKfU2Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640072;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=RYj5SdyUh4Scewt68kJ6kykDM8CD6ZTyTs0XE/VfSVE=;
+	b=BWrbl0guJfBnKxFEzeo5wYY67sj7IZBLZg/kKtXbB1OIE3I/ynNCi6vhL17ABmyQrneX
+	 Byfj09F5jQZCPFuaPPjBBIG2IAksicvFXcwrMO6/UyNKvK7740DfN5cXzMyf8zFzknXPW
+	 q4VZylRqQBDDklsUIQK8/ZK/FK3qN3tu8j4Sdc052iqOt7rpjlgo2rdqoWXixfpyS0LJ0
+	 02eVz/5DeoQ8iZwyy6mNKqoaK1qHuS+1G4vZOLPsl1Zx2A3soeZyz12soaXweFyPDHs+W
+	 nLDJ4WrGP7c+y61y80Yn6kJEJGakHf0yKcjjHUsKH5MvtfVIPrFAc4b3Kc1TVPY/tDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+SWB4Lc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+rhnrIV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB8D606A321;
-	Mon,  7 Dec 2026 10:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4B0606A33D
+	for <linux-mips@vger.kernel.org>; Mon,  7 Dec 2026 10:41:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+SWB4Lc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787671F00936;
-	Mon,  7 Dec 2026 10:11:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+rhnrIV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 987781F00A12;
+	Mon,  7 Dec 2026 10:41:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638304;
-	bh=GI0qfV9Ld6HmLeEica6V3ADkzInI4K9/3Mwd1A5Q274=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V+SWB4LcodFi53b0zkERZq2k3bqMGoeT/X8DkbZIIXBN1jDHYM58tB7xtI1O6IRVY
-	 mayUWmdS5Ahagkr/Q0bdJVVxCABSxI8vgBY8FEfvojQ5qGb6TKLVMoT5TQWsz79CYu
-	 9Hd5NwDbEhjpU7LCqocSoQChwBEZlNEDDrApI9SiAcUAXPfzi+u22IKV1r6GYZx13w
-	 DCgb4lrga7iHcCd5lApNwyogKz0DQbmk6BpfapvYdNW3b4XDt9qWc0fM3ZUbL7nVYP
-	 RO46ask1FjkITw8SACQX/aRl1bYKWNvbBa9D5x3QVxHT4kTOUeTuR4dQM7cpbFI90a
-	 D4vH83WsBKvxw==
-Date: Mon, 7 Dec 2026 11:11:25 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: Juhyung Park <qkrwngud825@gmail.com>,
-	Yann Collet <yann.collet.73@gmail.com>
-Cc: Michal Wilczynski <m.wilczynski@samsung.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Sungguk <sungguk.na@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-s390@vger.kernel.org,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Corbet <corbet@lwn.net>,
-	David Laight <david.laight.linux@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Yann Collet <yann.collet.73@gmail.com>,
-	Gao Xiang <xiang@kernel.org>,
-	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
-	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
-	linux-erofs@lists.ozlabs.org
-Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
- vendor it instead
-Message-ID: <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
-Mail-Followup-To: Juhyung Park <qkrwngud825@gmail.com>,
-	Yann Collet <yann.collet.73@gmail.com>,
-	Michal Wilczynski <m.wilczynski@samsung.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Sungguk <sungguk.na@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-s390@vger.kernel.org,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Corbet <corbet@lwn.net>,
-	David Laight <david.laight.linux@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
-	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
-	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
-	linux-erofs@lists.ozlabs.org
-References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
- <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
+	s=k20260515; t=1796640072;
+	bh=RYj5SdyUh4Scewt68kJ6kykDM8CD6ZTyTs0XE/VfSVE=;
+	h=From:To:Cc:Subject:Date;
+	b=j+rhnrIVNx5Q7GKzszcFwdAX3/icFj403+/8lFaRIxNrBYdurYT2gzfCieqadFsfm
+	 t1X8McDzCbA0XT8EH+oAKilpEeIppjA6ViiwI5uoVNeOpttXY36HaBg2nyJF+lD0jP
+	 i7od6YeDyUesyXHquduAgITfckglNd+5STlIQ6bGJ9ZuPmDlogRrFddTwLlKfq842o
+	 yiyxzXQqlQ1HmJTfl7OXBgGdc1IVjs6qLtGIdLqvwCrsnuLrrwyN7xAtTQETk3nlyd
+	 0dEIFSuowhXYR1WszfjCLabBkzFNDwKwv0hhhOqzVrJZCeUX+H7dsomqX8WnqpEPaG
+	 RIajv89fADPDA==
+From: Thorsten Blum <blum@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Wu Zhangjin <wuzhangjin@gmail.com>
+Cc: Thorsten Blum <blum@kernel.org>,
+	linux-mips@vger.kernel.org
+Subject: [PATCH] MIPS: decompress: Print full 64-bit addresses in puthex()
+Date: Mon,  7 Dec 2026 11:40:48 +0100
+Message-ID: <20261207104049.349029-2-blum@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -141,37 +58,39 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1046; i=blum@kernel.org; h=from:subject; bh=qzvvOTTUlWlYn0K2LnN7eNjqPVXvX2JMX2SB/IMmTXo=; b=kA0DAAoWXqtxINjMdS4ByyZiAGsWjTGhRUFP47LYC9QoZ9UYXc1P47Rcxwdy1owwnaeyiXJwL 4h1BAAWCgAdFiEE4Jr4mE11fHmyNFi5XqtxINjMdS4FAmsWjTEACgkQXqtxINjMdS5MVwD/WNrV Inkme+Rk0TYBrc1ZdiPyZZ50EgF8Sp5yFTepQvQA+waAlu5cLqYwfhp9zu7XzZz9k2+TMMLvXE9 ERJzbcMoB
+X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
+Content-Transfer-Encoding: 8bit
 
-Hi Juhyung,
+puthex() only prints 8 hex digits and drops the upper 32 bits of 64-bit
+addresses. Use the width of unsigned long to print 8 digits on MIPS32
+and 16 digits on MIPS64 instead.
 
-On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
-> FYI,
-> 
-> 1. The 'current' macro rename is merged upstream:
-> https://github.com/lz4/lz4/pull/2112
-> 
-> 2. Latest LZ4 tag causes EROFS decompression corruption.
-> I've been personally running latest LZ4 and encountered this recently while
-> working on Android.
-> 
-> This was fixed upstream via https://github.com/lz4/lz4/pull/2102
-> but not released as a tag yet.
-> 
-> Once other merge concerns are resolved, might wanna ask Yann to drop a
-> stable release. I'm sure he'll cooperate if it's for kernel merge.
+Fixes: 1b93b3c3e94b ("MIPS: Add support for GZIP / BZIP2 / LZMA compressed kernel images")
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+---
+ arch/mips/boot/compressed/dbg.c | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-Yes, thanks for catching this.
-
-LZ4 v1.11.1 codebase is now broken, it should be fixed before
-this series lands into the kernel:
-  either this patchset merges the inplace LZ4 fix or
-  wait for another new LZ4 release tag.
-
-Thanks,
-Gao Xiang
-
-> 
-> Thanks,
+diff --git a/arch/mips/boot/compressed/dbg.c b/arch/mips/boot/compressed/dbg.c
+index 95405292accd..b49e24bbbdc4 100644
+--- a/arch/mips/boot/compressed/dbg.c
++++ b/arch/mips/boot/compressed/dbg.c
+@@ -27,13 +27,9 @@ void puts(const char *s)
+ 
+ void puthex(unsigned long long val)
+ {
++	unsigned long addr = val;
++	int shift;
+ 
+-	unsigned char buf[10];
+-	int i;
+-	for (i = 7; i >= 0; i--) {
+-		buf[i] = "0123456789ABCDEF"[val & 0x0F];
+-		val >>= 4;
+-	}
+-	buf[8] = '\0';
+-	puts(buf);
++	for (shift = sizeof(addr) * 8 - 4; shift >= 0; shift -= 4)
++		putc("0123456789ABCDEF"[(addr >> shift) & 0xF]);
+ }

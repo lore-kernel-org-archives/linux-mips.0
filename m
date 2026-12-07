@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641281;
-	b=HHU0D80jzLZtIYD7FrXucS3oyYxxsRlgKxVug9Em2uPwa57HUQHEIJiUiR5QQBqvRk9Z
-	 FYWuXRMWocfGnQFQwGrJN9anbnwITpSOSuh7XSVTLG7+/dr7JKX394rPomoLoJtJ/W9Cy
-	 Alh6+z4QY9Rk9G8QDdWm2LvapPVlF3q4HjyLMzfnhSAjsbGns4hAmxIN2fpSa49ZsTb3b
-	 AJNT2Rq7Ys+RPeKLSiQRKdwZ19wJXgrTe85x16DxBA/kSWQJ37wnnUIHzuQauIwbW8SS5
-	 g/kHBbMCJ0+xGBlGYX+MeW7nepTxXtWEB98YlHlOhSIOmOmqNroopYo0h76jCwfJirw==
+	t=1796642510;
+	b=Wl0ORvUprTNw0TEJTc488gLzyjQl5wuBwbwfo1ti2Hm7lqtm9FCD8J95anMp2NbxnjGi
+	 RCpkdqFNE9Q+b/Vl/0kvcz9Ol1qDgBEBAw1LaiCULL7wey2yLC2gHvGYh2CQQJLFRTdsy
+	 OvoNwi9aaoPNWiRovjMeXaLMzpnCZoTcPSM+dzReotXhw1uxHnxNfE3XWUUSaWU6+67hJ
+	 763zDdau2HSqAgXgKYffPYKW4w6b6mscCxwRa+iG2Ajz8icLV/07sJNCueuivpcUbETno
+	 Sa0dMZv9DdcLFhJgaQTp97p1+7I8ZQijxllbTbwsS7rRSjnX+BH2FOSIbcMA9kju1hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641281;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zF3I1XWH0o6TU+cl5Fy2DtlSgJQJbXlmjj8ii1+Uvtk=;
-	b=XpcqN+gMmMON8Pp9xlC/j3MOsPkkFUD6FHzZR9FE8zbjjPFb4TZheV1RlIm2yKziiv2P
-	 jLu0tflvjH7YeS5h5E2p7GU26YXlxM283CnOEosvpa9uqVRE/jDrzL498nY5BMCnzGC+V
-	 223hmOCi851OrIekJHCj92x0/UQyVgFKHHPJrFlhTTnrR3bHsHgEUbBU70OmKeAh9wIkz
-	 nWuzit7X9dPUpoE1SPiWS05aiaFfSkJ5VXCh0NaMbLXoSpjZuXCmweYdY0mRnZfcU3ggH
-	 /UKcKHRdNE9zxzjiXzVATxeXfad7sLc0ejJix3kJPMCM7khH+FMnYqwwb0RGIvimJMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642510;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ONGHZrNYbY+KOGVKWdNSHJ3JtjOpGo+/BnM9PftKWCM=;
+	b=qI/FwrxQvm8blyKFdu5CTc8RuwAA/ktrdzVkA6/DTO1X0adNINiPqIg1x5Erldr7A/cC
+	 4Jh0z7AXKPFzm1cxGfeYkHW/wueYi6wAHBVtpkZ4PAKjRlQFZ/2XXwDc4vwWj64w1g3EB
+	 vgQlr3NWk3CPy/kOrH7e0YoVomzhnJ4tCK3sGKVa+v8OnZtDfzpK9F+sFxfDEsJHNz1DV
+	 Hmh5pmYYeqvpkEUqhv5aUhctsIw0O5+avyPaWBImqNLWTn3asZyO5HFCNLhwzP4011cyP
+	 hRSbb1m/tO9ivq3ZO0ccW9IPKIX5qFsqVvB3cW1ND14TkYBQWoJKdpVWNC72xde95Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F0IL5a/H";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gKmhZLGV;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7B325606A31F;
-	Mon,  7 Dec 2026 11:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D9C606A322
+	for <linux-mips@vger.kernel.org>; Mon,  7 Dec 2026 11:21:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D9C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0IL5a/H
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C93741F00936;
-	Mon,  7 Dec 2026 11:01:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796641281;
-	bh=zF3I1XWH0o6TU+cl5Fy2DtlSgJQJbXlmjj8ii1+Uvtk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F0IL5a/Hxt190eAiWiSMEp3c0kXBojdx2N3O5gGf71/TIN5ATGyZo7mqXVxbmc7Eu
-	 1XSmhTm/EouA6RkjxV8aW7Hxpl9Slyn4ryQIk44UkRAUL+bwX0IwuI1BP1MKsudXEK
-	 B3FnMdnCa1iyz0If+o//55VawWm/EhhmQjmMxHvyExfrcTv71mI/Y1L3padaEVvlaW
-	 +F7q3S4y+fyoXx4fpiG/ZUn6QD1UkWmX/P4asmg7dquhE0g5t7F7D1/bhV9O/0RAUB
-	 9NSHSmKq+vS0u/gjCKmDJeLjRmR22ERuQCRK8xBx4WjeG306tnKIfRbK7VDToGOPjR
-	 oeEQlJH/KMJuQ==
-Date: Mon, 7 Dec 2026 12:01:19 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: "H. Nikolaus Schaller" <hns@goldelico.com>
-Cc: Olivier Louvignes <olivier@mgcrea.io>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Paul Cercueil <paul@crapouillou.net>, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Discussions about the Letux Kernel <letux-kernel@openphoenux.org>
-Subject: Re: [PATCH v3 0/2] pwm: Add the Ingenic X1600 PWM controller
-Message-ID: <axaRvaTjct-NXuD4@monoceros>
-References: <20261102201325.29507-1-olivier@mgcrea.io>
- <F04C8980-F5D1-4828-9174-7780B794C4D2@goldelico.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gKmhZLGV
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so1419692b3a.3
+        for <linux-mips@vger.kernel.org>; Mon, 07 Dec 2026 03:21:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796642509; x=1797247309; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ONGHZrNYbY+KOGVKWdNSHJ3JtjOpGo+/BnM9PftKWCM=;
+        b=gKmhZLGVbvLiMXkPG70kEyDbh6t1wutp41roxINFR+xiCeCQZgrJRCLWFCeqWyd1SL
+         jX6vpeOEJsS7dPIHfbFbvC72Htq5kqwlVBOfzoTUEeXv4Y4eP3r4PvTH1jcvvZt3iobi
+         pyFamWdsjiGpeUKBWvelyTW+ci0ACpRgbFmFMOK81fKkcd+xyF+NELPjNKguPEusBMdJ
+         ODiuZ1rCrZQyfgbmrvX2McixJfRCI1jeqoHL9F7bIW9Veqsz46sN3cFn25zV/AVqQmr0
+         y608XWQ35Ydg4c4qmEt9UIuRbo/dWip6SGXxAbXH/+3ew7RZpe+sYqyQXu9E7lFtmm0Y
+         +uDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796642509; x=1797247309;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ONGHZrNYbY+KOGVKWdNSHJ3JtjOpGo+/BnM9PftKWCM=;
+        b=tq2chjIqWjnlmM7OQUypNUARGgeSOHDnSRcsrurrnC8niTm+U0k0MTsjV96CaieZOf
+         FlOR2lzTYVy7OiNCN0SR88laELWYXaMR/lSP34cqpxcjq+HEa3gKCoqDaU1J2MPvduTR
+         YoxPhS3Xe2iWGSNm1aYwHDLfhgLpQ++Bnwk9jQEXUa7/sLGTTToUTYwPywL808a3AaSP
+         YTjZLUXNjD2qQKGDAoA7INsy9DQ/LFAW2q0Lj9LJu/vCbGQNT1YrNdzYukvKVsv7dfB+
+         VLrPmqghnPjQQTw/Q0RX1Ee09xL1UIg4+gYM5QacCgcKCmXwa3bEUzURAe76JzpJ46/s
+         C9QQ==
+X-Forwarded-Encrypted: i=1; AL+hErHPch/x8IIVhH2ZoAe2LhX6eskMVDh4gKCR3g4gAh9Pu0vaMv1T01h4sYvyvxUF+Ah465oXSjPDEVRm@vger.kernel.org
+X-Gm-Message-State: APuU4Z98E/XQMndQvqq4cmtQ+nDPMBn+Mss287w7f0QMatUMzlr2AKRz
+	XuZPFsvJGd73gJR7GSqqdSiBpK1pJsvmUz0gqSxlgl4Qo4elJqFJnYs6
+X-Gm-Gg: AZFdTZd/mP8TsRNhmkAj7bqwD+grUUiU1ZMv29kWJG2fEFHKmo5VQa1AHSTPETnwJEz
+	le11GD3IbLC4AB1oOCgjGSp7A7yC9J7vYXeJcYQX8aB66VmocPg+orLHevC6bED8fVHMz6AKE/+
+	f2Ya/AQIzJgginxki7vpvjmycGieo2fH2LLglPgrKe39w4a21PTleoGL7VLk0ba8JPwcVzEBu28
+	ta+2e22iS1NGegx6WSHLqXp1ecKX01lqD4OahDEmZ+2g7ZGwGf1V/eVNwGd3xm7U46ZKcPOf22p
+	OZVxJwiBaBd4UyT4z5REiic1UfMTIZcRzORKdIltYfnNtRlXT2N/vWZa/Sdy7TbY+GPZqG89QEa
+	UybSVdgqVf0PEH9SAlhLvSmmmL6AceyRjpHELlik1GX/OtUvTbiSw6z5GLmhVLJBjdXx6t2yKYm
+	QceRo0p4Eaeh+ZatzDU3qIUsxsZaQSewGoNV/3QMUyMJCtpQaVRjFF/Px6eN5lFddYY4nhOJ+lK
+	JcLu2bf2bZSfkn83TLT5xmkci1xx3nQ/edtBGekcF8MWtl3WoA3O+gvKdgQuf15BUNcxSZHgMot
+	njk5ayj1yBc8Wok8SUsTxPWmVl64dafhXia2zms7r/t+8EbDCPo9E492CfPcmBXVx40N7P/6924
+	=
+X-Received: by 2002:a05:6a00:3e1a:b0:874:705d:f64e with SMTP id d2e1a72fcca58-8de2d4266fdmr9068612b3a.28.1796642509110;
+        Mon, 07 Dec 2026 03:21:49 -0800 (PST)
+Received: from loongson1_single_v3_final.eml ([177.2.22.192])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13882c8asm5643635b3a.52.2026.12.07.03.21.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 03:21:48 -0800 (PST)
+From: Wang Haoran <haoranwangsec@gmail.com>
+To: Keguang Zhang <keguang.zhang@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, linux-mips@vger.kernel.org, dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] dmaengine: loongson1: reject zero-length sg requests in prep_slave_sg
+Date: Mon, 07 Dec 2026 19:21:41 +0800
+Message-ID: <179664250136.7144.6299811304789215638@gmail.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -60,126 +94,50 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="yu3ld5peh6kmg7xo"
-Content-Disposition: inline
-In-Reply-To: <F04C8980-F5D1-4828-9174-7780B794C4D2@goldelico.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
+dmaengine_prep_slave_sg() forwards an sg_len of 0 to the driver
+unmodified. ls1x_dma_prep_slave_sg() does not reject it, and
+ls1x_dma_prep_lli() then builds no LLIs (the for_each_sg() loop body
+never executes) yet still returns success, producing a descriptor with
+an empty lli_list that is queued as a valid transfer.
 
---yu3ld5peh6kmg7xo
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3 0/2] pwm: Add the Ingenic X1600 PWM controller
-MIME-Version: 1.0
+Reject sg_len == 0 requests early. A zero-length transfer is meaningless
+anyway.
 
-Hello,
+This issue was found by static analysis.
 
-On Thu, Nov 05, 2026 at 07:01:07PM +0100, H. Nikolaus Schaller wrote:
-> Hi,
->=20
-> I have started to review and compare with our (old) pwm x1600 driver
-> which is based on some vendor driver. It appears to somehow support
-> DMA.
->=20
-> > Am 02.11.2026 um 21:13 schrieb Olivier Louvignes <olivier@mgcrea.io>:
-> >=20
-> > The Ingenic X1600 has a PWM controller of its own, separate from the TCU
-> > timers that pwm-jz4740 drives on the earlier Ingenic SoCs. This adds its
-> > binding and a driver built on the waveform callbacks.
-> >=20
-> > Changes in v3, after Uwe's review of v2 (thanks):
-> > - Krzysztof's Reviewed-by on the binding, unchanged since v2.
-> > - Kconfig and Makefile entries in alphabetical order.
-> > - The programming manual's link in the driver's header.
-> > - The limitations comment says what 0 and 100% do: the channel is
-> > switched off, its output held at its idle level.
-> > - No mod_devicetable.h include; bitops.h for fls64().
-> > - X1600_PWM_MAX_COUNT from FIELD_MAX(). PRESCALE is four bits wide, but
-> > the manual reserves its values from 8 up (section 13.4.7), as a
-> > comment now says.
-> > - A comment on why x1600_pwm_ns() cannot overflow.
-> > - The prescaler computed without a loop; it matches v2's loop on 300,000
-> > random waveforms.
-> > - A channel that is off reads back as 0 or 100% by its idle level, over
-> > the period its counts give, and as disabled only with both counts
-> > zero. Its initial level plays no part then.
-> > - .write_waveform() no longer waits for BUSY, the clock rate is taken
-> > exclusively and cached at probe, and the chip is atomic.
-> > - Fixed: v2 changed the divider or the initial level of a running
-> > channel by switching it off and on again. A channel switched off
-> > finishes its period, though, and switched on again before that, it
-> > keeps its old word, so the new waveform was lost. v3 writes the
-> > divider, then loads the initial level and the word through the update
-> > register, running or not.
-> >=20
-> > Uwe's questions about the registers, measured on the R1's channel 0
-> > through /dev/mem, with its pin sampled through the GPIO port about every
-> > microsecond and the clock divided by 128 (a 10 ms period):
-> > - IDL is the level while off, and nothing else: set on a running
-> > channel, it changes nothing; on a channel that is off, the output
-> > follows it at once. So it does not depend on the offset, and every
-> > write now sets it.
-> > - INL is loaded with the word: written alone it changes nothing, and
-> > with an update the new level starts with the next period.
-> > - A word written without an update changes nothing. After an update,
-> > BUSY stays set until the period ends (8.7 ms in one run), and a second
-> > word written while BUSY is set replaces the first, which never shows.
-> > - The divider takes effect as soon as it is written, in the middle of a
-> > period.
-> > - ENC clears EN at once, but the output finishes its period before it
-> > goes to the idle level.
-> > - An update on a channel that is off keeps BUSY set; ENS then loads the
-> > word, and BUSY clears at the end of the first period.
-> >=20
-> > v3 itself was tested on the R1 with PWM_DEBUG, sampling the pin the same
-> > way. Through pwm-backlight, 30, 60 and 99% measured 30.8, 59.8 and 99.0%
-> > high, and 0 and 100% switched the channel off with its output held low
-> > and high. Through sysfs on channel 0, with the backlight unbound, all on
-> > a running channel: a new duty cycle; a period from 100 us to 1 ms, so a
-> > new divider, after which it ran at 1 ms and 25%; the polarity inversed,
-> > so a new initial level, after which it was high 75% of the time; then
-> > 0 and 100% inversed, and off. PWM_DEBUG reported nothing.
-> >=20
-> > The X1600 has no device tree upstream yet; its support is being posted
-> > one subsystem at a time.
-> >=20
-> > v2: https://lore.kernel.org/r/20261025191624.9219-1-olivier@mgcrea.io
-> > v1: https://lore.kernel.org/r/20261025084643.93167-1-olivier@mgcrea.io
-> >=20
-> > Olivier Louvignes (2):
-> > dt-bindings: pwm: Add the Ingenic X1600 PWM controller
-> > pwm: Add a driver for the Ingenic X1600 PWM controller
-> >=20
-> > .../bindings/pwm/ingenic,x1600-pwm.yaml       |  47 +++
-> > MAINTAINERS                                   |   6 +
-> > drivers/pwm/Kconfig                           |  11 +
-> > drivers/pwm/Makefile                          |   1 +
-> > drivers/pwm/pwm-ingenic-x1600.c               | 289 ++++++++++++++++++
->=20
-> Here I have a first question about the naming scheme. It does not seem to=
- be common
-> to have pwm-[vendor]-chip.c
+Fixes: e06c432312148 ("dmaengine: Loongson1: Add Loongson-1 APB DMA driver")
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
+---
+v1: https://lore.kernel.org/r/20261026115113.3359939-1-lixicaicai@gmail.com
 
-I'm happy to accept pwm-ingenic-x1600, IMHO it's a nice addition to the
-filename and makes it easier to match against ingenic,x1600-pwm.
+Changes in v2:
+- Split the two independent fixes into separate patches, as Frank Li
+  requested. No code change.
 
-Best regards
-Uwe
+Changes in v3:
+- Drop patch 2/2, the issue_pending() guard. Sashiko's review noted that
+  rejecting zero-length requests here already makes the empty lli_list
+  unreachable, and that the guard's early return would wedge the channel
+  by skipping ls1x_dma_start() without completing the descriptor.
 
---yu3ld5peh6kmg7xo
-Content-Type: application/pgp-signature; name="signature.asc"
+ drivers/dma/loongson/loongson1-apb-dma.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsWkfsACgkQj4D7WH0S
-/k5qYAf/eDBo3e47ZdjukgAGjN7ULEGIrhc/5dtenccPDaKHotZUe2sMPUbnizqQ
-tgZzIp54+he/7LkKlJKPriJO93GyCU/CX88xicqyWkcYGFm2S6z/q5aOYYy1Rdhq
-St4c+wMs7JI8ugJEg3IzNJeThVm4ANyCAQNCVHPfWN+0WT05rZdAkRQ0ARSFZSun
-jUL6KOT3exfs7mF/8wsGCcFrQILzLFO8dRqnlCQgawk/ANRU9NRKEGsodLLSJUHI
-rjy4Cn+MOYZTYFjJ/kjv3+GgvCws20EdTa6gyQwgNZvUkL99eOE6nbCVuInns++j
-lMi97Z4Zp5uZc6mGfAS1QUoa6m6hnQ==
-=DMYN
------END PGP SIGNATURE-----
-
---yu3ld5peh6kmg7xo--
+diff --git a/drivers/dma/loongson/loongson1-apb-dma.c b/drivers/dma/loongson/loongson1-apb-dma.c
+index 10a1920ff6c2..d24331292d49 100644
+--- a/drivers/dma/loongson/loongson1-apb-dma.c
++++ b/drivers/dma/loongson/loongson1-apb-dma.c
+@@ -297,6 +297,9 @@ ls1x_dma_prep_slave_sg(struct dma_chan *dchan, struct scatterlist *sgl,
+ 	dev_dbg(dmaengine_chan_dev(dchan), "sg_len=%u flags=0x%lx dir=%s\n",
+ 		sg_len, flags, dmaengine_get_direction_text(dir));
+ 
++	if (!sg_len)
++		return NULL;
++
+ 	desc = ls1x_dma_alloc_desc();
+ 	if (!desc)
+ 		return NULL;

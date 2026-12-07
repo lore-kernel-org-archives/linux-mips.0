@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643638;
-	b=Ao6jCb/hfK4pA9XgtXJypn+x6cvKj21VPjIiJYxjhMHWlE6DoTu+G2KAFDCJB4+qmyqk
-	 cr4bpmVZiVB8aJ1eUJykRFnbOc20Yz9ffIm1A/lW3Pk/g8td3Vb/JssDXhJz51YKpiZK/
-	 x/RjV2HSWo8/RWx/tdUE2ZrYd3j92YtZp0Tj+X5D5Uvo6lyVXpMcNlmIZXO1GhWr+sw2Q
-	 DwjHi14zd/JjBlxQo3994tjkeJLD+aCqAPqFJiRbwPFXis3ipiaR259VZmAjafqOG/V89
-	 G8MnCmUShwur/QY2YWiRDYapsxbN/Dfofkzrz6mzGI1zIA1xFQxHQc4Hu7tS2vSzsgw==
+	t=1796643640;
+	b=W2hv5m81CSlY3ZTo9nXq1TeTGkUTsNGhIZxb38RJ+zC26fPrczWp3HAtADoT7szzsbC1
+	 lZzJkvs8rPGg9CE3xhAyQZntKm2EBqTfC3EpNa8BV7DELYxTT2mAbhm9DPWUlVREo2Zux
+	 qVJIO91+SQqEylKBxKcAdp8o/OIWmt3tp52pcpWeS4PE3jy5iBWBRc2JYzkT/1gFSRqZO
+	 qllmlX9/UzgpO3ssibchPaI6RkjMg/scfwY+0rvRjM9UUg944XjWr0fu+9tVwDCPQLp63
+	 b02rXMamE0yD1pbovzg4/cNlwaE7hhuZik1DxaPp3uHA6vMcNRimBkASIkhTsKzoqsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643640;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=irBCHTYxyG1J2uG/CJ2EslkUu5qtfIwI59Tf9PpItcI=;
-	b=p5Mm3+WbLKfGr7s9Lx+wpXngbtyEsSk6aew9BLpn6mLWmbRp9HrRFolIDrdINVFv/dbj
-	 FOXhSTxOqAGbe9a08VGaPhC8jebF0chYeRT4qvRXb2grZ0ze+9OuP5Ioo5PQiAGTbhDfG
-	 gKk0Xu1ZmfW+iPt0QtGp4f/UQWFdIxmr53b6WmmBnTo1DQjM6SLm+eZvFV4SpzGVDt2hS
-	 gl8ONoPmHD7Q/tacKHGBgBDJR01UINqV+bdQZDHqYH7jK5txU2MAo+OSWtp3JNiQ44RfJ
-	 YX9zbx7rkmSwig7QKAUclsfgcU7DjeuLuKgBd6L66mspTYz2TgiEUt2/WeJU9JjU4Hw==
+	bh=BfYxKXkzaZUblnkzg1AS/FPg05iRPYq9GIW6lfgIU+g=;
+	b=D9pYchYTMDAvbwxTimwfasHXGHRvycy920ck+mLmF63a7MCEfx6YihQrAsLWGbXiLi18
+	 bbWtXjvG+rEDKe+SQWEOUqNcl/aI4OUsQEgNrd5vwnDZpTFVN6u/JgsuoS15B3YlkwQBi
+	 boDm2fa214/ZQgFbSnASghlUHU/+6CLQaNf0kmevm23QjRpvQHNZqW0tTlw+CN0ESeiqB
+	 ImqSAnY+agwowYo/YotWwxLE04n0I7RJSNK/YfDsQbhga88s8s7JY4YntacyKOudJ+pnC
+	 jNwvAppoVZP4nuptrDiR1KXS7qpX20nYLY3SHmc7tlLJ91J+x9+wn+UKXsysHxty6JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr1niajc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4ovD9oJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DCAF606A699;
-	Mon,  7 Dec 2026 11:40:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CEC606A6AD;
+	Mon,  7 Dec 2026 11:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr1niajc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B74B1F00A1A;
-	Mon,  7 Dec 2026 11:40:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4ovD9oJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74131F00A11;
+	Mon,  7 Dec 2026 11:40:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643638;
-	bh=irBCHTYxyG1J2uG/CJ2EslkUu5qtfIwI59Tf9PpItcI=;
+	s=k20260515; t=1796643639;
+	bh=BfYxKXkzaZUblnkzg1AS/FPg05iRPYq9GIW6lfgIU+g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nr1niajc8+PUg9Fr1/tWG2At7XTjmCUURdJ5VnyEs4DsE6DzNiSlNHVgn+sF/mzDq
-	 Eb+I2eiz0BonPgHh5+PSEEptuphP07WBIbaeYwJcV5IWeprjynHXLFR9BktmGIQPfL
-	 Dc6z9fmNHv+EL3E+1KL+m2YXdeQC53MAjyM22Wz/0gVJLPWnfxvMwzbZPnRGfW6ws8
-	 afXh4pagSBjMGpwKQRpEUvDDZNPJvG00V7bn4rVSoIxQ6vnGd+HpBiafEX7bKcr8U5
-	 v56CVqNhYIHlYqWOF2aNQpbU0Zi/NyT3wHYyInp99JSd8g7LiFjYfP0Pwk39MJ/nWI
-	 c1Ynbe+Waq9Dw==
+	b=c4ovD9oJNQ5m770KDBskoncP/Ikzc8oPl31wReTf/Z2y68nuBo6cnazImTsp5Z2hX
+	 BI7P8vrkBy0yWSvzctRkxr72eLsNtuYHOK//Nk8oNAlEt5StA2wDRmG4KXTs0iwDzF
+	 HAwDStqWov0J5bD0cF18PhNqdVVVwPV9nmynEQ5Ggp19AVb7pN5Cxl4mlHL6fRNZ2k
+	 PeFPkrbIv0gEIJnz9XDmqfBv9C5K/niTXgwVfA0NiVwK3OXdgeDNdP3bl0kzIyr2nZ
+	 pZwMzhO+aYDP5TeVjjm4HjXFFMnEE64fLPJ2I492keYIsAnuEO/oY5T+immXCXyygV
+	 ODM+NpKhXF6kw==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 25/30] MIPS: SGI-IP27: register the Odyssey graphics widget
-Date: Mon,  7 Dec 2026 12:39:39 +0100
-Message-ID: <99c0933c7319e5d14e106f053c13e6e582207600.1796598827.git.kaloz@kernel.org>
+Subject: [PATCH v3 26/30] MIPS: SGI-IP27: take the console from the KLCONFIG header on IP35
+Date: Mon,  7 Dec 2026 12:39:40 +0100
+Message-ID: <2eb3a0961eedae1bab70dd97561f2d655a6a7e77.1796598827.git.kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
 References: <cover.1796598827.git.kaloz@kernel.org>
@@ -60,92 +60,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Odyssey (VPro) graphics widget is a direct xtalk widget with no PCI
-bridge in front of it, so it needs a platform_device of its own rather
-than piggybacking on bridge_platform_create(). Its register aperture is
-the widget's small window, and the sgi-odyssey DRM driver binds it.
-The driver programs the board with the widget id of its master hub,
-passed as the u32 property "sgi,master-widget".
+An IP35 PROM records its console UART and baud rate in the KLCONFIG
+header. That UART is ttyS0 on Fuel and Tezro, so when the record is
+present and the command line names no console, prefer ttyS0 at that baud
+rate.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/sgi-ip27/ip27-xtalk.c | 39 +++++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
+ arch/mips/sgi-ip27/ip27-init.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
-index 123e96fc214c..922a3fdd43e8 100644
---- a/arch/mips/sgi-ip27/ip27-xtalk.c
-+++ b/arch/mips/sgi-ip27/ip27-xtalk.c
-@@ -7,9 +7,11 @@
-  * Generic XTALK initialization code
+diff --git a/arch/mips/sgi-ip27/ip27-init.c b/arch/mips/sgi-ip27/ip27-init.c
+index 1f10451793d5..978d995855be 100644
+--- a/arch/mips/sgi-ip27/ip27-init.c
++++ b/arch/mips/sgi-ip27/ip27-init.c
+@@ -6,6 +6,7 @@
+  * Copyright (C) 2000 - 2001 by Kanoj Sarcar (kanoj@sgi.com)
+  * Copyright (C) 2000 - 2001 by Silicon Graphics, Inc.
   */
- 
-+#include <linux/err.h>
++#include <linux/console.h>
  #include <linux/kernel.h>
- #include <linux/smp.h>
- #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/platform_data/sgi-w1.h>
- #include <linux/platform_data/xtalk-bridge.h>
- #include <asm/sn/addrs.h>
-@@ -25,6 +27,9 @@
- #define PXBOW_WIDGET_PART_NUM	0xd100	/* PXbow */
- #define BASE_XBOW_PORT		8     /* Lowest external port */
- 
-+/* Odyssey's register aperture, as sized by the sgi-odyssey driver. */
-+#define ODYSSEY_REG_SIZE		0x00410000
-+
- enum xtalk_bridge_type {
- 	XTALK_BRIDGE,
- 	XTALK_XBRIDGE,
-@@ -180,6 +185,37 @@ static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
- 	return;
+ #include <linux/init.h>
+ #include <linux/sched.h>
+@@ -164,6 +165,26 @@ static void __init ip27_set_machine_name(void)
+ 		gfx ? "with" : "without");
  }
  
-+static void odyssey_platform_create(nasid_t nasid, int widget, int masterwid)
++/*
++ * Prefer ttyS0 at the baud rate the IP35 PROM recorded for its console
++ * UART in the KLCONFIG header.
++ */
++static void __init ip27_setup_console(void)
 +{
-+	const struct property_entry props[] = {
-+		PROPERTY_ENTRY_U32("sgi,master-widget", masterwid),
-+		{ }
-+	};
-+	struct resource res;
-+	struct platform_device_info info = {
-+		.name = "sgi-odyssey",
-+		.id = PLATFORM_DEVID_AUTO,
-+		.res = &res,
-+		.num_res = 1,
-+		.properties = props,
-+	};
-+	struct platform_device *pdev;
++	static char options[8];
++	console_t *cons;
 +
-+	memset(&res, 0, sizeof(res));
-+	res.name = "sgi-odyssey";
-+	res.start = NODE_OFFSET(nasid) + (widget << SWIN_SIZE_BITS);
-+	res.end = res.start + ODYSSEY_REG_SIZE - 1;
-+	res.flags = IORESOURCE_MEM;
++	if (!system_is_ip35 || strstr(arcs_cmdline, "console="))
++		return;
 +
-+	pr_info("xtalk:n%d/%x odyssey widget: reg=[%pa-%pa]\n",
-+		nasid, widget, &res.start, &res.end);
++	cons = KL_CONFIG_CH_CONS_INFO(master_nasid);
++	if (!cons->uart_base)
++		return;
 +
-+	pdev = platform_device_register_full(&info);
-+	if (IS_ERR(pdev))
-+		pr_warn("xtalk:n%d/%x odyssey platform device registration failed: %ld\n",
-+			nasid, widget, PTR_ERR(pdev));
++	snprintf(options, sizeof(options), "%u", (u16)cons->baud);
++	add_preferred_console("ttyS", 0, options);
 +}
 +
- static int probe_one_port(nasid_t nasid, int widget, int masterwid)
+ void __init plat_mem_setup(void)
  {
- 	widgetreg_t		widget_id;
-@@ -203,6 +239,9 @@ static int probe_one_port(nasid_t nasid, int widget, int masterwid)
- 		bridge_platform_create(nasid, widget, masterwid,
- 				       XTALK_PIC_BUS1);
- 		break;
-+	case WIDGET_ODYS_PART_NUM:
-+		odyssey_platform_create(nasid, widget, masterwid);
-+		break;
- 	default:
- 		pr_info("xtalk:n%d/%d unknown widget (0x%x)\n",
- 			nasid, widget, partnum);
+ 	u64 p, e, n_mode;
+@@ -215,6 +236,7 @@ void __init plat_mem_setup(void)
+ 	set_io_port_base(IO_BASE);
+ 
+ 	ip27_set_machine_name();
++	ip27_setup_console();
+ }
+ 
+ const char *get_system_type(void)
 -- 
 2.47.3
 

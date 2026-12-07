@@ -1,79 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796675366;
-	b=Qghxv/MLwkFF+hX2DeZZ/A4QFN6X/DHLwwmIoaV+aPQJLO3atny+SfeNybDRYJnCmeXH
-	 AFZHaXuQc8mtbnIkEDL8+dzV6rs0WClrbApx5Z3MDxyDq/Dn1wU9kVLj0Q9UHaSNmQyQT
-	 BcsXfd5Y4s+sm/1F3fIl3pQyac0AUqgTnBJROQPejl8EJFmGQp8PJ+eKKkB8ImF66E7Xn
-	 uwQ5Nw/P9RlROlIvWqXqtZGJx+x1NTQ1gJiPrR9+HubuZwM3LV8F2VkknteUsFXwlk6Qm
-	 OGTpYerVVss/UA4GETiFzwBQy2oRN2u2unKhGrjAkGSdD3nRtzhnd6uNwv7T1K7KKBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675366;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kJ4YWstuiI49PbvDdN8LFQOlJwnmokQLvnJwEKvGoLg=;
-	b=eXGDShZj8XX6D87nYBmAH/n/VwDjAafO4zJK/lk9qnPsLmxjXCz/YWjQBwnNaDQaCNvZ
-	 0Xz9ZsTf79fKCS/UsE81USHQE4GMhgmxWZlSeQ1ZiPU8o8PjIiK7bMtLoB2wIgnO4SKWb
-	 +hH9QwppG8TDPGXaBSr7C6v3/6sQtNgG+Hl58UDLCJpDWMFXEuHuFCP/e/O8HJLC62+ZE
-	 7i69N3N0b21YxWx05k/1FFxWrckIUD2ExOTPg8TC9YPKuRANbWz882hKPyEzF7EnhaGHy
-	 YMxCFiZ1peHCqi8Q461XHG1UYPOzQFllwuGxbU/3haEzem8PZoWYVZsp6j/bWzOBpHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vma3Bbh2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF003606A31C;
-	Mon,  7 Dec 2026 20:29:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vma3Bbh2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796675366;
-	b=W1D1qATSuGMsaw9P7gcIsDKVxqiuRPzqwTbKvTpHwRfdGIFS7HCoS8ap1n+vUXIXFNml
-	 qph4CjRobRaNTiNBY4NqyrRn1xqSAM3V1rSIGJwyUE+3R9gHvG58Ri3Ms9UXWFVhHd8qc
-	 KvHf2+ic1LgcPqtZrkRwCs9zb/DpC3HnaHg8FUa3qJ/Q+Y/jFw3WfKGdhkqssZ7em4FvM
-	 QF46sAXvEC7tVncoo/wPEsORQpxQQ019jnecrAHY23zvDFbZsS60D7DouvmsPwhTLufcX
-	 wprjkA0RgAyltoy0Nxy7xrzzbcBF/fm7cCYYrRgRNoJa5FZgOhz4BGGuss6incKTt2g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796675366;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kJ4YWstuiI49PbvDdN8LFQOlJwnmokQLvnJwEKvGoLg=;
-	b=PaxUf1g+MWRFtNp2/F8F0yMhMRJLmzzsyFDCK/DJP+h0Brxw4E7VYDOM5iqV1Iy4JXB7
-	 /5pmAbzvj0B3R6SL6NJ11DZg1BJjUNoCNv9WNC/8aBpOb5wdtHMstqVMGqj4zFdiWUD8A
-	 WWIpDCkxEc3PmU3pufrOGvGXcfm23Bcz6/kciv08bBOPKZZBm34N3CsO/rHPK1hc5fshe
-	 JqeszVswNM7c8LNJNX1I3arxrE0OSBSVUKlm+4D2POl+rZXsuQYlambsLJ1+HXjSej5w0
-	 IHjaJjQaJX/BOSu0JZ8P6pvFkK+s23lUUEkI46TlTwHRHelXmHaFsM8c/krXvXNnZgw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796676135;
+	b=bq2e76ftqTLtGyphJjGL05qC89xvXuvGD3ZoNrrXMs9kaflQmSErwDEBsIbar+4IqNPM
+	 nwMLGLWSoz/pJiPQfb4fxWwIXL27s0SD0SA9VgngelZA/Lut09DQ6fUESlrBnhv4NNeqp
+	 Wl/DgaaAy2Q19CQUf82yPvTpxU7DfN0qxG0A9I35sNwAm+kQjqCLGDK2/C9aS8Hp1Meqb
+	 QlNFAP2QXFie+3AuPaLHsyMZrZUNTWybIwC5lw8G4J8iTR0SrFnSsyHgr+ulrtK5CEJBB
+	 bYUMY+IbPTHQm7BSjpYbEauGIB0CH920l3lJsBFiV575K/TFuASTXPAN2JffWXT6DUQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Bgx4FKjD1Rt+bfjnf1XqzPZgD7Xmw+UnXrYQdnahqxc=;
+	b=4KXJ+exRXPcTLb7bdXcfqRaEO8JzXUkw/Gb/FiTXnTH0DGHN97otBsAHidorHmVX3oAX
+	 xpo45SgqhHOfT5zLZEp1arKDkk59rJsMk3l1ggpzFTimak3fGmB0DzSF91rwDK3rW89MU
+	 LW8z0zTC53dSimzGhmJfvB2u1KjMjcOApYk8VD5hQKtVNIN2IyFTYC2Jida6R62GTTudE
+	 ZPbDD55tihZQMC48QmvDB0CV3ttLtRzSMT1BTyLO8Kc5ol/h7S+Kq4lijblW6ilDrQE2B
+	 S22lQYrTiVWQ7BasdD6DfLyEcOGm9bbJ/2JG9pp5kR21/Gal+TyIU12HXoVa9jYpQmQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NTaxkCVL;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 036571F00936;
-	Mon,  7 Dec 2026 20:29:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675366;
-	bh=kJ4YWstuiI49PbvDdN8LFQOlJwnmokQLvnJwEKvGoLg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Vma3Bbh2BbRKdaZ3631ygM+id6Rqn0q3sztLVDyJafLzOGk3LmN+kqujTNP/h8J8/
-	 JpNXFde5T+UIN46GriCqSqnVOYapGb51NCOJF5AcKNZEkicgYjR/3B5SeNpAp9ZPEO
-	 pj1oo58aLWPQEPzwxP7DXjx77Dg42lETQ2ne/hCkT83B7/XINtZROYs9dCPvrL06F3
-	 RTCI5mttKztgmeNL95/MVgmqJRnKmw+gXaC8hcafUkxvCa2z6bqxvgGBq/YmBWW5Ti
-	 6+bp3qmjc6/HfjPGVawU3l248sAHHwkDn8X8b482MiKphbRs9WCMX1JL2GGYokXxsA
-	 pSgP1+I3RrdlA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6470450EE1;
-	Mon,  7 Dec 2026 20:29:25 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 14:29:25 -0600
-Subject: [PATCH] MIPS: alchemy: Fix double free on devboard device
- registration failure
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1A8606A6A4
+	for <linux-mips@vger.kernel.org>; Mon,  7 Dec 2026 20:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D1A8606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NTaxkCVL
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f03f3631b2so23856815ad.2
+        for <linux-mips@vger.kernel.org>; Mon, 07 Dec 2026 12:42:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796676134; x=1797280934; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Bgx4FKjD1Rt+bfjnf1XqzPZgD7Xmw+UnXrYQdnahqxc=;
+        b=NTaxkCVLrzadKEUWISss48ZVFpKs7TPxlP+R/XlsmEu22UIXkKIWETQm/GdzWw9YQy
+         vVXPoE9+LMHSNiNhKQJRn8qhXdWuCBYN2M9i3bV5DZ0bLcwkwqy8P7u4nff6tB7KxdoF
+         sEPN33dxZhg35Doao0aoOUTdWlkZPb2IGZprAlvEE7YC8gWr5MC0Hw4r6sLGQZ3dNWSG
+         Dkdr2bdDYViPHzxN0bDWWQ7cSQlpP9WJ3ALUEWJgoR/7qGUDyYiDpSKYwa1li6nIVNwZ
+         QYc40TCHVGDvKPhytWa+VXiCV4ZHw7WhS8NhlKLyXV7RiI7BA/yvgZHJb9FuedzbgxNU
+         ZvoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796676134; x=1797280934;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Bgx4FKjD1Rt+bfjnf1XqzPZgD7Xmw+UnXrYQdnahqxc=;
+        b=0GhxPVBIi1w2fJQlZ8sa2KQODYF2Eqbm8mNedBrAzv/Q1jSGs6WF4YVRu5FfDPtSSx
+         LYokxb5p94mnXA9ueFmRuK0JGQdrf97O7knPfzGPt3CJ9z08sG7keIAR3s0kkZMwO1A5
+         KUJW1E4axj1gsH/luoY29M0soDTGbu6iAnWdbgXs0o7dCIzrpZitbJEiHn0q90SguJ0S
+         rl9S8n7txHDFmZ7VIFam/2OhqtbDz3HAQ0KZo8Jd/NtgEuPbrSsSdpYb0fBIAh4oRwS7
+         SyCHcjYJ/7RhfplRbV+iygJOH7zQbR3N4RjuA3fLZ9Qh/HqV+hQVafqSJjwG7gIX2dL1
+         nQSQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5lKOP/4FdvFfM8dx2Rmm5l23SHp/4PdF2OvwZ1x+wTO5UCT9WRByO/+BgW1RYIE0+XZfQqYdsT2sN@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDtRD8ME6UA8VnUYdx+FR/pVH29U1Mm0t1IovFwmiACjzbQidS
+	Tuyyht0QdAFN+OThCSEA0278pAW5SfFfyNjKrC8+AF7cRMnF/4P10hW/
+X-Gm-Gg: AZFdTZcsu07LOjnXXLxKT9iTYadq6mQ901p13UUy/0yIt2gAnh5OEPYTn12Pbxm0RiP
+	CQ5TGAxSgpMzODUKgODZGjYE9q3M5cWtX4PYp/7xM4MqXShxKZEGf4CoxQvUoZ2RZTjNpHZVCBf
+	sLBo3rrNpbd2yqqFW+366rgGXs1DTs9/9vCvCgub+m3L2NGgINflRbsxaMtG2j5NErFPAGlozuo
+	8IJIFXmWnLTlXDLzm3S33rvnLgM6tKDgjMmISPCzKbjZ5zz22atk5EIoxeyGCQkPf5w9FmhFbW4
+	nyHYyG9gcH+w9AUG8jeEfKwc2D8U9fxEuol9VflxTOKw3jhJHKbHWZkD5Yn5WamYx23mIuvAMBJ
+	vD9VpuZg6EWXxXeMSo+VVLZlbRqfY3p7Tfna1IBcq/aimP2jndarsQIZELhLzGL5BtsCq7RotLM
+	BA/4FOqCx692as73gbVnnaIaY8GZvf+ftK5NdBpOKPiweVvXyKht9FPTqgr48zuVaU+VI7WeowP
+	Xlu5xn2IturLvIkALNkLgK1zyY2TolmnDv5Ab7YmziY/fJPnRq2SgoTcJObvfMkFO7jc2TWkRma
+	rO4yhNBDOL1Xn+HlTvcViT0c+Tjwrpohyv1VxUOAYbAlmhwa5RNcTk5jKxEA/c73qMuJJ/Va4ey
+	j6EJ7uMHI/WZTn2tB4Smxdguh0RyEcV/Oq2OadfZhft1iScOXNVKTjIRK2Xl4E/MJdn0tcopwHQ
+	hk8A==
+X-Received: by 2002:a17:902:f706:b0:2f0:4f8a:c166 with SMTP id d9443c01a7336-2f1ba181c8emr100612935ad.56.1796676133378;
+        Mon, 07 Dec 2026 12:42:13 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791b095sm56224865ad.29.2026.12.07.12.42.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 12:42:12 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Alban Bedel <albeu@free.fr>,
+	Antony Pavlov <antonynpavlov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH v5 1/7] MIPS: ath79: apply the QCA956x timer workaround in setup
+Date: Mon,  7 Dec 2026 12:42:01 -0800
+Message-ID: <20261207204207.55818-2-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207204207.55818-1-rosenp@gmail.com>
+References: <20261207204207.55818-1-rosenp@gmail.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -83,85 +109,68 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-kbug-l922-v1-1-bf12914249b2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIACQXF2sC/yXM0QpAQBBA0V/RPNsao4hfkQe7ZhmEdpGSf7d4P
- HW7F3h2wh7K6ALHh3hZ5oAkjsD0zdyxkjYYCClLCHM16r1TU0GkqEBEa9PcUAahXx1bOb9XVf/
- 2ux7YbO8A7vsB8yw17m0AAAA=
-X-Change-ID: 20261207-kbug-l922-29000ff37c26
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Manuel Lauss <manuel.lauss@googlemail.com>, linux-mips@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796675364; l=1773;
- i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
- bh=jIzN4IzMqThlB0EcK9aKcOoBaWLGsVT4X+yqopomSC4=;
- b=r4vhNnfeuKAWpnD29yLuzF9avPGGd5iI6FJNf67LW7SWckulX20pV0rI23EXiXka/QTzMBk3F
- fyP9i32SQGdAKOE4R9YbuoTq79GYaneWrCUG7t6zUUuPUnu3LCPciPr
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
- auth_id=1645
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Zijie Zhao <zzjas98@gmail.com>
+qca956x_clocks_init() enables the MIPS timer interrupt in the misc
+interrupt controller, which QCA956x needs before the clocks are set
+up, or there are no jiffies. That has nothing to do with the clocks,
+and it ties the clock code to ath79_reset_base.
 
-When platform_device_add() fails, db1x_register_pcmcia_socket() and
-db1x_register_norflash() call platform_device_put(), whose release
-callback frees the resource array and platform data attached to the
-device, and then fall through to kfree() the same buffers again.
+Do it in plat_time_init() right before of_clk_init() instead, which
+runs the clock setup. The order is the same. TP9343 boards use the
+QCA956x PLL and took this path too, so check for both.
 
-Skip the frees of what the device now owns. In
-db1x_register_norflash() still free the partition array.
-
-Found by a static analysis tool.
-
-Fixes: 27dd65ac9afa ("MIPS: Alchemy: devboards: wire up new PCMCIA driver.")
-Fixes: 206aa6cdadad ("MIPS: Alchemy: physmap-flash for all devboards")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+ arch/mips/ath79/clock.c | 10 ----------
+ arch/mips/ath79/setup.c | 13 +++++++++++++
+ 2 files changed, 13 insertions(+), 10 deletions(-)
 
-Testing:
-- Not compiled: arch/mips/alchemy/devboards/platform.c (mips code,
-  cannot be built on x86).
-- checkpatch.pl --strict: no errors or warnings.
----
- arch/mips/alchemy/devboards/platform.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/arch/mips/alchemy/devboards/platform.c b/arch/mips/alchemy/devboards/platform.c
-index fbc93d729c50..a91195b0ed63 100644
---- a/arch/mips/alchemy/devboards/platform.c
-+++ b/arch/mips/alchemy/devboards/platform.c
-@@ -143,6 +143,8 @@ int __init db1x_register_pcmcia_socket(phys_addr_t pcmcia_attr_start,
- 		return 0;
+diff --git a/arch/mips/ath79/clock.c b/arch/mips/ath79/clock.c
+index 1ae8b21ef04d..dfea050bfa6a 100644
+--- a/arch/mips/ath79/clock.c
++++ b/arch/mips/ath79/clock.c
+@@ -538,16 +538,6 @@ static void __init qca956x_clocks_init(void __iomem *pll_base)
+ 	u32 cpu_pll, ddr_pll;
+ 	u32 bootstrap;
  
- 	platform_device_put(pd);
-+	return ret;
-+
- out:
- 	kfree(sr);
- 	return ret;
-@@ -239,6 +241,8 @@ int __init db1x_register_norflash(unsigned long size, int width,
- 		return ret;
+-	/*
+-	 * QCA956x timer init workaround has to be applied right before setting
+-	 * up the clock. Else, there will be no jiffies
+-	 */
+-	u32 misc;
+-
+-	misc = ath79_reset_rr(AR71XX_RESET_REG_MISC_INT_ENABLE);
+-	misc |= MISC_INT_MIPS_SI_TIMERINT_MASK;
+-	ath79_reset_wr(AR71XX_RESET_REG_MISC_INT_ENABLE, misc);
+-
+ 	bootstrap = ath79_reset_rr(QCA956X_RESET_REG_BOOTSTRAP);
+ 	if (bootstrap &	QCA956X_BOOTSTRAP_REF_CLK_40)
+ 		ref_rate = 40 * 1000 * 1000;
+diff --git a/arch/mips/ath79/setup.c b/arch/mips/ath79/setup.c
+index 4e18cdcf65a0..d9e1cc77ad04 100644
+--- a/arch/mips/ath79/setup.c
++++ b/arch/mips/ath79/setup.c
+@@ -241,6 +241,19 @@ void __init plat_time_init(void)
+ 	struct clk *clk;
+ 	unsigned long cpu_clk_rate;
  
- 	platform_device_put(pd);
-+	goto out1;
++	/*
++	 * QCA956x needs the MIPS timer interrupt enabled in the misc
++	 * interrupt controller before the clocks are set up, or there are
++	 * no jiffies.
++	 */
++	if (soc_is_qca956x() || soc_is_tp9343()) {
++		u32 misc;
 +
- out3:
- 	kfree(pfd);
- out2:
-
----
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
-change-id: 20261207-kbug-l922-29000ff37c26
-
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
++		misc = ath79_reset_rr(AR71XX_RESET_REG_MISC_INT_ENABLE);
++		misc |= MISC_INT_MIPS_SI_TIMERINT_MASK;
++		ath79_reset_wr(AR71XX_RESET_REG_MISC_INT_ENABLE, misc);
++	}
++
+ 	of_clk_init(NULL);
+ 
+ 	np = of_get_cpu_node(0, NULL);
+-- 
+2.56.1
 

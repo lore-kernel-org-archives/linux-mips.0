@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643640;
-	b=W2hv5m81CSlY3ZTo9nXq1TeTGkUTsNGhIZxb38RJ+zC26fPrczWp3HAtADoT7szzsbC1
-	 lZzJkvs8rPGg9CE3xhAyQZntKm2EBqTfC3EpNa8BV7DELYxTT2mAbhm9DPWUlVREo2Zux
-	 qVJIO91+SQqEylKBxKcAdp8o/OIWmt3tp52pcpWeS4PE3jy5iBWBRc2JYzkT/1gFSRqZO
-	 qllmlX9/UzgpO3ssibchPaI6RkjMg/scfwY+0rvRjM9UUg944XjWr0fu+9tVwDCPQLp63
-	 b02rXMamE0yD1pbovzg4/cNlwaE7hhuZik1DxaPp3uHA6vMcNRimBkASIkhTsKzoqsg==
+	t=1796643641;
+	b=g0iqGDYOHGkIcoDaINolSVrNucy5k2C40B+4MuGN1jlvoG3ds2+os6wvX5lkB6ZXOZiV
+	 cYgtg9wVIV/UHL6Ew4V+7ijd4zqob2CcSOT2exAFZdFKZQYqdEn7shyVRBDHUlXgjcrMR
+	 GRSrzAc4s2I14fyiUMj/r7O9/CdPXOQyTQJr48k7beaFYMHLc5XcGiWFGPFHxTjesbWVH
+	 346Z5zeHFQ2K8O8L4v0kOu68GbSyXkcF/ZWWvc7LTlsajzmGUCEkpmGYzEsbTEmR5de4c
+	 BJdgxBnLUIrEPV0ub8y8CSBOACFzBwDLjVkZOmmJu+oj5c4eMwKGZYhTtbsQ4TWp9UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643641;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BfYxKXkzaZUblnkzg1AS/FPg05iRPYq9GIW6lfgIU+g=;
-	b=D9pYchYTMDAvbwxTimwfasHXGHRvycy920ck+mLmF63a7MCEfx6YihQrAsLWGbXiLi18
-	 bbWtXjvG+rEDKe+SQWEOUqNcl/aI4OUsQEgNrd5vwnDZpTFVN6u/JgsuoS15B3YlkwQBi
-	 boDm2fa214/ZQgFbSnASghlUHU/+6CLQaNf0kmevm23QjRpvQHNZqW0tTlw+CN0ESeiqB
-	 ImqSAnY+agwowYo/YotWwxLE04n0I7RJSNK/YfDsQbhga88s8s7JY4YntacyKOudJ+pnC
-	 jNwvAppoVZP4nuptrDiR1KXS7qpX20nYLY3SHmc7tlLJ91J+x9+wn+UKXsysHxty6JQ==
+	bh=UAhMLzhPuboeZ1g2JcHTOXtISNHdjqhwy2dZrEFa660=;
+	b=fQatMudJ/v8lJUXaOTRBgOKlx1uXTSpfm1RqqAxrCZsmCQ3ijA/49OL44nE0vcUSp/tE
+	 9MHOs4NmpQVxrz97uOx96OK2TRE3iTsB3QrB08zS0YFf80sneizsvhpX2KiV2C/8ObtRb
+	 H3n/DyKM+3atXgZDEVskF37it7xyLkhEgLOpKVqpoMMIwmTyDvQ2gIiV10YmKlO2gpyWv
+	 kLNOzShwnzCYQSskm2sWW69BJmaXgmYbKCYXy1ideCSENWLon9R+B9guHHhB2wq5bF+En
+	 tmN3roy1i5fm1dDtzj1suGqXh7QipH3aLbxMpBs9PJGlW+CGszLfgHPXb9JcSRixbDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4ovD9oJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVqXiRwV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CEC606A6AD;
-	Mon,  7 Dec 2026 11:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45EC60A2626;
+	Mon,  7 Dec 2026 11:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4ovD9oJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74131F00A11;
-	Mon,  7 Dec 2026 11:40:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVqXiRwV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8081F00A11;
+	Mon,  7 Dec 2026 11:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643639;
-	bh=BfYxKXkzaZUblnkzg1AS/FPg05iRPYq9GIW6lfgIU+g=;
+	s=k20260515; t=1796643641;
+	bh=UAhMLzhPuboeZ1g2JcHTOXtISNHdjqhwy2dZrEFa660=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c4ovD9oJNQ5m770KDBskoncP/Ikzc8oPl31wReTf/Z2y68nuBo6cnazImTsp5Z2hX
-	 BI7P8vrkBy0yWSvzctRkxr72eLsNtuYHOK//Nk8oNAlEt5StA2wDRmG4KXTs0iwDzF
-	 HAwDStqWov0J5bD0cF18PhNqdVVVwPV9nmynEQ5Ggp19AVb7pN5Cxl4mlHL6fRNZ2k
-	 PeFPkrbIv0gEIJnz9XDmqfBv9C5K/niTXgwVfA0NiVwK3OXdgeDNdP3bl0kzIyr2nZ
-	 pZwMzhO+aYDP5TeVjjm4HjXFFMnEE64fLPJ2I492keYIsAnuEO/oY5T+immXCXyygV
-	 ODM+NpKhXF6kw==
+	b=iVqXiRwVi1oB7BGntFJYtUhT6Ik3RuAecWvkYGhtBqZl4MAkoGvnpRVsuOyh4k28B
+	 q/LEEGa7vUx8tPSAoisALQxmkGRv64yC+yClLB8W+xcBkQj+/TtoQDRNZ0Ic9cu8DB
+	 Aqg1TluFDZpqxswadmbaOgPMMIRNtAUCShNf8MGaTkK5j7SJNRTDT05EfQdWNIJeUs
+	 bOAEuQRvsvdJO++2gPQHr4+lyf5Mg9gALglRZkxbPi2xucVVjJACNxcZNLccNjlmpn
+	 9CzB1HmExFLlYo0+9BQYsPcsuuocixzrB/OaLn9shGbeeMN/y4CP2ugmTM6DWRN0Ee
+	 9IN+6gWAl/wZw==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 26/30] MIPS: SGI-IP27: take the console from the KLCONFIG header on IP35
-Date: Mon,  7 Dec 2026 12:39:40 +0100
-Message-ID: <2eb3a0961eedae1bab70dd97561f2d655a6a7e77.1796598827.git.kaloz@kernel.org>
+Subject: [PATCH v3 27/30] MIPS: SGI-IP27: give each CPU its own topology package id
+Date: Mon,  7 Dec 2026 12:39:41 +0100
+Message-ID: <a1e52b25bee5d4e1cad50818e1ed3dd8090b5691.1796598827.git.kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
 References: <cover.1796598827.git.kaloz@kernel.org>
@@ -60,63 +60,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An IP35 PROM records its console UART and baud rate in the KLCONFIG
-header. That UART is ttyS0 on Fuel and Tezro, so when the record is
-present and the command line names no console, prefer ttyS0 at that baud
-rate.
+cpu_data[].package is left at zero, so /proc/cpuinfo and cpu_core_map
+treat every CPU as one package, and cpus_are_siblings() holds for any
+pair, leaving r4k_on_each_cpu() no foreign CPU to send an IPI to. Each
+PI slice is a separate processor; derive its package from the klconfig
+nasid and physid node_scan_cpus() records for it.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/sgi-ip27/ip27-init.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ arch/mips/sgi-ip27/ip27-smp.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/arch/mips/sgi-ip27/ip27-init.c b/arch/mips/sgi-ip27/ip27-init.c
-index 1f10451793d5..978d995855be 100644
---- a/arch/mips/sgi-ip27/ip27-init.c
-+++ b/arch/mips/sgi-ip27/ip27-init.c
-@@ -6,6 +6,7 @@
-  * Copyright (C) 2000 - 2001 by Kanoj Sarcar (kanoj@sgi.com)
-  * Copyright (C) 2000 - 2001 by Silicon Graphics, Inc.
-  */
-+#include <linux/console.h>
- #include <linux/kernel.h>
- #include <linux/init.h>
- #include <linux/sched.h>
-@@ -164,6 +165,26 @@ static void __init ip27_set_machine_name(void)
- 		gfx ? "with" : "without");
- }
- 
-+/*
-+ * Prefer ttyS0 at the baud rate the IP35 PROM recorded for its console
-+ * UART in the KLCONFIG header.
-+ */
-+static void __init ip27_setup_console(void)
-+{
-+	static char options[8];
-+	console_t *cons;
-+
-+	if (!system_is_ip35 || strstr(arcs_cmdline, "console="))
-+		return;
-+
-+	cons = KL_CONFIG_CH_CONS_INFO(master_nasid);
-+	if (!cons->uart_base)
-+		return;
-+
-+	snprintf(options, sizeof(options), "%u", (u16)cons->baud);
-+	add_preferred_console("ttyS", 0, options);
-+}
-+
- void __init plat_mem_setup(void)
- {
- 	u64 p, e, n_mode;
-@@ -215,6 +236,7 @@ void __init plat_mem_setup(void)
- 	set_io_port_base(IO_BASE);
- 
- 	ip27_set_machine_name();
-+	ip27_setup_console();
- }
- 
- const char *get_system_type(void)
+diff --git a/arch/mips/sgi-ip27/ip27-smp.c b/arch/mips/sgi-ip27/ip27-smp.c
+index 8fce079aafca..1c2a378412d8 100644
+--- a/arch/mips/sgi-ip27/ip27-smp.c
++++ b/arch/mips/sgi-ip27/ip27-smp.c
+@@ -49,6 +49,13 @@ static int node_scan_cpus(nasid_t nasid, int highest)
+ 				set_cpu_possible(cpuid, true);
+ 				cputonasid(cpus_found) = nasid;
+ 				cputoslice(cpus_found) = acpu->cpu_info.physid;
++				/*
++				 * Each PI slice is a separate physical CPU
++				 * package; these processors have no on-die
++				 * multiprocessing, so core is 0.
++				 */
++				cpu_data[cpus_found].package =
++					(nasid << 2) | acpu->cpu_info.physid;
+ 				sn_cpu_info[cpus_found].p_speed =
+ 							acpu->cpu_speed;
+ 				cpus_found++;
+@@ -88,6 +95,7 @@ void cpu_node_probe(void)
+ 			if (cputonasid(i) == master_nasid &&
+ 			    cputoslice(i) == LOCAL_HUB_L(PI_CPU_NUM)) {
+ 				swap(sn_cpu_info[0], sn_cpu_info[i]);
++				swap(cpu_data[0].package, cpu_data[i].package);
+ 				break;
+ 			}
+ 		}
 -- 
 2.47.3
 

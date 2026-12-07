@@ -1,96 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613963;
-	b=qmGGUS91Pj7IS1daSd6EEbBeZDKbccSWI/baC2oG4l0+qMPOQPwcJcbRN6SR2/Mxh7LA
-	 lD+gRYLR3/RFhES4hhcqM92+ZszroxRH+b2Oh+Nom/9DCsAagkL2s0Z4/xhx5IGvSFB3G
-	 RpickubgV2OESI9kdXE747p9H3ZGaLNJE13yFHFFmSS0627MPgWAWu4ypX5QWQkmTxPtJ
-	 Y65WeOBlu7h+EePKBW9txU7N+KVaTF1tGe2hvf4ZvwPM8+8vovrYlFILTMO/tpzWsHSRN
-	 Gwu4mErqb8u0qcA+H0dul2Cj8fhulEcRTsN+70AY7y6XHLGsJsBUU8Xrd7jVlEy/pSg==
+	t=1796619833;
+	b=RA4j/7UxV84ogGThsEbXGfV2Jl58SF2Y99cZ9KnXBzx4dUf7gqhhq3CoL67HvjoHMxMh
+	 SUnYJoSNVyZuPPAQ0djDmAWMGydc3l4Hrq84x+8RHaJXpXct3fZI20rh1K22n2drzKfR9
+	 E5RLnu8xNZgLUGY9+ww93hW+QShkM3Pv31nb+NrWOedWCpuEJnUFipctNKJbulKa3+fHR
+	 OqyniabC4e4ABK8e6fmoap2OAPa8ssjMU13ydwMjAqqhYVgSML5oAFUsknnrsryJww4Y8
+	 SI73nWON4z5kM+7tB470OGnAsF745i7auG+sET07c/2WeYNlE73my9TzMKF8Fjc3cGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619833;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=l3sQwA3XXqojEnhGeH/Rvu+WFOrr8gQWegC47XOL0QY=;
-	b=WwDNJFyLc57QYCPzBdyvu7NYdd6ihNx7kAKW7gE2Ysszx5+h9sP5isXHyBy9B7DFOBEn
-	 SY2KedqIV2LNTdLMRJg+0SRpQMws8vy29ux9C3B5IR6bBeLhueZ2K8Gph74dlZQ2+K7B9
-	 9yNQZWTIi6hruZ9odvQDO3HvdKSca/pFKgZcFO3i5h5A8caU2/CwK0kfCRwImPfYn3OQl
-	 3xlNFSvXJk9Jr8U7vANaoJAV3466hc82Nmvl/wBI9Ld+t/wKMjvIb31qNpgvxGg1BBlkf
-	 s3Ah3YW4SE3KzTEcFQTI1mqM/QPCrO/7Tn681phYx7JwetIoRjjeQaVmU7nkij2gUcg==
+	bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+	b=CjiGRSQbBUrfLFjVmX4hXC/yIcuStBkyCZs+0GuUE911FIxZeO4BUPsLsBSqsaWH6m+n
+	 ecz2cvVFfEAhobELF5a1XXobw8tGUezymcoKDVdxhgStaXgr834c1gTxoZWGthiAoorDz
+	 sG8u16/p+fUF+DDmDi3f5uhNhNqAzt8Z2dRfCISPrshsXtFgEWb7MhM95oaSZ6Cc3ZrHA
+	 kt3sLcXqIujS3KC1Eb4qdDMikcw4BUcnZhXOU0+1Kuov3ckecwcg61R3k73l1UFx0boBi
+	 MjqOU9JxZiFCdFv30Hy+qb2iiDe+5rSkJ61oTNm96aqqIM5ItdJ9OOfwZqPDIrqJfPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaYHPVET;
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPn4n4Yy;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5F8606A31D
-	for <linux-mips@vger.kernel.org>; Mon,  7 Dec 2026 03:26:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C5F8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8134606A33A
+	for <linux-mips@vger.kernel.org>; Mon,  7 Dec 2026 05:03:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8134606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaYHPVET
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38741546de9so1246750eec.0
-        for <linux-mips@vger.kernel.org>; Sun, 06 Dec 2026 19:26:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPn4n4Yy
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso1356575a91.1
+        for <linux-mips@vger.kernel.org>; Sun, 06 Dec 2026 21:03:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796613961; x=1797218761; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=l3sQwA3XXqojEnhGeH/Rvu+WFOrr8gQWegC47XOL0QY=;
-        b=LaYHPVETnrvSh/lKH49rlKPVSDvG/Ga/b+q+JyDs7u30XgcVA6l6iEMy59d3zY/zti
-         F4TYhyWQQE4OqHf+Gel8LU00OHMDdq3eNYI6F3Ii8vjfv0geVDznsEiljFk9IEBcgh7B
-         jqdJPP6ibDOJdcypKc0ZVGOmbayTUQuFDAdtltXyJADi8rZcMbcQR0bSFRj0QXfxnT8Z
-         e6aPbvso8enCSGJ51imIjBo2svVaVAaT3atrhPrEOqhRL1ndSE0Yle+vsoV6RoEXChK1
-         IWkq8JddTDNIUtDHvfJMToEgUIn8N+43yy0nZl6lPPCJT0CWhyrbBR/6f7V9mwzxSeqK
-         sDaw==
+        d=gmail.com; s=20260707; t=1796619832; x=1797224632; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+        b=sPn4n4YyDWuggzXDEhf8Tw5k832cKCxZH8e3d3zQoho9uTxlOAShcOWP1jGIMM99lQ
+         WAzEQ4RTSqyFQk5ZNXHf/eRmgjlfuKAY3OhasZ7ylO93wsLLItPbf4LlEGOv2f29eaUo
+         HQULTY6tSVQ6Eetp77B9DWwH7n8oAZINgADEwc0QX1QuHUEmErLkNj/AfuXx97rt3S5z
+         T594o2XilVvdgTuTRZ4hCEVVvBPcTxoqP8QuJ/M0mTBnGCMGtz8sVTY13OBmmlKN7+wB
+         iWwMk0uGeMrJzpyMd1UnABpUMKUfa2m2y9gltujtygcoAWNNtWuEexBUPiMa1wXGexh3
+         u3hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796613961; x=1797218761;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796619832; x=1797224632;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=l3sQwA3XXqojEnhGeH/Rvu+WFOrr8gQWegC47XOL0QY=;
-        b=GcxBG14XwLPhcs0BTntwNK0xb/SLJoqJ2Za8JL+THde4p35zdSkGJZP/TH1bjqFInH
-         vGDaRVOc5VLvsUXSHuqN2CsoDG/4RZftGPMHzQDByjU68+i/sq20v8I+eL4RBJBFfi3r
-         A1sjAaNMsY6oNayPOzirooqCQURCh9wfW0pSVG8gT4KmLC0uXAqwcO2d8TTG9HHWa4F8
-         To0MXhqedK0rJPfW+udAOvsBXZwohJ1/559ai0rB+tcPiO7PNP50lbcd5aoGbHBhm+b+
-         zAu+5E4A9QR1nEcvAIckSUw5Yi3S4j1jIGT3noOl1R/wIAPVJgWraKjpYdbbk8MWgNXA
-         /Qeg==
-X-Forwarded-Encrypted: i=1; AL+hErFoaq8nOn/PtaZObUHnUggZ2+B8iq8SgpXI4JSQyGHuNWpTlUfqoFfo8ICSYIMqejvAMyJIWTSMnHxM@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6Gkmi4ypiDcRUjGbrmWbo8kf0FFQSUhI12rtuqRyYj8rr3gOA
-	0XepYblVFCjuiYgpTzk5Yen8u7Zpco7r2O9JF9+0cr2qm1Q5OWm3Hd1l
-X-Gm-Gg: AZFdTZe4VICsf9XxKkBgWeLj2fjiZhlR3/28uzyT4UXF0XZGXqPoAk6/W+2JS4dJ0UP
-	5/lzBICxqdPVHtpboeGQI38zcVq7Wl0iNPho54SOUvGZiYrkbCe34Jpr3wdf9FivE60fJfCVWzO
-	wNWd8PnKVv+SDwjznIR6KANTnKjnpsPEPy1WZ3CpsdnKlBLxsE5KlJpKxQyjUkIEqcWAQUvDLxJ
-	IJCh1+zHPoeExmzI4QAajFqpXrKmozdyGcYtzw53RVlg76AfTn6Ui+Riz6efD/FwVfVkFB2ek5k
-	vTi7PuJydwjbbzWD3vpWDjsBcM/Ud5LsHAOwF5RNUivNPDJ3tgO/+1SAmaT++/6ZaBqnyxBnuMN
-	8DtK/+CTdEVh9O295FasGhgHVsZWsHla7He4F3jRC7RK3XWTid4sEAYbFKY1Klk0XGxIuZXHLrD
-	qAUgXy8Il2IiVpqFRigQYx3hG5mMgLJB2jKnGNad5dkMof+uWxdLEvrT3+Q387ejw5kno0JpSN4
-	mkU7BMZ9Grw6IR39XFNLOxmdWGACK8izC8qGVq9hQoj7kgbgSAlH8f4E6pd9p6q1F54qhkgqbtW
-	ClDhIxT5W/TzSuW3OjOvNgkaJcbBAQRikvNeVGTei8/7r+KOI8NpHUSwMjCTCHq6n66Q9x7LKjQ
-	F/LGtCBBXMSEkjEebzUz4GN5qxKgwbF33k3RSzOl1CHC3/j/vy4jBNdu49VMlhsAL2kp2L5Lgvb
-	+30By5ivXqMYsk1C/IqbU=
-X-Received: by 2002:a05:7300:cf81:b0:361:167c:2364 with SMTP id 5a478bee46e88-387520ee216mr9970766eec.8.1796613961265;
-        Sun, 06 Dec 2026 19:26:01 -0800 (PST)
-Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm36821656eec.12.2026.12.06.19.26.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:26:00 -0800 (PST)
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	=?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	linux-mips@vger.kernel.org
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Subject: [PATCH] MIPS: replace GPLv2 license headers with SPDX-License-Identifier
-Date: Sun,  6 Dec 2026 19:25:38 -0800
-Message-ID: <20261207032554.17287-1-enelsonmoore@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+        b=kJGcuWBDNCasyuM+7jteM5h9pP7kIUyq3AbJqF+/3xCZjXRvB2jHn/JSs2lrJxnqTO
+         T7YVNQxi7+xltizJHTPa8fLS16YSzYZjMV6N5/QWtT1ywLQXuTEu6lm+ifXpDnMCaHZR
+         +NYpqPr6dJVn8Cv0gtQPews4FyH2Rb8SU69KLUSu0RHiJYopUCMsCzb4EO1rplzCOsrB
+         pVtDU1zQ0j4Fozic5WhUdMJE7TP4MABS8b1n4aTZ94LIQM9AgFTUn9Xi2hTx1ch7n/LB
+         q8SG9Ui1e+WgEqCsJSI2z9AnCM//xyDSSfmEuACJTgBthsDwlm6Ja82+qYRLB8FgyQqR
+         hb0A==
+X-Forwarded-Encrypted: i=1; AL+hErHuDMVo0rSlL9fwOZhdX7wLrPYyiogkZ4rI2awLvtOcHqNynGvjxMKt4rIjhahRs44AIZ7XV14Mn7ar@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoqt3TWtOk7Szmg3JVBy7pDO/E1Ilea+lXod1zviFFlNxbYGva
+	cBvHXzFCqpZG+KgDCHef+wd+q08Fyk8qeZINcAG1msZn8cfcPU/v3NL/
+X-Gm-Gg: AZFdTZeUfCnZVG2Kv5cLbSfq2srri/R+Z+rGzCr33QJMbmKlNt+azjQ3VF3B0V3ZVUT
+	10wj/53bZCRN9ifsej6qBIFKZ9fJLWcyWyzQNh7FghEWyUm3EgtqnpfrjLI2EalXYDf5hmG22bG
+	gxw3rZpKS1jimBP1RyzQuPSczh7+au9eCse8ktp8XoeBI++22y3ZCFa0USgrM1FDM6l/1bvGRQq
+	gGyc7j48JMkf0siJUjL/DczMpn4BU4cAVteIHZkZI/K58GM7TmDQ0eA/J6o44MDD4PelJDUGdDJ
+	J6ZXIbLKRGsGfwDwg31GWe1YTNF9pF7INpIyNIdYnrRXjvOIjZp0hY0OJif+bRGTzEkKBRDc/iC
+	HdPGW1f3nyLIgLzXgkoCts2Gdg9oIu0OF/Ca+58y9C6th/WUGcKBiJ4Ty2Fr9elaQz5jZkuaBKn
+	TGLal6UwzrZsiDF+HE7edLb/kQHXfGwsD1M3Vn+uT4Cl49MpktzGnKJOpZAf3Bz9UIyksza9KK4
+	e6h2VtiTzKI7dkrl5keyinF8PW0GD+3FgKoq89JBN/ZUVaA0tYzgTJavSLChnrYlJc4BZZr7c9O
+	ugJU7Ms9wgC6HJgDJjOzFwVENPRuKwVOml2pVpmVvGLHIl+e3Xf5mle7PvbBVSxd0Ici1BigJ8C
+	vdZeUhbtZpz4w+7fDG3xNPuC1Ee047q2GX4R1k69YTP2yws2Rip7q2NA3H6e7K3NjC8mZdO2g2N
+	C+KqvxYeFoqecVQrdp6mYVdRlAWZruvDM=
+X-Received: by 2002:a17:90b:580b:b0:3b4:1934:721a with SMTP id 98e67ed59e1d1-3b5e069afa9mr8908694a91.60.1796619832180;
+        Sun, 06 Dec 2026 21:03:52 -0800 (PST)
+Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm20456871a91.10.2026.12.06.21.03.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 21:03:51 -0800 (PST)
+Message-ID: <2247acb7-8f74-4e1f-83e9-ad5707808011@gmail.com>
+Date: Sun, 6 Dec 2026 21:03:46 -0800
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -100,153 +94,123 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC net-next] ppp: remove BSD-Compress support
+To: Qingfang Deng <qingfang.deng@linux.dev>,
+ Russell King <linux@armlinux.org.uk>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ Helge Deller <deller@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ "David S. Miller" <davem@davemloft.net>,
+ Andreas Larsson <andreas@gaisler.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "Borislav Petkov (AMD)" <bp@alien8.de>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Ryota Sakamoto <sakamo.ryota@gmail.com>,
+ Fernando Fernandez Mancera <fmancera@suse.de>,
+ Paolo Pisati <p.pisati@gmail.com>, Kir Chou <note351@hotmail.com>,
+ Jan Kara <jack@suse.cz>, "Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+ Catalin Iacob <iacobcatalin@gmail.com>,
+ Stephen Hemminger <stephen@networkplumber.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jes Sorensen <jes@trained-monkey.org>,
+ Mingyu Wang <25181214217@stu.xidian.edu.cn>,
+ Carlos Bilbao <carlos.bilbao@kernel.org>,
+ David Christensen <drc@linux.ibm.com>, Ard Biesheuvel <ardb@kernel.org>,
+ Niklas Schnelle <schnelle@linux.ibm.com>, Mete Durlu <meted@linux.ibm.com>,
+ Halil Pasic <pasic@linux.ibm.com>, Sabrina Dubroca <sd@queasysnail.net>,
+ Julian Braha <julianbraha@gmail.com>, Breno Leitao <leitao@debian.org>,
+ Taegu Ha <hataegu0826@gmail.com>, Norbert Szetei <norbert@doyensec.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-omap@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
+ linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-s390@vger.kernel.org, linux-sh@vger.kernel.org,
+ sparclinux@vger.kernel.org, netdev@vger.kernel.org,
+ linux-ppp@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Paul Mackerras <paulus@ozlabs.org>,
+ Julius Bairaktaris <julius@bairaktaris.de>, Roman Smirnov
+ <r.smirnov@omp.ru>, Sergey Shtylyov <s.shtylyov@omp.ru>,
+ Linux Verification Center <lvc-project@linuxtesting.org>
+References: <20261028063452.25812-1-qingfang.deng@linux.dev>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <20261028063452.25812-1-qingfang.deng@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Several files in arch/mips contain GPLv2 boilerplate text in their
-header comments. Replace this text with SPDX-License-Identifier
-comments. Also take the opportunity to fix a few formatting issues
-noticed while reviewing these changes.
+On 10/27/26 23:33, Qingfang Deng wrote:
+> The BSD-Compress decoder assumes that accm is 32 bits, but declares it
+> as unsigned long. On 64-bit systems, consumed code bits survive the
+> left shift and corrupt the next code. An x86-64 PPP-over-PTY loopback
+> test reproduces a fatal bad-code error on the first compressed packet.
+> 
+> pppd normally requests Deflate in preference to BSD-Compress when both
+> methods can be negotiated. If BSD-Compress is selected and encounters
+> this fatal error, pppd disables compression and logs:
+> 
+>    Lost compression sync: disabling compression
+> 
+> The link remains up and traffic can continue uncompressed.
+> 
+> The core compression routine has remained unchanged since Linux 2.1.67
+> (1997), and the decompression routine since its introduction in Linux
+> 1.3.33 (1995). Later changes have updated module integration and
+> lifetime handling, kernel APIs, allocation hardening, metadata and code
+> organization, without correcting the decoder's accumulator width.
+> 
+> A related problem was reported in 2024, when review suggested using
+> unsigned int. The decoder still uses unsigned long. The PPP protocol
+> drivers and compressors are orphaned.
+> 
+> Retire the optional and unmaintained BSD-Compress codec and remove its
+> Kconfig and Kbuild entries and defconfig/selftest selections. Remove the
+> unused internal DO_BSD_COMPRESS definition. Preserve the UAPI protocol
+> definitions and generic compressor interface. Deflate and MPPE support
+> are unchanged.
+> 
+> With the optional BSD codec absent, PPPIOCSCOMPRESS returns -EINVAL.
+> pppd already probes kernel support and disables BSD-Compress negotiation
+> when the probe fails.
+> 
+> OpenAI Codex assisted with the commit message, cleanup, and PTY testing.
+> 
+> Link: https://lore.kernel.org/netdev/20240812084312.14127-1-r.smirnov@omp.ru/
+> Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
+Hi, Qingfang,
 
-These changes were largely scripted.
+Thanks for this cleanup. I wonder if this is a record for the longest 
+broken feature that went unnoticed by users...
 
-Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
----
- arch/mips/alchemy/common/platform.c         | 5 +----
- arch/mips/include/asm/txx9/smsc_fdc37m81x.h | 6 ++----
- arch/mips/include/asm/txx9/tx4938.h         | 7 +++----
- arch/mips/kernel/kgdb.c                     | 5 +----
- arch/mips/txx9/generic/irq_tx4938.c         | 9 +++------
- arch/mips/txx9/generic/smsc_fdc37m81x.c     | 7 +++----
- 6 files changed, 13 insertions(+), 26 deletions(-)
+There is a remaining reference to BSD-Compress in documentation:
+Documentation/networking/ppp_generic.rst:(Deflate or BSD-Compress 
+compression), as appropriate.  After this
 
-diff --git a/arch/mips/alchemy/common/platform.c b/arch/mips/alchemy/common/platform.c
-index 02bf02164752..97fd7389a0cd 100644
---- a/arch/mips/alchemy/common/platform.c
-+++ b/arch/mips/alchemy/common/platform.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Platform device support for Au1x00 SoCs.
-  *
-@@ -5,10 +6,6 @@
-  *
-  * (C) Copyright Embedded Alley Solutions, Inc 2005
-  * Author: Pantelis Antoniou <pantelis@embeddedalley.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/clk.h>
-diff --git a/arch/mips/include/asm/txx9/smsc_fdc37m81x.h b/arch/mips/include/asm/txx9/smsc_fdc37m81x.h
-index 926d08f18463..64b1638d8a37 100644
---- a/arch/mips/include/asm/txx9/smsc_fdc37m81x.h
-+++ b/arch/mips/include/asm/txx9/smsc_fdc37m81x.h
-@@ -1,12 +1,10 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /*
-  * Interface for smsc fdc48m81x Super IO chip
-  *
-  * Author: MontaVista Software, Inc. source@mvista.com
-  *
-- * 2001-2003 (c) MontaVista Software, Inc. This file is licensed under
-- * the terms of the GNU General Public License version 2. This program
-- * is licensed "as is" without any warranty of any kind, whether express
-- * or implied.
-+ * 2001-2003 (c) MontaVista Software, Inc.
-  *
-  * Copyright (C) 2004 MontaVista Software Inc.
-  * Manish Lachwani, mlachwani@mvista.com
-diff --git a/arch/mips/include/asm/txx9/tx4938.h b/arch/mips/include/asm/txx9/tx4938.h
-index 765f7d6a44d3..0d773d8a92c4 100644
---- a/arch/mips/include/asm/txx9/tx4938.h
-+++ b/arch/mips/include/asm/txx9/tx4938.h
-@@ -1,14 +1,13 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /*
-  * Definitions for TX4937/TX4938
-  * Copyright (C) 2000-2001 Toshiba Corporation
-  *
-- * 2003-2005 (c) MontaVista Software, Inc. This file is licensed under the
-- * terms of the GNU General Public License version 2. This program is
-- * licensed "as is" without any warranty of any kind, whether express
-- * or implied.
-+ * 2003-2005 (c) MontaVista Software, Inc.
-  *
-  * Support for TX4938 in 2.6 - Manish Lachwani (mlachwani@mvista.com)
-  */
-+
- #ifndef __ASM_TXX9_TX4938_H
- #define __ASM_TXX9_TX4938_H
- 
-diff --git a/arch/mips/kernel/kgdb.c b/arch/mips/kernel/kgdb.c
-index 09a2d7bb9eef..0ce16eb8df9e 100644
---- a/arch/mips/kernel/kgdb.c
-+++ b/arch/mips/kernel/kgdb.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  *  Originally written by Glenn Engel, Lake Stevens Instrument Division
-  *
-@@ -16,10 +17,6 @@
-  *
-  *  Copyright (C) 2007-2008 Wind River Systems, Inc.
-  *  Author/Maintainer: Jason Wessel, jason.wessel@windriver.com
-- *
-- *  This file is licensed under the terms of the GNU General Public License
-- *  version 2. This program is licensed "as is" without any warranty of any
-- *  kind, whether express or implied.
-  */
- 
- #include <linux/ptrace.h>		/* for linux pt_regs struct */
-diff --git a/arch/mips/txx9/generic/irq_tx4938.c b/arch/mips/txx9/generic/irq_tx4938.c
-index aace85653329..d2be6ca1d23c 100644
---- a/arch/mips/txx9/generic/irq_tx4938.c
-+++ b/arch/mips/txx9/generic/irq_tx4938.c
-@@ -1,16 +1,13 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-- * linux/arch/mips/tx4938/common/irq.c
-- *
-  * Common tx4938 irq handler
-  * Copyright (C) 2000-2001 Toshiba Corporation
-  *
-- * 2003-2005 (c) MontaVista Software, Inc. This file is licensed under the
-- * terms of the GNU General Public License version 2. This program is
-- * licensed "as is" without any warranty of any kind, whether express
-- * or implied.
-+ * 2003-2005 (c) MontaVista Software, Inc.
-  *
-  * Support for TX4938 in 2.6 - Manish Lachwani (mlachwani@mvista.com)
-  */
-+
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/irq.h>
-diff --git a/arch/mips/txx9/generic/smsc_fdc37m81x.c b/arch/mips/txx9/generic/smsc_fdc37m81x.c
-index 40f4098d3ae1..d71f0e913757 100644
---- a/arch/mips/txx9/generic/smsc_fdc37m81x.c
-+++ b/arch/mips/txx9/generic/smsc_fdc37m81x.c
-@@ -1,15 +1,14 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Interface for smsc fdc48m81x Super IO chip
-  *
-  * Author: MontaVista Software, Inc. source@mvista.com
-  *
-- * 2001-2003 (c) MontaVista Software, Inc. This file is licensed under
-- * the terms of the GNU General Public License version 2. This program
-- * is licensed "as is" without any warranty of any kind, whether express
-- * or implied.
-+ * 2001-2003 (c) MontaVista Software, Inc.
-  *
-  * Copyright 2004 (c) MontaVista Software, Inc.
-  */
-+
- #include <linux/init.h>
- #include <linux/types.h>
- #include <asm/io.h>
--- 
-2.43.0
+If you fix that (just replace it with "Deflate compression or MPPE 
+encryption"):
+Reviewed-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 
+Ethan

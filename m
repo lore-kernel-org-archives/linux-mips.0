@@ -1,110 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658143;
-	b=RClTXh3X7hNMAXkLNehZXO+x0XvcLGMtUQsPkq5H2U7BcA5nnbWedwhN8lMhLZ7aZkH/
-	 6biPgnbhNZUwQCM7kDyhMeEGBUL7GCQoEaCZ+MJGz9iCfbBr/vFFbr5OEYPObm9eTSTOc
-	 CEhuqJODybUo6JQ/HUfFjli5huQuh85zrL9MXoI7/fW1qsJKtLzcb1ZEgz0hKdMQcUgHN
-	 qjiEMaCVmh2puwkpN3r7BRydh9gXUjzM+93+opB8f0Xd9uzcE71Cjxz/FRWu+rDdzCH3A
-	 v878+ZMtVawwMkQOkw8zG9IDj0NLrbRKI6A7Uw4AR+dO8Trc92+9/33mHOGsHt3WJqQ==
+	t=1796658356;
+	b=USOmF4cQ1KVXt/tgFNVQToEZ7xSuJG1DIHrKSplDaQVn7VTh2q8nvq6eCMt20it23oON
+	 2UaR4yOctaH+UDsRsWWUVUrf55unBriwn4L9zJNmyy7uGnShYVqZZTx8FXmtcZ1n5KS+K
+	 p88vNPeQXmYeGYfnnGsRLFJPF1ghddfNFCQgURxOcaRDUx0vFQk/+tSRHVs5eDoYSUtoS
+	 rLZR8/u3QrfVeTiuIBSNPsyz93RPefazx1GXYcekr3jJDuCNOVGdtRORydr1nhQEDCaej
+	 jFU2irwRJIRyEXcMPwsksybFLXJhxfooD6W3CgVVR5mATXNm8QMOp2X7HCfH9NvFHYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658143;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=Ubgm5UqYyvwOi2RCZhBydw1Bibh8FJVN93BdDWQZWI8=;
-	b=QlShngDLhMjwu3imX4Ri0WmHq9RT/DRJ1gQoIABNBpD9bn1GJrjrPnEESvOQIBWM9grd
-	 ZIC30K1e3WjPqSnlRc9AsrFMln+ui9pd7fomHMx01qg8eAnPBCQrPTPNELucuOgEEbzJ6
-	 dDzamChw7jOwitS46VAGCIFmpkD/s/98cwksp2KPXIzdyL14WLYOxJXwQQpmdv4ZnbVZ6
-	 Pvudd3zGE5FLNudT4s1ZW0ahKTGWLL+tq8CCz1wLXiF+d8k01qerxVmn1rfWZ81uXqf8n
-	 ZP7ZhcV2b5OgzoFXougTD6Cqpgb5CiZS13yFROYpuexaWLtsHKOEwJEsOvxZHmZoEZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658356;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=fZAiO1EGZzAu3Ru5hHi1DoJp1x/LfyQqT7UMaQRD0oA=;
+	b=vLgZLWOYZQ4pYn8ySsloG9idMbRPx0sy84AIWDMa2bn819Bn70EXeFdR3GwClrYRLKiz
+	 EEGHoltXlDIclOp2Iah4nspSzzSyEh5p5GYyXiB2/fV7yDItqN8h9bFv9UOnE0R6NMO2A
+	 ejOaSI40lCr/vwoajgFbBtF9V2o2o85iJ9UFaCzuniti3J+GfRf5IMW3FPRgoatr6rWfp
+	 Rp3hd2uZxXSV1WOCxnHwxt1u/o2lE+smIiEJsHwH7kni53/d+zRvxlgSw/KZMyKELr4pe
+	 xHx1vz/aoD35OsdRyj568tH8LiCA89C+z02bhofP7lmFZ4Uu0giZyoLV7CCOuUwzPDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QBkDiFC3;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zzm+4czX;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QBkDiFC3;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zzm+4czX;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=C2buqYUa;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C9C9606A326;
-	Mon,  7 Dec 2026 15:42:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C9C9606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE4C606A31F;
+	Mon,  7 Dec 2026 15:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE4C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QBkDiFC3;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zzm+4czX;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QBkDiFC3;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zzm+4czX
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 1015F22863;
-	Mon,  7 Dec 2026 15:42:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796658141; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ubgm5UqYyvwOi2RCZhBydw1Bibh8FJVN93BdDWQZWI8=;
-	b=QBkDiFC3HmjfDMPf6d1/lDLmfv35O466d+VSV9yOz2vHGJa9gWSqcZ+/5OctrlYonffgLM
-	NAC2HJ3PUTK+AgoUvGXSO3fdbMTbgizfTG2Dis9bC2XKKlobHvMxcSfWBUHDKswKwkTXha
-	JotPI9zfiC+w6QTyJmH4Md8xr86pysA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796658141;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ubgm5UqYyvwOi2RCZhBydw1Bibh8FJVN93BdDWQZWI8=;
-	b=Zzm+4czXU0I5NofxkTaAHEqoakxTt2+jIC7N1EcaUua+kyPPSimmaT7TtTKntCbhZPYIKn
-	NFQ3XAV80HXVf7AQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=QBkDiFC3;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Zzm+4czX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796658141; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ubgm5UqYyvwOi2RCZhBydw1Bibh8FJVN93BdDWQZWI8=;
-	b=QBkDiFC3HmjfDMPf6d1/lDLmfv35O466d+VSV9yOz2vHGJa9gWSqcZ+/5OctrlYonffgLM
-	NAC2HJ3PUTK+AgoUvGXSO3fdbMTbgizfTG2Dis9bC2XKKlobHvMxcSfWBUHDKswKwkTXha
-	JotPI9zfiC+w6QTyJmH4Md8xr86pysA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796658141;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ubgm5UqYyvwOi2RCZhBydw1Bibh8FJVN93BdDWQZWI8=;
-	b=Zzm+4czXU0I5NofxkTaAHEqoakxTt2+jIC7N1EcaUua+kyPPSimmaT7TtTKntCbhZPYIKn
-	NFQ3XAV80HXVf7AQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B219C134C6;
-	Mon,  7 Dec 2026 15:42:20 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id IZudIdzTFmsZNAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Mon, 07 Dec 2026 15:42:20 +0000
-Date: Mon, 07 Dec 2026 16:42:20 +0100
-Message-ID: <874icpqeqr.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: "Imre Kaloz" <kaloz@kernel.org>
-Cc: "Takashi Iwai" <tiwai@suse.com>,
-	"Jaroslav Kysela" <perex@perex.cz>,
-	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
-	linux-sound@vger.kernel.org,
-	linux-mips@vger.kernel.org
-Subject: Re: ice1724: identifying the SGI Tezro's on-board VT1724 (no EEPROM)
-In-Reply-To: <31cb951a-bc28-41f7-ae8f-87413a26eeaf@app.fastmail.com>
-References: <31cb951a-bc28-41f7-ae8f-87413a26eeaf@app.fastmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=C2buqYUa
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0BCFE4E4182F;
+	Mon,  7 Dec 2026 15:45:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B99D0602E2;
+	Mon,  7 Dec 2026 15:45:52 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2E7BD11EA15C9;
+	Mon, 07 Dec 2026 16:45:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796658351; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=fZAiO1EGZzAu3Ru5hHi1DoJp1x/LfyQqT7UMaQRD0oA=;
+	b=C2buqYUa9apvQsgqWYrB92XPABPu0C/ACspQEf0MfOftAmgFSo0yp4wj5/kMNLH6O1tIYG
+	wTOEyFt3jzh+Gobx7SW6XwAPl75hv0h7gUiCRqFhu0CrrlwdDFMWoZEwkFYxtPAj67pyGj
+	Tl63RhFtSR5EesjSXMYiSw2yxSud0FLOpcs2gF/uA9E4woHpfz+hDBuqXh/Ioujjs4VNnX
+	d2VZe5vSrymnMFUYESbQXjjR4Hw7fO33dBD1jHog2C6ZK2iAMeENLbEHs0WNtwBw6kczAr
+	SEpOqxYE4zrUmd7TvJFyW1Lc93XRJPJxDigGrIaG7idni4nenpr59fqOZgJR8A==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+Subject: [PATCH v7 0/5] irqchip: add EyeQ5 PCIe MSI controller
+Date: Mon, 07 Dec 2026 16:45:05 +0100
+Message-Id: <20261207-eyeq5_msi-v7-0-aee08bc49c87@bootlin.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -113,67 +61,200 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_DN_SOME(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -12.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 1015F22863
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NzU7DMBAE4FepfCbI3l2vXU68B0Io/qNGNIE4R
+ FRV3x2nHGoUjiPNN3MWJU45FvGwO4spLrnkcajB3O2EP/TDa+xyqFmABFYSbBdP8VO/HEvuLPe
+ 9Cnov2ZKo/Y8ppvx93Xp6/s3ly71FP68Da+OQyzxOp+vZotbef7uL6mTnicloSE7r9OjGcX7Pw
+ 70fj2JdXuBmK24tVEt9jwFZWsm0tdhaai1WC5Y5GQQf0G4tNVZxa2m1UQGik4qc3FrdWNCt1dU
+ aQGIflDTIW8s3CxJby9XalKIh2pML8NdeLpcfdtm+weIBAAA=
+X-Change-ID: 20261028-eyeq5_msi-86aa1d590684
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Gregory CLEMENT <gregory.clement@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, 07 Dec 2026 13:25:21 +0100,
-Imre Kaloz wrote:
-> 
-> Hi Takashi, Jaroslav and Thomas,
-> 
-> The SGI Tezro tower has an on-board VT1724 with one AC'97 codec and no
-> EEPROM, so it reports the chip's own subsystem ID, 1412:1724, and
-> ice1724 sets it up as a Chaintech AV-710. With a "tezro" model and a
-> matching EEPROM image it works, so the question is how to select it.
-> 
-> I could match it ahead of the AV-710 under #ifdef CONFIG_SGI_IP27, but
-> that puts a platform #ifdef in a PCI driver and turns any AV-710 in an
-> IP27 or IP35 slot into a Tezro. I could also take "no EEPROM" to mean
-> Tezro, but I don't know whether every AV-710 has one.
-> 
-> I'd rather do it on the platform side: the IP35 code knows a Tezro
-> tower before PCI is scanned, and the chip is always at the same place,
-> so a header fixup could give just that device an SGI subsystem ID
-> (vendor 0x10a9). ice1724 would then need to use
-> pci->subsystem_vendor/subsystem_device instead of re-reading config
-> space, and the Tezro becomes an ordinary table entry.
-> 
-> Would that work for you? Thomas, would such a fixup be fine in the
-> IP27 code once the IP35 support is in?
+Hello,
 
-Sounds reasonable to me.
+This series adds support for the MSI controller present in the
+Mobileye EyeQ5 PCIe ports.
 
+Although the driver uses the standard MSI library, the EyeQ5 hardware
+has several specific features. First, each PCIe port has its own MSI
+controller, which snoops the MSI write TLPs that the port receives. A
+port supports a maximum of 4 MSI vectors, and the memory-region
+property gives the base address of the doorbell window. In addition,
+the GCSR mode selects the role: in root complex mode the driver
+registers a PCI MSI parent, while in endpoint mode it registers a
+platform MSI parent. The last specific point is that the driver uses
+the snooper domain as a chained controller on one GIC interrupt.
 
-thanks,
+The series adds the binding document, the irqchip driver, the EyeQ5
+DTS changes, and the MAINTAINERS entry. In particular, the DTS changes
+add the two MSI controllers to the EyeQ5 SoC.
 
-Takashi
+I tested the series on two EyeQ5 SoCs that have a PCIe link. One SoC
+acted as the host and the other SoC acted as the endpoint. The
+pci_endpoint_test kselftest passed the MSI-X and DOORBELL_TEST cases.
+The MSI test uses one vector because the controller does not support
+standard Multi-MSI. An additional test made sure that each MSI-X vector
+uses its target CPU (using affinity).
+
+This seventh series fixes an IRQ storm on SMP reported by Sashiko and
+Thomas Gleixner: a vector redirected to another CPU kept its
+GCSR_IRQSTATUS bit set on the source CPU until the deferred flow handler
+ran remotely, so the level-triggered parent GIC line re-fired. The vector
+is now acknowledged from irq_pre_redirect() in the parent irq_data before
+any redirect, and the flow-handler ack is a no-op under CONFIG_SMP. This
+revision also re-checks under the controller lock that an unmapped vector
+was not reallocated, drops the useless spinlock in the ack path, and maps
+the registers with devm_of_iomap(). A dedicated redirect test reproduces
+the storm on v6 and passes with this revision.
+
+Grégory
+
+Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+---
+Changes in v7:
+- irqchip: ack the vector from the parent irq_data in irq_pre_redirect()
+  before a possible redirect, so a redirected dispatch does not leave
+  GCSR_IRQSTATUS set on the source CPU and storm the level-triggered
+  parent GIC IRQ; the flow-handler ack is a no-op under CONFIG_SMP.
+- irqchip: recheck under the controller lock that a vector is still unused
+  before masking and acking it, so a vector reallocated concurrently is
+  not silenced.
+- irqchip: use devm_of_iomap() and remove the manual iounmap() paths.
+- The missing irq_pre_redirect() (reported by Thomas Gleixner and
+  Sashiko) was reproduced with a dedicated redirect test on EyeQ5
+  hardware; the fixed driver passes it.
+- Link to v6: https://patch.msgid.link/20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com
+
+Changes in v6:
+- irqchip: address the ACK path review from Thomas Gleixner:
+  - acknowledge from the irq_chip callback under desc->lock instead of
+    write-one-to-clearing GCSR_IRQSTATUS in the chained handler, so a
+    concurrent disable_irq() cannot clear a status bit that must stay
+    latched;
+  - skip the acknowledge while the vector is disabled so the hardware
+    retriggers it on unmask;
+  - drop the bulk acknowledge and only mask and acknowledge unmapped
+    vectors under the controller lock;
+  - cache GCSR_IRQMASK and dispatch from a lockless READ_ONCE() snapshot;
+  - move the per-iteration declarations into the loop scope.
+- irqchip: delegate the acknowledge to the parent irq_data with
+  MSI_CHIP_FLAG_SET_ACK, so the callback gets the right chip_data/hwirq.
+- The issue was reproduced with a dedicated MSI race test on EyeQ5
+  hardware, and the same test passes with this revision.
+- Link to v5: https://patch.msgid.link/20261125-eyeq5_msi-v5-0-72346cd10736@bootlin.com
+
+Changes in v5:
+- irqchip: fix the MSI loss. Mask the vector on disable_irq() with
+  IRQ_DISABLE_UNLAZY so the MSI stays pending in GCSR_IRQSTATUS until
+  enable_irq(). (sashiko)
+- irqchip: filter GCSR_IRQSTATUS with GCSR_IRQMASK in eyeq_msi_isr()
+  so a masked vector is not dispatched when a sibling fires. (sashiko)
+- irqchip: clear GCSR_IRQSTATUS on vector alloc and free, so a reused
+  vector does not deliver a stale MSI to its new owner.
+- irqchip: program the hardware before creating the IRQ domain, so no
+  vector can be allocated before the hardware is ready.
+- irqchip: bound the ISR loop, so a device that keeps setting a vector
+  cannot hang a CPU.
+- Link to v4: https://patch.msgid.link/20261116-eyeq5_msi-v4-0-2e1233b014b0@bootlin.com
+
+Changes in v4:
+- irqchip: use a plain raw_spinlock() in the mask/unmask callbacks, which
+  run with interrupts disabled.
+- irqchip: use guard_chained_irq() to balance the chained handler on every
+  return path.
+- irqchip: simplify the domain alloc/free callbacks now that nr_irqs is
+  always 1.
+- irqchip: reformat the MSI flag macros and use a distinct "EYEQ-P-" prefix
+  for the platform MSI parent.
+- MIPS: move the EYEQ5_MSI selection into a separate MIPS patch, out of the
+  irqchip driver patch.
+- Link to v3: https://patch.msgid.link/20261104-eyeq5_msi-v3-0-2866f732cd38@bootlin.com
+
+Changes in v3:
+- Address review comments from sashiko.
+- dt-bindings: drop the interrupt-controller, #interrupt-cells and label
+  properties.
+- irqchip: use handle_edge_irq() with an ack callback instead of
+  handle_simple_irq(), so a vector is masked while disabled and a second
+  MSI is not lost while the first is in progress. For this one, I ran
+  some tests to confirm that the issue was real (it was) and that the fix
+  resolves it.
+- irqchip: convert to a platform driver because the node is no longer an
+  interrupt controller and is no longer probed by of_irq_init().
+- irqchip: stop parsing the label property and use the node full name in
+  the boot message.
+- MIPS: dts: update the MSI nodes according to the binding changes.
+- Link to v2: https://patch.msgid.link/20261102-eyeq5_msi-v2-0-4aa3d3608064@bootlin.com
+
+Changes in v2:
+- Address review comments from Krzysztof Kozlowski, Thomas Gleixner and
+  sashiko.
+- dt-bindings: drop the num-vectors property (all ports have four
+  vectors) and simplify the example.
+- irqchip: use the fixed four-vector count, add lockdep assertions, and
+  dispatch through generic_handle_demux_domain_irq() with a redirect-based
+  irq_set_affinity() callback.
+- irqchip: drop MSI_FLAG_MULTI_PCI_MSI (standard Multi-MSI cannot work
+  with the address-based vector decoding) and MSI_FLAG_NO_AFFINITY; add
+  MSI_FLAG_PCI_MSI_MASK_PARENT.
+- irqchip: keep vectors masked during allocation, mask all vectors and
+  clear pending status before installing the chained handler, and reject
+  of_irq_get() returning 0.
+- MIPS: dts: drop the num-vectors property from both MSI nodes.
+- Reformat the driver for the 100-column limit.
+- Link to v1: https://patch.msgid.link/20261028-eyeq5_msi-v1-0-c464752fb55f@bootlin.com
+
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+To: Benoît Monin <benoit.monin@bootlin.com>
+To: Gregory CLEMENT <gregory.clement@bootlin.com>
+To: Théo Lebrun <theo.lebrun@bootlin.com>
+To: Thomas Gleixner <tglx@kernel.org>
+To: Radu Rendec <radu@rendec.net>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: linux-mips@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+---
+Gregory CLEMENT (5):
+      dt-bindings: interrupt-controller: add Mobileye EyeQ5 PCIe MSI controller
+      irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI controller driver
+      MIPS: eyeq: select the EyeQ5 MSI controller
+      MIPS: dts: eyeq5: add MSI controllers
+      MAINTAINERS: add EyeQ5 MSI controller entry
+
+ .../interrupt-controller/mobileye,eyeq5-msi.yaml   |  76 ++++
+ MAINTAINERS                                        |   2 +
+ arch/mips/Kconfig                                  |   1 +
+ arch/mips/boot/dts/mobileye/eyeq5.dtsi             |  22 +
+ drivers/irqchip/Kconfig                            |   5 +
+ drivers/irqchip/Makefile                           |   1 +
+ drivers/irqchip/irq-eyeq5-msi.c                    | 503 +++++++++++++++++++++
+ 7 files changed, 610 insertions(+)
+---
+base-commit: 08b814ca0a6945b8effc1a0d64999d562f24c923
+change-id: 20261028-eyeq5_msi-86aa1d590684
+
+Best regards,
+--  
+Grégory CLEMENT, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+

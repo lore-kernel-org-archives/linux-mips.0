@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671275;
-	b=tWIdTe7oxR8iG+tsARgqEmpOYEXB7kvhLIvjINdL2iheIImAeZNHKwk3HEcApGqAMC6R
-	 kWbPJ5XF29U1HCuQrGn9h4F6cmUojRNCI0HUwrbn0SwfQCp1ROHuY6eUqAUtr9r6ev6rG
-	 XIZCMHUbKEPjMDJx/C4PnFx7JGLKv3IUM27mcrjxxwyyYaIt3bqBAKt2YMNbSyCZFAKyO
-	 8H/W8Bf3pGy+Bj5xcD6TM9BhCNv7E0mS1zVsAhx36FkngjvC53EuoByfoh4gkRJiF4vK7
-	 y1oCly+yUB59c1HexVR51890WfdgvBJI9cP43sVatzB3dB16JaenNa976PKLQ53VEZw==
+	t=1796671278;
+	b=r3BjS3epxU7INYiOrOtT+79EQ+3bfuS85iIWxs3ayJ4spqVm/BrprKRuVk6NEdLbYbrD
+	 DwltkW8AB1P+azV+vnpa3IURtao2QuOt+Z09NB2iBG0eapIPoEeUXUZ0M7JohdGl0u6Fr
+	 uk8UGb/tduO9Xdx6YKIVlmNQ67wK65CS5O6OU/HJ6Qsclj5Ot5xK4jW/BnhdaUJlmY70o
+	 oXbtreZRYL9V6XTIERgsBr8IeYK4/RwydM5QhuUP6ztr5Ru0aFfx1Ym6k57eWAwAZMbBs
+	 t+aVDAi9674Dfpqf8VUavKk+bmh2g06Tu59qgeclg4yC8gtiVBjG5fSQ3RS+Munejnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671278;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yq3V1E/SFwVpmnyvjpiehFUVU6hfx8qkR/Dyp7B6gK4=;
-	b=BJCoZxio/u8pmv0KclgfTC0ouzMWWxZL+2Hfqc+Yl/Hv77cLLV06X+ElzPDmrV/XH4Wx
-	 EQXE7+/MyYDx+CphItysZm+PuV7h17XQIalq09dtURNNdHqFQ4aElvsPPT3SbG9CxZk5B
-	 lztR9HMG2ZbRTx6fYvMpt3z5Nm+/E8sW3xarJV9WcIce57gWKBeEsG2cfv2RDxmVHg/cH
-	 id8EZNOhkVuK7JMRr6/Hig+Kch/6IjfNDSo7ynS1aogFNOQGf1hpwbe5bm0HxDw019Zyz
-	 t8Gjqzc83edZVQl0WuYxec3WAjOGW5LbtL/SWDntirghFaP5pTb2zH5SbXaTy6vTbKg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=U3/GL4sXhnuWCWEKArJSvuqt8ewBCkt7x9lLuTwr/Dg=;
+	b=fN1t9eVPqynWiKIGPz8ry0G12FnGUiIybgI3vQysgvGfc4A7624GdvYV+fi/EDs6SmMA
+	 lZGGjPnmBPVIR2GG+oWWDYrYocYrfRH0ruaUDPhnZtzL26FxbvCZdYHxG3OcC+scIRT69
+	 Ad6RpLzb/nRyiMCfqzRgWuH/HeRb8KgIewtkXHTkDSik86QOVBxUJn5+cJ1YVIOXQIKv4
+	 HYsZKm5gLtysjtpJZEZnvvm786KfTOVj0yCzRs/wYvHDCGZnp3Uy5d8/T7MdO4jDwFODT
+	 FeqgOPf1biBIXRxwsw4HOWEPr6Phdpsyk6smp7E9+mlRn54MKUdvWFvIn6Eryi/0WUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aSkF+DOu;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F1qjKsok;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A512606A333
-	for <linux-mips@vger.kernel.org>; Mon,  7 Dec 2026 19:21:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A512606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7CB606A33F
+	for <linux-mips@vger.kernel.org>; Mon,  7 Dec 2026 19:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D7CB606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aSkF+DOu
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so33845865e9.1
-        for <linux-mips@vger.kernel.org>; Mon, 07 Dec 2026 11:21:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F1qjKsok
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dee593f18so3894601f8f.3
+        for <linux-mips@vger.kernel.org>; Mon, 07 Dec 2026 11:21:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796671274; x=1797276074; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yq3V1E/SFwVpmnyvjpiehFUVU6hfx8qkR/Dyp7B6gK4=;
-        b=aSkF+DOu2cq+sCXu5aNFBCIgASP9cFtJ7bQ8iJRG9lclUWSt/SyP0H65nMWduAVd+P
-         JknFnVB+NLypU5qG3TSlPj88eod2CMscEP3uRdjww5kYNN9k4jDMwTBz+TeQPplXpaSK
-         A7T5YtuzyEOYnHeJT66XElEKsyrYI3V/EOor8LGaBY5bAc4xYCubZ5KvMqLY1ZFhv2RV
-         HW3m+e8K3SIvdkm7n+06I7Kp3Avev49bxGQDoRnwUbzlfq1/RJzhydvKEmoy8VA96zEH
-         bwoxpm9haOBej8XfuDun5fDrQ+u9udX52A1m4Hu5uE5vpMcxvHa0PbXhD+mHicjXj9f0
-         fjWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796671274; x=1797276074;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796671276; x=1797276076; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yq3V1E/SFwVpmnyvjpiehFUVU6hfx8qkR/Dyp7B6gK4=;
-        b=DMqCd0d0Ko7+rSiohGhh5+ZBzxO8xf/bKkyvGrEg94tk3AV/YaSVtJJs6+du0TKnHs
-         w8Tp2UQE2nITX3tWcYpxzsh/nk3vvgQGXobsGaJ83xKD32skoDNlx4KXXs/5RbVEl3RK
-         isXu+7t4menZ7lOHFmxhXcmpqQ4p+W5EW70xXetaYCI+ufzq0TKj++CLiY7gF5HW9ehE
-         dq5nxdEBXtz9mnUcbtzGcc42IFLzyodMP8+EOVP6IHYUrlmS2/1ZbFT/fkoFdschncal
-         dwoWbQBryg+6cU+5fBM5x7afikhlUnSx8DOhPPuxUyqruQduvYUm9yZbGa/vz1eiHl6T
-         3HUg==
-X-Gm-Message-State: APuU4Z8k0UC3U3HRV7D+bl/S0tT60ssrBBysR/1lSuqT/OTpLRBBj9fo
-	FepytUtEOZfGRLK8kTmOtewaQMe/8SgVX/CuGe8LrcI3N8wn61sUM2HS
-X-Gm-Gg: AZFdTZfRrSvsrx3M0zSDqaYeF8ljyjxCWOc5LOMAL63SGbyYPicsyLdsGy6jde4TkXO
-	RHTXe9lXy50nnemGzuxfBLfFbMhGw9Q/+UQYDOMkD2gHYrUtd2ueGuOx6saOz3eO95ZRSFHCjm7
-	659rJzio2gfsA/sV693FAXMzmj+PSleMM77e/lMfk8mL0e3VmnEofYT+uTWU050GK9xnuTIsKCS
-	pKgeZg5MFt+HhrouiAn9O17t+qfcMBKjhxtrP+2yF7XESvu+bXFEQT/sc9BbeXcZ9Ms0L8VyRwp
-	txuYwL7bFByY64T94E0CAsNI7mnP/quot0/IxlsGPoPB2QCUYtxinfOIVRJoF/CGWIoqE0S6sYF
-	+jVZxZpKlNfcGWud2udktdqavT0rTBjMdpk4299D8ZJIaTp/GQIEQkc/arLfIPIdL2x+5X4WBFi
-	lafFw3zh+3t0s4ouhF6BuraQcrJ7Zf4gahS6aN4oD25LxbBB0PlAh8Ns7jN+2t/MWlztgGbVsMA
-	8rD7aO8pu7OPD9M47dwqJIYQDvj5AfRCKdqgq0VAyCzV5hdKVFCFls7nukLkTS/UOw8Ihgi1TzN
-	xXMLJd+cwmLgGvIeNM/kosZRQd5CS6poGXAD7Q+21rwYK7Yv6bhqrg==
-X-Received: by 2002:a05:600c:859a:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bc05e3b5b8mr19067805e9.33.1796671273880;
-        Mon, 07 Dec 2026 11:21:13 -0800 (PST)
+        bh=U3/GL4sXhnuWCWEKArJSvuqt8ewBCkt7x9lLuTwr/Dg=;
+        b=F1qjKsokUGpH8GXE53ioSkKyDbOdXUs7T/WZ5fy7Z8CLg4/tpz8eAHm8oOs0HjPw6f
+         sKtfQhCZlq6KbWz3Xijwzrw7diLtNvM49alqd4eSdxdktW2JLsVJ/IqREqnIKY8f1JFY
+         /zuv88s6FPjGUGn4+i9TX3jka3gPj+d038X0sOLPuH/KkKTeiwIfTWcaRzDbsCDQeAEd
+         Ye7q8qRAz+6YjueVSFgei6C0qgN7qlgT9BYjcNJ0IU0b063i89QC6R966aqxpQquj5ev
+         yXu4fyD/8+uenYT6YX79jD8PeCUqF1jaJDotGcHiVMfQKRMwOEUkN3LEMGZtJDop8MmO
+         7T+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796671276; x=1797276076;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U3/GL4sXhnuWCWEKArJSvuqt8ewBCkt7x9lLuTwr/Dg=;
+        b=ZsW8esht1+ZKFvpg77Y22Az39Y3JX1OauAiNivcqTSPyHJ3TIy8ACEKgRk13UMy6iZ
+         mJt3WGGiYqoJIBYvgOmHfcnb1+q9ywAbIxQmwMb7dnhYF+JfHq01DPd44o1EpOaU5Yng
+         VLfKoP2gYamGoEoJ9qxWNxp0FHWtE0NSLnLXjTzbf5FG/o52QtymwlwK7rbGI9479SVy
+         EODTLJUzSPscDNjiMJK1m15/cZkjR647uoJS4YFV36g/oeHA/4Lmvn2WkeH1/aGi7azS
+         viyonyoxYH+p5lAJeEvBbzofytc0gvpM89m6/C+4lulYjV8m5GwYDy5s9dVDLGRr5Q8j
+         ty6w==
+X-Gm-Message-State: AB4q+uHPCO4U0pTmRUfJyQxDJ9qPWdkFrkCIicHtfJIFiFZj+Lafxw0g
+	7ROJ+6BhQKdxF7BfUm//ABb5buoJWQvQXFBT4VSA7a3xHkRbC2zwUN0q
+X-Gm-Gg: AZFdTZd+ZWt6o0tX0Zbio/rVoilXCEceAN0o6DhLvBu4sfzHKpZRlsbzKbnepWNZRWW
+	DvC1SWGo7AfAVznC86gLmIRScIDG1C+V2KaKUGo4huscvQL/taGC4Zfb6f2em73+bfcUXq2Ud3d
+	9X49/xC5jv9Ek7aTxb0y3QQfpICrplOCcHChJuV25zyX/yxwUxphCTZ0XRAbqVpMBlaTpa80lHD
+	8tpFsjvWZQ76IrbKrJeOdSOlG0VZmZehE9Zhez6HI2XKzmCQdcKCGa7CyudwxXGpfaDFMkIVG6e
+	clMlc/MCB5/yjIaYn8tcIj72BwUB5WE65ELva390wMEtpxekKFVscONE4v8gvWzNFiSpQXxLlOU
+	ttUN/Vrhj8q6DfC4OOZpBxUmvrUxhrKuvb4/bnhTQ8VI9a5HxmnqWZ93AC6XaISAs/CpBQgRDnQ
+	OqMgv7h2mmibizLldwKqmD4mPHWnDar993mlnT9GTd6eGbjgOTOrqnJ/DGe/jUH19xFffk13E55
+	rtx6HKrSgT/1X9ldHhmmNFoz9xbXAF6+/aW5PYGYfvZGQ8xmUJY9UYXMJXVoG/AnkDQwrSCsQXT
+	kmnq2/5A6lVYG36AqdLQqHJkyQEzbqp3YdUJO0nrwbkQANtTfGYmwQ==
+X-Received: by 2002:adf:e008:0:20b0:48d:ee35:b3fe with SMTP id ffacd0b85a97d-4d1e291e0e9mr16905872f8f.8.1796671275784;
+        Mon, 07 Dec 2026 11:21:15 -0800 (PST)
 Received: from center.. ([131.189.143.225])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm27182850f8f.53.2026.12.07.11.21.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:21:13 -0800 (PST)
+        Mon, 07 Dec 2026 11:21:15 -0800 (PST)
 From: Orgad Shaneh <orgads@gmail.com>
 To: tsbogend@alpha.franken.de
 Cc: linux-mips@vger.kernel.org,
@@ -82,10 +84,12 @@ Cc: linux-mips@vger.kernel.org,
 	miquel.raynal@bootlin.com,
 	linux-mtd@lists.infradead.org,
 	Orgad Shaneh <orgads@gmail.com>
-Subject: [PATCH v6 1/2] MIPS: Octeon: flash: allocate the map per device
-Date: Mon,  7 Dec 2026 19:21:11 +0000
-Message-ID: <20261207192112.1839696-1-orgads@gmail.com>
+Subject: [PATCH v6 2/2] MIPS: Octeon: flash: use the simple map accessors without a shared eMMC
+Date: Mon,  7 Dec 2026 19:21:12 +0000
+Message-ID: <20261207192112.1839696-2-orgads@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207192112.1839696-1-orgads@gmail.com>
+References: <20261207192112.1839696-1-orgads@gmail.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -97,128 +101,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-octeon_flash_probe() fills in one static map_info for every "cfi-flash"
-node it binds to, so a second chip select overwrites the phys, virt,
-size and bank width of the first while that MTD device still uses the
-map. A probe whose do_map_probe() finds no chip also keeps its
-ioremap() mapping and still returns success.
+CAVIUM_OCTEON_SOC selects MTD_COMPLEX_MAPPINGS, and since
+commit 8c1e6b14e27d ("MIPS: OCTEON: Protect accesses to bootbus flash
+with octeon_bootbus_sem.") the flash map accessors take the semaphore
+around every access; that commit gives no reason beyond "Without this,
+we get bus errors." The semaphore's only other user is the eMMC host
+of the older parts ("cavium,octeon-6130-mmc" in
+drivers/mmc/host/cavium-octeon.c), which shares the boot bus; the CIU3
+parts serialize their eMMC with a lock of their own.
 
-Allocate the map with devm_kzalloc(), map it with devm_ioremap() and
-fail the probe when no chip is found or the partitions cannot be
-registered, so the mapping goes away with the device. mymtd was never
-read; drop it.
+On boards without that host the semaphore guards nothing, but the
+custom accessors make the map non-simple, so MTD will not let jffs2
+point at it and its mount copies every used eraseblock. Use
+simple_map_init() there. The test is for the node, not the driver, so
+a disabled mmc node keeps the semaphore.
 
-The driver has no remove(), and the mapping is now device-managed: a
-sysfs unbind would unmap the flash while its MTD device stays
-registered. Set suppress_bind_attrs to rule that out.
+simple_map_init() BUG()s on an unsupported bank width; the old code
+warned and then hit the BUG() in the inline map accessors on the first
+probe command. Check the width before mapping anything and fail the
+probe instead.
 
-Fixes: 7f481716bc90 ("MIPS: OCTEON: Use device tree to probe for flash chips.")
+On an Octeon CN6635 board (no eMMC) with a 100 MB jffs2 partition on
+an 8-bit NOR the mount drops from 15-30 s to under 1 s together with
+point() support in cfi_cmdset_0002.
+
+A little-endian kernel keeps the semaphore accessors: the boot bus
+there needs the address swizzle of the I/O accessors, and a pointed
+address would be read with plain loads.
+
+With the simple accessors the map also sets map->cached to its
+mapping, uncached XKPHYS, which plain loads may read: cfi_cmdset_0002
+points only through map->cached. mtd_read() then copies with memcpy()
+instead of the generic memcpy_fromio() loop; jffs2 already reads the
+flash with plain loads through point().
+
 Signed-off-by: Orgad Shaneh <orgads@gmail.com>
 ---
-v6: no change. Sent on its own for mips-next: Miquel took v5 1/4
-    and 2/4 into mtd/next (916a23c3ce2d, 4e5457fcbc14).
-    v5: https://lore.kernel.org/all/20261126085906.814373-1-orgads@gmail.com/
-v5: add the Fixes tag (sashiko); join the split pr_notice() string.
-v4: new. sashiko flagged the shared static flash_map against v2 and
-    v3 of the next patch; v3 left it as it is in mainline, this fixes
-    it first.
+v6: set map->cached, which cfi_cmdset_0002 requires for point()
+    with this mtd fix (sashiko):
+    https://lore.kernel.org/all/20261207192032.1839464-1-orgads@gmail.com/
+    Works on mtd/next with or without that fix.
+v5: keep the old accessors on little-endian kernels (sashiko);
+    quote the reason 8c1e6b14e27d gives, and drop a duplicated
+    bank width comment.
+v4: rebased onto v7.4-rc1; the Assisted-by tag is dropped (an LLM
+    helped write this series).
+    On top of the new 3/4: simple_map_init() gets the per-device
+    map, and the bank width check runs before the allocation.
+v3: Assisted-by in the documented form.
+v2: check the bank width before ioremap() and drop the added
+    iounmap() calls: flash_map was one static instance, so they could
+    unmap a mapping that an earlier probe registered (sashiko).
 
 
- arch/mips/cavium-octeon/flash_setup.c | 51 ++++++++++++++++-----------
- 1 file changed, 31 insertions(+), 20 deletions(-)
+ arch/mips/cavium-octeon/flash_setup.c | 44 ++++++++++++++++++++++++---
+ 1 file changed, 39 insertions(+), 5 deletions(-)
 
 diff --git a/arch/mips/cavium-octeon/flash_setup.c b/arch/mips/cavium-octeon/flash_setup.c
-index 66d173b57..d69249acf 100644
+index d69249a..058fbf5 100644
 --- a/arch/mips/cavium-octeon/flash_setup.c
 +++ b/arch/mips/cavium-octeon/flash_setup.c
-@@ -18,8 +18,6 @@
+@@ -61,6 +61,17 @@ static void octeon_flash_map_copy_to(struct map_info *map, unsigned long to,
+ 	up(&octeon_bootbus_sem);
+ }
  
- #include <asm/octeon/octeon.h>
- 
--static struct map_info flash_map;
--static struct mtd_info *mymtd;
- static const char *part_probe_types[] = {
- 	"cmdlinepart",
- #if IS_ENABLED(CONFIG_MTD_REDBOOT_PARTS)
-@@ -71,6 +69,8 @@ static void octeon_flash_map_copy_to(struct map_info *map, unsigned long to,
- static int octeon_flash_probe(struct platform_device *pdev)
- {
- 	union cvmx_mio_boot_reg_cfgx region_cfg;
-+	struct map_info *map;
-+	struct mtd_info *mtd;
- 	u32 cs;
- 	int r;
- 	struct device_node *np = pdev->dev.of_node;
-@@ -85,6 +85,9 @@ static int octeon_flash_probe(struct platform_device *pdev)
++static bool octeon_flash_bus_shared(void)
++{
++	struct device_node *np;
++	bool shared;
++
++	np = of_find_compatible_node(NULL, NULL, "cavium,octeon-6130-mmc");
++	shared = !!np;
++	of_node_put(np);
++	return shared;
++}
++
+ /*
+  * Module/ driver initialization.
+  *
+@@ -85,6 +96,11 @@ static int octeon_flash_probe(struct platform_device *pdev)
  	 */
  	region_cfg.u64 = cvmx_read_csr(CVMX_MIO_BOOT_REG_CFGX(cs));
  	if (region_cfg.s.en) {
-+		map = devm_kzalloc(&pdev->dev, sizeof(*map), GFP_KERNEL);
-+		if (!map)
-+			return -ENOMEM;
- 		/*
- 		 * The bootloader always takes the flash and sets its
- 		 * address so the entire flash fits below
-@@ -94,26 +97,32 @@ static int octeon_flash_probe(struct platform_device *pdev)
- 		 * access 4MB.
- 		 */
- 		/* Use this name so old part lines work */
--		flash_map.name = "phys_mapped_flash";
--		flash_map.phys = region_cfg.s.base << 16;
--		flash_map.size = 0x1fc00000 - flash_map.phys;
-+		map->name = "phys_mapped_flash";
-+		map->phys = region_cfg.s.base << 16;
-+		map->size = 0x1fc00000 - map->phys;
- 		/* 8-bit bus (0 + 1) or 16-bit bus (1 + 1) */
--		flash_map.bankwidth = region_cfg.s.width + 1;
--		flash_map.virt = ioremap(flash_map.phys, flash_map.size);
--		pr_notice("Bootbus flash: Setting flash for %luMB flash at "
--			  "0x%08llx\n", flash_map.size >> 20, flash_map.phys);
--		WARN_ON(!map_bankwidth_supported(flash_map.bankwidth));
--		flash_map.read = octeon_flash_map_read;
--		flash_map.write = octeon_flash_map_write;
--		flash_map.copy_from = octeon_flash_map_copy_from;
--		flash_map.copy_to = octeon_flash_map_copy_to;
--		mymtd = do_map_probe("cfi_probe", &flash_map);
--		if (mymtd) {
--			mymtd->owner = THIS_MODULE;
--			mtd_device_parse_register(mymtd, part_probe_types,
--						  NULL, NULL, 0);
--		} else {
-+		map->bankwidth = region_cfg.s.width + 1;
-+		map->virt = devm_ioremap(&pdev->dev, map->phys, map->size);
-+		if (!map->virt)
-+			return -ENOMEM;
-+		pr_notice("Bootbus flash: Setting flash for %luMB flash at 0x%08llx\n",
-+			  map->size >> 20, map->phys);
-+		WARN_ON(!map_bankwidth_supported(map->bankwidth));
-+		map->read = octeon_flash_map_read;
-+		map->write = octeon_flash_map_write;
-+		map->copy_from = octeon_flash_map_copy_from;
-+		map->copy_to = octeon_flash_map_copy_to;
-+		mtd = do_map_probe("cfi_probe", map);
-+		if (!mtd) {
- 			pr_err("Failed to register MTD device for flash\n");
-+			return -ENXIO;
++		if (!map_bankwidth_supported(region_cfg.s.width + 1)) {
++			pr_err("Unsupported flash bank width %d\n",
++			       region_cfg.s.width + 1);
++			return -EINVAL;
 +		}
-+		mtd->owner = THIS_MODULE;
-+		r = mtd_device_parse_register(mtd, part_probe_types,
-+					      NULL, NULL, 0);
-+		if (r) {
-+			map_destroy(mtd);
-+			return r;
- 		}
- 	}
- 	return 0;
-@@ -131,6 +140,8 @@ static struct platform_driver of_flash_driver = {
- 	.driver = {
- 		.name = "octeon-of-flash",
- 		.of_match_table = of_flash_match,
-+		/* No remove(): the map and the MTD device stay registered */
-+		.suppress_bind_attrs = true,
- 	},
- 	.probe		= octeon_flash_probe,
- };
+ 		map = devm_kzalloc(&pdev->dev, sizeof(*map), GFP_KERNEL);
+ 		if (!map)
+ 			return -ENOMEM;
+@@ -107,11 +123,29 @@ static int octeon_flash_probe(struct platform_device *pdev)
+ 			return -ENOMEM;
+ 		pr_notice("Bootbus flash: Setting flash for %luMB flash at 0x%08llx\n",
+ 			  map->size >> 20, map->phys);
+-		WARN_ON(!map_bankwidth_supported(map->bankwidth));
+-		map->read = octeon_flash_map_read;
+-		map->write = octeon_flash_map_write;
+-		map->copy_from = octeon_flash_map_copy_from;
+-		map->copy_to = octeon_flash_map_copy_to;
++		/*
++		 * The boot bus semaphore only serializes the flash against
++		 * an eMMC host that shares the bus (the CIU3 parts have
++		 * their own). Without one, use the simple accessors: they
++		 * let MTD point at the flash, so jffs2 scans it in place.
++		 * Not on little-endian: the boot bus needs the address
++		 * swizzle of the I/O accessors, which a plain load through
++		 * a pointed address does not get.
++		 */
++		if (octeon_flash_bus_shared() ||
++		    IS_ENABLED(CONFIG_CPU_LITTLE_ENDIAN)) {
++			map->read = octeon_flash_map_read;
++			map->write = octeon_flash_map_write;
++			map->copy_from = octeon_flash_map_copy_from;
++			map->copy_to = octeon_flash_map_copy_to;
++		} else {
++			simple_map_init(map);
++			/*
++			 * The mapping is uncached XKPHYS, which plain loads
++			 * may read, so MTD may point into it.
++			 */
++			map->cached = (void __force *)map->virt;
++		}
+ 		mtd = do_map_probe("cfi_probe", map);
+ 		if (!mtd) {
+ 			pr_err("Failed to register MTD device for flash\n");
 -- 
 2.53.0
 

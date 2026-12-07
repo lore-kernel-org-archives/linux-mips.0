@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643645;
-	b=zHn85JQVspSVbOMaXjviUIHciQBHr3VbfjfBI/QWT45Ww2SxE+32vnTrTvqPWK0ASFIL
-	 sALt7uBcaLnMMvSvIjh9F2QlpmjQYXMVwiykX1L7JTMIGvVvKD+5yqYd4hy3vu+4URGbS
-	 2NkqL5Ee+3FCn2MbHJBlvUbgI28zJnHXYztGATxnL1QX7sODUWmy+1XUwUor6gV8faG5g
-	 DWh60ITO9ErYb1FxiR36k4j0dmkdqFEfyhuEWU9RlASBewKIvTjKD+eIOPqzV3tC+jpsn
-	 2fzbI4a92K+UnSVWocJid2eJtfrPv5xPuvh+pGx26xwKNh3U1jtvyR8DpM24SUNH0Tw==
+	t=1796643647;
+	b=yOoJAZYYi+A2ol6joForaBoBgOWE7MucKOztlGoHjLClVa/80UduDMzmrAoqtjMrObgd
+	 5hzGs7VjiM6LKbRoHUQTv+NrRsj5pqOFe2gd22pwYpKnp9Tk9WH+L9iVH6V5Iieints7U
+	 4OacS0i2dfE43MlNRKJBz1cm5MQ3cmG4Jm2HqEgu5c0bF9FJxGetLIhz0UPD8fZkTxdpL
+	 L4n8rQEPrWHyhCQJpgvkoAyOXD/FqMpkc81lQkvHBf2Gu1JhvK2cIaGDnmvWQjXvECn8P
+	 L2FHnFQcZty9SPwi228GoxpfqdRQYDGnVdDIXa8+yvb7CGfPD59rcwvcFhWwxKAXAVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643647;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kgJ5Z9JskH64cCVCLXuxoMeSMwCsacbrBmkDfUKgBsM=;
-	b=OmNvTajZeI0RNTtxaSkegVQeuY66P5p98hRR886+90yEN2c9OQas4fT1HiMBApdwq80R
-	 HJrqEW9gRqKjGcbQeX9UjzWggAvN5MDBkIeyUt5hjl978VEiQTdE9TuyWpKXIpEqBfhtB
-	 b6fKZTyD6GN2XNElbGYBiLljSlvZ+oCaVkYkeFh2q7S3jvKNv5nx0eeIVVoVaVQiCbpll
-	 aLxk1oWH6WK5X+xjuUGsQMMtl6/HFkxWmhdq8Z9I1f5Y8FXzlYroWRcLCKRWBicFjmvhV
-	 BxDXP275MaxmjTjxdaVjdl4lvEURS1O0nb/1z7Wob/creLVCivUvQyWnfzVY4MNLZgg==
+	bh=BDU6kBTQiASyp+6eeoPfOWn8UUfpjm2eWulW6N2CojU=;
+	b=100tWLroyzUWbQhd7FD42h+Amdrk2DB6R9fIwDjs5KkpQk/O8DRJ66d8ZmMdHNb1dH/p
+	 /movNcJ0hf9l4fBRwMFBH/rErtNJ2CUaBSMqqNbY3GmVW/ZrdhzAuFUeUVYZcGAfE+c0U
+	 46ql79YiBWkGMV9m9p8O4aV5WGF0CCO3kZwHktJRrFeQiC7oNfe1fFFw1bLV9C7bQWCM4
+	 asE4udhPPnIIt9FmGiMuKD+k4z+MXNeiuKblC65+v7N0olXOCXxB6XUOhbjFmcfkfTwqv
+	 5pIduekO7ocfGN701rfHz8ghL8roqFWbgAf/+NBpqvGKN/5eTRO+amPYwtz85yDQq9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ka/dciAH";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtMZTrBb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28D6606A6B0;
-	Mon,  7 Dec 2026 11:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1A1606A6BE;
+	Mon,  7 Dec 2026 11:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka/dciAH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFCD51F00A07;
-	Mon,  7 Dec 2026 11:40:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtMZTrBb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84B9E1F00936;
+	Mon,  7 Dec 2026 11:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643644;
-	bh=kgJ5Z9JskH64cCVCLXuxoMeSMwCsacbrBmkDfUKgBsM=;
+	s=k20260515; t=1796643646;
+	bh=BDU6kBTQiASyp+6eeoPfOWn8UUfpjm2eWulW6N2CojU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ka/dciAHvX2MSs9Q92lwL7c7Pb2dIRIc0HPrAHZYUuMdvcIMJEZwPkY6QYvIebNsv
-	 CNZtY1UywVcGbeRIYmIJgkRUhuFj6YQaXFwZMi0yLdG9wg0PKFSF329yxrGL+W9OiV
-	 xbVEQ98mdKzHC1XFSZIYioeL8OrxWcqqKSVbCNxTlRzhoTcRByVTJEpnLoNxj6IP2c
-	 wy8ERhLpNIezt/4hMJJ3tZd0SpyU5QN8pIbjlQA0BMHdZiRWileXsJ5Uk4ltE+AJCT
-	 4ZTMQ+KCplm8Z1lkFWaqw1ifDt2RsxpmG7+nsKvypZj5wPRJ9vluOkUSwa4dM2eBEE
-	 +QxaKI/LVNsWA==
+	b=XtMZTrBb26neXGGxQuy4z6OowjaGSi8p63f91UfJZkk1lYryFPSpUWz+lTcRKLi7D
+	 GW8xMI/wMatWLSV0cbs6CddXEjV+gNeVciLifdavp1U2Jd625/lVpcHBcSy3jTUsFC
+	 ddZnMsTIQIFAOvEIZoUxaBpSYqePcLj78hLCaiTCAdULy2NKo7ZZi7b4J3TQD3fVvP
+	 I4ikaTHruyqQhjMySsqiPSphwd/6SG8O3RMx3huyY4GtHQ4rW5tMzfzUjmetjPSFPz
+	 OIfnB29VyLyY+91lucbuUf7/9PKP82DzGrjwdRISzIHzR5NsblHdx7mfHJ5yF1D+Xq
+	 mhzxZO/n6qJcQ==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 29/30] MIPS: SGI-IP27: add L1 front-panel LED and display requests
-Date: Mon,  7 Dec 2026 12:39:43 +0100
-Message-ID: <584937f5d464d7d8b1830167562f89217fb0394c.1796598827.git.kaloz@kernel.org>
+Subject: [PATCH v3 30/30] MIPS: SGI-IP27: show the OS state on the Fuel and Tezro front panels
+Date: Mon,  7 Dec 2026 12:39:44 +0100
+Message-ID: <d454079e5feffc0a9a6a715692c1f7a76694a0d0.1796598827.git.kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
 References: <cover.1796598827.git.kaloz@kernel.org>
@@ -60,111 +60,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add l1_set_leds(), which sets the Fuel and Tezro front-panel LEDs, and
-l1_set_display(), which writes line 2 of the Tezro's L1 display. Both
-can be called from a panic notifier.
+Register the front-panel LED device on a Fuel and a deskside Tezro and
+blink the red LED on panic. A Tezro also shows "Linux booting", "Linux
+running" or "Linux panic" on line 2 of its L1 display.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/include/asm/sn/l1.h | 16 ++++++++++++++
- arch/mips/sgi-ip27/ip27-l1.c  | 39 +++++++++++++++++++++++++++++++++++
- 2 files changed, 55 insertions(+)
+ arch/mips/sgi-ip27/ip27-init.c | 52 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
-diff --git a/arch/mips/include/asm/sn/l1.h b/arch/mips/include/asm/sn/l1.h
-index 3f68ab898e2d..b3f1b7350d63 100644
---- a/arch/mips/include/asm/sn/l1.h
-+++ b/arch/mips/include/asm/sn/l1.h
-@@ -7,10 +7,26 @@
- #ifndef __ASM_SN_L1_H
- #define __ASM_SN_L1_H
+diff --git a/arch/mips/sgi-ip27/ip27-init.c b/arch/mips/sgi-ip27/ip27-init.c
+index 978d995855be..0e4562236724 100644
+--- a/arch/mips/sgi-ip27/ip27-init.c
++++ b/arch/mips/sgi-ip27/ip27-init.c
+@@ -13,6 +13,9 @@
+ #include <linux/smp.h>
+ #include <linux/mm.h>
+ #include <linux/export.h>
++#include <linux/notifier.h>
++#include <linux/panic_notifier.h>
++#include <linux/platform_device.h>
+ #include <linux/cpumask.h>
+ #include <linux/ctype.h>
+ #include <asm/bootinfo.h>
+@@ -122,6 +125,8 @@ static const struct {
+ 	{ 'Q', "SGI Tezro Rackmount", NULL },
+ };
  
-+#include <linux/bits.h>
- #include <linux/types.h>
- 
-+/*
-+ * Front-panel LEDs of a Fuel or a deskside Tezro. ON and BLINK switch off
-+ * every LED outside the mask; OFF switches off only the masked ones.
-+ */
-+#define L1_LED_RED		BIT(0)
-+#define L1_LED_WHITE		BIT(1)
++static int ip27_brick_type;
 +
-+#define L1_LED_ON		0
-+#define L1_LED_OFF		1
-+#define L1_LED_BLINK		2
-+
-+#define L1_DISPLAY_WIDTH	16
-+
- int l1_exec_command(const char *cmd);
- const char * const *l1_read_board_partnums(void);
- int l1_read_brick_type(void);
-+int l1_set_leds(unsigned int mask, unsigned int state);
-+int l1_set_display(const char *text);
+ static bool __init ip27_has_graphics(void)
+ {
+ 	nasid_t nasid;
+@@ -145,6 +150,7 @@ static void __init ip27_set_machine_name(void)
+ 	brick_type = l1_read_brick_type();
+ 	if (brick_type < 0)
+ 		return;
++	ip27_brick_type = brick_type;
  
- #endif /* __ASM_SN_L1_H */
-diff --git a/arch/mips/sgi-ip27/ip27-l1.c b/arch/mips/sgi-ip27/ip27-l1.c
-index d07181b88a44..944fb6a7ac69 100644
---- a/arch/mips/sgi-ip27/ip27-l1.c
-+++ b/arch/mips/sgi-ip27/ip27-l1.c
-@@ -26,6 +26,7 @@
- #include <linux/kernel.h>
- #include <linux/errno.h>
- #include <linux/etherdevice.h>
-+#include <linux/export.h>
- #include <linux/hex.h>
- #include <linux/mutex.h>
- #include <linux/panic.h>
-@@ -83,6 +84,8 @@
- /* L1_TASK_GENERAL requests */
- #define L1_REQ_BRICK_ID		0x0003	/* rack, slot and brick type */
- #define L1_REQ_EEPROM		0x0006	/* access eeprom */
-+#define L1_REQ_DISP2		0x1005	/* write line 2 of the display */
-+#define L1_REQ_LED		0x1009	/* set the front-panel LEDs */
+ 	gfx = ip27_has_graphics();
  
- /* L1_REQ_EEPROM additional argument values (non C-brick component) */
- #define L1_EEP_LOGIC		0x01	/* logic board */
-@@ -507,6 +510,42 @@ int l1_exec_command(const char *cmd)
- 	return rc == 0 ? 0 : -EIO;
+@@ -165,6 +171,52 @@ static void __init ip27_set_machine_name(void)
+ 		gfx ? "with" : "without");
  }
  
-+int l1_set_leds(unsigned int mask, unsigned int state)
-+{
-+	u32 address = L1_ADDRESS(L1_TYPE_L1,
-+				 L1_ADDRESS_LOCAL | L1_TASK_GENERAL);
-+	u8 pkt[64];		/* command and response packet buffer */
-+	int rc;
-+
-+	/* arguments: LED mask, then new state, both INT */
-+	rc = l1_transact(get_nasid(), pkt, sizeof(pkt), address, L1_REQ_LED,
-+			 NULL, NULL, 2,
-+			 L1_ARG_INT, (u32)mask, L1_ARG_INT, (u32)state);
-+
-+	return rc < 0 ? rc : 0;
-+}
-+EXPORT_SYMBOL_GPL(l1_set_leds);
-+
 +/*
-+ * Write line 2 of the display; line 1 belongs to the L1. Padding to the
-+ * full width leaves nothing of a longer earlier line behind.
++ * A Fuel (brick type 'A') and a deskside Tezro ('9') have L1-driven
++ * front-panel LEDs, the Tezro also an L1 display. A blinking red LED,
++ * with the white one off, marks a panic.
 + */
-+int l1_set_display(const char *text)
++static int ip27_panel_panic(struct notifier_block *nb, unsigned long event,
++			    void *ptr)
 +{
-+	u32 address = L1_ADDRESS(L1_TYPE_L1,
-+				 L1_ADDRESS_LOCAL | L1_TASK_GENERAL);
-+	char line[L1_DISPLAY_WIDTH + 1];
-+	u8 pkt[64];		/* command and response packet buffer */
-+	int rc;
++	l1_set_leds(L1_LED_RED, L1_LED_BLINK);
++	if (ip27_brick_type == '9')
++		l1_set_display("Linux panic");
 +
-+	snprintf(line, sizeof(line), "%-*s", L1_DISPLAY_WIDTH, text);
-+
-+	rc = l1_transact(get_nasid(), pkt, sizeof(pkt), address,
-+			 L1_REQ_DISP2, NULL, NULL, 1, L1_ARG_ASCII, line);
-+
-+	return rc < 0 ? rc : 0;
++	return NOTIFY_DONE;
 +}
 +
- /* Read a component's board IA record from EEPROM. */
- static int l1_read_board_ia(nasid_t nasid, int type, unsigned int component,
- 			    u8 **ria, size_t *rialen)
++static struct notifier_block ip27_panel_panic_nb = {
++	.notifier_call = ip27_panel_panic,
++};
++
++static int __init ip27_panel_init(void)
++{
++	struct platform_device *pdev;
++
++	if (ip27_brick_type != 'A' && ip27_brick_type != '9')
++		return 0;
++
++	atomic_notifier_chain_register(&panic_notifier_list,
++				       &ip27_panel_panic_nb);
++	if (ip27_brick_type == '9')
++		l1_set_display("Linux booting");
++
++	pdev = platform_device_register_simple("ip35-leds", PLATFORM_DEVID_NONE,
++					       NULL, 0);
++	return PTR_ERR_OR_ZERO(pdev);
++}
++arch_initcall(ip27_panel_init);
++
++static int __init ip27_panel_running(void)
++{
++	if (ip27_brick_type == '9')
++		l1_set_display("Linux running");
++
++	return 0;
++}
++late_initcall_sync(ip27_panel_running);
++
+ /*
+  * Prefer ttyS0 at the baud rate the IP35 PROM recorded for its console
+  * UART in the KLCONFIG header.
 -- 
 2.47.3
 

@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643610;
-	b=4IkMjN3Rq6bxfpKyq7VJEd0frgzdkpbmjARCe88T4y2gyoGKEFAuc5DiCpda4+jVXItW
-	 Q/RohEsjKbe0dS1s+dZb32x8kkvZWi95Q+GxVl6AbrRzrOty7tajWDhYdVEYW0gHLzmQl
-	 SKwo4UJXMMv2v20U9ttP82D7coavG4cPGrEhnkJwo0y6Gq//LA5gmMeRQKrfF2NoRrAwW
-	 RqRHjWQbeJe2V1p4Wsjw290g0NduZfqToSL70YcASrQmonsz+noitTKdTRLOwtEUKByKZ
-	 qoUv5vPQbc3lHkKNwlg50Thm1QP15D9TBmni38fwTofcjSf1uHAO7vlsXCG0NXAmPEw==
+	t=1796643612;
+	b=VQ/fnaF/NwRjRjdxEhIwfH6an8SiotnkjfYD5saIj6n02vhJ2ncjF5VQZQMoxnH7qmcl
+	 utVXvmYqYHRgKeP5ltfairQo/JbrkGqQ84gCF7hC4zhHouklPa0FDOLqmc9EMEHHbSk4G
+	 1UbSusMOciQchJgfo7dJ6XESe1xUoIoRPFj1MOSLGIzz2Vz2XGdC8ClfkC0N4XdTYNkpT
+	 O0V3fwfarzm6FmhPd78iblZnPdK4jVABKriY9FXlO5QCcejFowDN+wx3wAHB50fV9Dtwx
+	 HsgHVWO7j7Kc6PljcvkpmL9abJkNJ9s+csul0t0I+PwmatDU97xzKCMqzuaHlYVyu1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643612;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=jUOhm+6ZVk/kxLkhQeKEj0OxbOdDoq78ASWF9gjS3H4=;
-	b=HdbaeKwtFHQePOzETr586NwdCv7Ldtl/OV0dR5TFxCuix0wrVsC7PCi40mZhLAeEdAOt
-	 A5TvnfQRUAnmf1zfzJOun8/SNgs36/IjM9YJraJRl3B2JTd83xnC4CeEAhfAojEb4Jwn+
-	 SnQd05z0R5+1V+LNgCaVQqKtcy8Yi5I/YXLArJRDkg/fhiPicGbwIaeQhKomLgR5Ylpgz
-	 JG4JH9MUftNcBuwTFzH+goT+h/14o9kkVhfj6OuxHfPeShH8o2KZLemiWrqp/q0OQCB1L
-	 YDgWCZNvmvtBFn5X8ZtX/dN17HcE+7FTu6WEYmCwbkmp1QNdIb1SD6PUrlQO3q3DYPA==
+	bh=jlKKRxlvZkRUu+C+kl1CWieHNo4K4Czswyg7La2EkZY=;
+	b=CnM2Sad9uR3AIBu2L4ffYXA4Tn8qStBKJ1efO5xZT/7jOTRxFscFJZyi5eshWQfryKxk
+	 60Ys96BmuCPKkyblRi+1VHJfrCFFacs9C5Xbmy6ZOQOP5c9nD87k3wpBqfC8Av7zqVF/D
+	 fyE8ap02HiCprnd9uXvO451lyWcS7C3lFk8LY23jVdZRTL/I3Xab4J1XixdhYliS9gfoD
+	 xtR+3PSFtyoQYe4AfasgL4YS8O9MQBMnoExLoOi+D/ZyNfbxkW/BruNAKrjjR8csQHRuJ
+	 +KNQZgT8b0Q+RAtuYC+zJQ4WWbn+gjiiU8jYo6szkUzSNLyZVSxrp7E3XGvrwrXR9tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1GSCgwv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KUIB7SRE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8DBF606A6A9;
-	Mon,  7 Dec 2026 11:40:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6AA2606A6BD;
+	Mon,  7 Dec 2026 11:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1GSCgwv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6178D1F00A18;
-	Mon,  7 Dec 2026 11:40:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KUIB7SRE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38B5F1F00936;
+	Mon,  7 Dec 2026 11:40:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643610;
-	bh=jUOhm+6ZVk/kxLkhQeKEj0OxbOdDoq78ASWF9gjS3H4=;
+	s=k20260515; t=1796643612;
+	bh=jlKKRxlvZkRUu+C+kl1CWieHNo4K4Czswyg7La2EkZY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P1GSCgwvuWwuTPA4F3kRZnzN6HeQGFA4o1tCjR8FZJOyNcEDe4gnM6uWTLxYmU1RS
-	 cOHQRWCWW2Y2agz0B+UnsTSJAytkfrhr/i4AWkckQ/GYmMkoyrz9bECImsHQlhp6li
-	 Dk5RrQ+RcrjbcQwLs5lxRzVVmY01HuXopaYuWktsoQKvUXW9aBWqtxXu3OXrtisVco
-	 GKblAlwuCBbOfymnhCgWIODeoulYLGWrAQ5X9QZKTronz+HQpi1hDQlzDca9Hq16/I
-	 XVjiWZh9yILPRkJm0jcUGEmOl8B+zrgnnW0ApDWRHxve9jLxzNvgcgr/zURKYXpLcM
-	 CCDRDortKZDAQ==
+	b=KUIB7SRETW1fYgvtsgkMeeZs4j/NrPhrb7D4g41mDzYC6c6V97CFPN9tcmfdAgYQk
+	 hmwgCESfOb5HPsKpoBObBOvvpeygUkZxkPVPdOhqjbBP8FYr3LQpE5r+JC9hlt+JiO
+	 MsQ8I6YV+g85B3akzYd1boUy1f+u0Zt6M349Evdw3cPWr8Lup4Zt2Ny4iHDV+7T652
+	 JNl0GsdnzB4a/Apu3hXxL7jdBb2kiiaP7zPKRci9tvHA/sZVbnKaZDLvgxQpjrz+k3
+	 SYJVjQ0BsKvTST/zJa/BwyA91mdbYdSGlAjnpxTlDDwy2ARxDVq82IAfOyPpcKuDq9
+	 vPRE5gGZCwufw==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 09/30] MIPS: SGI-IP27: take a CPU's node from the CPU table in per_cpu_init()
-Date: Mon,  7 Dec 2026 12:39:23 +0100
-Message-ID: <a344f6109ab4bde26d593b615f1775effe612847.1796598827.git.kaloz@kernel.org>
+Subject: [PATCH v3 10/30] MIPS: SGI-IP27: resolve the mapped-kernel node shift at runtime
+Date: Mon,  7 Dec 2026 12:39:24 +0100
+Message-ID: <5636c762f699253b049aea7a1b7b99f76975b84a.1796598827.git.kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
 References: <cover.1796598827.git.kaloz@kernel.org>
@@ -60,29 +60,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mlreset() sets master_nasid and then runs cpu_node_probe(), which
-records every CPU's node before the first secondary launches. Take the
-node from there, so a CPU coming up inherits it from the boot CPU's
-scan instead of reading the hub again.
+A Bedrock hub puts the nasid one bit higher in an address than a Hub
+does.  MAPPED_KERNEL_SETUP_TLB builds its wired entry and smp_slave_setup()
+reaches the kernel variables before any C runs, so take the shift from
+the hub's Crosstalk widget ID.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/sgi-ip27/ip27-init.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../include/asm/mach-ip27/kernel-entry-init.h | 23 ++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/arch/mips/sgi-ip27/ip27-init.c b/arch/mips/sgi-ip27/ip27-init.c
-index fab4fd1a77d2..1db4a74b8428 100644
---- a/arch/mips/sgi-ip27/ip27-init.c
-+++ b/arch/mips/sgi-ip27/ip27-init.c
-@@ -81,7 +81,7 @@ static void per_hub_init(nasid_t nasid)
- void per_cpu_init(void)
- {
- 	int cpu = smp_processor_id();
--	nasid_t nasid = get_nasid();
-+	nasid_t nasid = cputonasid(cpu);
+diff --git a/arch/mips/include/asm/mach-ip27/kernel-entry-init.h b/arch/mips/include/asm/mach-ip27/kernel-entry-init.h
+index cd50e6d3d966..1bedd3c3bc58 100644
+--- a/arch/mips/include/asm/mach-ip27/kernel-entry-init.h
++++ b/arch/mips/include/asm/mach-ip27/kernel-entry-init.h
+@@ -21,6 +21,21 @@
+ #define PAGE_DIRTY		(1 << 8)
+ #define CACHE_CACHABLE_COW	(5 << 9)
  
- 	clear_c0_status(ST0_IM);
- 
++	/*
++	 * A Bedrock hub puts the nasid one bit higher in an address than a
++	 * Hub does.  Returns the shift in \shft, clobbering \tmp.
++	 */
++	.macro	GET_NASID_SHFT shft, tmp
++	.set	push
++	.set	reorder
++	GET_HUB_GEN_ASM \tmp
++	li	\shft, SN1_NASID_SHFT
++	beqz	\tmp, 1f
++	li	\shft, SN0_NASID_SHFT
++1:
++	.set	pop
++	.endm
++
+ 	/*
+ 	 * inputs are the text nasid in t1, data nasid in t2.
+ 	 */
+@@ -33,9 +48,10 @@
+ 	 */
+ 	dli	t0, 0xffffffffc0000000
+ 	dmtc0	t0, CP0_ENTRYHI
++	GET_NASID_SHFT	t3, t0
+ 	li	t0, 0x1c000		# Offset of text into node memory
+-	dsll	t1, NASID_SHFT		# Shift text nasid into place
+-	dsll	t2, NASID_SHFT		# Same for data nasid
++	dsllv	t1, t1, t3		# Shift text nasid into place
++	dsllv	t2, t2, t3		# Same for data nasid
+ 	or	t1, t1, t0		# Physical load address of kernel text
+ 	or	t2, t2, t0		# Physical load address of kernel data
+ 	dsrl	t1, 12			# 4K pfn
+@@ -78,9 +94,10 @@
+ 	.macro	smp_slave_setup
+ #ifdef CONFIG_MAPPED_KERNEL
+ 	GET_NASID_ASM	t1, t0
++	GET_NASID_SHFT	t3, t0
+ 	dli	t0, KLDIR_OFFSET + (KLI_KERN_VARS * KLDIR_ENT_SIZE) + \
+ 		    KLDIR_OFF_POINTER + CAC_BASE
+-	dsll	t1, NASID_SHFT
++	dsllv	t1, t1, t3
+ 	or	t0, t0, t1
+ 	ld	t0, 0(t0)			# t0 points to kern_vars struct
+ 	lh	t1, KV_RO_NASID_OFFSET(t0)
 -- 
 2.47.3
 

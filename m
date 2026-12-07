@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643603;
-	b=PmiuArZsFlQjMp+HfGBoHRGNVpHtL0LY9vv0PZpnG++VJ3TkIRf13NFtW+6+7Q4xVvzs
-	 cfnSKOAe8JEZ0QP8eHZbdZIMOlsWc5u3sIqLMGgF0H4RsVDEYva0Z0SL1KUKuiq/vynMC
-	 oy4oL0U7C7mA3guvhvoe+pk/tgkZlpUXEzm5A2WHmW35tJ06935t8zmi/xCxQLLCj8wlR
-	 ylFG2Ba1Poo0Xb+P2KNXChLbz6TSKtr6QLBMCDEyf+jT67H9QpAUwA4M/bF5sbNOFEk2a
-	 ZpAbWZJypRQFp/0cSmddr7bp2xzVHQ8vVqZNbXrwBLybMIn7qz/e22BbDoBprdwLi4A==
+	t=1796643605;
+	b=sZrX7vPyMS8U8vxzTV6K4DULrhn0HX9d5nh8tBhx+VRvWUgozksytxeE1BMELZVL2L1M
+	 A+RFLG2ztpuSyeNdmRbN3LAc/JznTRgSc77Pi5JSUWgeTwZ1m35Bu1iPusELqXactR1fc
+	 +XaDMxBMx1JUC25vWIDU+LuQQlhKOuFS5dXfrwQGdU1gDVPtBpLDHYZMf1qhURkqabZy1
+	 lxKQbHeY4uYVdQMcuFMbTllRnLmTGFxv6Me/xb2teIKMZykeY5Q0kPpD4gEFC+hYwsXtW
+	 1sWQQA8DlMhs3qcOWTZw3nUpbnLGPgZFNI7BIZFHJ2IECQC5buHTnXVO9qnr/EL9YyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643605;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mBP6pSGNHgICxEEzwZvqPhFYoxdpGjTywawTPRgXIcQ=;
-	b=WI/pYzWFsH5zMfa/yDiATQScQauqD3QvQ6HHKqGqsPlz3isJGRvLEF0PtZtfgR55L3aD
-	 TH8iAy/iSg7puycwsSPfMGpu2Sqbf96NCO30W02QPF0dtcEBipk4d6mkULG2Z+DGy2HlG
-	 Or5g/1cPAReZpVpeT1y/IdEMhdDkWUKXFf4QFvOUoeKdGcRYoj8R/sRIXMUJ2g8ULPJS8
-	 xmTmoZdgHUdPmN3PfCjAk48AxPs01NYBjetSyISQ5eFTLx7MkMrfi7WY8RtE3NIf5w8Kv
-	 3NJ1FQh5g5EN4c21x9ug7SyKMJPFmSDxC29LCP68v/hFAyv59cKLFEEnrhMw/4fp2bg==
+	bh=FE4sywOYoAz+qrI32R6/Ti9l2Ld9JTdqKGfz8rY+PoU=;
+	b=CsONkFelG2L+YKzGGRIrWpt5Vl1TWAOe3/9L1FFGS7c27tbIPhF3tqXb+e6lv8kF7fYg
+	 YW7G99Q6I74dbwqWiIm4N3xkOoStu+Rv9kuc2MoqJGDniacPHJZwP6dUC0rayMUF+0uu8
+	 GB7awBTQ4p2njqVM7aTyG1XWzT0/A1ZBUzHGoEU9Sag4NZz4h3/yDiQhPY8CIj5gOW41s
+	 euoYo5wCg79ZR2QdcXNXTDZXiRoCC4YYpmoMK65FXQIeFJpRExF8dW1mcaX8yv5sQv6oc
+	 x+qmTcjLrdBrm08zYjKfAnPG0l7wJgkPJIXF7EjZZAxUtgfCn0eDUWyFUMRBUuN7M1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHVFvi5t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+GJ6RHu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B09D8606A6A0;
-	Mon,  7 Dec 2026 11:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6064D606A6AC;
+	Mon,  7 Dec 2026 11:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHVFvi5t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360231F00A17;
-	Mon,  7 Dec 2026 11:40:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+GJ6RHu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D384E1F00A10;
+	Mon,  7 Dec 2026 11:40:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643603;
-	bh=mBP6pSGNHgICxEEzwZvqPhFYoxdpGjTywawTPRgXIcQ=;
+	s=k20260515; t=1796643604;
+	bh=FE4sywOYoAz+qrI32R6/Ti9l2Ld9JTdqKGfz8rY+PoU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NHVFvi5ty15o7AauNmtdk98Eh4ZxJjJBCVFaGdcz5uaBhCwJ3SQEDGfZXQlSFur2c
-	 3EnPDYGjl1Q4kvysFNq15Wp9XIoKzCr5RsR8vHjMj9HvZdvESmi4SaMTSuiTuPqvmj
-	 7B+Wu+imOg5mTYOt1t+YxAb58s+ObwucjMeo2nrqJ7v6nONCNd8y302SZ5jQbqqaCO
-	 vYoBPulqeh09Dji1PkdVqY7MOOP+foM8AxzuTqRWM7G7N3YI0pxFY8DrQ1y72BMPKU
-	 eA686n8qJEXYY28u+QRCyA/d2YlMGd0V2o4WKoXUTdKQ0OanX88b+debhrcR8PY+wv
-	 EChtUm6Eva8uQ==
+	b=n+GJ6RHur1Jv/Hfo404PNCZ0OwmCfaEEYQVoW1lNNM7iDmpx5m0YEeLeuaPNvfVmW
+	 BXzeJy8YMG+fTAw8qyIPTHo5Qe6WlVtHZZwLIozEzuoonHREWeDpScXOS77jglB4QB
+	 imgvFo/pFN5ZzZriHmFydZsU8whLOPGHkvSsvLuxxAYLLGfmV71KeQM/RTzGtZ1ENX
+	 NyDvodF06ERb0uwV+bzcdr+8xD9F+LwikV5FRN0MW/XgedQAxxX7hXMJdUBOaKk1Jf
+	 2KlaGPJ8MkZcdkd8sU+JuvK5oCQpwWxtCg5p4/alIdMqhpbF48e+XILK66vz4slN9g
+	 PV+WDZw0q8kJA==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 05/30] MIPS: SGI-IP27: lay out node memory in 1GB banks on Bedrock hubs
-Date: Mon,  7 Dec 2026 12:39:19 +0100
-Message-ID: <f32b671afffd64811af23aa9c27d14cba35d05a8.1796598827.git.kaloz@kernel.org>
+Subject: [PATCH v3 06/30] MIPS: SGI-IP27: reserve the bottom 64MB of node 0 on Bedrock hubs
+Date: Mon,  7 Dec 2026 12:39:20 +0100
+Message-ID: <accb4adfe595e6a0093f0466112428b08865bfdf.1796598827.git.kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
 References: <cover.1796598827.git.kaloz@kernel.org>
@@ -60,94 +60,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hub describes a node's memory as 128MB slots, four slots to a
-klconfig bank entry. Bedrock gives each bank entry a 1GB slot of its
-own and sizes it in megabytes. Take the slot shift, the slot count and
-the bank size from the hub generation.
+On Bedrock hubs, reserve the first 64MB, the bottom of node 0, and
+place node 0's node data above it. The PROM keeps its directory,
+klconfig, launch and NMI blocks there, and firmware regions up to just
+under 59MB on Fuel. node_getfirstfree() covers only the kernel image,
+so the area needs a reservation of its own.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/sgi-ip27/ip27-memory.c | 25 ++++++++++++++++++++-----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ arch/mips/sgi-ip27/ip27-memory.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/arch/mips/sgi-ip27/ip27-memory.c b/arch/mips/sgi-ip27/ip27-memory.c
-index 4317f5ae1fd1..0204dc8bb1bb 100644
+index 0204dc8bb1bb..98184dfcd8c5 100644
 --- a/arch/mips/sgi-ip27/ip27-memory.c
 +++ b/arch/mips/sgi-ip27/ip27-memory.c
-@@ -31,9 +31,16 @@
+@@ -17,6 +17,7 @@
+ #include <linux/mmzone.h>
+ #include <linux/export.h>
+ #include <linux/nodemask.h>
++#include <linux/sizes.h>
+ #include <linux/swap.h>
+ #include <linux/pfn.h>
+ #include <linux/highmem.h>
+@@ -36,6 +37,9 @@
+ /* A Bedrock node's memory comes in 1GB banks. */
+ #define BEDROCK_SLOT_SHIFT	30
  
- #include "ip27-common.h"
- 
--#define SLOT_PFNSHIFT		(SLOT_SHIFT - PAGE_SHIFT)
- #define PFN_NASIDSHFT		(NASID_SHFT - PAGE_SHIFT)
- 
-+/* A Bedrock node's memory comes in 1GB banks. */
-+#define BEDROCK_SLOT_SHIFT	30
++/* Reserved at the bottom of node 0, which starts at physical 0. */
++#define BEDROCK_RSVD_SIZE	SZ_64M
 +
-+static unsigned int __init slot_shift(void)
-+{
-+	return system_is_ip35 ? BEDROCK_SLOT_SHIFT : SLOT_SHIFT;
-+}
-+
- struct node_data *__node_data[MAX_NUMNODES];
- EXPORT_SYMBOL(__node_data);
- 
-@@ -230,7 +237,8 @@ static void __init dump_topology(void)
- 
- static unsigned long __init slot_getbasepfn(nasid_t nasid, int slot)
+ static unsigned int __init slot_shift(void)
  {
--	return ((unsigned long)nasid << PFN_NASIDSHFT) | (slot << SLOT_PFNSHIFT);
-+	return ((unsigned long)nasid << PFN_NASIDSHFT) |
-+	       ((unsigned long)slot << (slot_shift() - PAGE_SHIFT));
- }
+ 	return system_is_ip35 ? BEDROCK_SLOT_SHIFT : SLOT_SHIFT;
+@@ -370,6 +374,10 @@ static void __init node_mem_init(nasid_t node)
  
- static unsigned long __init slot_psize_compute(nasid_t nasid, int slot)
-@@ -249,6 +257,12 @@ static unsigned long __init slot_psize_compute(nasid_t nasid, int slot)
- 	if (!banks)
- 		return 0;
+ 	get_pfn_range_for_nid(node, &start_pfn, &end_pfn);
  
-+	/* Bedrock bank entry N sizes the 1GB slot N, in megabytes. */
-+	if (system_is_ip35) {
-+		size = (unsigned long)banks->membnk_bnksz[slot];
-+		return (size << 20) >> PAGE_SHIFT;
-+	}
++	/* Keep the node data above the reserved area. */
++	if (system_is_ip35 && node == 0)
++		slot_freepfn = max(slot_freepfn, PFN_UP(BEDROCK_RSVD_SIZE));
 +
- 	/* Size in _Megabytes_ */
- 	size = (unsigned long)banks->membnk_bnksz[slot/4];
+ 	/*
+ 	 * Allocate the node data structures on the node first.
+ 	 */
+@@ -410,6 +418,10 @@ void __init prom_meminit(void)
  
-@@ -315,12 +329,13 @@ static void __init mlreset(void)
- static void __init szmem(void)
- {
- 	unsigned long slot_psize, slot0sz = 0, nodebytes;	/* Hack to detect problem configs */
-+	int slots = system_is_ip35 ? MD_MEM_BANKS : MAX_MEM_SLOTS;
- 	int slot;
- 	nasid_t node;
+ 	mlreset();
+ 	szmem();
++
++	if (system_is_ip35)
++		memblock_reserve(0, BEDROCK_RSVD_SIZE);
++
+ 	max_low_pfn = PHYS_PFN(memblock_end_of_DRAM());
  
- 	for_each_online_node(node) {
- 		nodebytes = 0;
--		for (slot = 0; slot < MAX_MEM_SLOTS; slot++) {
-+		for (slot = 0; slot < slots; slot++) {
- 			slot_psize = slot_psize_compute(node, slot);
- 			if (slot == 0)
- 				slot0sz = slot_psize;
-@@ -328,7 +343,7 @@ static void __init szmem(void)
- 			 * We need to refine the hack when we have replicated
- 			 * kernel text.
- 			 */
--			nodebytes += (1LL << SLOT_SHIFT);
-+			nodebytes += (1LL << slot_shift());
- 
- 			if (!slot_psize)
- 				continue;
-@@ -337,7 +352,7 @@ static void __init szmem(void)
- 						(slot0sz << PAGE_SHIFT)) {
- 				pr_info("Ignoring slot %d onwards on node %d\n",
- 								slot, node);
--				slot = MAX_MEM_SLOTS;
-+				slot = slots;
- 				continue;
- 			}
- 			memblock_add_node(PFN_PHYS(slot_getbasepfn(node, slot)),
+ 	for (node = 0; node < MAX_NUMNODES; node++) {
 -- 
 2.47.3
 

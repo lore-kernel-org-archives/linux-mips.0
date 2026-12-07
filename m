@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643628;
-	b=0n6Qgq7Y5IohD53WQ582yvvRXFqI4y+/p9lyLES8XWewviJvkC2zXA/5nKC4an+N5lxe
-	 rGnFHlr1ap4aJmeFSrDl/ReQ3mynT5s8AECCjTsblRz+H1SNyQb0PXl8z2aSBGTU9RP2C
-	 VeS2W51jjQqDGQudGbgWZ9bopOgCV2ma60zr/dxW7MwqmlwJiz4X7CWRgtqnjtc4cpTWZ
-	 RxTb2hP2dsYvvLHZXxxuD/ncb3O/6nK9WN/gHoRIwQ9duITBlM+8vD0jMSH/Cidr2PKie
-	 dkwAGgv6ej61a9zbdOabZ2j/1jmbMqFR3cotEBhrDlR54k+gcULJlhd30y3REktxtFQ==
+	t=1796643630;
+	b=F7slH03wWflld5jUE+wekpxSNVXB5aldDu52zO240aA5MY+sSHyEV1NWQUtBEfcxlr4Q
+	 aQnjGZNa3hF48Djcr0ec9gr2iJiUx53WVOP5OAUvg4WHv8GnUgy5m9yvZg+ACvoCG1u9i
+	 HgyM4ad6KKo36h/bU4c2zMyCuCkBBbVbxysxpmXKJBQ4Pa3g7LsBlMUHx/UPlWvLyb90b
+	 +ZqW9WMGWCSISokHGeBctCUPx6sH6VvYi5MiTlx9TBbMVJbpksX7zNeIB+fmi8PfewcVz
+	 Ks25YG4yN/vx+ZpeMpMH8WrTAr0ezfTgyhetGPwMp7VqMsuRx9gqkmBkhqhIJlix4vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643630;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6CkRP/qS+1egqmBNPdVgo15cSGtBHaB7T2JCe2fJabk=;
-	b=Jn2Z0ajiiHell/gxqY53ttwv5U2PwALfgqK+8HzjeiD9u+FA0QI4WDsWhLEKdiAbaHB1
-	 5LC7PKpKooQ4KF28QX4lL2siwXbDKPTXbyf9gEB8xttI04vfwplGSk5xuCsg7CZAnjnAQ
-	 9Me/Mi1jCgKnAXE3aHdAAw3biy7bvlVWNWboH+PTv39S1iRxY5NV2IVVm/4dAkXzM989x
-	 zGyZkrAfVUywCPDk6Ag8X29QEQu9exYL4I7jyg6Gbw/lIjSePMSq9ov7pF0WCG0OKRatP
-	 ghEHiJhoWdu2SpTgODdHR5xOqPpjFFMSa5iH66ZEEthhnJ6dkHamsuJr6p3HHilINxA==
+	bh=AORhowMS6suXH4SsLvK0M1l8FVM40Ww2I/183AXBWTo=;
+	b=kCTXSBvQgmIR5ibjPI5SytIxVHkW3UmA9189LnSg9zUDrPD1pntuYLHZB4yLisyp8436
+	 /KgQ31T9/sGwPSTKLtVhPd530yS//mYe5Jp+yTJwe7zXzPwg0G2z+Z74E2+1kVc/7WUT9
+	 3AZWPsWutH4uMF2xs1ixz0e16HlumCfQeRPIMIIIARQ4JC1IMR/Nm5ulujV4hKoBmIH+Q
+	 P7AhRi1ZDd8LlB3Zhu3WjyFLLzQOwgtxfzTjwfJ4smaPCZIvVpCKrErptFCAVHTV5Gksg
+	 HccGPV7s3DEQUTDah3FlAcqgs15IxDW/bRaxZRpWlAUBKqnRtneuxd6ad1TWl7pakAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JaMFv3Ft;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbjpOwlc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E54606A6A9;
-	Mon,  7 Dec 2026 11:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E23E606A699;
+	Mon,  7 Dec 2026 11:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JaMFv3Ft
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1271F00A14;
-	Mon,  7 Dec 2026 11:40:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbjpOwlc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4E841F00A07;
+	Mon,  7 Dec 2026 11:40:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643628;
-	bh=6CkRP/qS+1egqmBNPdVgo15cSGtBHaB7T2JCe2fJabk=;
+	s=k20260515; t=1796643629;
+	bh=AORhowMS6suXH4SsLvK0M1l8FVM40Ww2I/183AXBWTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JaMFv3Ft3yiT77Pe+omEyMfEed1DV/JiQgoN3genRHVd5UGQq1mMT/t35cRsJX06t
-	 RskPagHs5QXdvtogDuRBi1a1RDNu+3/4ZthPRffRAKVbvnoK+sAVLU0qVHlfUng9ph
-	 iJ9XZoXruCUIk4lWiIktUrVBo59s4hQbRHwL91xt2UBRGw1TDYeWNa6TXUxjL6uAsH
-	 5nnu64Y7KCKQ9PyW+DnRwXPFuv5FKqCiMUqZ8w2oVixDYNaCJGTiBgk593FjW0mFBj
-	 E/8AqAIBxn7DpcseXI4j7+7A10pP9t+Z/xvUs5G5f7ubvLW+HcMSP3XA9UFtUkWyHO
-	 VO0KI7Qk95gZA==
+	b=AbjpOwlc51nu8V2yvS8akyLrSYkj9Kiz1AKf31KP7Sypv436LqtqGfwXeUxtv4kOI
+	 eSEZ07XPbrRSXLNR8HlYCJug0qEpWsPayd1k7hLQ6LNRKgmeXhuVjiRQ9Q+agzt03z
+	 jTgSE6I5pEcd6o6eqxRE6K4W1rRVFFjfYzLoyq1gfm4ZwHJ0gJ1vVar1pMeEKYXfqR
+	 NtDPXNaqW3xTvp4ZnXJoAV8XDVVgdEC3ktHNQ3o574agnrri63uOjpyHxpiC6EHbpx
+	 lwZfxUPo5KOMLGLEiEXcvrw3acKAGNzVkAzChjRubGUYwISDgE0SE0rva6Enp30Jrk
+	 mBSE4Xpjlf2yg==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 19/30] MIPS: SGI-IP27: add L1 system controller support
-Date: Mon,  7 Dec 2026 12:39:33 +0100
-Message-ID: <6c4c220a9a22dbe3da48c91fe2a53567b4ea1559.1796598827.git.kaloz@kernel.org>
+Subject: [PATCH v3 20/30] MIPS: SGI-IP27: wire the L1 into reset and the Ethernet address
+Date: Mon,  7 Dec 2026 12:39:34 +0100
+Message-ID: <002f1cb677417f1308e20661eea06abc21b68a6b.1796598827.git.kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
 References: <cover.1796598827.git.kaloz@kernel.org>
@@ -60,511 +60,427 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-IP35-family (Bedrock hub) machines carry an L1 system controller on a
-polled UART with RFC 1662 async-HDLC framing. Add the transport, the
-request/response core and l1_exec_command(); on a Hub every request
-fails with -ENODEV.
-
-Ported from OpenBSD sys/arch/sgi/sgi/l1.c and licensed ISC like it,
-keeping its notice.
+On Bedrock hubs restart, halt and poweroff go through the L1 system
+controller, and arch_get_platform_mac_address() returns the Ethernet
+address from the L1's board information area. It reads one L1, once,
+for every caller, which fits a single-node machine.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/Kconfig             |   1 +
- arch/mips/include/asm/sn/l1.h |  14 ++
- arch/mips/sgi-ip27/Makefile   |   4 +-
- arch/mips/sgi-ip27/ip27-l1.c  | 434 ++++++++++++++++++++++++++++++++++
- 4 files changed, 451 insertions(+), 2 deletions(-)
- create mode 100644 arch/mips/include/asm/sn/l1.h
- create mode 100644 arch/mips/sgi-ip27/ip27-l1.c
+ arch/mips/sgi-ip27/ip27-l1.c    | 268 ++++++++++++++++++++++++++++++++
+ arch/mips/sgi-ip27/ip27-reset.c |  47 +++++-
+ 2 files changed, 307 insertions(+), 8 deletions(-)
 
-diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index 818910b84705..723934613df7 100644
---- a/arch/mips/Kconfig
-+++ b/arch/mips/Kconfig
-@@ -759,6 +759,7 @@ config SGI_IP27
- 	select FW_ARC64
- 	select ARC_CMDLINE_ONLY
- 	select BOOT_ELF64
-+	select CRC_CCITT
- 	select DEFAULT_SGI_PARTITION
- 	select FORCE_PCI
- 	select SYS_HAS_EARLY_PRINTK
-diff --git a/arch/mips/include/asm/sn/l1.h b/arch/mips/include/asm/sn/l1.h
-new file mode 100644
-index 000000000000..e61935e2fac8
---- /dev/null
-+++ b/arch/mips/include/asm/sn/l1.h
-@@ -0,0 +1,14 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Entry points into the SGI L1 system controller driver.
-+ *
-+ * Copyright (C) 2026 Imre Kaloz <kaloz@kernel.org>
-+ */
-+#ifndef __ASM_SN_L1_H
-+#define __ASM_SN_L1_H
-+
-+#include <linux/types.h>
-+
-+int l1_exec_command(const char *cmd);
-+
-+#endif /* __ASM_SN_L1_H */
-diff --git a/arch/mips/sgi-ip27/Makefile b/arch/mips/sgi-ip27/Makefile
-index 9877fcc512b1..4b6aa641ccc6 100644
---- a/arch/mips/sgi-ip27/Makefile
-+++ b/arch/mips/sgi-ip27/Makefile
-@@ -4,8 +4,8 @@
- #
- 
- obj-y	:= ip27-berr.o ip27-irq.o ip27-init.o ip27-klconfig.o \
--	   ip27-klnuma.o ip27-memory.o ip27-nmi.o ip27-reset.o ip27-timer.o \
--	   ip27-xtalk.o
-+	   ip27-klnuma.o ip27-l1.o ip27-memory.o ip27-nmi.o ip27-reset.o \
-+	   ip27-timer.o ip27-xtalk.o
- 
- obj-$(CONFIG_EARLY_PRINTK)	+= ip27-console.o
- obj-$(CONFIG_SMP)		+= ip27-smp.o
 diff --git a/arch/mips/sgi-ip27/ip27-l1.c b/arch/mips/sgi-ip27/ip27-l1.c
-new file mode 100644
-index 000000000000..c8d63e2745d3
---- /dev/null
+index c8d63e2745d3..f445331c853c 100644
+--- a/arch/mips/sgi-ip27/ip27-l1.c
 +++ b/arch/mips/sgi-ip27/ip27-l1.c
-@@ -0,0 +1,434 @@
-+// SPDX-License-Identifier: ISC
-+/*
-+ * Copyright (C) 2026 Imre Kaloz <kaloz@kernel.org>
-+ *
-+ * SGI L1 system controller communication, ported from OpenBSD/sgi's
-+ * l1.c:
-+ *
-+ * Copyright (c) 2009 Miodrag Vallat.
-+ *
-+ * Permission to use, copy, modify, and distribute this software for any
-+ * purpose with or without fee is hereby granted, provided that the above
-+ * copyright notice and this permission notice appear in all copies.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-+ * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-+ * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-+ * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-+ * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-+ * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-+ * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-+ *
-+ * The L1 is the IP35-family (Bedrock hub) system controller, reached
-+ * over a polled UART with async-HDLC (PPP) framing. Every request fails
-+ * with -ENODEV on an IP27 (Hub) machine.
-+ */
-+#include <linux/kernel.h>
-+#include <linux/errno.h>
-+#include <linux/panic.h>
-+#include <linux/serial_reg.h>
-+#include <linux/spinlock.h>
-+#include <linux/stdarg.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+#include <linux/unaligned.h>
-+#include <linux/crc-ccitt.h>
-+#include <linux/io.h>
+@@ -25,6 +25,9 @@
+  */
+ #include <linux/kernel.h>
+ #include <linux/errno.h>
++#include <linux/etherdevice.h>
++#include <linux/hex.h>
++#include <linux/mutex.h>
+ #include <linux/panic.h>
+ #include <linux/serial_reg.h>
+ #include <linux/spinlock.h>
+@@ -67,6 +70,7 @@
+ 	 (L1_ADDRESS_BAY_LOCAL << L1_ADDRESS_BAY_SHIFT))
+ 
+ #define L1_TASK_COMMAND		0x03
++#define L1_TASK_GENERAL		0x06
+ 
+ /* response codes */
+ #define L1_RESP_OK		((u32)0)
+@@ -76,6 +80,27 @@
+ /* L1_TASK_COMMAND requests */
+ #define L1_REQ_EXEC_CMD		0x0000	/* interpret plaintext command */
+ 
++/* L1_TASK_GENERAL requests */
++#define L1_REQ_EEPROM		0x0006	/* access eeprom */
 +
-+#include <asm/sn/addrs.h>
-+#include <asm/sn/agent.h>
-+#include <asm/sn/l1.h>
-+#include <asm/sn/types.h>
++/* L1_REQ_EEPROM additional argument values (non C-brick component) */
++#define L1_EEP_LOGIC		0x01	/* logic board */
++/* ia code */
++#define L1_EEP_BOARD		0x02	/* board ia */
 +
-+/* packet types */
-+#define L1PKT_REQUEST		0x00
-+#define L1PKT_RESPONSE		0x20
-+
-+/* packet subchannels */
-+#define L1CH_MISC		0x10	/* available for operating system */
-+
-+/* argument encoding */
-+#define L1_ARG_INT		0x00	/* followed by 32 bit BE value */
-+#define L1_ARG_ASCII		0x01	/* followed by NUL terminated string */
-+#define L1_ARG_BINARY		0x80	/* length in low 7 bits */
-+
-+/* command types and destination addresses */
-+#define L1_ADDRESS(type, addr)	(((type) << 28) | (addr))
-+
-+#define L1_TYPE_L1		0x00
-+
-+#define L1_ADDRESS_RACK_LOCAL	0x3ff
-+#define L1_ADDRESS_RACK_SHIFT	18
-+#define L1_ADDRESS_BAY_LOCAL	0x3f
-+#define L1_ADDRESS_BAY_SHIFT	12
-+
-+#define L1_ADDRESS_LOCAL \
-+	((L1_ADDRESS_RACK_LOCAL << L1_ADDRESS_RACK_SHIFT) | \
-+	 (L1_ADDRESS_BAY_LOCAL << L1_ADDRESS_BAY_SHIFT))
-+
-+#define L1_TASK_COMMAND		0x03
-+
-+/* response codes */
-+#define L1_RESP_OK		((u32)0)
-+#define L1_RESP_NXDATA		((u32)-0x68)
-+#define L1_RESP_INVAL		((u32)-0x6b)
-+
-+/* L1_TASK_COMMAND requests */
-+#define L1_REQ_EXEC_CMD		0x0000	/* interpret plaintext command */
-+
-+/* Async-HDLC framing bytes; linux/ppp_defs.h would drag in skbuff.h. */
-+#define L1_FLAG			0x7e
-+#define L1_ESC			0x7d
-+#define L1_TRANS		0x20
-+#define L1_FCS_INIT		0xffff
-+#define L1_FCS_GOOD		0xf0b8
-+
-+/* A raw iteration count, not a time bound: this can run before jiffies. */
-+#define L1_POLL_ITERATIONS	1000000
++#define EEPROM_CHUNK		0x40
 +
 +/*
-+ * The L1 UART sits in the HSPEC "local register" window, reached
-+ * through the "remote HSPEC" indirection even for the local node.
++ * Information Area type/length byte: bits 7-6 are the type (0 binary,
++ * 1 BCD, 2 packed 6-bit ascii, 3 8-bit ascii), bits 5-0 the length.
 + */
-+#define L1_RHSPEC_OFFSET	0x20000000	/* remote-HSPEC indirection */
-+#define L1_LREG_OFFSET		0x10000000	/* local register window */
-+#define L1_UART_REG(r)		(L1_LREG_OFFSET + 0x80 + ((r) << 3))
++#define IA_TYPE_SHIFT		6
++#define IA_TYPE_BINARY		0
++#define IA_TYPE_ASCII		3
++#define IA_LENGTH_MASK		0x3f
++#define IA_TL(t, l)		(((t) << IA_TYPE_SHIFT) | (l))
++#define IA_EOF			IA_TL(IA_TYPE_ASCII, 1)
 +
-+#define L1_UART_ADDRESS(nasid, r) \
-+	((u64 *)(NODE_HSPEC_BASE(nasid) + L1_RHSPEC_OFFSET + L1_UART_REG(r)))
+ /* Async-HDLC framing bytes; linux/ppp_defs.h would drag in skbuff.h. */
+ #define L1_FLAG			0x7e
+ #define L1_ESC			0x7d
+@@ -97,6 +122,12 @@
+ #define L1_UART_ADDRESS(nasid, r) \
+ 	((u64 *)(NODE_HSPEC_BASE(nasid) + L1_RHSPEC_OFFSET + L1_UART_REG(r)))
+ 
++/* Board IA record buffer; the probed length is checked against it. */
++#define L1_IA_BUF_SIZE		512
++static u8 l1_ia_buf[L1_IA_BUF_SIZE];
++/* Guards the buffer, and what is cached from it, across transactions. */
++static DEFINE_MUTEX(l1_ia_mutex);
 +
-+static int l1_serial_getc(nasid_t nasid)
+ static int l1_serial_getc(nasid_t nasid)
+ {
+ 	unsigned int n;
+@@ -222,6 +253,48 @@ static int l1_packet_get(nasid_t nasid, u8 *buf, size_t buflen, size_t *rlen)
+ 	return 0;
+ }
+ 
++static int l1_packet_get_int(u8 **buf, size_t *buflen, u32 *rval)
 +{
-+	unsigned int n;
-+	u64 lsr;
++	u8 *b = *buf;
 +
-+	for (n = L1_POLL_ITERATIONS; n != 0; n--) {
-+		lsr = __raw_readq(L1_UART_ADDRESS(nasid, UART_LSR));
-+		if (lsr & UART_LSR_DR)
-+			break;
-+		cpu_relax();
-+	}
-+	if (n == 0)
-+		return -ETIMEDOUT;
-+
-+	return __raw_readq(L1_UART_ADDRESS(nasid, UART_RX)) & 0xff;
-+}
-+
-+static int l1_serial_putc(nasid_t nasid, u8 val)
-+{
-+	unsigned int n;
-+	u64 lsr;
-+
-+	for (n = L1_POLL_ITERATIONS; n != 0; n--) {
-+		lsr = __raw_readq(L1_UART_ADDRESS(nasid, UART_LSR));
-+		if (lsr & UART_LSR_THRE)
-+			break;
-+		cpu_relax();
-+	}
-+	if (n == 0)
-+		return -ETIMEDOUT;
-+
-+	__raw_writeq(val, L1_UART_ADDRESS(nasid, UART_TX));
-+	return 0;
-+}
-+
-+static int l1_serial_ppp_write(nasid_t nasid, u16 *crc, u8 data, bool escape)
-+{
-+	int rc;
-+
-+	if (crc)
-+		*crc = crc_ccitt_byte(*crc, data);
-+
-+	if (escape && (data == L1_FLAG || data == L1_ESC)) {
-+		rc = l1_serial_putc(nasid, L1_ESC);
-+		if (rc)
-+			return rc;
-+		data ^= L1_TRANS;
-+	}
-+
-+	return l1_serial_putc(nasid, data);
-+}
-+
-+static int l1_packet_put(nasid_t nasid, const u8 *packet, size_t len)
-+{
-+	u16 crc = L1_FCS_INIT;
-+	int rc;
-+
-+	rc = l1_serial_ppp_write(nasid, NULL, L1_FLAG, false);
-+	if (rc)
-+		return rc;
-+
-+	while (len-- != 0) {
-+		rc = l1_serial_ppp_write(nasid, &crc, *packet++, true);
-+		if (rc)
-+			return rc;
-+	}
-+
-+	crc ^= L1_FCS_INIT;
-+	rc = l1_serial_ppp_write(nasid, NULL, crc & 0xff, true);
-+	if (rc)
-+		return rc;
-+	rc = l1_serial_ppp_write(nasid, NULL, (crc >> 8) & 0xff, true);
-+	if (rc)
-+		return rc;
-+
-+	return l1_serial_ppp_write(nasid, NULL, L1_FLAG, false);
-+}
-+
-+static int l1_packet_get(nasid_t nasid, u8 *buf, size_t buflen, size_t *rlen)
-+{
-+	u16 crc;
-+	size_t rcvlen;
-+	int data;
-+
-+	for (;;) {
-+		data = l1_serial_getc(nasid);
-+		if (data < 0)
-+			return data;
-+		if (data == L1_FLAG)
-+			break;
-+	}
-+
-+	rcvlen = 0;
-+	crc = L1_FCS_INIT;
-+	for (;;) {
-+		data = l1_serial_getc(nasid);
-+		if (data < 0)
-+			return data;
-+		if (data == L1_FLAG)	/* end of packet */
-+			break;
-+		if (data == L1_ESC) {
-+			data = l1_serial_getc(nasid);
-+			if (data < 0)
-+				return data;
-+			data ^= L1_TRANS;
-+		}
-+		if (rcvlen < buflen)
-+			buf[rcvlen] = data;
-+		rcvlen++;
-+		crc = crc_ccitt_byte(crc, data);
-+	}
-+
-+	if (rcvlen > buflen)
-+		return -EMSGSIZE;	/* did not fit the buffer */
-+	if (rcvlen < 2)
-+		return -EBADMSG;	/* short packet */
-+
-+	rcvlen -= 2;			/* crc bytes */
-+	if (crc != L1_FCS_GOOD)
-+		return -EBADMSG;	/* CRC error */
-+
-+	*rlen = rcvlen;
-+	return 0;
-+}
-+
-+/*
-+ * Returns the would-be length even when the buffer is too small, and
-+ * SIZE_MAX for an unknown argument type.
-+ */
-+static size_t l1_command_build(u8 *buf, size_t buflen, u32 address,
-+			       u16 request, int nargs, va_list ap)
-+{
-+	u32 data;
-+	size_t len = 0;
-+	int argtype;
-+	const char *str;
-+
-+	if (buflen >= 1) {
-+		*buf++ = L1PKT_REQUEST | L1CH_MISC;
-+		buflen--;
-+	}
-+	len++;
-+
-+	if (buflen >= 4) {
-+		put_unaligned_be32(address, buf);
-+		buf += 4;
-+		buflen -= 4;
-+	}
-+	len += 4;
-+
-+	if (buflen >= 2) {
-+		put_unaligned_be16(request, buf);
-+		buf += 2;
-+		buflen -= 2;
-+	}
-+	len += 2;
-+
-+	if (buflen >= 1) {
-+		*buf++ = nargs;
-+		buflen--;
-+	}
-+	len++;
-+
-+	while (nargs-- != 0) {
-+		argtype = va_arg(ap, int);
-+		switch (argtype) {
-+		case L1_ARG_INT:
-+			data = va_arg(ap, u32);
-+			if (buflen >= 5) {
-+				*buf++ = L1_ARG_INT;
-+				put_unaligned_be32(data, buf);
-+				buf += 4;
-+				buflen -= 5;
-+			}
-+			len += 5;
-+			break;
-+		case L1_ARG_ASCII:
-+			str = va_arg(ap, const char *);
-+			data = strlen(str);
-+			if (buflen >= data + 2) {
-+				*buf++ = L1_ARG_ASCII;
-+				memcpy(buf, str, data + 1);
-+				buf += data + 1;
-+				buflen -= data + 2;
-+			}
-+			len += data + 2;
-+			break;
-+		case L1_ARG_BINARY:
-+			data = (u32)va_arg(ap, size_t);	/* size */
-+			str = va_arg(ap, const char *);	/* data */
-+			if (buflen >= 1 + data) {
-+				*buf++ = L1_ARG_BINARY | data;
-+				memcpy(buf, str, data);
-+				buf += data;
-+				buflen -= data + 1;
-+			}
-+			len += data + 1;
-+			break;
-+		default:
-+			WARN_ON_ONCE(1);
-+			return SIZE_MAX;
-+		}
-+	}
-+
-+	return len;
-+}
-+
-+/* The L1 multiplexes unsolicited event and console traffic onto one wire. */
-+static int l1_receive_response(nasid_t nasid, u8 *pkt, size_t *pktlen)
-+{
-+	size_t rcvlen;
-+	int rc;
-+
-+	for (;;) {
-+		rc = l1_packet_get(nasid, pkt, *pktlen, &rcvlen);
-+		if (rc == -ETIMEDOUT)
-+			return rc;
-+		if (rc)		/* bad packet */
-+			continue;
-+		if (pkt[0] != (L1PKT_RESPONSE | L1CH_MISC))
-+			continue;
-+
-+		*pktlen = rcvlen;
-+		return 0;
-+	}
-+}
-+
-+static int l1_response_to_errno(u32 response)
-+{
-+	switch (response) {
-+	case L1_RESP_OK:
-+		return 0;
-+	case L1_RESP_INVAL:
-+		return -EINVAL;
-+	case L1_RESP_NXDATA:
-+		return -ENXIO;
-+	default:
++	if (*buflen < 5)
 +		return -EIO;
++	if (*b++ != L1_ARG_INT)
++		return -EINVAL;
++
++	*rval = get_unaligned_be32(b);
++	b += 4;
++	*buf = b;
++	*buflen -= 5;
++
++	return 0;
++}
++
++static int l1_packet_get_binary(u8 **buf, size_t *buflen, u8 **rval,
++				size_t *rlen)
++{
++	u8 *b = *buf;
++	size_t datalen;
++
++	if (*buflen < 1)
++		return -EIO;
++	if ((*b & L1_ARG_BINARY) == 0)
++		return -EINVAL;
++
++	datalen = *b & ~L1_ARG_BINARY;
++	if (*buflen < 1 + datalen)
++		return -ENOMEM;
++
++	b++;
++	*rval = b;
++	*rlen = datalen;
++	*buflen -= 1 + datalen;
++	b += datalen;
++	*buf = b;
++
++	return 0;
++}
++
+ /*
+  * Returns the would-be length even when the buffer is too small, and
+  * SIZE_MAX for an unknown argument type.
+@@ -432,3 +505,198 @@ int l1_exec_command(const char *cmd)
+ 	/* nothing is expected back besides the response code */
+ 	return rc == 0 ? 0 : -EIO;
+ }
++
++/* Read a component's board IA record from EEPROM. */
++static int l1_read_board_ia(nasid_t nasid, int type, unsigned int component,
++			    u8 **ria, size_t *rialen)
++{
++	u32 address = L1_ADDRESS(type, L1_ADDRESS_LOCAL | L1_TASK_GENERAL);
++	u8 pkt[64 + EEPROM_CHUNK];
++	u8 *args, *chunk;
++	size_t arglen, chunklen, ialen, iapos;
++	u32 data;
++	int rc;
++
++	rc = l1_transact(nasid, pkt, sizeof(pkt), address, L1_REQ_EEPROM,
++			 &args, &arglen, 4,
++			 L1_ARG_INT, (u32)component,
++			 L1_ARG_INT, (u32)L1_EEP_BOARD,
++			 L1_ARG_INT, (u32)0,	/* offset */
++			 L1_ARG_INT, (u32)0);	/* size (0 = probe) */
++	if (rc < 0)
++		return rc;
++	if (rc != 1)
++		return -EIO;
++
++	rc = l1_packet_get_int(&args, &arglen, &data);
++	if (rc)
++		return -EIO;
++
++	ialen = (size_t)data;
++	if (ialen == 0 || ialen > L1_IA_BUF_SIZE)
++		return -ENOMEM;
++
++	iapos = 0;
++	while (iapos < ialen) {
++		rc = l1_transact(nasid, pkt, sizeof(pkt), address,
++				 L1_REQ_EEPROM, &args, &arglen, 4,
++				 L1_ARG_INT, (u32)component,
++				 L1_ARG_INT, (u32)L1_EEP_BOARD,
++				 L1_ARG_INT, (u32)iapos,
++				 L1_ARG_INT, (u32)EEPROM_CHUNK);
++		if (rc < 0)
++			return rc;
++		if (rc != 2)
++			return -EIO;
++
++		rc = l1_packet_get_int(&args, &arglen, &data);
++		if (rc)
++			return -EIO;
++
++		rc = l1_packet_get_binary(&args, &arglen, &chunk, &chunklen);
++		if (rc)
++			return -EIO;
++
++		/* should not happen; the bound keeps the loop finite */
++		if (chunklen == 0)
++			return -EIO;
++
++		if (chunklen > ialen - iapos)
++			chunklen = ialen - iapos;
++
++		memcpy(l1_ia_buf + iapos, chunk, chunklen);
++		iapos += chunklen;
 +	}
++
++	/* the sum of all IA bytes has to be 0 mod 256 */
++	data = 0;
++	for (iapos = 0; iapos < ialen; iapos++)
++		data += l1_ia_buf[iapos];
++	if ((data & 0xff) != 0)
++		return -EINVAL;
++
++	*ria = l1_ia_buf;
++	*rialen = ialen;
++	return 0;
 +}
 +
-+/*
-+ * One request and its response are a single transaction on the wire, and
-+ * each request carries all its arguments, so the lock covers one at a time.
-+ */
-+static DEFINE_SPINLOCK(l1_lock);
-+
-+/*
-+ * Interrupts stay off while the lock is held, so smp_send_stop() cannot
-+ * stop its holder before it lets go; reset and poweroff can wait for it.
-+ * After a panic the holder may be stopped for good, or be the panicking
-+ * CPU itself, and the panicking CPU goes to the wire without the lock.
-+ */
-+static bool l1_lock_irqsave(unsigned long *flags)
++/* IA record walk helper: advance past one record, without passing EOF. */
++static size_t ia_skip(const u8 *ia, size_t iapos, size_t ialen)
 +{
-+	if (panic_in_progress())
-+		return spin_trylock_irqsave(&l1_lock, *flags);
++	size_t npos;
 +
-+	spin_lock_irqsave(&l1_lock, *flags);
-+	return true;
++	if (ia[iapos] == IA_EOF)
++		return iapos;
++
++	npos = iapos + 1 + (ia[iapos] & IA_LENGTH_MASK);
++	return npos >= ialen ? iapos : npos;
 +}
 +
-+/*
-+ * Run one request/response exchange in pkt, which has to be large enough
-+ * for both; returns the response's argument count.
-+ */
-+static int l1_transact(nasid_t nasid, u8 *pkt, size_t pktsize, u32 address,
-+		       u16 request, u8 **rargs, size_t *rarglen, int nargs, ...)
++static int l1_get_brick_ethernet_address(nasid_t nasid, u8 *enaddr)
 +{
-+	unsigned long flags;
-+	va_list ap;
-+	size_t pktlen;
-+	bool locked;
++	u8 *ia;
++	u8 group;
++	size_t iapos, ialen;
++	int i, rc;
++
++	/* assumes the local brick's L1 answers for this node */
++	rc = l1_read_board_ia(nasid, L1_TYPE_L1, L1_EEP_LOGIC, &ia, &ialen);
++	if (rc)
++		return rc;
++
++	/*
++	 * ia[0] is the board-IA format version. Below 2 the encryption-key
++	 * (G/P/Y) and Ethernet-address groups follow the fixed records
++	 * implicitly; from 2 on an extra selector record comes first: 0
++	 * keys only, 1 keys then address, 2 neither, 3 a config group.
++	 * Otherwise the walk follows l1_get_brick_ethernet_address() in
++	 * OpenBSD/sgi's l1.c.
++	 */
++	if (ia[1] < 2 || ia[1] * 8UL > ialen)
++		return -EINVAL;
++
++	/* skip the fixed part, then mfg, product, serial, part */
++	iapos = 6;
++	iapos = ia_skip(ia, iapos, ialen);
++	iapos = ia_skip(ia, iapos, ialen);
++	iapos = ia_skip(ia, iapos, ialen);
++	iapos = ia_skip(ia, iapos, ialen);
++	/* skip FRU (1 raw byte) */
++	if (iapos < ialen - 1)
++		iapos++;
++	/* skip board rev, eeprom size, temp waiver */
++	iapos = ia_skip(ia, iapos, ialen);
++	iapos = ia_skip(ia, iapos, ialen);
++	iapos = ia_skip(ia, iapos, ialen);
++
++	if (ia[0] >= 2) {
++		if (iapos + 1 >= ialen)
++			return -ENXIO;
++		group = ia[iapos + 1];
++		iapos = ia_skip(ia, iapos, ialen);
++		if (group != 1)
++			return -ENXIO;	/* no ethernet-address group here */
++		/* the three encryption-key records precede the address */
++		iapos = ia_skip(ia, iapos, ialen);
++		iapos = ia_skip(ia, iapos, ialen);
++		iapos = ia_skip(ia, iapos, ialen);
++	} else {
++		if (iapos < ialen && ia[iapos] == IA_TL(IA_TYPE_BINARY, 4)) {
++			iapos = ia_skip(ia, iapos, ialen);
++			iapos = ia_skip(ia, iapos, ialen);
++			iapos = ia_skip(ia, iapos, ialen);
++		}
++	}
++
++	if (iapos >= ialen - 1 - 12 || ia[iapos] != IA_TL(IA_TYPE_ASCII, 12))
++		return -EINVAL;
++
++	iapos++;
++	for (i = 0; i < ETH_ALEN; i++) {
++		int hi = hex_to_bin(ia[iapos + i * 2]);
++		int lo = hex_to_bin(ia[iapos + i * 2 + 1]);
++
++		if (hi < 0 || lo < 0)
++			return -EINVAL;
++		enaddr[i] = (hi << 4) | lo;
++	}
++
++	return is_valid_ether_addr(enaddr) ? 0 : -EINVAL;
++}
++
++static u8 ip27_l1_mac_addr[ETH_ALEN];
++static bool ip27_l1_mac_addr_valid;
++static bool ip27_l1_mac_addr_tried;
++
++/*
++ * A board that sources its MAC elsewhere, such as Tezro's tg3, yields
++ * nothing here, so a failure logs at debug level rather than warning.
++ */
++unsigned char *arch_get_platform_mac_address(void)
++{
 +	int rc;
 +
 +	if (!system_is_ip35)
-+		return -ENODEV;
++		return NULL;
 +
-+	va_start(ap, nargs);
-+	pktlen = l1_command_build(pkt, pktsize, address, request, nargs, ap);
-+	va_end(ap);
-+	if (pktlen > pktsize)
-+		return -ENOMEM;
++	mutex_lock(&l1_ia_mutex);
 +
-+	locked = l1_lock_irqsave(&flags);
++	if (!ip27_l1_mac_addr_tried) {
++		ip27_l1_mac_addr_tried = true;
 +
-+	rc = l1_packet_put(nasid, pkt, pktlen);
-+	if (!rc) {
-+		pktlen = pktsize;
-+		rc = l1_receive_response(nasid, pkt, &pktlen);
++		rc = l1_get_brick_ethernet_address(get_nasid(),
++						   ip27_l1_mac_addr);
++		if (rc) {
++			pr_debug("l1: EEPROM MAC address read failed (%d)\n",
++				 rc);
++		} else {
++			ip27_l1_mac_addr_valid = true;
++			pr_info("l1: EEPROM Ethernet address %pM\n",
++				ip27_l1_mac_addr);
++		}
 +	}
 +
-+	if (locked)
-+		spin_unlock_irqrestore(&l1_lock, flags);
++	mutex_unlock(&l1_ia_mutex);
 +
-+	if (rc)
-+		return rc;
-+
-+	if (pktlen < 6)
-+		return -EIO;
-+
-+	rc = l1_response_to_errno(get_unaligned_be32(&pkt[1]));
-+	if (rc)
-+		return rc;
-+
-+	if (rargs) {
-+		*rargs = pkt + 6;
-+		*rarglen = pktlen - 6;
-+	}
-+
-+	return pkt[5];
++	return ip27_l1_mac_addr_valid ? ip27_l1_mac_addr : NULL;
 +}
-+
-+/*
-+ * Send a plaintext command to the L1's own console command parser, the
-+ * same strings a human types at the L1 console. Such a command can reset
-+ * the Hub, or cut power to it, before the L1 answers, so an error here
-+ * means "no response", never "retry".
-+ */
-+int l1_exec_command(const char *cmd)
+diff --git a/arch/mips/sgi-ip27/ip27-reset.c b/arch/mips/sgi-ip27/ip27-reset.c
+index 5ac5ad638734..f121fdbedff7 100644
+--- a/arch/mips/sgi-ip27/ip27-reset.c
++++ b/arch/mips/sgi-ip27/ip27-reset.c
+@@ -3,12 +3,17 @@
+  * License.  See the file "COPYING" in the main directory of this archive
+  * for more details.
+  *
+- * Reset an IP27.
++ * Reset an IP27, or an IP35-family (Bedrock hub) machine.
++ *
++ * On Bedrock hubs restart and halt ask the L1 system controller to reset
++ * the machine and fall back to an NI port reset if it has not acted
++ * within five seconds; poweroff asks the L1 to cut power.
+  *
+  * Copyright (C) 1997, 1998, 1999, 2000, 06 by Ralf Baechle
+  * Copyright (C) 1999, 2000 Silicon Graphics, Inc.
+  */
+ #include <linux/compiler.h>
++#include <linux/delay.h>
+ #include <linux/kernel.h>
+ #include <linux/sched.h>
+ #include <linux/timer.h>
+@@ -25,6 +30,7 @@
+ #include <asm/sn/agent.h>
+ #include <asm/sn/arch.h>
+ #include <asm/sn/gda.h>
++#include <asm/sn/l1.h>
+ 
+ #include "ip27-common.h"
+ 
+@@ -34,6 +40,15 @@ void machine_power_off(void) __noreturn;
+ 
+ #define noreturn while(1);				/* Silence gcc.	 */
+ 
++static void ip35_reset(void)
 +{
-+	u32 address = L1_ADDRESS(L1_TYPE_L1,
-+				 L1_ADDRESS_LOCAL | L1_TASK_COMMAND);
-+	u8 pkt[64 + 64];	/* command and response packet buffer */
-+	int rc;
-+
-+	rc = l1_transact(get_nasid(), pkt, sizeof(pkt), address,
-+			 L1_REQ_EXEC_CMD, NULL, NULL, 1,
-+			 L1_ARG_ASCII, cmd);
-+	if (rc < 0)
-+		return rc;
-+
-+	/* nothing is expected back besides the response code */
-+	return rc == 0 ? 0 : -EIO;
++	l1_exec_command("rst");
++	mdelay(5000);
++	LOCAL_HUB_S(BEDR_NI_RESET_ENABLE, BEDR_NI_RESET_OK);
++	LOCAL_HUB_S(BEDR_NI_PORT_RESET,
++		    BEDR_NI_RESET_ACTION | BEDR_NI_RESET_LOCAL);
 +}
++
+ /* XXX How to pass the reboot command to the firmware??? */
+ static void ip27_machine_restart(char *command)
+ {
+@@ -45,12 +60,16 @@ static void ip27_machine_restart(char *command)
+ #ifdef CONFIG_SMP
+ 	smp_send_stop();
+ #endif
++	if (system_is_ip35) {
++		ip35_reset();
++	} else {
+ #if 0
+-	for_each_online_node(i)
+-		REMOTE_HUB_S(i, PROMOP_REG, PROMOP_REBOOT);
++		for_each_online_node(i)
++			REMOTE_HUB_S(i, PROMOP_REG, PROMOP_REBOOT);
+ #else
+-	LOCAL_HUB_S(NI_PORT_RESET, NPR_PORTRESET | NPR_LOCALRESET);
++		LOCAL_HUB_S(NI_PORT_RESET, NPR_PORTRESET | NPR_LOCALRESET);
+ #endif
++	}
+ 	noreturn;
+ }
+ 
+@@ -61,15 +80,27 @@ static void ip27_machine_halt(void)
+ #ifdef CONFIG_SMP
+ 	smp_send_stop();
+ #endif
+-	for_each_online_node(i)
+-		REMOTE_HUB_S(i, PROMOP_REG, PROMOP_RESTART);
+-	LOCAL_HUB_S(NI_PORT_RESET, NPR_PORTRESET | NPR_LOCALRESET);
++	if (system_is_ip35) {
++		ip35_reset();
++	} else {
++		for_each_online_node(i)
++			REMOTE_HUB_S(i, PROMOP_REG, PROMOP_RESTART);
++		LOCAL_HUB_S(NI_PORT_RESET, NPR_PORTRESET | NPR_LOCALRESET);
++	}
+ 	noreturn;
+ }
+ 
+ static void ip27_machine_power_off(void)
+ {
+-	/* To do ...  */
++	if (system_is_ip35) {
++#ifdef CONFIG_SMP
++		smp_send_stop();
++#endif
++		l1_exec_command("pwr d");
++		mdelay(5000);
++		pr_info("Please power off the system manually.\n");
++	}
++	/* Only a Bedrock hub is powered off, through the L1. */
+ 	noreturn;
+ }
+ 
 -- 
 2.47.3
 

@@ -1,61 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650815;
-	b=LwHtkHIY6rfEOmLZvPjcndxn8Co3uBrSv0u20YnIOg4ETKX1trBpVemRawDEoXkJwNQC
-	 jekN7yrFzhFAX13lef2xHgAa2F0O51zV87RFtUEsRz/lJYmRzo94qRSgk2OtjrfgUozj6
-	 zuNoVXVAJMl9kKQ6IrgQLB47RgUAdF4gQiDut9P58EKztC2y1v1OIE3atGfY94uqsuD8Y
-	 mDkcaNqTAuexmXZfVgHn9Ky5M8c0QHEMoz1R9Ba4Aplr1+jfbgiqFA/FTbkLpIJEv1p43
-	 SsQBhT/2Ry6oQ/zAorzPwshY3pDsQUscDIgqSfTWRFWw7abBlYe71jVHlGTmvr9suGQ==
+	t=1796658143;
+	b=RClTXh3X7hNMAXkLNehZXO+x0XvcLGMtUQsPkq5H2U7BcA5nnbWedwhN8lMhLZ7aZkH/
+	 6biPgnbhNZUwQCM7kDyhMeEGBUL7GCQoEaCZ+MJGz9iCfbBr/vFFbr5OEYPObm9eTSTOc
+	 CEhuqJODybUo6JQ/HUfFjli5huQuh85zrL9MXoI7/fW1qsJKtLzcb1ZEgz0hKdMQcUgHN
+	 qjiEMaCVmh2puwkpN3r7BRydh9gXUjzM+93+opB8f0Xd9uzcE71Cjxz/FRWu+rDdzCH3A
+	 v878+ZMtVawwMkQOkw8zG9IDj0NLrbRKI6A7Uw4AR+dO8Trc92+9/33mHOGsHt3WJqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650815;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Qwtvrv4CbJrQvD3PY3zL3/XuxbVvuB6P3z/43bXlbRc=;
-	b=4TYWnbZXbB9CscCgbjQ4TMzbh+yHq68QWp4xY3UtBym6lhdtQX+FC1DfEhgoEKhLJJeL
-	 S1ydQ2eM72THiRK0c4WQLc7CEfQtGvb55/4YB4JdNGSDZMcSfbYnNQo/+Tmekk1ZANzwh
-	 4iHU700ZQxTkj4p0KWChnHojNSbmRjbmCvDJ38X2l4c1Kv1F/HR3wxcjt2bEsksmPJsWm
-	 B9SEZrvrwS6mKAzdcyBWX6ByRfRFcsfGPcNfC7dOM6MyXWH2F+zNDmInd8T1n2ya7zk6B
-	 fkNcYA90D6wniy5+T9wu4qowQNQPshpDBgs6CxIH90SVFe2dbhhca6a286dFXgDG4pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658143;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=Ubgm5UqYyvwOi2RCZhBydw1Bibh8FJVN93BdDWQZWI8=;
+	b=QlShngDLhMjwu3imX4Ri0WmHq9RT/DRJ1gQoIABNBpD9bn1GJrjrPnEESvOQIBWM9grd
+	 ZIC30K1e3WjPqSnlRc9AsrFMln+ui9pd7fomHMx01qg8eAnPBCQrPTPNELucuOgEEbzJ6
+	 dDzamChw7jOwitS46VAGCIFmpkD/s/98cwksp2KPXIzdyL14WLYOxJXwQQpmdv4ZnbVZ6
+	 Pvudd3zGE5FLNudT4s1ZW0ahKTGWLL+tq8CCz1wLXiF+d8k01qerxVmn1rfWZ81uXqf8n
+	 ZP7ZhcV2b5OgzoFXougTD6Cqpgb5CiZS13yFROYpuexaWLtsHKOEwJEsOvxZHmZoEZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRslgBep;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QBkDiFC3;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zzm+4czX;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QBkDiFC3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zzm+4czX;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756B6606A69F;
-	Mon,  7 Dec 2026 13:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C9C9606A326;
+	Mon,  7 Dec 2026 15:42:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C9C9606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRslgBep
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2FA1F0093B;
-	Mon,  7 Dec 2026 13:40:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796650815;
-	bh=Qwtvrv4CbJrQvD3PY3zL3/XuxbVvuB6P3z/43bXlbRc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TRslgBepYyxUddEVVAfZbYUqKIAcjTbVAq7YpUhprxN/8scn91FkOM+AZsi8D7C+b
-	 bHSfN3CE1RqZ3LXuDjKCiY0D4luTjbKBMKzSE3C/rylHNa1F8NYFImeBuwyFyXieg8
-	 Eg1tSmN0EO7h2v3Kyl22Zm18ULNs0uBzKIhLZ5+7jEPC838jN5vxUu3/JKDfZp9gXT
-	 C8iVltqiem44H9Il4L8N4TxDK+vIXv5De2JPmcbn+/b/QneC0oU6nj7E2waFczQeZS
-	 aCLdX7aMK08WSfZkPUiv7bHiZp32NU7rh2U5uz/TioyYi0hjvHSwehuT0lPOn0cBQy
-	 VU3IXL+Kr5H6Q==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Paul Cercueil <paul@crapouillou.net>,
-	Harvey Hunt <harveyhuntnexus@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-mips@vger.kernel.org,
-	linux-mtd@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 03/10] mtd: rawnand: ingenic: Bound byte offset in jz_nand_correct_data()
-Date: Mon,  7 Dec 2026 13:38:56 +0000
-Message-ID: <20261207133948.3527519-4-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To: <20261207133948.3527519-1-lee@kernel.org>
-References: <20261207133948.3527519-1-lee@kernel.org>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QBkDiFC3;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zzm+4czX;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QBkDiFC3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zzm+4czX
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 1015F22863;
+	Mon,  7 Dec 2026 15:42:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796658141; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ubgm5UqYyvwOi2RCZhBydw1Bibh8FJVN93BdDWQZWI8=;
+	b=QBkDiFC3HmjfDMPf6d1/lDLmfv35O466d+VSV9yOz2vHGJa9gWSqcZ+/5OctrlYonffgLM
+	NAC2HJ3PUTK+AgoUvGXSO3fdbMTbgizfTG2Dis9bC2XKKlobHvMxcSfWBUHDKswKwkTXha
+	JotPI9zfiC+w6QTyJmH4Md8xr86pysA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796658141;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ubgm5UqYyvwOi2RCZhBydw1Bibh8FJVN93BdDWQZWI8=;
+	b=Zzm+4czXU0I5NofxkTaAHEqoakxTt2+jIC7N1EcaUua+kyPPSimmaT7TtTKntCbhZPYIKn
+	NFQ3XAV80HXVf7AQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=QBkDiFC3;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Zzm+4czX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796658141; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ubgm5UqYyvwOi2RCZhBydw1Bibh8FJVN93BdDWQZWI8=;
+	b=QBkDiFC3HmjfDMPf6d1/lDLmfv35O466d+VSV9yOz2vHGJa9gWSqcZ+/5OctrlYonffgLM
+	NAC2HJ3PUTK+AgoUvGXSO3fdbMTbgizfTG2Dis9bC2XKKlobHvMxcSfWBUHDKswKwkTXha
+	JotPI9zfiC+w6QTyJmH4Md8xr86pysA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796658141;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ubgm5UqYyvwOi2RCZhBydw1Bibh8FJVN93BdDWQZWI8=;
+	b=Zzm+4czXU0I5NofxkTaAHEqoakxTt2+jIC7N1EcaUua+kyPPSimmaT7TtTKntCbhZPYIKn
+	NFQ3XAV80HXVf7AQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B219C134C6;
+	Mon,  7 Dec 2026 15:42:20 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id IZudIdzTFmsZNAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Mon, 07 Dec 2026 15:42:20 +0000
+Date: Mon, 07 Dec 2026 16:42:20 +0100
+Message-ID: <874icpqeqr.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: "Imre Kaloz" <kaloz@kernel.org>
+Cc: "Takashi Iwai" <tiwai@suse.com>,
+	"Jaroslav Kysela" <perex@perex.cz>,
+	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
+	linux-sound@vger.kernel.org,
+	linux-mips@vger.kernel.org
+Subject: Re: ice1724: identifying the SGI Tezro's on-board VT1724 (no EEPROM)
+In-Reply-To: <31cb951a-bc28-41f7-ae8f-87413a26eeaf@app.fastmail.com>
+References: <31cb951a-bc28-41f7-ae8f-87413a26eeaf@app.fastmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -64,73 +113,67 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TO_DN_SOME(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -12.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 1015F22863
 
-jz4740_ecc_correct() compares the 9-bit Reed-Solomon symbol index
-against params->size before jz_nand_correct_data() converts the symbol
-index into a byte offset via index += (index >> 3) and accesses both
-buf[index] and buf[index + 1].  For symbol indices 455..510, the scaled
-byte offset reaches or exceeds params->size and reads and writes past
-the end of buf.
+On Mon, 07 Dec 2026 13:25:21 +0100,
+Imre Kaloz wrote:
+> 
+> Hi Takashi, Jaroslav and Thomas,
+> 
+> The SGI Tezro tower has an on-board VT1724 with one AC'97 codec and no
+> EEPROM, so it reports the chip's own subsystem ID, 1412:1724, and
+> ice1724 sets it up as a Chaintech AV-710. With a "tezro" model and a
+> matching EEPROM image it works, so the question is how to select it.
+> 
+> I could match it ahead of the AV-710 under #ifdef CONFIG_SGI_IP27, but
+> that puts a platform #ifdef in a PCI driver and turns any AV-710 in an
+> IP27 or IP35 slot into a Tezro. I could also take "no EEPROM" to mean
+> Tezro, but I don't know whether every AV-710 has one.
+> 
+> I'd rather do it on the platform side: the IP35 code knows a Tezro
+> tower before PCI is scanned, and the chip is always at the same place,
+> so a header fixup could give just that device an SGI subsystem ID
+> (vendor 0x10a9). ice1724 would then need to use
+> pci->subsystem_vendor/subsystem_device instead of re-reading config
+> space, and the Tezro becomes an ordinary table entry.
+> 
+> Would that work for you? Thomas, would such a fixup be fine in the
+> IP27 code once the IP35 support is in?
 
-Pass params->size into jz_nand_correct_data() and validate both index
-and index + 1 after computing the byte offset.
+Sounds reasonable to me.
 
-Fixes: a0ac778eb82c ("mtd: rawnand: ingenic: Add support for the JZ4740")
-Closes: https://sashiko.dev/#/bug/linux-69d03736-6f5e-4da8-ae81-27eab029e783
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/mtd/nand/raw/ingenic/jz4740_ecc.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c b/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
-index 54e377754a6c..9f91ac150945 100644
---- a/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
-+++ b/drivers/mtd/nand/raw/ingenic/jz4740_ecc.c
-@@ -96,22 +96,26 @@ static int jz4740_ecc_calculate(struct ingenic_ecc *ecc,
- 	return 0;
- }
- 
--static void jz_nand_correct_data(uint8_t *buf, int index, int mask)
-+static void jz_nand_correct_data(u8 *buf, int size, int index, int mask)
- {
- 	int offset = index & 0x7;
- 	uint16_t data;
- 
- 	index += (index >> 3);
-+	if (index >= size)
-+		return;
- 
- 	data = buf[index];
--	data |= buf[index + 1] << 8;
-+	if (index + 1 < size)
-+		data |= buf[index + 1] << 8;
- 
- 	mask ^= (data >> offset) & 0x1ff;
- 	data &= ~(0x1ff << offset);
- 	data |= (mask << offset);
- 
- 	buf[index] = data & 0xff;
--	buf[index + 1] = (data >> 8) & 0xff;
-+	if (index + 1 < size)
-+		buf[index + 1] = (data >> 8) & 0xff;
- }
- 
- static int jz4740_ecc_correct(struct ingenic_ecc *ecc,
-@@ -151,8 +155,9 @@ static int jz4740_ecc_correct(struct ingenic_ecc *ecc,
- 		for (i = 0; i < error_count; ++i) {
- 			error = readl(ecc->base + JZ_REG_NAND_ERR(i));
- 			index = ((error >> 16) & 0x1ff) - 1;
--			if (index >= 0 && index < params->size)
--				jz_nand_correct_data(buf, index, error & 0x1ff);
-+			if (index >= 0)
-+				jz_nand_correct_data(buf, params->size, index,
-+						     error & 0x1ff);
- 		}
- 
- 		return error_count;
--- 
-2.56.1.915.g69d5ec7298-goog
+thanks,
 
+Takashi

@@ -1,73 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643325;
-	b=wglIptJ+vIVo+CxMUxqk/bKRwzWGWDzF0HYPO+tWf4R0XEEThAvP1jL6a71e5wSbQvO7
-	 tlzLVtcVw4uqjizyIHvy0Q2w4kfF9xk1ABHwSlF5OCJherlurjphfDbFnmhxpFyrw7OOi
-	 OgqR/XxurvXCBhLdkKIGDPprjRPaMWdXtXzvJZHbKejoOPIT+aXNmO8045EenCeD598K6
-	 iBq4aUDnibrjSPaMIqFZFeVCnO2H5VVc7UdYKFpr7PDpeMj55DXQZ5VXKZ9/JBiNeA8DK
-	 axpS7C/kJZRFfqh6GvkIhT55TFeOef5g+CTJprHJro8Tb/8aSex8MoNuryW/G/A1zsQ==
+	t=1796643356;
+	b=MnxoC/qTzNxjA1Csn75ualjtyExfhRN2Zqx8rxGsfrG5Kg1uQQysi6mqEUSvc6rJLfma
+	 0Q8QmMVxB6rDWdbtaGxFAsft0hfhzH34HCuAejeKpG3oOFACQwyv6SQ7hJmlsg/cpdgkP
+	 sCyBV7Ulw3uTsHG/YdsUmTISLhobr+hBP8OScQyjzaX4L8C7ajXRuxO5N+8PHN5pM2I1B
+	 GBdaH9qouxp1t+94dul/DLF88t32MV40QFg86kRczFfFIi/KhH8JehNXMKAdAchD43KKn
+	 x53Mhs1cMxrwsi3/DXrDdw9Rb/p1r4jWetizKbvNGzYZyqprurP48Qp4oTS9ObLebOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643325;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=+jk4sg+ErLpNzWYe25SUHtIySBNp+thDar4Au0d6Qvk=;
-	b=djVJr2PXX575XKbqnCXDIzN9XTZozbbPE5Xd2UohIWPG64yh7jpCCQwZF3JK1gRBYgpF
-	 9ApwKiXsGbRbKoerqJwnLpNrj/UK/0E8OujTFgzlp5R69mpdk6wesu6V75+KAgruONb8U
-	 ZKnsFR72UJngia7ktQPoVnRXcxIPTMF4SZvGWPhuJM9rkhTAp1y4ZGU2ydMw2uB59nwQ9
-	 ph4wTVekNQ5HFC7fCXe0we0NPVC/k2ALdzDjajpuH1F+8GjXJCHYJHdtPXRGMgm+wQqu3
-	 r3r1CAiixTHT+/lw/DoMg6Am93726Xeylt/jQZ8uKod47rCIekt3z/b76traATl04sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643356;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zEgFoQozpOF+krIkmbn7FqglobJxehwZ4qFZk7Kpt8Y=;
+	b=WifJlApJXUIh4TQvJRLVMoxxWaEmcaiCkEvgkrvdcfxXmicIB0a7zZxlqU4KnYKmwKLa
+	 v5znumts0ySrUaGAtuyTIC3uIU06XdZ/T0RFmN9nb4S7kssfRXUf8ww1OJOWQn18knHn6
+	 P15Tkk/sszb9RT3AnmB9kd7tlCpCgTUh3Vzb1JW4VdXDJv9DmvJooabwcVPY4bSKwgohz
+	 LRmxVUTeQLW4LcbylIelZkDcGcaDEGDffalSk1czBSaGKkaExThkSXG1xpTdR/7Gec+d8
+	 dd/xaZelcsR5sKq45GiwR0jP1/sGW8TMeyKQ4LjllNQeCx/B9OV7PbcCwZzx0x7h/vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxcVyy4j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSJTZvF+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E3B1606A322
-	for <linux-mips@vger.kernel.org>; Mon,  7 Dec 2026 11:35:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6BEC3606A31F;
+	Mon,  7 Dec 2026 11:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxcVyy4j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4051F00A07
-	for <linux-mips@vger.kernel.org>; Mon,  7 Dec 2026 11:35:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSJTZvF+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6C3CB1F00936;
+	Mon,  7 Dec 2026 11:35:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643324;
-	bh=+jk4sg+ErLpNzWYe25SUHtIySBNp+thDar4Au0d6Qvk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=fxcVyy4jOtGH5UuNSx7A36eWA2s/BFscSzOnCFlQp3u187FqjU+8iCqWfeV+z7PbV
-	 c8tRKPTAupysR3gwuLzGGAP2q8eczouPJcVHkohCE8F9wF85mwSKdEyqF/Gn/Sn7Vz
-	 U5Wi8pGln38pbmrfMvtSSmX02H6L5u6lMKvNb7RlE8aymgiNI91S4wp1ZFj2UNm8aW
-	 6eL6CSiUC7B4CWK1B/QjAwhRD+6Abu4ByHphkY07VzqG1iqkey07p08ntSNO8PFyTK
-	 IjABb2lkdYRw0xNlLIjsqd4UWmwFiR/UeIgOhePyJ80nvbOACN5YidfX+Kao/sF/Mt
-	 fpHQlGYL4fcrQ==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id A95E1198004A;
-	Mon,  7 Dec 2026 06:35:22 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Mon, 07 Dec 2026 06:35:22 -0500
-X-ME-Sender: <xms:-ZkWa7JQB_eoFkgebgooAhL6I_HuS3WH07lY9QXUzu18IVha0LRzAw>
-    <xme:-ZkWa58bRFz-jWlnuvtYw-2fDFzrwn2t6yIb_VaVMgU8BVkOEJZsW_o7pA1kJOmia
-    043McbiaFq8Zv1v_GZRWLs_n_dveDVV6izckeIm_-JK4gJrLBvAcblp>
-X-ME-Proxy-Cause: dmFkZTGvrLMvSnb7vdOk+2L00jD4Bp85j2n7sDRO3Z4MssFNVhvcokfB8zK/HhMgoPL4s9
-    1SD3Mml8aLoVG3C+YsSxmfuG398qDlsDf09D+1AYcbmxBmMd1348WMChf2O31u+xeXo5//
-    QKjEc3UY4eBY9et1XoBQslRv0SVIpiQPnzgQszCA2OaY2E3HEmSL8v1Wo0ALCwWzOePTbr
-    wUNYLMrF0JWTj+biRfz9rzA0RbDXK5aFDvqNfr0kuBeVJrFGy/71Xp+EaiQq66QwAZQnjc
-    78CatqjxtSs3h9RWAOvK8XixxrFOIPbbsWd7LFGjbZEmp7LnvlGMLR66NHS38GikGPcXSq
-    YW5gsD+DGwtl4ol8A0yXyxiln4d3wV/5cEjIEFz1JtG0F2y/ndHD2IQkHR/Liw7z4PGtzK
-    29NSjMpMIbngCRbsZVaLXLPyJN4x733NWpn0ilKyRoa3Tq7ZAVLsvmmi+KfPcxt5tE+cFP
-    81ZQisogLU7f+SLvqh7Ksp9LiC0jKQnOnClARS2rOb1Ke7ysLy5huY8efikbZMt4qkWzk8
-    gQf7/zwGgmMCVVLpXrqqXbnkhaZurwesyBe/h1zxWHiIqN1RA5KavEftZ2Kwnq7oPLXry5
-    YMFhgIQW6DeM/uHcwTM9fIRA+tAaqcu4wKB9OmqCPpFVKIXOjrLetifKmK6w
-X-ME-Proxy: <xmx:-pkWa02sDzUG-h1kQS0D-XVxzZDrNCLl7mMPFSUHArvqCe7--aLO2g>
-    <xmx:-pkWa19xomTErYI9ErsnyhII1eoydk67r_MubNRmOTLALAL39sOUiw>
-    <xmx:-pkWa1MyrFNK6GTxtSYRTXu5v5ZPD0En8R4JNlerVCjZZtGGspg1OQ>
-    <xmx:-pkWa5cprTmf3uCfVsQOKJjGefhnc8czcfChcagiI-sHY93DfcnTvg>
-    <xmx:-pkWa0UcYqD5gS_0E2orysEcPV38OV74_5llxwSGThKCHCvXa4QeeZNn>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 97EB92F8005C; Mon,  7 Dec 2026 06:35:21 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796643356;
+	bh=zEgFoQozpOF+krIkmbn7FqglobJxehwZ4qFZk7Kpt8Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TSJTZvF+eVqiskCZ731HgwlujepT/m00xLhkNthGWKGy57YlyYhqmcnuh11z1Cx4x
+	 Uq2NlFm63rmG/C0YfuHcYmJNJiDdTBKIvVPSIpYI1AZsKoY3zMJa67mFftOF6ZzoVl
+	 pESeUumfIAfjUYnLlnn+ca0WgzNNPIGAHRZ/AKj0FuNjoPfn++964uoTIAFqRfDkLu
+	 nTlBgjb+DoeMEwMbD4r1JSupyVwt0IwD83bsokI7HUD9sTAULmpvtn54hrhLGCJXp1
+	 bJDkm0GxZkZkgPBMeB2YH5DVbb6dELYCdvZ+Q9Sb5teMDTg2yoxPfgYidOlgzmspcz
+	 YSdXnhnvXa35g==
+Date: Mon, 7 Dec 2026 12:35:53 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Olivier Louvignes <olivier@mgcrea.io>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Paul Cercueil <paul@crapouillou.net>, "H . Nikolaus Schaller" <hns@goldelico.com>, 
+	linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, linux-mips@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pwm: Add a driver for the Ingenic X1600 PWM
+ controller
+Message-ID: <axaSCE9oPBTFvTOK@monoceros>
+References: <20261102201325.29507-1-olivier@mgcrea.io>
+ <20261102201325.29507-3-olivier@mgcrea.io>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -77,45 +61,129 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AYXulGLqK7HZ
-Date: Mon, 07 Dec 2026 12:34:57 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- "Lee Jones" <lee@kernel.org>
-Message-Id: <33c9c3c5-30f6-4d16-9303-b83b5ddae310@app.fastmail.com>
-In-Reply-To: <axVAORrsIw-tIZFr@alpha.franken.de>
-References: <cover.1791890466.git.kaloz@kernel.org>
- <b7cfc6e2171c2fdbda2b37fb2b9d3816c297b42c.1791890466.git.kaloz@kernel.org>
- <axQRUmXg5T-dloVi@alpha.franken.de>
- <27fba7a5-0925-46f4-a522-f54f4108b4ca@app.fastmail.com>
- <axVAORrsIw-tIZFr@alpha.franken.de>
-Subject: Re: [PATCH v2 13/53] MIPS: SGI-IP27: add the Bedrock hub register windows
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-On Sun, Dec 6, 2026, at 12:00, Thomas Bogendoerfer wrote:
-> On Sat, Dec 05, 2026 at 04:07:11PM +0100, Imre Kaloz wrote:
->> Hi Thomas,
->> 
->> On Sat, Dec 5, 2026, at 14:27, Thomas Bogendoerfer wrote:
->> 
->> > why not the name file bedrock.h ? 
->> 
->> I named it after sn0/hub.h, which it sits next to in agent.h, and the
->> old IP35 arm there already included sn1/hub.h.
->> 
->> I can rename it to bedrock.h in next round if it's preferred.
->
-> as everything talks about bedrock, please use bedrock.h. Maybe instead
-> of HUB*_IP35 using BEDR* defines would express the same. But I have
-> not hard feelings about that, so depends on the amount of work needed
-> for changing.
-
-Done in v3: the header is sn1/bedrock.h and the defines use a BEDR_ prefix.
-
-v3 follows shortly
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vsptebdrg2r5vuho"
+Content-Disposition: inline
+In-Reply-To: <20261102201325.29507-3-olivier@mgcrea.io>
 
 
-Thanks,
-Imre
+--vsptebdrg2r5vuho
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v3 2/2] pwm: Add a driver for the Ingenic X1600 PWM
+ controller
+MIME-Version: 1.0
+
+Hello Olivier,
+
+Just two very minor comments left:
+
+On Mon, Nov 02, 2026 at 09:13:25PM +0100, Olivier Louvignes wrote:
+> +static int x1600_pwm_round_waveform_tohw(struct pwm_chip *chip, struct pwm_device *pwm,
+> +					 const struct pwm_waveform *wf, void *_wfhw)
+> +{
+> +	struct x1600_pwm *x = pwmchip_get_drvdata(chip);
+> +	struct x1600_pwm_wfhw *wfhw = _wfhw;
+> +	u64 period, high, offset;
+> +	unsigned int prescale;
+> +	int ret = 0;
+> +
+> +	*wfhw = (struct x1600_pwm_wfhw){ };
+> +	if (!wf->period_length_ns)
+> +		return 0;
+> +
+> +	/* The smallest divider that brings the period within the counter. */
+> +	period = x1600_pwm_counts(wf->period_length_ns, x->rate);
+> +	prescale = min(fls64(period / (X1600_PWM_MAX_COUNT + 1)),
+> +		       X1600_PWM_MAX_PRESCALE);
+> +	period = min(period >> prescale, X1600_PWM_MAX_COUNT);
+> +	if (period < 2) {
+> +		period = 2;
+> +		ret = 1;
+
+It's wrong to increase period for a 0% or 100% relative duty cycle.
+
+> +	}
+> +	high = min(x1600_pwm_counts(wf->duty_length_ns, x->rate) >> prescale, period);
+> +	offset = x1600_pwm_counts(wf->duty_offset_ns, x->rate) >> prescale;
+> +
+> +	wfhw->prescale = prescale;
+> +	wfhw->wcfg = FIELD_PREP(X1600_PWM_WCFG_HIGH, high) |
+> +		     FIELD_PREP(X1600_PWM_WCFG_LOW, period - high);
+> +	wfhw->enabled = high && high < period;
+> +	/* Low first only if the requested offset reaches period - duty. */
+> +	wfhw->inl = !wfhw->enabled || offset < period - high;
+> +	wfhw->idl = high == period;
+> +
+> +	return ret;
+> +}
+> +
+> [...]
+> +static int x1600_pwm_write_waveform(struct pwm_chip *chip, struct pwm_device *pwm,
+> +				    const void *_wfhw)
+> +{
+> +	struct x1600_pwm *x = pwmchip_get_drvdata(chip);
+> +	const struct x1600_pwm_wfhw *wfhw = _wfhw;
+> +	unsigned int ch = pwm->hwpwm;
+> +	bool enabled = readl(x->base + X1600_PWM_EN) & BIT(ch);
+> +
+> +	/* The idle level only shows once the channel is off. */
+> +	x1600_pwm_set_bit(x, X1600_PWM_IDL, ch, wfhw->idl);
+> +
+> +	/*
+> +	 * Switched off, the channel finishes its period, then holds its idle
+> +	 * level. The rest is written all the same, to be read back.
+> +	 */
+> +	if (enabled && !wfhw->enabled)
+> +		writel(BIT(ch), x->base + X1600_PWM_ENC);
+> +
+> +	/* The divider takes effect at once, even in the middle of a period. */
+> +	writel(FIELD_PREP(X1600_PWM_CCFG_PRESCALE, wfhw->prescale),
+> +	       x->base + X1600_PWM_CCFG(ch));
+> +
+> +	/*
+> +	 * The initial level and the word are loaded together, at the end of
+> +	 * the period running or when the channel starts. A load requested
+> +	 * while one is pending replaces it, so there is nothing to wait for.
+> +	 */
+> +	x1600_pwm_set_bit(x, X1600_PWM_INL, ch, wfhw->inl);
+> +	writel(wfhw->wcfg, x->base + X1600_PWM_WCFG(ch));
+> +	if (!wfhw->enabled)
+> +		return 0;
+
+If a channel is disabled the configured prescale doesn't play any role,
+does it? If so this early exit could be moved up a bit.
+
+> +	writel(BIT(ch), x->base + X1600_PWM_UPT);
+> +
+> +	/*
+> +	 * A channel just switched off still runs until its period ends, and
+> +	 * reads as off: switched on again, it takes the word loaded above.
+> +	 */
+> +	if (!enabled) {
+> +		x1600_pwm_set_bit(x, X1600_PWM_MS, ch, false);
+> +		writel(BIT(ch), x->base + X1600_PWM_ENS);
+> +	}
+> +
+> +	return 0;
+> +}
+
+Best regards
+Uwe
+
+--vsptebdrg2r5vuho
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsWmhQACgkQj4D7WH0S
+/k61ggf9GcwizkwgOeLTsbv1ghn/7i+j86BcMWYjTGFrpJ8HjrtQOpnDowHmpkzd
+9Gd90bF1Mx7ihQjnEaQHDx62F85jtfExyxDTgCieJMEcTOTBPAdtgLeEA9ez5bA6
+ZyOwE7qizL0IHkiLgMok6zSttwyrPmi9vFNTTHYZ8geT7S1bxeo6qiLbsvgXAO1Z
+pRgWRz9nboGjrC+QZUeiiZ3Gkrxc9qaQ6JdEYPCvPYNNCrNIF9jUuEwiYk7AVq9T
+sHBBkJw6ANW7sZ6PsZpU00PebqWW20Y/r9X9r3iO0ezYwGVVU21VkEeJYTE/sIbX
+lZTncd+FwjOsel8MEbLpTdjqcPUWDQ==
+=ZAkg
+-----END PGP SIGNATURE-----
+
+--vsptebdrg2r5vuho--

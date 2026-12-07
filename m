@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643623;
-	b=i0i4lnKuAoqYrywOJDlONJnN/5oPeidtxe0Hvq8O/FXKnCnaCRQkXQC31VRe68aRCZ+Z
-	 EbvzP13GsAcOFBykU59Q+lp0QoijbYWiVUmVSKLV517QgLltvRlN19EoQk24SyzWBt13j
-	 pKYxz9rc56d4WIx+iKovDkzdsTY7dOuNYpTXBmNAc7249RbrylnhIvTRVkbkYqySRwAtz
-	 Fps1JQ20BKEjkTH7zy4/dS4lrg2x+vZPx1rkX8HzhjV32hzPUN7svdVL2RM2hsSDeayGL
-	 j9zbv6rgT6aUp/g3/4hEetRhYjXJHR1oxl8DXT8JzyaGrLXWMRA1ljjigj89slD1FPw==
+	t=1796643625;
+	b=EqeZTL8PjRLRPxjyhBRZ504pWhU/dNa8jJAZysD/g66iX1dbFM205EA98UlBiofVhgLG
+	 UuF9X4EJwHZMin86m7BL8lSp9RONjSXLWbB8dAA4GENidYOjqcQ+UPAwz4zPn5AM7glvA
+	 a6bDEl4M05ATanpevW2mon9G4Cm/n88iJVWCPXN6Syb4DAEYAAsquME+VMW0Q1Wxa2YR7
+	 P9n9/v7x1IKH8jmE8uU7f8EvNWN4tKVU1wWhPYcjyLlKcRWAyCQbZiUnq6HW976TAR4zE
+	 7zJzgpt/D3htVPKe5jDMlJeY7E4+JAKahdsFUrKKz0r3prQxiWBBhUB5ncs4mTErZRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643625;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qcbLMaRIk0gr5/ON/5OVgHebHIAPPgaUJ877cF+ixKE=;
-	b=JtaCZaDgqVIOdjgE3fSGcFfTgL7ObTktUoYne3s2EUvOmmh9dlXoboEwTCYcGzPjTvvb
-	 oPw+z6I1upCgdIwEnFa2H1ADn3tj7jpW+jvpplWHqo1lrOdpiH69RZZb7Oheuf2Q4gZMf
-	 wBC23suDc58q2g1A4/KyFuC2mnLxWajIGLM/aN55QxqtVUGUlczrUPuiHVDMjMqaIkA6B
-	 /qgKcN88S55MayoR6UEjiisAvLKX1j3lNcqWnRetczmgJegkQoZ1wmF+sY9CWzlnrorl4
-	 7pkaB6EykQIHARGqALTbfWptannKBpZvIbxOokT3Z6Oxm6KIP5+kgVnnTGtv6dQPCwQ==
+	bh=Yb9CZyTtnHI5kRYFDNtu8KOrLoe2w4X2PaSxC5Dw5LM=;
+	b=Z27Fh2hqxndmDPZJTAkhvMN/U+gdfUzbCNSau1BVXuDi1WWsE5qyk8eu/iDDBpJv7qtZ
+	 TLDPRxaj92wPTiXdQ3PFlQVMzh8hk8+qYJGAaRnqcbheuQz7/yZ4xr3L2ECy3BHMCr6Ib
+	 X9hbTUwBHpjuP7pZptd0+3jzSu+BXCpnXA45avsZY6PFHpfa6CHotUsLS8SDMeUlVIcfr
+	 0VMSSifZSjZMzBJPEkEtw2nk7vfnxORPEVXHVZehsplJoo8CXNk+oU/SDkw9sKCP1WSug
+	 JwwIWo+kifJum2MegsUbjI/DuEsrDC9WuXopcpr3i9wYS6jc6UJCMMC0d3K5846I3zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmY4cvK4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDMViMM0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0583560A2606;
-	Mon,  7 Dec 2026 11:40:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FE3606A334;
+	Mon,  7 Dec 2026 11:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmY4cvK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A031F00A07;
-	Mon,  7 Dec 2026 11:40:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDMViMM0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A0241F00A3F;
+	Mon,  7 Dec 2026 11:40:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643622;
-	bh=qcbLMaRIk0gr5/ON/5OVgHebHIAPPgaUJ877cF+ixKE=;
+	s=k20260515; t=1796643624;
+	bh=Yb9CZyTtnHI5kRYFDNtu8KOrLoe2w4X2PaSxC5Dw5LM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CmY4cvK4Qtf+/bqwSE3b3zLvTPri9tVdmejKd9/s54i54Gg5awXw0MA0oOJU9EPhd
-	 AGbBGVp2z0IGA0/LlAxThJNP27jp8LiyreDHa0bsJ3OyIlgmBpYmZ8VlliX3lxp2GL
-	 ux4Bzw64ZZKxiid1tXDb5odjk3PhubHLB934N46ylfjI3KjXYobEx1eAKocBUaYpQS
-	 HkYXpBe8cBApQ7O7Mtpl9cRz9lPTn9SkdUNWEAFzT8HBXAB5uHBIVnGxaAiDV+VmlZ
-	 5FyyuemWBArN27Sd0E/Fns4yddORyELqMoNRJTXWjffunP6s6hUOVoJClRq35E8Q8a
-	 K0G4O8urCrIdg==
+	b=CDMViMM08plib4vU43CG75+4BexbyJ2yd8pfIrBfVkFQzz6IvG4uItcPIrl69nm5i
+	 pf3BgoWcy4xPzjSy+j+Lzb+g/A6nBLKQ6TUvkIoDTOPY/6NLe9lLa13+yfWgnpMMQX
+	 /FerqN4z4UHJxUm88zN7vIawnGsDwz2Yg+SpQDfA3HuhE1SfU4Xu9g+c/nVKR6mkW4
+	 MsUiZNF+SXqIHtgndP/r5BZn9YsmZCisDYR/LvbzPvBnR51A8JPlaRdyDvwmtYPuvK
+	 0Rz/95T86rupUS9KKnWkGFlGHsKxPmHZ40a+4QCA2eiNMo4DuyuwBZh9IgyInNm49Q
+	 FuGFP+OpebzBw==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 16/30] MIPS: PCI: xtalk-bridge: recognize the PIC widget's 64-bit-only registers
-Date: Mon,  7 Dec 2026 12:39:30 +0100
-Message-ID: <90cc44f343435736c19dc4bbc279a837770c0815.1796598827.git.kaloz@kernel.org>
+Subject: [PATCH v3 17/30] MIPS: PCI: xtalk-bridge: match PIC's register-level differences
+Date: Mon,  7 Dec 2026 12:39:31 +0100
+Message-ID: <3f890ff8483ccaec3d64b9846e0e1482f0ac784e.1796598827.git.kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
 References: <cover.1796598827.git.kaloz@kernel.org>
@@ -60,192 +60,276 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PIC replicates the Bridge/XBridge register layout, twice in one widget
-window for its two PCI buses, and does not accept a 32-bit write to half
-of a 64-bit register. Flag it, widen the register accessors to the
-double word, and spawn a controller per bus.
+PIC's config space puts the ASIC at device 0 and the slots at 1-4, its
+write-request RAM needs clearing, and b_int_addr[] takes a full XIO
+address, which can carry the target CPU's interrupt offset. Handle each,
+and clear PIC's NO_SNOOP and RELAX_ORDER bits.
+
+A Bedrock hub takes the target node id at XIO address bit 39, a Hub at
+38, so the platform data names the bit.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/include/asm/pci/bridge.h | 71 +++++++++++++++++++++++++++---
- arch/mips/sgi-ip27/ip27-xtalk.c    | 30 ++++++++++---
- 2 files changed, 90 insertions(+), 11 deletions(-)
+ arch/mips/include/asm/pci/bridge.h         | 12 ++++
+ arch/mips/pci/pci-xtalk-bridge.c           | 78 +++++++++++++++++-----
+ arch/mips/sgi-ip27/ip27-xtalk.c            |  2 +
+ include/linux/platform_data/xtalk-bridge.h |  2 +
+ 4 files changed, 77 insertions(+), 17 deletions(-)
 
 diff --git a/arch/mips/include/asm/pci/bridge.h b/arch/mips/include/asm/pci/bridge.h
-index 12ba51606fcc..8738a766d6a1 100644
+index 8738a766d6a1..7f31d8a85a29 100644
 --- a/arch/mips/include/asm/pci/bridge.h
 +++ b/arch/mips/include/asm/pci/bridge.h
-@@ -12,6 +12,8 @@
- #ifndef _ASM_PCI_BRIDGE_H
- #define _ASM_PCI_BRIDGE_H
+@@ -372,6 +372,12 @@ struct bridge_err_cmdword {
  
-+#include <linux/build_bug.h>
-+#include <linux/stddef.h>
- #include <linux/types.h>
- #include <linux/pci.h>
- #include <asm/xtalk/xwidget.h>		/* generic widget header */
-@@ -39,6 +41,9 @@
- #define BRIDGE_SSRAM_64K	0x00010000	/* 64kB */
- #define BRIDGE_SSRAM_0K		0x00000000	/* 0kB */
+ #define BRIDGE_ATE_RAM		0x00010000	/* Internal Addr Xlat Ram */
  
-+/* PIC replicates its register block twice within one widget's 16MB window. */
-+#define PIC_BUS1_OFFSET		0x800000
++/* PIC Write Request RAM: three 256-entry, 64-bit arrays. */
++#define PIC_WR_REQ_BUFSIZE	256
++#define PIC_WR_REQ_LOWER	0x00018000
++#define PIC_WR_REQ_UPPER	0x00018800
++#define PIC_WR_REQ_PARITY	0x00019000
 +
- /* ========================================================================
-  *    Bridge address map
-  */
-@@ -264,6 +269,15 @@ struct bridge_regs {
- 	} b_external_flash;			/* 0xC00000 */
- };
+ #define BRIDGE_TYPE0_CFG_DEV0	0x00020000	/* Type 0 Cfg, Device 0 */
+ #define BRIDGE_TYPE0_CFG_SLOT_OFF	0x00001000	/* Type 0 Cfg Slot Offset (1..7) */
+ #define BRIDGE_TYPE0_CFG_FUNC_OFF	0x00000100	/* Type 0 Cfg Func Offset (1..7) */
+@@ -389,6 +395,7 @@ struct bridge_err_cmdword {
+ /* Byte offset macros for Bridge device IO spaces */
  
-+/*
-+ * Pin b_device[]/b_rrb_map[]'s low-half placement: bridge_readl() and
-+ * bridge_writel() rely on it.
-+ */
-+static_assert(offsetof(struct bridge_regs, b_device[0].reg) == 0x204);
-+static_assert(offsetof(struct bridge_regs, b_device[1].reg) == 0x20c);
-+static_assert(offsetof(struct bridge_regs, b_rrb_map[0].reg) == 0x284);
-+static_assert(offsetof(struct bridge_regs, b_rrb_map[1].reg) == 0x28c);
-+
- /*
-  * Field formats for Error Command Word and Auxiliary Error Command Word
-  * of bridge.
-@@ -394,6 +408,7 @@ struct bridge_err_cmdword {
- /* Widget part number of bridge */
- #define BRIDGE_WIDGET_PART_NUM		0xc002
- #define XBRIDGE_WIDGET_PART_NUM		0xd002
-+#define PIC_WIDGET_PART_NUM		0xd102
+ #define BRIDGE_DEV_CNT		8	/* Up to 8 devices per bridge */
++#define PIC_NSLOTS		4	/* PIC: 4 devices per bus */
+ #define BRIDGE_DEVIO0		0x00200000	/* Device IO 0 Addr */
+ #define BRIDGE_DEVIO1		0x00400000	/* Device IO 1 Addr */
+ #define BRIDGE_DEVIO2		0x00600000	/* Device IO 2 Addr */
+@@ -461,6 +468,10 @@ struct bridge_err_cmdword {
+ #define BRIDGE_CTRL_WIDGET_ID(n)	((n) << 0)
+ #define BRIDGE_CTRL_WIDGET_ID_MASK	(BRIDGE_CTRL_WIDGET_ID(0xf))
  
- /* Manufacturer of bridge */
- #define BRIDGE_WIDGET_MFGR_NUM		0x036
-@@ -823,11 +838,55 @@ struct bridge_controller {
- #define BRIDGE_CONTROLLER(bus) \
- 	((struct bridge_controller *)((bus)->sysdata))
++/* PIC-only widget control bits, upper 32 bits of the register. */
++#define PIC_CTRL_NO_SNOOP		(0x1ull << 62)
++#define PIC_CTRL_RELAX_ORDER		(0x1ull << 61)
++
+ /* Bridge Response buffer Error Upper Register bit fields definition */
+ #define BRIDGE_RESP_ERRUPPR_DEVNUM_SHFT (20)
+ #define BRIDGE_RESP_ERRUPPR_DEVNUM_MASK (0x7 << BRIDGE_RESP_ERRUPPR_DEVNUM_SHFT)
+@@ -825,6 +836,7 @@ struct bridge_controller {
+ 	unsigned long		baddr;
+ 	unsigned long		intr_addr;
+ 	unsigned long		(*cpu_intr_offset)(int cpu);
++	unsigned int		intr_nasid_shift;
+ 	struct irq_domain	*domain;
+ 	unsigned int		pci_int[8][2];
+ 	unsigned int		int_mapping[8][2];
+diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
+index b0be8858849a..3db0952788b5 100644
+--- a/arch/mips/pci/pci-xtalk-bridge.c
++++ b/arch/mips/pci/pci-xtalk-bridge.c
+@@ -176,7 +176,7 @@ static int ioc3_cfg_wr(void *addr, int where, int size, u32 value)
  
--#define bridge_read(bc, reg)		__raw_readl(&bc->base->reg)
--#define bridge_write(bc, reg, val)	__raw_writel(val, &bc->base->reg)
--#define bridge_set(bc, reg, val)	\
--	__raw_writel(__raw_readl(&bc->base->reg) | (val), &bc->base->reg)
--#define bridge_clr(bc, reg, val)	\
--	__raw_writel(__raw_readl(&bc->base->reg) & ~(val), &bc->base->reg)
-+/*
-+ * PIC does not accept a 32-bit write to half of a 64-bit register, so
-+ * widen each access to the 8-byte-aligned double word and extract or
-+ * insert the 32-bit value at its byte position. A write stores the other
-+ * half back as read, so it must not target a register whose other half
-+ * holds write-1-to-clear bits. The pointer is volatile-qualified because
-+ * widget_cfg_t is, and b_widget sits in every bridge_regs.
-+ */
-+static inline u32 bridge_readl(struct bridge_controller *bc, volatile u32 *reg)
-+{
-+	void *dw;
-+	unsigned int shift;
-+
-+	if (likely(!bc->is_pic))
-+		return __raw_readl(reg);
-+
-+	dw = (void *)((unsigned long)reg & ~7UL);
-+	shift = ((unsigned long)reg & 4) ? 0 : 32;
-+
-+	return __raw_readq(dw) >> shift;
-+}
-+
-+static inline void bridge_writel(struct bridge_controller *bc,
-+				 volatile u32 *reg, u32 val)
-+{
-+	void *dw;
-+	unsigned int shift;
-+	u64 tmp;
-+
-+	if (likely(!bc->is_pic)) {
-+		__raw_writel(val, reg);
-+		return;
-+	}
-+
-+	dw = (void *)((unsigned long)reg & ~7UL);
-+	shift = ((unsigned long)reg & 4) ? 0 : 32;
-+
-+	tmp = __raw_readq(dw);
-+	tmp = (tmp & ~(0xffffffffULL << shift)) | ((u64)val << shift);
-+	__raw_writeq(tmp, dw);
-+}
-+
-+#define bridge_read(bc, reg)		bridge_readl(bc, &bc->base->reg)
-+#define bridge_write(bc, reg, val)	bridge_writel(bc, &bc->base->reg, val)
-+#define bridge_set(bc, reg, val)				\
-+	bridge_writel(bc, &bc->base->reg,			\
-+		      bridge_readl(bc, &bc->base->reg) | (val))
-+#define bridge_clr(bc, reg, val)				\
-+	bridge_writel(bc, &bc->base->reg,			\
-+		      bridge_readl(bc, &bc->base->reg) & ~(val))
+ static int bridge_nslots(struct bridge_controller *bc)
+ {
+-	return BRIDGE_DEV_CNT;
++	return bc->is_pic ? PIC_NSLOTS : BRIDGE_DEV_CNT;
+ }
  
- #endif /* _ASM_PCI_BRIDGE_H */
-diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
-index 91fab16edc94..eb9fbc88c6e8 100644
---- a/arch/mips/sgi-ip27/ip27-xtalk.c
-+++ b/arch/mips/sgi-ip27/ip27-xtalk.c
-@@ -27,6 +27,8 @@
- enum xtalk_bridge_type {
- 	XTALK_BRIDGE,
- 	XTALK_XBRIDGE,
-+	XTALK_PIC_BUS0,
-+	XTALK_PIC_BUS1,
- };
+ static void bridge_disable_swapping(struct pci_dev *dev)
+@@ -214,6 +214,8 @@ static int pci_conf0_read_config(struct pci_bus *bus, unsigned int devfn,
+ 	struct bridge_controller *bc = BRIDGE_CONTROLLER(bus);
+ 	struct bridge_regs *bridge = bc->base;
+ 	int slot = PCI_SLOT(devfn);
++	/* PIC config-space device 0 is the PIC ASIC; devices start at 1. */
++	int cfgslot = bc->is_pic ? slot + 1 : slot;
+ 	int fn = PCI_FUNC(devfn);
+ 	void *addr;
+ 	u32 cf;
+@@ -226,7 +228,7 @@ static int pci_conf0_read_config(struct pci_bus *bus, unsigned int devfn,
+ 	if (slot >= bridge_nslots(bc))
+ 		return PCIBIOS_DEVICE_NOT_FOUND;
  
- /* A CPU takes interrupts through INT_PEND_MOD in its own PI block. */
-@@ -94,22 +96,33 @@ static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
+-	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[PCI_VENDOR_ID];
++	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[PCI_VENDOR_ID];
+ 	if (get_dbe(cf, (u32 *)addr))
+ 		return PCIBIOS_DEVICE_NOT_FOUND;
+ 
+@@ -235,12 +237,12 @@ static int pci_conf0_read_config(struct pci_bus *bus, unsigned int devfn,
+ 	 * generic PCI code a chance to look at it for real ...
+ 	 */
+ 	if (cf == (PCI_VENDOR_ID_SGI | (PCI_DEVICE_ID_SGI_IOC3 << 16))) {
+-		addr = &bridge->b_type0_cfg_dev[slot].f[fn].l[where >> 2];
++		addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].l[where >> 2];
+ 		return ioc3_cfg_rd(addr, where, size, value,
+ 				   bc->ioc3_sid[slot]);
  	}
  
+-	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[where ^ (4 - size)];
++	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[where ^ (4 - size)];
  
--	bd->bridge_addr = RAW_NODE_SWIN_BASE(nasid, widget);
-+	bd->bridge_addr = RAW_NODE_SWIN_BASE(nasid, widget) +
-+			  (type == XTALK_PIC_BUS1 ? PIC_BUS1_OFFSET : 0);
+ 	if (size == 1)
+ 		res = get_dbe(*value, (u8 *)addr);
+@@ -306,6 +308,8 @@ static int pci_conf0_write_config(struct pci_bus *bus, unsigned int devfn,
+ 	struct bridge_controller *bc = BRIDGE_CONTROLLER(bus);
+ 	struct bridge_regs *bridge = bc->base;
+ 	int slot = PCI_SLOT(devfn);
++	/* See the matching comment in pci_conf0_read_config(). */
++	int cfgslot = bc->is_pic ? slot + 1 : slot;
+ 	int fn = PCI_FUNC(devfn);
+ 	void *addr;
+ 	u32 cf;
+@@ -314,7 +318,7 @@ static int pci_conf0_write_config(struct pci_bus *bus, unsigned int devfn,
+ 	if (slot >= bridge_nslots(bc))
+ 		return PCIBIOS_DEVICE_NOT_FOUND;
+ 
+-	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[PCI_VENDOR_ID];
++	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[PCI_VENDOR_ID];
+ 	if (get_dbe(cf, (u32 *)addr))
+ 		return PCIBIOS_DEVICE_NOT_FOUND;
+ 
+@@ -323,11 +327,11 @@ static int pci_conf0_write_config(struct pci_bus *bus, unsigned int devfn,
+ 	 * generic PCI code a chance to look at it for real ...
+ 	 */
+ 	if (cf == (PCI_VENDOR_ID_SGI | (PCI_DEVICE_ID_SGI_IOC3 << 16))) {
+-		addr = &bridge->b_type0_cfg_dev[slot].f[fn].l[where >> 2];
++		addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].l[where >> 2];
+ 		return ioc3_cfg_wr(addr, where, size, value);
+ 	}
+ 
+-	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[where ^ (4 - size)];
++	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[where ^ (4 - size)];
+ 
+ 	if (size == 1)
+ 		res = put_dbe(value, (u8 *)addr);
+@@ -405,8 +409,32 @@ static struct pci_ops bridge_pci_ops = {
+ struct bridge_irq_chip_data {
+ 	struct bridge_controller *bc;
+ 	nasid_t nasid;
++	unsigned long intr_offset;
+ };
+ 
++/*
++ * PIC takes the full 48-bit XIO address here, source in bits 55:48, so
++ * it reaches a CPU at any offset from intr_addr.
++ */
++static void bridge_set_int_addr(struct bridge_irq_chip_data *data, int pin,
++				int bit)
++{
++	struct bridge_controller *bc = data->bc;
++	u64 node = (u64)data->nasid << bc->intr_nasid_shift;
++
++	if (bc->is_pic) {
++		void *addr = &bc->base->b_int_addr[pin];
++		u64 xio = (bc->intr_addr + node + data->intr_offset) &
++			  ((1ULL << 48) - 1);
++
++		__raw_writeq(((u64)bit << 48) | xio, addr);
++	} else {
++		bridge_write(bc, b_int_addr[pin].addr,
++			     (((bc->intr_addr >> 30) & 0x30000) |
++			      bit | (node >> 30)));
++	}
++}
++
+ static int bridge_set_affinity(struct irq_data *d, const struct cpumask *mask,
+ 			       bool force)
+ {
+@@ -417,12 +445,12 @@ static int bridge_set_affinity(struct irq_data *d, const struct cpumask *mask,
+ 	int ret, cpu;
+ 
+ 	/*
+-	 * b_int_addr[] holds XIO address bits 47:38 only, the rest comes from
+-	 * the b_wid_int registers shared by all pins, so a pin can only reach
+-	 * the CPUs at no offset from intr_addr.
++	 * Outside PIC, b_int_addr[] holds XIO address bits 47:38 only, the
++	 * rest comes from the b_wid_int registers shared by all pins, so a pin
++	 * can only reach the CPUs at no offset from intr_addr.
+ 	 */
+ 	for_each_cpu_and(cpu, mask, cpu_online_mask)
+-		if (!data->bc->cpu_intr_offset(cpu))
++		if (data->bc->is_pic || !data->bc->cpu_intr_offset(cpu))
+ 			break;
+ 	if (cpu >= nr_cpu_ids)
+ 		return -EINVAL;
+@@ -430,9 +458,8 @@ static int bridge_set_affinity(struct irq_data *d, const struct cpumask *mask,
+ 	ret = irq_chip_set_affinity_parent(d, cpumask_of(cpu), force);
+ 	if (ret >= 0) {
+ 		data->nasid = cpu_to_node(cpu);
+-		bridge_write(data->bc, b_int_addr[pin].addr,
+-			     (((data->bc->intr_addr >> 30) & 0x30000) |
+-			      bit | (data->nasid << 8)));
++		data->intr_offset = data->bc->cpu_intr_offset(cpu);
++		bridge_set_int_addr(data, pin, bit);
+ 		bridge_read(data->bc, b_wid_tflush);
+ 	}
+ 	return ret;
+@@ -496,9 +523,7 @@ static int bridge_domain_activate(struct irq_domain *domain,
+ 	int pin = irqd->hwirq;
+ 	u32 device;
+ 
+-	bridge_write(bc, b_int_addr[pin].addr,
+-		     (((bc->intr_addr >> 30) & 0x30000) |
+-		      bit | (data->nasid << 8)));
++	bridge_set_int_addr(data, pin, bit);
+ 	bridge_set(bc, b_int_enable, (1 << pin));
+ 	bridge_set(bc, b_int_enable, 0x7ffffe00); /* more stuff in int_enable */
+ 
+@@ -1030,6 +1055,7 @@ static int bridge_probe(struct platform_device *pdev)
+ 	bc->base = (struct bridge_regs *)bd->bridge_addr;
+ 	bc->intr_addr = bd->intr_addr;
+ 	bc->cpu_intr_offset = bd->cpu_intr_offset;
++	bc->intr_nasid_shift = bd->intr_nasid_shift;
+ 	bc->is_xbridge = bd->is_xbridge;
+ 	bc->is_pic = bd->is_pic;
+ 	if (bc->is_pic) {
+@@ -1060,6 +1086,24 @@ static int bridge_probe(struct platform_device *pdev)
+ 	bridge_set(bc, b_wid_control, BRIDGE_CTRL_PAGE_SIZE);
+ #endif
+ 
++	if (bc->is_pic) {
++		unsigned long ctrl = (unsigned long)&bc->base->b_wid_control;
++		void *ctrl64 = (void *)(ctrl & ~7UL);
++		int i;
++
++		/* Keep DMA snooped and ordered. */
++		__raw_writeq(__raw_readq(ctrl64) &
++			     ~(PIC_CTRL_NO_SNOOP | PIC_CTRL_RELAX_ORDER),
++			     ctrl64);
++
++		/* Clear so a stale entry can't trip a parity error. */
++		for (i = 0; i < PIC_WR_REQ_BUFSIZE * 8; i += 8) {
++			__raw_writeq(0, (u8 *)bc->base + PIC_WR_REQ_LOWER + i);
++			__raw_writeq(0, (u8 *)bc->base + PIC_WR_REQ_UPPER + i);
++			__raw_writeq(0, (u8 *)bc->base + PIC_WR_REQ_PARITY + i);
++		}
++	}
++
+ 	/*
+ 	 * Hmm...  IRIX sets additional bits in the address which
+ 	 * are documented as reserved in the bridge docs.
+diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
+index eb9fbc88c6e8..672308a08aef 100644
+--- a/arch/mips/sgi-ip27/ip27-xtalk.c
++++ b/arch/mips/sgi-ip27/ip27-xtalk.c
+@@ -100,6 +100,8 @@ static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
+ 			  (type == XTALK_PIC_BUS1 ? PIC_BUS1_OFFSET : 0);
  	bd->intr_addr	= BIT_ULL(47) + 0x01800000 + PI_INT_PEND_MOD;
  	bd->cpu_intr_offset = ip27_cpu_intr_offset;
++	/* A Bedrock hub takes the target node id at XIO bit 39, a Hub at 38. */
++	bd->intr_nasid_shift = system_is_ip35 ? 39 : 38;
  	bd->nasid	= nasid;
  	bd->masterwid	= masterwid;
  	bd->is_xbridge	= type == XTALK_XBRIDGE;
-+	bd->is_pic	= type == XTALK_PIC_BUS0 || type == XTALK_PIC_BUS1;
- 
-+	/* Split a PIC's window at bus 1 or its resource request fails. */
- 	bd->mem.name	= "Bridge PCI MEM";
--	bd->mem.start	= offset + (widget << SWIN_SIZE_BITS) + BRIDGE_DEVIO0;
--	bd->mem.end	= offset + (widget << SWIN_SIZE_BITS) + SWIN_SIZE - 1;
-+	bd->mem.start	= offset + (widget << SWIN_SIZE_BITS) +
-+			  (type == XTALK_PIC_BUS1 ? PIC_BUS1_OFFSET : 0) +
-+			  BRIDGE_DEVIO0;
-+	bd->mem.end	= offset + (widget << SWIN_SIZE_BITS) +
-+			  (type == XTALK_PIC_BUS0 ? PIC_BUS1_OFFSET :
-+						    SWIN_SIZE) - 1;
- 	bd->mem.flags	= IORESOURCE_MEM;
- 	bd->mem_offset	= offset;
- 
- 	bd->io.name	= "Bridge PCI IO";
--	bd->io.start	= offset + (widget << SWIN_SIZE_BITS) + BRIDGE_DEVIO0;
--	bd->io.end	= offset + (widget << SWIN_SIZE_BITS) + SWIN_SIZE - 1;
-+	bd->io.start	= offset + (widget << SWIN_SIZE_BITS) +
-+			  (type == XTALK_PIC_BUS1 ? PIC_BUS1_OFFSET : 0) +
-+			  BRIDGE_DEVIO0;
-+	bd->io.end	= offset + (widget << SWIN_SIZE_BITS) +
-+			  (type == XTALK_PIC_BUS0 ? PIC_BUS1_OFFSET :
-+						    SWIN_SIZE) - 1;
- 	bd->io.flags	= IORESOURCE_IO;
- 	bd->io_offset	= offset;
- 
-@@ -156,6 +169,13 @@ static int probe_one_port(nasid_t nasid, int widget, int masterwid)
- 	case XBRIDGE_WIDGET_PART_NUM:
- 		bridge_platform_create(nasid, widget, masterwid, XTALK_XBRIDGE);
- 		break;
-+	case PIC_WIDGET_PART_NUM:
-+		/* PIC always has both buses in silicon: probe each. */
-+		bridge_platform_create(nasid, widget, masterwid,
-+				       XTALK_PIC_BUS0);
-+		bridge_platform_create(nasid, widget, masterwid,
-+				       XTALK_PIC_BUS1);
-+		break;
- 	default:
- 		pr_info("xtalk:n%d/%d unknown widget (0x%x)\n",
- 			nasid, widget, partnum);
+diff --git a/include/linux/platform_data/xtalk-bridge.h b/include/linux/platform_data/xtalk-bridge.h
+index 1d0a19721bce..185e11be0cc3 100644
+--- a/include/linux/platform_data/xtalk-bridge.h
++++ b/include/linux/platform_data/xtalk-bridge.h
+@@ -15,6 +15,8 @@ struct xtalk_bridge_platform_data {
+ 	unsigned long intr_addr;
+ 	/* added to intr_addr to interrupt a given CPU */
+ 	unsigned long (*cpu_intr_offset)(int cpu);
++	/* XIO address bit of the target nasid */
++	unsigned int intr_nasid_shift;
+ 	unsigned long mem_offset;
+ 	unsigned long io_offset;
+ 	nasid_t	nasid;
 -- 
 2.47.3
 

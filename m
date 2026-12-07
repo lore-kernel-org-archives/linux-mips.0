@@ -1,81 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581289;
-	b=wt+LtQ3HGoYraveEMk3pZy/tZr1eTDozH8gMuqD0kodO2/VihzW4PDj4gq7JHq9vpe8P
-	 NnRDIczuXBbnNQ74wODyCWpCJ9c4ivYb9mOukpeYXj5ejKiqjmE9wZ1NQ8cWtFN3roKaA
-	 ojyIRShAag2+krbsCjz+PT8M+mbAsky2JwWPjMJ0rZdRIfRpNEdmYWHpYYEoh9ywRGhQl
-	 U3vf0/I0Dv+y7jwNo0Qy3Hv8sd0iSO/imi4zcNQWMoNaqHA17mbv+oZ8/yrS6/pWBH/Ht
-	 iELELjNC2bsR6m3ZetLD2D7jsMhg1w9zCfgfYtIEeobXn+uqPXwxIrZV+E608E8p2Ew==
+	t=1796606067;
+	b=kKeMZ87A9ipsgmDKIZq0r4sshaLvOEBvn/mR6wPXcvmXVqQDuA9U3IQ24qBw8CwPfg4t
+	 ALGyfiROaIxs4v67t6AEu5k5NYWbnrjMPgXPguoecpqBQ2qVVDUTwcpGldHIc3PHfIyc3
+	 kP7BFcyQfM4q9r6iNgTm1Nu1FQgVj15t99N7/hSPeq1WR4edkVd3nFMGLXRotjIquHcWn
+	 rxDMpWiRNEc4aFtjrMat7/FFXus/AHuPf/snYPVk4rbCiHF1umro7agWL2fvqVmWmU5oV
+	 It+c0L6FSWEtEC4LgPFnn4q08ECBJLzyS0YKRKN8KBTkavLKKYRKQw5Jg3+7wb0MviA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581289;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606067;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TVEKUafliNmo8heLK+yM2Ft4db9a5Tu4ViMBWVBX5+g=;
-	b=Yr/chsv9NZWWT6Obw1LqjvTv+EorzYEC4kbfTMgWywnoKJea0fdt5hNieozSESszaT9r
-	 cwmVmAvLh9Jh9jFucb4HXs7sVwKJt6J7+ootBRflaNM3oTr7p40ABTHllwRoDT9d/Qzkz
-	 L/W8xEQ9RPKGjSfhRZNyvh7sqzKKkw04upVyYqnmXeOExskkf2ptjr0QdzpnX8Tm13F3/
-	 9PKAvYe4QwhivXCl1c7BYbNOc6NLJRhuFiZJp2CGK0iIralRUr8bPsPB4en8HjAA6wDPo
-	 sMDLf3AIwt4UYGVlnN3zVQyqpk3rUR2D+rT0XtuvzzZU/4jRoKhyQQsPYAo7GRJftXA==
+	bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+	b=YKXeIk42KWY295rETJL5hE7XCfDuHTsAYjjVu1SGhkeaNfc4SS5Kwt+om3M58lA684HX
+	 2C7WNVXpO2lWCVUI3bVJfUmeGpMb7cTV52k6ebkEt6Wb3cPmnj5/u40FkIhz05bkZ8YAo
+	 rZN2zvud8B2LQOLbfoDwdGFu9/BqQXpuR6dJM5uNFSeAqxzcv5ezMLxshNguVOENK53//
+	 4/aNHymsguHZc4zWbtuio7Vor5s+OhWJJjYBWXv0/kwonuLKPGmm35yYcRw4jQZ/fKCtR
+	 EolqQTqbDxloLDGVseCDcL3RGiIWaae9dS/JBMD6gJUuZUnmhepu092RQz/3kktjAbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=U17KP3nf;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="QuBUKe/e";
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA72606A31F;
-	Sun,  6 Dec 2026 18:21:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA72606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C02606A686
+	for <linux-mips@vger.kernel.org>; Mon,  7 Dec 2026 01:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42C02606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=U17KP3nf
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8C86040E023A;
-	Sun,  6 Dec 2026 18:21:26 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id wtPmKOEkMutQ; Sun,  6 Dec 2026 18:21:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796581283; bh=TVEKUafliNmo8heLK+yM2Ft4db9a5Tu4ViMBWVBX5+g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=U17KP3nfFhWbfE2nYmkrhSEoMAM+1Y5OBY9go3Osf6iZTu4+OtbKLYhn1dypven+d
-	 1wzqiiE7j2mzeL2TpU0tqizC1VHTIkxkI4vuqJJ18SLEyBMnyaCfOM5Fe8hHOrOVq8
-	 16naU6oR/J7XtYjFq5ryrOfLzmxDacp5gEZP4GEcl7kI7U1n5RBgJ77xRf8CGIdpjD
-	 46xJwYEGQnDcGswTV1pJVZoCUX6hllInGByKpZz0pzxDEEipBOeNgrrj7lmx0tiJDz
-	 8vVYXOssspuEj/K1pg/Pn4UJYNMEaHUFaXD9aMKqgdXnRoPl2nJuaz8sv7qRox05dI
-	 smjdfWSY/KuOZz8zb77sgh09XTrN31SedjYkMQMIt4CRpXzzKP2DwuKryZpSd/Ub4u
-	 UmKKBUic2xX8aJa6JpRNfDV8fDBPE2QCFBag6BZh2K4dO/LuMqBReRyJCzkSAetQsE
-	 hd3Tnbo9r/ajknM+o0i62vc5Pa8Q677+prPDf6ShwwBgOuiu7N9cIvRVP9TXpkyvKB
-	 att9pNpfEsKGolxf3Fcg54PhGOYZS7nmRnnbQqVqCW5yc68ovQn+XWtvbeMjvr9RWD
-	 3R3mvZjD6n0aQR7eNhsoirqjP2qbzTC3xk5NDNdzg80kSwS7tB4NJRspusa55MjfN1
-	 0Nxk5tbTtiA7tmbFh8rvHxkY=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id C41BB40E0222;
-	Sun,  6 Dec 2026 18:21:16 +0000 (UTC)
-Date: Sun, 6 Dec 2026 10:21:14 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] EDAC/octeon: enlarge the L2C error message buffer
-Message-ID: <20261206182114.GBaxWnmi8K5943Qrm3@fat_crate.local>
-References: <20261114121516.1306-1-chenaibing@cmss.chinamobile.com>
- <axP2Vz4eg87Tybol@alpha.franken.de>
- <20261205181924.GAaxRVrOE5VXIlb8n1@fat_crate.local>
- <axRsZT8JY1vsCps4@alpha.franken.de>
- <20261205220020.GCaxSJdPF6fAxai7YF@fat_crate.local>
- <axVCb8cPgDKIr-3u@alpha.franken.de>
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QuBUKe/e
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d60183f9so3308783c88.1
+        for <linux-mips@vger.kernel.org>; Sun, 06 Dec 2026 17:14:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796606066; x=1797210866; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+        b=QuBUKe/eXrTIEL472se0+2cMsTawVl7QwWVb55VUBPONvlJ7CX1HBYFsWQ+AIh3hf4
+         J6z+qtK/e1WV/8ATkpE7GRAFyfrqMC24OtlLep5iqiXNKbrcHBCmrPc5E1ByOnwz4KG2
+         9ylC7iThCOcN2157tzXGLtAQSnmvy/1oUUXXY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796606066; x=1797210866;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+        b=tfg14ggIpswc0IqaNx+89JzUNE5DUonaSI8nF6tGgCMIUXacqrCevROGeRSPsKWlH/
+         vdkFhNNgZ+KQZoY3hHL7rHdLz9RAwUtnK2rZx9RCHmuTUf4Yl13gnFtGgucMh1Hj1eJT
+         xWDEF+kzlSOZJd0m8578TnNqciR8ZKSvWM5N0gDkVlv2kn6FIaBjxA/Y8/71VfurbRgF
+         F/I7GH8Ncgicr3MDyTWtw7w8TI4x0aakvGYMT7gbhwJaP4EjR1P0AtMq2CBed/RmLYTS
+         sKLz7/EF/kvDEFGve4YRgbgQSTKP79mmK30G9D8NGMlhCTqxNNj9AhSJYscdUoVv8ppX
+         9hWw==
+X-Forwarded-Encrypted: i=1; AL+hErEsXzyuMUHKBM0Ka0Qf0XU895k1F3LCsLkKcY1VBnVrAlF3gBvDhuRY9XAXc+HQ9O8nAxyajIadXTVq@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlhBAum59aGJ4z6pfEfzN4rFv9XDU7aSaZP8Q4XbPoA9NmcLrB
+	aZ9E+TXueKOt9FVUfWDJFuqI8exmgNWBuMFK8k0dkR9irDINULAMc5kxtAE3o4t2qQ==
+X-Gm-Gg: AZFdTZctRO9gjIAUYxCIgxs3DBHhnTn1yr8Y4gYgvkkgAM4nM8pt1qvYrp3WWSlO5uk
+	bhr+aF4cvV2EkMhOwgY0aG5dc3/yj4HVDk0D3pCJGLb1r4Uxb1J3R6iNqA4Hkxalak3aML5OFq3
+	ODgHYCmHsDZWmwJba4LH+cNzDccuFH0dSFzkLOSP/AKsg34tzKq6p2dgDXfTaDMPwnPiUcvX5Ju
+	eV3wMq9WmqsvpSuiiFIDp8klDCsTzLHjvJysRKA0MeKZohIK1wcXnvPVTYRLr6KBnclS3XNbSjR
+	PWoF/TM/nUfzMSvGG0zqW/4sPrj9gfUebtof0pWZOxJEDDfs3Uol5rH8Z2lUPud1Fm0SuN2zDyT
+	mTR2f8ylv+DzyHvAfUucLiub4F9311Qdd67a8/++O5AjKpxz5PSsxs1ZfJzdPVvgxJ8AQJUqxpB
+	Hkx42wXWJH/z7HxF8tF2qyceKRxs94Ez+NIUEsOrloXZRxpye/O4dhbTNu3Z0aiDAh40rt0bchS
+	qb4si3hLwldZtTL2FDC8vY3qLV7YmYuEhZgiB6DY3YdVLhxWrRnC0CIhdBY289pCy9jYUMXeBy6
+	tNNW8yFm/kgdfHrQZcfCwT51xqhYMN2Gs9mqVDRsqf/uakZaPxJ60WIvDqRv8jd7jggV1T4bjyb
+	tFRdaTzaHF8m0jw==
+X-Received: by 2002:a05:7301:a05:b0:387:46bb:75f6 with SMTP id 5a478bee46e88-38752129223mr9035367eec.25.1796606066300;
+        Sun, 06 Dec 2026 17:14:26 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm55257609eec.10.2026.12.06.17.14.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 17:14:25 -0800 (PST)
+Date: Mon, 7 Dec 2026 10:14:16 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Richard Henderson <richard.henderson@linaro.org>, Matt Turner <mattst88@gmail.com>, 
+	Magnus Lindholm <linmag7@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Minchan Kim <minchan@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	linux-parisc@vger.kernel.org, linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
+	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level 9
+Message-ID: <axYIOrW13VTnj8D3@google.com>
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+ <axDTLreo7yRoRPrp@google.com>
+ <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -85,39 +119,14 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axVCb8cPgDKIr-3u@alpha.franken.de>
+In-Reply-To: <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
 
-On Sun, Dec 06, 2026 at 12:09:35PM +0100, Thomas Bogendoerfer wrote:
-> [    4.656628] EDAC MC: Ver: 3.0.0
-> [    5.024039] EDAC DEVICE0: Giving out device to module octeon-cpu controller cache: DEV octeon_pc_edac (INTERRUPT)
-> [    5.034536] EDAC DEVICE1: Giving out device to module octeon-l2c controller octeon_l2c_err: DEV octeon_l2c_edac (POLLED)
-> [    5.045544] octeon_lmc_edac octeon_lmc_edac.0: Disabled (ECC not enabled)
+Hello Michal,
 
-Tony had a valid question recently:  that driver should not even load when ECC
-is disabled.
- 
-> while it's disabled in this box, I do have (offline) machines with ECC.
+On (26/12/03 15:25), Michal Wilczynski wrote:
+[..]
+> Or I can drop the patch and pass the levels through unchanged.
 
-The point being "offline". Are you going to actually power them up and do some
-work on them? I know, I konw, I'm asking the wrong guy...
-
-:-) :-) :-)
-
-In any case, we have been marking obsolete EDAC drivers as orphaned because
-there really is no point in supporting them: no one has hardware anymore and
-even if they do, it is not really a practical thing to actually use them. 
-
-But your call - I can pick up the occasional *tested* patches for this one
-until you wake up and send all that obsolete metal and sand for recycling.
-
-:-)
-
-Thx.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Let's do that?

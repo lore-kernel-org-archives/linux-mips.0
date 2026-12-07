@@ -1,54 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643647;
-	b=yOoJAZYYi+A2ol6joForaBoBgOWE7MucKOztlGoHjLClVa/80UduDMzmrAoqtjMrObgd
-	 5hzGs7VjiM6LKbRoHUQTv+NrRsj5pqOFe2gd22pwYpKnp9Tk9WH+L9iVH6V5Iieints7U
-	 4OacS0i2dfE43MlNRKJBz1cm5MQ3cmG4Jm2HqEgu5c0bF9FJxGetLIhz0UPD8fZkTxdpL
-	 L4n8rQEPrWHyhCQJpgvkoAyOXD/FqMpkc81lQkvHBf2Gu1JhvK2cIaGDnmvWQjXvECn8P
-	 L2FHnFQcZty9SPwi228GoxpfqdRQYDGnVdDIXa8+yvb7CGfPD59rcwvcFhWwxKAXAVQ==
+	t=1796644021;
+	b=ICyMkbxk21j6SJI1QP7BRXGQ9TtiDSm9pElB4At7BzClVDmPtMd3nbdb//YJeb23bqNU
+	 TAoZeRHkl2S6yg+zAeDuO2TaMRjjZoS2J+JhAGTy/5XshOASf+YaGDELP07YfpVjMmQp3
+	 FNd0VdE0B5kVQ6hsuf8LViaBsxwRYXGX3j4KY00HWQvWMOEDxkUhovvSwjxDRWeLcJDb4
+	 AtnmLDx4wknxfp6TS6Kh9sCntXvamN+uCNvZKhBjm4dzHAAnAZLYrVV6BM5eaRXr4JnHj
+	 Tk67PjzshSwoMJq9vOmu/dkiiRu9hth8LyQep/MzRVa3eI5T6jUmk97TylmdrmbHktA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643647;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BDU6kBTQiASyp+6eeoPfOWn8UUfpjm2eWulW6N2CojU=;
-	b=100tWLroyzUWbQhd7FD42h+Amdrk2DB6R9fIwDjs5KkpQk/O8DRJ66d8ZmMdHNb1dH/p
-	 /movNcJ0hf9l4fBRwMFBH/rErtNJ2CUaBSMqqNbY3GmVW/ZrdhzAuFUeUVYZcGAfE+c0U
-	 46ql79YiBWkGMV9m9p8O4aV5WGF0CCO3kZwHktJRrFeQiC7oNfe1fFFw1bLV9C7bQWCM4
-	 asE4udhPPnIIt9FmGiMuKD+k4z+MXNeiuKblC65+v7N0olXOCXxB6XUOhbjFmcfkfTwqv
-	 5pIduekO7ocfGN701rfHz8ghL8roqFWbgAf/+NBpqvGKN/5eTRO+amPYwtz85yDQq9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644021;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=wLf7fBSCtPFrd5QAmKv71weL4XvQb/hZwDkOCTcBzsc=;
+	b=zXGJKSCTWMyqmPeRovbUpiPf/oLaXlgvV6sHCXOYc7mzMWph+46mnv2X0TYdnb1SFxPz
+	 D5iVOPFtRAD9ncZ9BFnU3+QVmsTAgOFyWVexZ4kUW4sNknum/x7qRX1M6N6TOh5FrFAkK
+	 tYa2bAowF3bbdMLcWnrb9WElK2M28RhMPUO9o8sVZuw9bRWmANx64Pq6LyV2wH8t52/p0
+	 kjTu3iBv1aq2i7H9lI5Xp9gkLs0bk2DGKiFTKc09sdhLsYJBLEl+qsBhFOUV3fSLupsQ6
+	 QqjmKkH/n0Of15QPQYc9BuYDuBdWzTpnVkSY26dPmEyq3VwB9etlTw8h/pq3/SQcuhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtMZTrBb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpPANfsy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1A1606A6BE;
-	Mon,  7 Dec 2026 11:40:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FA0606A324;
+	Mon,  7 Dec 2026 11:47:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtMZTrBb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84B9E1F00936;
-	Mon,  7 Dec 2026 11:40:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpPANfsy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFD691F0093B;
+	Mon,  7 Dec 2026 11:46:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643646;
-	bh=BDU6kBTQiASyp+6eeoPfOWn8UUfpjm2eWulW6N2CojU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XtMZTrBb26neXGGxQuy4z6OowjaGSi8p63f91UfJZkk1lYryFPSpUWz+lTcRKLi7D
-	 GW8xMI/wMatWLSV0cbs6CddXEjV+gNeVciLifdavp1U2Jd625/lVpcHBcSy3jTUsFC
-	 ddZnMsTIQIFAOvEIZoUxaBpSYqePcLj78hLCaiTCAdULy2NKo7ZZi7b4J3TQD3fVvP
-	 I4ikaTHruyqQhjMySsqiPSphwd/6SG8O3RMx3huyY4GtHQ4rW5tMzfzUjmetjPSFPz
-	 OIfnB29VyLyY+91lucbuUf7/9PKP82DzGrjwdRISzIHzR5NsblHdx7mfHJ5yF1D+Xq
-	 mhzxZO/n6qJcQ==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 30/30] MIPS: SGI-IP27: show the OS state on the Fuel and Tezro front panels
-Date: Mon,  7 Dec 2026 12:39:44 +0100
-Message-ID: <d454079e5feffc0a9a6a715692c1f7a76694a0d0.1796598827.git.kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
-References: <cover.1796598827.git.kaloz@kernel.org>
+	s=k20260515; t=1796644020;
+	bh=wLf7fBSCtPFrd5QAmKv71weL4XvQb/hZwDkOCTcBzsc=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=kpPANfsy9/G+mKaRk7EYhZzj3lLZR9fpZPbPv+r/+7xWq2zqAbJZl+b10A/kukoYU
+	 yaks4P9v2+OPfhuaZ0e2bfeN8/96G4jC+7AmoyJyB+2yDPf3w/3sqnPRbJ4D/l1kHg
+	 NIOzpv/O2v2aIe9uMKIz+ghdBrVlJ5fhoQ4fni7NAdWaOV7Gnt+BYLjlDFFp4fYJ7N
+	 vBAf87OR/Tj849jKpdZ4gib4HPbdYYP2Sz0t2g4SNpP68d2zlC0VXRWGzaiwp8qwTY
+	 u3KquFgKY4EUWAcgm9JPSE+1g1MRUADn7l32dTDjpMwpogXdw2dTc/nZ50DxDJmN3m
+	 eq9UDfXNhmavQ==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id DD2EC198003A;
+	Mon,  7 Dec 2026 06:46:57 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Mon, 07 Dec 2026 06:46:57 -0500
+X-ME-Sender: <xms:r5wWaz8f3M4F8uY5jIfFJI6sWRd6E7opqT7vb7mh4TxkhIp3ROzh6A>
+    <xme:r5wWa6i7biMIhH2QLObPUFyNeXzdioVUY-LqKHwPapBVU8YdZIwnJsvXNS9t4gqAL
+    kT6qSB5J6Etwap8WGEc1c13njZizIVlLNQBHzb6OQAIHVRJgh_tBTTM>
+X-ME-Proxy-Cause: dmFkZTEUr8H6vFnnNSRir4ENdRyUAhWgwOjcJiIGETpV/T3R5O+Fb3UPKIwYCm3VwqKeZd
+    VEIfXUj3biiNo1+on/NBwPMJWBCjMFOvjN0K/cXgZ4dM6V8CkZBeH6any3pVPdGkPxsNA0
+    amOa/QO/sqnavtWXgBH28hgXULi5YtPeXpmWndGENCi96K9Ogd8pZ4U2O6gANUZeQ+45V5
+    hZ4XBwt7tLrvJ37R3QYsttHaKQiEUqycQSQqgsL7meG0y9LelVpRrmeumWKuA/BhAZIsTL
+    w6LbN9Z6O7+hgBFuCrVATxDJgn967at0XDfmKZMTD4x9m2X4kzrPWd6OPuhfXsVQlw2iFy
+    eYHbbvy7RaXPV9hIOr1aNO206m2XgTjG/s+M7zgfBYBK6YoX1CX4P7l5ccN13aNDRTXPcY
+    n3tvDw0SkG4AQTjUX8Rz3yU9+JWfu6VKij1sDbpdlzYRpNSqdBxClDMBX2g4WXssrNuToK
+    /ALA5D8BVlVyU9pM6vvyoicUoluUSz+c1PoTqAN2cl5YQHSAWqB2BQNmy0ij/tNoAOvJZo
+    fmL/qzh/ZRSexRixg/ObkF6CNrzfElSvSL/sWxL0fMyUaK1i/3MT4DPTeahs+8YAUu/YaU
+    u1fH1+/DGvvOSymbYglioNTeIn4ku40u0jy+YzhkxBvBunUe+e14Ar7hAxOQ
+X-ME-Proxy: <xmx:sZwWaxg_ZogfscrWFLYWQ0lSj1-n4fbD8ndjGF08fVgHEad1Rz7xeg>
+    <xmx:sZwWa3mqBh2HEgn-aVhzG9CWnE5Zh1qq61EWICgFms1VTA16hDwWpQ>
+    <xmx:sZwWawXiFbWg0Xd0lEd4XysSWMBFO-X2m5E4_90_jkn9uxrTtCsa7g>
+    <xmx:sZwWa8uL_KAPwOfYrQNVl18R8lvooSn0Q91EXY9RX1yKoPWjdsRPNA>
+    <xmx:sZwWaz713CO0Qr0rYEAwpIb-4FquoSwWXsN_cRJSgtKFvqskABiNhvvP>
+Feedback-ID: ia3204a8f:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id D2C612F8005A; Mon,  7 Dec 2026 06:46:55 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -58,101 +77,94 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A1NuX5y_GTEo
+Date: Mon, 07 Dec 2026 12:46:27 +0100
+From: "Imre Kaloz" <kaloz@kernel.org>
+To: willemb@google.com, "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Cc: "Andrew Lunn" <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, linux-mips@vger.kernel.org,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+Message-Id: <0c07e5d8-de3f-499e-a53e-d5dfcc4950ae@app.fastmail.com>
+In-Reply-To: <willemb.1d854c02a7876@google.com>
+References: <20261128154953.2664-1-kaloz@kernel.org>
+ <20261128154953.2664-3-kaloz@kernel.org> <willemb.1d854c02a7876@google.com>
+Subject: Re: [PATCH net-next v2 2/2] net: sgi: ioc3-eth: do not wait for the link timer
+ in ioc3_init
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Register the front-panel LED device on a Fuel and a deskside Tezro and
-blink the red LED on panic. A Tezro also shows "Linux booting", "Linux
-running" or "Linux panic" on line 2 of its L1 display.
+Hi Willem,
 
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- arch/mips/sgi-ip27/ip27-init.c | 52 ++++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
+On Fri, Dec 4, 2026, at 05:30, willemb@google.com wrote:
 
-diff --git a/arch/mips/sgi-ip27/ip27-init.c b/arch/mips/sgi-ip27/ip27-init.c
-index 978d995855be..0e4562236724 100644
---- a/arch/mips/sgi-ip27/ip27-init.c
-+++ b/arch/mips/sgi-ip27/ip27-init.c
-@@ -13,6 +13,9 @@
- #include <linux/smp.h>
- #include <linux/mm.h>
- #include <linux/export.h>
-+#include <linux/notifier.h>
-+#include <linux/panic_notifier.h>
-+#include <linux/platform_device.h>
- #include <linux/cpumask.h>
- #include <linux/ctype.h>
- #include <asm/bootinfo.h>
-@@ -122,6 +125,8 @@ static const struct {
- 	{ 'Q', "SGI Tezro Rackmount", NULL },
- };
- 
-+static int ip27_brick_type;
-+
- static bool __init ip27_has_graphics(void)
- {
- 	nasid_t nasid;
-@@ -145,6 +150,7 @@ static void __init ip27_set_machine_name(void)
- 	brick_type = l1_read_brick_type();
- 	if (brick_type < 0)
- 		return;
-+	ip27_brick_type = brick_type;
- 
- 	gfx = ip27_has_graphics();
- 
-@@ -165,6 +171,52 @@ static void __init ip27_set_machine_name(void)
- 		gfx ? "with" : "without");
- }
- 
-+/*
-+ * A Fuel (brick type 'A') and a deskside Tezro ('9') have L1-driven
-+ * front-panel LEDs, the Tezro also an L1 display. A blinking red LED,
-+ * with the white one off, marks a panic.
-+ */
-+static int ip27_panel_panic(struct notifier_block *nb, unsigned long event,
-+			    void *ptr)
-+{
-+	l1_set_leds(L1_LED_RED, L1_LED_BLINK);
-+	if (ip27_brick_type == '9')
-+		l1_set_display("Linux panic");
-+
-+	return NOTIFY_DONE;
-+}
-+
-+static struct notifier_block ip27_panel_panic_nb = {
-+	.notifier_call = ip27_panel_panic,
-+};
-+
-+static int __init ip27_panel_init(void)
-+{
-+	struct platform_device *pdev;
-+
-+	if (ip27_brick_type != 'A' && ip27_brick_type != '9')
-+		return 0;
-+
-+	atomic_notifier_chain_register(&panic_notifier_list,
-+				       &ip27_panel_panic_nb);
-+	if (ip27_brick_type == '9')
-+		l1_set_display("Linux booting");
-+
-+	pdev = platform_device_register_simple("ip35-leds", PLATFORM_DEVID_NONE,
-+					       NULL, 0);
-+	return PTR_ERR_OR_ZERO(pdev);
-+}
-+arch_initcall(ip27_panel_init);
-+
-+static int __init ip27_panel_running(void)
-+{
-+	if (ip27_brick_type == '9')
-+		l1_set_display("Linux running");
-+
-+	return 0;
-+}
-+late_initcall_sync(ip27_panel_running);
-+
- /*
-  * Prefer ttyS0 at the baud rate the IP35 PROM recorded for its console
-  * UART in the KLCONFIG header.
--- 
-2.47.3
+<snip>
 
+>      [severity: medium, confidence: high]
+>      Leaving ip->ioc3_timer running across resets introduces a bug when
+>      ioc3_alloc_rx_bufs() fails in ioc3_error() or ioc3_timeout(). Bot=
+h error
+>      paths return early after ioc3_stop(), ioc3_free_rx_bufs(), and =20
+> ioc3_init()
+>      have freed/unmapped all RX skbs and reset the chip, but ioc3_stop=
+() only
+>      writes 0 to regs->emcr without clearing EMCR_TXDMAEN | EMCR_TXEN |
+>      EMCR_RXDMAEN | EMCR_RXEN from ip->emcr. Previously ioc3_init() st=
+opped
+>      ioc3_timer before that failure return; now ioc3_timer() fires 1.2=
+s later
+>      and ioc3_setup_duplex() executes writel(ip->emcr, &regs->emcr), t=
+urning
+>      RX/TX DMA back on against reset ring registers and freed buffers.
+>
+>      Clearing EMCR_TXDMAEN | EMCR_TXEN | EMCR_RXDMAEN | EMCR_RXEN in i=
+p->emcr
+>      inside ioc3_stop() (which already runs under ioc3_lock in both re=
+set =20
+> paths,
+>      while ioc3_start() unconditionally sets them again) prevents
+>      ioc3_setup_duplex()=E2=80=94even an already in-flight timer callb=
+ack on another
+>      CPU=E2=80=94from re-enabling DMA on a stopped chip.
+
+Agreed. After a failed reset the timer writes the stale RX and TX
+enables in ip->emcr back to the chip within 1.2 s. The same write could
+already come from ioc3_set_multicast_list() before this patch. v3 patch
+6 clears those bits in ip->emcr in ioc3_stop(), as you suggest, which
+also covers a timer callback already waiting on ioc3_lock.
+
+Testing this on an SGI Fuel with the allocation failure injected ran
+into two older bugs on that path. The interrupt handler goes on to
+ioc3_tx() over the emptied TX ring and oopses, and close frees the old
+RX buffers a second time. v3 patches 1 and 2 fix both. Patch 9 also
+stops the queue when the reset fails, so the watchdog retries it.
+
+>      [severity: low, confidence: high]
+>      On SMP systems, leaving ioc3_timer() running across ioc3_error() =
+and
+>      ioc3_timeout() also allows ioc3_timer() -> mii_check_media() ->
+>      ioc3_mdio_read() (which does not hold ip->ioc3_lock) to race with
+>      ioc3_mii_init() (which holds ip->ioc3_lock) on regs->micr / =20
+> regs->midr_r.
+>      (Missing ioc3_lock around mii_check_media() in ioc3_timer() is =20
+> pre-existing
+>      against ethtool/ioctl, though this patch widens it to the reset p=
+aths.)
+
+Agreed. v3 patch 4 takes ioc3_lock around mii_check_media() in
+ioc3_timer(), which also covers the ethtool and ioctl paths, and credits
+your report. Patch 12 keeps the PHY found at probe, so the reset paths
+no longer rescan the MDIO bus, and bounds the MDIO waits.
+
+v3 also arms the timer only in ndo_open. Probe finishes the PHY setup
+before registering and leaves the link setup to the timer's first run
+(patch 5), and ioc3_close() stops the chip under ioc3_lock (patch 7).
+The other new patches fix the RX refill on allocation failure (8), take
+ioc3_lock in the interrupt handler (10), unmap completed TX buffers
+(11) and set ETCSR when the chip is started (13).
+
+
+Thanks,
+Imre

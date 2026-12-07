@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643643;
-	b=L+aaPQFY8bmTNANFz+1lfT3PNWamyy6CAWsbw6Q/Wf80vG/pOBmDykB+JkwRS+XsJ2MA
-	 G23yfRgTPA1YzFcsQCWMzdobLBuHaAVDycpF4PMV704dZNMcHp2OPi0gp0S3hF5H/1yHb
-	 FAcMB/RjlnrJK3Awhlvs+KB0PU7Nl/hMRgP5yz5t0abMX1+HTi+QzxzA4luYt/KxS901U
-	 xDSmFnX09iODz0bW0s6sItG83Y6lzCFP43CNOkyvGj3PEErIprblYciqX4WD0dWCkkq33
-	 c9VAMMA99Of5AZuBTLgK8KEahFAtpvtpS2OAENKStAHafKkQ2seJuFRQEhWQ+wSQisw==
+	t=1796643645;
+	b=zHn85JQVspSVbOMaXjviUIHciQBHr3VbfjfBI/QWT45Ww2SxE+32vnTrTvqPWK0ASFIL
+	 sALt7uBcaLnMMvSvIjh9F2QlpmjQYXMVwiykX1L7JTMIGvVvKD+5yqYd4hy3vu+4URGbS
+	 2NkqL5Ee+3FCn2MbHJBlvUbgI28zJnHXYztGATxnL1QX7sODUWmy+1XUwUor6gV8faG5g
+	 DWh60ITO9ErYb1FxiR36k4j0dmkdqFEfyhuEWU9RlASBewKIvTjKD+eIOPqzV3tC+jpsn
+	 2fzbI4a92K+UnSVWocJid2eJtfrPv5xPuvh+pGx26xwKNh3U1jtvyR8DpM24SUNH0Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643645;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9FLLzDKef2YjkD1+kgBWSJKRFYh3JGIQe0AWTsg7mxg=;
-	b=x9nDFhlaTejCExBT205PH40HrGgLZcnGY+5Q9yjtmRl8EX7eIb09HpQXOFuoecWouRkL
-	 uR+vJ0+v3y16+jMjmDtNfcuhZ2Cup1tCubDN5/JXoysk9uyjoh3DktQPj8Le6idDTeCMj
-	 2aASD6PkojdfmdWhZqZIiokFe9ziNF3axMa175AZWKplw7CIOIMuv3fcCuEkcot2ELrHB
-	 IcGF0Bss6PHFtpiutgCFM9eHzq7uPCZmFu+fWslujVpS/Ryr8U2XDPWWBKix1TeaNWBYb
-	 +mT0ddc4rFTXp5EVu2Dg0Uj2yHFm+VKvDLgO6e21h+7zgr7UHHd5OVVJyFHCPmlNr2A==
+	bh=kgJ5Z9JskH64cCVCLXuxoMeSMwCsacbrBmkDfUKgBsM=;
+	b=OmNvTajZeI0RNTtxaSkegVQeuY66P5p98hRR886+90yEN2c9OQas4fT1HiMBApdwq80R
+	 HJrqEW9gRqKjGcbQeX9UjzWggAvN5MDBkIeyUt5hjl978VEiQTdE9TuyWpKXIpEqBfhtB
+	 b6fKZTyD6GN2XNElbGYBiLljSlvZ+oCaVkYkeFh2q7S3jvKNv5nx0eeIVVoVaVQiCbpll
+	 aLxk1oWH6WK5X+xjuUGsQMMtl6/HFkxWmhdq8Z9I1f5Y8FXzlYroWRcLCKRWBicFjmvhV
+	 BxDXP275MaxmjTjxdaVjdl4lvEURS1O0nb/1z7Wob/creLVCivUvQyWnfzVY4MNLZgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnLp7D7T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ka/dciAH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8AA606A6AB;
-	Mon,  7 Dec 2026 11:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28D6606A6B0;
+	Mon,  7 Dec 2026 11:40:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnLp7D7T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3AD1F00A10;
-	Mon,  7 Dec 2026 11:40:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka/dciAH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFCD51F00A07;
+	Mon,  7 Dec 2026 11:40:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643643;
-	bh=9FLLzDKef2YjkD1+kgBWSJKRFYh3JGIQe0AWTsg7mxg=;
+	s=k20260515; t=1796643644;
+	bh=kgJ5Z9JskH64cCVCLXuxoMeSMwCsacbrBmkDfUKgBsM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NnLp7D7TcKnP32JRQjE3FCbSNWv90pB33FZb9Hg5STYxOW4ttq3KFlnsbcJVcth4j
-	 V0kJj8BRWWsNbxSBMb11IeQuQVPXS35LzL1d4w2wvpIOkm+ArMAv7FYEJMrR5gcnvO
-	 TDnKdQEUCcUsw6WQTjirPwVDAGzMbtii5D12aGQf2BAWyd32urrXfqSOeyLkx/Zyhg
-	 DFQtu/PDw6NJinUUteJAtbzPaweJx7cRINqAq/TCAxySwAkMa4jgpjcr+xAeapY199
-	 FDriMEHaZ340P5+1O3PZeo1Ps7NwK0PhmDcOuuZg6iJltdH0+yRGSgKTEuBdLDDDJB
-	 2xhAxgWvUx+Xw==
+	b=ka/dciAHvX2MSs9Q92lwL7c7Pb2dIRIc0HPrAHZYUuMdvcIMJEZwPkY6QYvIebNsv
+	 CNZtY1UywVcGbeRIYmIJgkRUhuFj6YQaXFwZMi0yLdG9wg0PKFSF329yxrGL+W9OiV
+	 xbVEQ98mdKzHC1XFSZIYioeL8OrxWcqqKSVbCNxTlRzhoTcRByVTJEpnLoNxj6IP2c
+	 wy8ERhLpNIezt/4hMJJ3tZd0SpyU5QN8pIbjlQA0BMHdZiRWileXsJ5Uk4ltE+AJCT
+	 4ZTMQ+KCplm8Z1lkFWaqw1ifDt2RsxpmG7+nsKvypZj5wPRJ9vluOkUSwa4dM2eBEE
+	 +QxaKI/LVNsWA==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 28/30] MIPS: ip27_defconfig: update for the onboard hardware
-Date: Mon,  7 Dec 2026 12:39:42 +0100
-Message-ID: <1d8f1a2cb8fb038e4c97a81d9dd5789e77b79442.1796598827.git.kaloz@kernel.org>
+Subject: [PATCH v3 29/30] MIPS: SGI-IP27: add L1 front-panel LED and display requests
+Date: Mon,  7 Dec 2026 12:39:43 +0100
+Message-ID: <584937f5d464d7d8b1830167562f89217fb0394c.1796598827.git.kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
 References: <cover.1796598827.git.kaloz@kernel.org>
@@ -60,305 +60,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Drop the wireless, PCI NIC and PHY, FC/iSCSI/SAS HBA, UIO and I2C
-drivers, the OMFS filesystem, and options for removed symbols or with
-unmet dependencies, so the config covers the onboard hardware.
-Regenerate the file with make savedefconfig.
-
-Enable USB host, storage and HID for the onboard USB of the Fuel, Tezro
-and Origin 300, and input for the IOC3 PS/2 ports. Set NETDEVICES,
-which only the iSCSI drivers selected.
+Add l1_set_leds(), which sets the Fuel and Tezro front-panel LEDs, and
+l1_set_display(), which writes line 2 of the Tezro's L1 display. Both
+can be called from a panic notifier.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/configs/ip27_defconfig | 177 +++----------------------------
- 1 file changed, 13 insertions(+), 164 deletions(-)
+ arch/mips/include/asm/sn/l1.h | 16 ++++++++++++++
+ arch/mips/sgi-ip27/ip27-l1.c  | 39 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 55 insertions(+)
 
-diff --git a/arch/mips/configs/ip27_defconfig b/arch/mips/configs/ip27_defconfig
-index 4c8abe4611b8..2dfa929a6553 100644
---- a/arch/mips/configs/ip27_defconfig
-+++ b/arch/mips/configs/ip27_defconfig
-@@ -10,10 +10,7 @@ CONFIG_CPUSETS=y
- CONFIG_RELAY=y
- CONFIG_EXPERT=y
- CONFIG_SGI_IP27=y
--CONFIG_NUMA=y
--CONFIG_SMP=y
- CONFIG_HZ_1000=y
--CONFIG_PCI=y
- CONFIG_MIPS32_O32=y
- CONFIG_MIPS32_N32=y
- CONFIG_PM=y
-@@ -40,7 +37,6 @@ CONFIG_INET6_AH=m
- CONFIG_INET6_ESP=m
- CONFIG_INET6_IPCOMP=m
- CONFIG_IPV6_MIP6=m
--CONFIG_IPV6_SIT=m
- CONFIG_IPV6_SIT_6RD=y
- CONFIG_IPV6_TUNNEL=m
- CONFIG_IPV6_MULTIPLE_TABLES=y
-@@ -49,7 +45,6 @@ CONFIG_IPV6_MROUTE=y
- CONFIG_IPV6_PIMSM_V2=y
- CONFIG_NETWORK_SECMARK=y
- CONFIG_NET_SCHED=y
--CONFIG_NET_SCH_CBQ=m
- CONFIG_NET_SCH_HTB=m
- CONFIG_NET_SCH_HFSC=m
- CONFIG_NET_SCH_PRIO=m
-@@ -59,7 +54,6 @@ CONFIG_NET_SCH_SFQ=m
- CONFIG_NET_SCH_TEQL=m
- CONFIG_NET_SCH_TBF=m
- CONFIG_NET_SCH_GRED=m
--CONFIG_NET_SCH_DSMARK=m
- CONFIG_NET_SCH_NETEM=m
- CONFIG_NET_SCH_INGRESS=m
- CONFIG_NET_CLS_BASIC=m
-@@ -67,8 +61,6 @@ CONFIG_NET_CLS_ROUTE4=m
- CONFIG_NET_CLS_FW=m
- CONFIG_NET_CLS_U32=m
- CONFIG_CLS_U32_MARK=y
--CONFIG_NET_CLS_RSVP=m
--CONFIG_NET_CLS_RSVP6=m
- CONFIG_NET_CLS_FLOW=m
- CONFIG_NET_CLS_CGROUP=y
- CONFIG_NET_CLS_ACT=y
-@@ -79,9 +71,7 @@ CONFIG_NET_ACT_MIRRED=m
- CONFIG_NET_ACT_NAT=m
- CONFIG_NET_ACT_PEDIT=m
- CONFIG_NET_ACT_SKBEDIT=m
--CONFIG_CFG80211=m
--CONFIG_MAC80211=m
--CONFIG_RFKILL=m
-+# CONFIG_VGA_ARB is not set
- CONFIG_BLK_DEV_LOOP=y
- CONFIG_ATA_OVER_ETH=m
- CONFIG_SCSI=y
-@@ -94,21 +84,8 @@ CONFIG_SCSI_CONSTANTS=y
- CONFIG_SCSI_LOGGING=y
- CONFIG_SCSI_SCAN_ASYNC=y
- CONFIG_SCSI_SPI_ATTRS=y
--CONFIG_SCSI_FC_ATTRS=y
--CONFIG_SCSI_CXGB3_ISCSI=m
--CONFIG_SCSI_BNX2_ISCSI=m
--CONFIG_BE2ISCSI=m
--CONFIG_SCSI_HPSA=m
--CONFIG_SCSI_3W_SAS=m
--CONFIG_SCSI_AIC94XX=m
--# CONFIG_AIC94XX_DEBUG is not set
--CONFIG_SCSI_MVSAS=m
--# CONFIG_SCSI_MVSAS_DEBUG is not set
- CONFIG_SCSI_MPT2SAS=m
--CONFIG_LIBFC=m
- CONFIG_SCSI_QLOGIC_1280=y
--CONFIG_SCSI_PMCRAID=m
--CONFIG_SCSI_BFA_FC=m
- CONFIG_SCSI_DH=y
- CONFIG_SCSI_DH_RDAC=m
- CONFIG_SCSI_DH_HP_SW=m
-@@ -121,8 +98,6 @@ CONFIG_MD_RAID0=y
- CONFIG_MD_RAID1=y
- CONFIG_MD_RAID10=m
- CONFIG_MD_RAID456=y
--CONFIG_MD_MULTIPATH=m
--CONFIG_MD_FAULTY=m
- CONFIG_BLK_DEV_DM=m
- CONFIG_DM_CRYPT=m
- CONFIG_DM_SNAPSHOT=m
-@@ -133,146 +108,33 @@ CONFIG_DM_MULTIPATH=m
- CONFIG_DM_MULTIPATH_QL=m
- CONFIG_DM_MULTIPATH_ST=m
- CONFIG_DM_UEVENT=y
-+CONFIG_NETDEVICES=y
- CONFIG_IFB=m
- CONFIG_MACVLAN=m
- CONFIG_VETH=m
--CONFIG_ATL2=m
--CONFIG_ATL1E=m
--CONFIG_ATL1C=m
--CONFIG_B44=m
- CONFIG_TIGON3=y
--CONFIG_BNX2X=m
--CONFIG_ENIC=m
--CONFIG_BE2NET=m
--CONFIG_E1000E=m
--CONFIG_IGB=m
--CONFIG_IGBVF=m
--CONFIG_IXGBE=m
--CONFIG_JME=m
--CONFIG_MLX4_EN=m
--# CONFIG_MLX4_DEBUG is not set
--CONFIG_KS8851_MLL=m
--CONFIG_AX88796=m
--CONFIG_AX88796_93CX6=y
--CONFIG_ETHOC=m
--CONFIG_QLA3XXX=m
--CONFIG_NETXEN_NIC=m
--CONFIG_SFC=m
- CONFIG_SGI_IOC3_ETH=y
--CONFIG_SMC91X=m
--CONFIG_SMSC911X=m
--CONFIG_NIU=m
--CONFIG_TEHUTI=m
--CONFIG_VIA_VELOCITY=m
--CONFIG_PHYLIB=y
--CONFIG_CICADA_PHY=m
--CONFIG_DAVICOM_PHY=m
--CONFIG_ICPLUS_PHY=m
--CONFIG_LSI_ET1011C_PHY=m
--CONFIG_LXT_PHY=m
--CONFIG_MARVELL_PHY=m
--CONFIG_NATIONAL_PHY=m
--CONFIG_QSEMI_PHY=m
--CONFIG_REALTEK_PHY=m
--CONFIG_SMSC_PHY=m
--CONFIG_STE10XP=m
--CONFIG_VITESSE_PHY=m
--CONFIG_ADM8211=m
--CONFIG_ATH5K=m
--CONFIG_ATH9K=m
--CONFIG_ATMEL=m
--CONFIG_PCI_ATMEL=m
--CONFIG_B43=m
--CONFIG_B43LEGACY=m
--# CONFIG_B43LEGACY_DEBUG is not set
--CONFIG_IPW2100=m
--CONFIG_IPW2100_MONITOR=y
--CONFIG_IPW2100_DEBUG=y
--CONFIG_IPW2200=m
--CONFIG_IPW2200_MONITOR=y
--CONFIG_IPW2200_PROMISCUOUS=y
--CONFIG_IPW2200_QOS=y
--CONFIG_IPW2200_DEBUG=y
--CONFIG_IWL4965=m
--CONFIG_IWL3945=m
--CONFIG_IWLWIFI=m
--CONFIG_HOSTAP=m
--CONFIG_HOSTAP_FIRMWARE=y
--CONFIG_HOSTAP_FIRMWARE_NVRAM=y
--CONFIG_HOSTAP_PLX=m
--CONFIG_HOSTAP_PCI=m
--CONFIG_HERMES=m
--# CONFIG_HERMES_CACHE_FW_ON_INIT is not set
--CONFIG_PLX_HERMES=m
--CONFIG_TMD_HERMES=m
--CONFIG_NORTEL_HERMES=m
--CONFIG_P54_COMMON=m
--CONFIG_P54_PCI=m
--CONFIG_LIBERTAS=m
--CONFIG_LIBERTAS_THINFIRM=m
--CONFIG_MWL8K=m
--CONFIG_RT2X00=m
--CONFIG_RT2400PCI=m
--CONFIG_RT2500PCI=m
--CONFIG_RT61PCI=m
--CONFIG_RT2800PCI=m
--CONFIG_RTL8180=m
--CONFIG_WL1251=m
--CONFIG_WL12XX=m
--# CONFIG_INPUT is not set
-+CONFIG_INPUT_EVDEV=m
- CONFIG_SERIO_SGI_IOC3=m
--CONFIG_SERIO_LIBPS2=m
- CONFIG_SERIO_RAW=m
--CONFIG_SERIO_ALTERA_PS2=m
- # CONFIG_VT is not set
--CONFIG_NOZOMI=m
- CONFIG_SERIAL_8250=y
- CONFIG_SERIAL_8250_CONSOLE=y
--CONFIG_SERIAL_8250_EXTENDED=y
- CONFIG_SERIAL_8250_MANY_PORTS=y
--CONFIG_SERIAL_8250_SHARE_IRQ=y
- CONFIG_SERIAL_8250_IOC3=y
--CONFIG_HW_RANDOM_TIMERIOMEM=m
--CONFIG_I2C_CHARDEV=m
--CONFIG_I2C_ALI1535=m
--CONFIG_I2C_ALI1563=m
--CONFIG_I2C_ALI15X3=m
--CONFIG_I2C_AMD756=m
--CONFIG_I2C_AMD8111=m
--CONFIG_I2C_I801=m
--CONFIG_I2C_ISCH=m
--CONFIG_I2C_PIIX4=m
--CONFIG_I2C_NFORCE2=m
--CONFIG_I2C_SIS5595=m
--CONFIG_I2C_SIS630=m
--CONFIG_I2C_SIS96X=m
--CONFIG_I2C_VIA=m
--CONFIG_I2C_VIAPRO=m
--CONFIG_I2C_OCORES=m
--CONFIG_I2C_PCA_PLATFORM=m
--CONFIG_I2C_SIMTEC=m
--CONFIG_I2C_TAOS_EVM=m
--CONFIG_I2C_STUB=m
- CONFIG_W1=y
- CONFIG_W1_MASTER_SGI=y
- CONFIG_W1_SLAVE_DS250X=y
- # CONFIG_HWMON is not set
- CONFIG_THERMAL=y
--# CONFIG_VGA_ARB is not set
--CONFIG_LEDS_LP3944=m
--CONFIG_LEDS_PCA955X=m
--CONFIG_LEDS_BD2802=m
--CONFIG_LEDS_TRIGGER_TIMER=m
--CONFIG_LEDS_TRIGGER_HEARTBEAT=m
--CONFIG_LEDS_TRIGGER_BACKLIGHT=m
--CONFIG_LEDS_TRIGGER_DEFAULT_ON=m
- CONFIG_SGI_MFD_IOC3=y
-+CONFIG_USB=m
-+CONFIG_USB_EHCI_HCD=m
-+CONFIG_USB_OHCI_HCD=m
-+CONFIG_USB_STORAGE=m
- CONFIG_RTC_CLASS=y
- CONFIG_RTC_DRV_M48T35=y
- CONFIG_UIO=y
--CONFIG_UIO_AEC=m
--CONFIG_UIO_SERCOS3=m
--CONFIG_UIO_PCI_GENERIC=m
- CONFIG_EXT2_FS=y
- CONFIG_EXT2_FS_XATTR=y
- CONFIG_EXT2_FS_POSIX_ACL=y
-@@ -288,35 +150,22 @@ CONFIG_BTRFS_FS_POSIX_ACL=y
- CONFIG_QUOTA_NETLINK_INTERFACE=y
- CONFIG_FUSE_FS=m
- CONFIG_CUSE=m
--CONFIG_NETFS_SUPPORT=m
--CONFIG_FSCACHE=y
--CONFIG_FSCACHE_STATS=y
--CONFIG_CACHEFILES=m
- CONFIG_PROC_KCORE=y
- CONFIG_TMPFS=y
- CONFIG_TMPFS_POSIX_ACL=y
- CONFIG_SQUASHFS=m
--CONFIG_OMFS_FS=m
- CONFIG_NFS_FS=y
- CONFIG_SECURITYFS=y
- CONFIG_CRYPTO_CRYPTD=m
--CONFIG_CRYPTO_CTS=m
--CONFIG_CRYPTO_LRW=m
--CONFIG_CRYPTO_XTS=m
--CONFIG_CRYPTO_HMAC=y
--CONFIG_CRYPTO_XCBC=m
--CONFIG_CRYPTO_MD4=m
--CONFIG_CRYPTO_RMD160=m
--CONFIG_CRYPTO_SHA512=m
--CONFIG_CRYPTO_WP512=m
--CONFIG_CRYPTO_ANUBIS=m
- CONFIG_CRYPTO_BLOWFISH=m
--CONFIG_CRYPTO_CAMELLIA=m
- CONFIG_CRYPTO_CAST5=m
- CONFIG_CRYPTO_CAST6=m
--CONFIG_CRYPTO_KHAZAD=m
--CONFIG_CRYPTO_SEED=m
- CONFIG_CRYPTO_SERPENT=m
--CONFIG_CRYPTO_TEA=m
- CONFIG_CRYPTO_TWOFISH=m
-+CONFIG_CRYPTO_LRW=m
-+CONFIG_CRYPTO_XTS=m
-+CONFIG_CRYPTO_MD4=m
-+CONFIG_CRYPTO_RMD160=m
-+CONFIG_CRYPTO_WP512=m
-+CONFIG_CRYPTO_XCBC=m
- CONFIG_CRYPTO_LZO=m
+diff --git a/arch/mips/include/asm/sn/l1.h b/arch/mips/include/asm/sn/l1.h
+index 3f68ab898e2d..b3f1b7350d63 100644
+--- a/arch/mips/include/asm/sn/l1.h
++++ b/arch/mips/include/asm/sn/l1.h
+@@ -7,10 +7,26 @@
+ #ifndef __ASM_SN_L1_H
+ #define __ASM_SN_L1_H
+ 
++#include <linux/bits.h>
+ #include <linux/types.h>
+ 
++/*
++ * Front-panel LEDs of a Fuel or a deskside Tezro. ON and BLINK switch off
++ * every LED outside the mask; OFF switches off only the masked ones.
++ */
++#define L1_LED_RED		BIT(0)
++#define L1_LED_WHITE		BIT(1)
++
++#define L1_LED_ON		0
++#define L1_LED_OFF		1
++#define L1_LED_BLINK		2
++
++#define L1_DISPLAY_WIDTH	16
++
+ int l1_exec_command(const char *cmd);
+ const char * const *l1_read_board_partnums(void);
+ int l1_read_brick_type(void);
++int l1_set_leds(unsigned int mask, unsigned int state);
++int l1_set_display(const char *text);
+ 
+ #endif /* __ASM_SN_L1_H */
+diff --git a/arch/mips/sgi-ip27/ip27-l1.c b/arch/mips/sgi-ip27/ip27-l1.c
+index d07181b88a44..944fb6a7ac69 100644
+--- a/arch/mips/sgi-ip27/ip27-l1.c
++++ b/arch/mips/sgi-ip27/ip27-l1.c
+@@ -26,6 +26,7 @@
+ #include <linux/kernel.h>
+ #include <linux/errno.h>
+ #include <linux/etherdevice.h>
++#include <linux/export.h>
+ #include <linux/hex.h>
+ #include <linux/mutex.h>
+ #include <linux/panic.h>
+@@ -83,6 +84,8 @@
+ /* L1_TASK_GENERAL requests */
+ #define L1_REQ_BRICK_ID		0x0003	/* rack, slot and brick type */
+ #define L1_REQ_EEPROM		0x0006	/* access eeprom */
++#define L1_REQ_DISP2		0x1005	/* write line 2 of the display */
++#define L1_REQ_LED		0x1009	/* set the front-panel LEDs */
+ 
+ /* L1_REQ_EEPROM additional argument values (non C-brick component) */
+ #define L1_EEP_LOGIC		0x01	/* logic board */
+@@ -507,6 +510,42 @@ int l1_exec_command(const char *cmd)
+ 	return rc == 0 ? 0 : -EIO;
+ }
+ 
++int l1_set_leds(unsigned int mask, unsigned int state)
++{
++	u32 address = L1_ADDRESS(L1_TYPE_L1,
++				 L1_ADDRESS_LOCAL | L1_TASK_GENERAL);
++	u8 pkt[64];		/* command and response packet buffer */
++	int rc;
++
++	/* arguments: LED mask, then new state, both INT */
++	rc = l1_transact(get_nasid(), pkt, sizeof(pkt), address, L1_REQ_LED,
++			 NULL, NULL, 2,
++			 L1_ARG_INT, (u32)mask, L1_ARG_INT, (u32)state);
++
++	return rc < 0 ? rc : 0;
++}
++EXPORT_SYMBOL_GPL(l1_set_leds);
++
++/*
++ * Write line 2 of the display; line 1 belongs to the L1. Padding to the
++ * full width leaves nothing of a longer earlier line behind.
++ */
++int l1_set_display(const char *text)
++{
++	u32 address = L1_ADDRESS(L1_TYPE_L1,
++				 L1_ADDRESS_LOCAL | L1_TASK_GENERAL);
++	char line[L1_DISPLAY_WIDTH + 1];
++	u8 pkt[64];		/* command and response packet buffer */
++	int rc;
++
++	snprintf(line, sizeof(line), "%-*s", L1_DISPLAY_WIDTH, text);
++
++	rc = l1_transact(get_nasid(), pkt, sizeof(pkt), address,
++			 L1_REQ_DISP2, NULL, NULL, 1, L1_ARG_ASCII, line);
++
++	return rc < 0 ? rc : 0;
++}
++
+ /* Read a component's board IA record from EEPROM. */
+ static int l1_read_board_ia(nasid_t nasid, int type, unsigned int component,
+ 			    u8 **ria, size_t *rialen)
 -- 
 2.47.3
 

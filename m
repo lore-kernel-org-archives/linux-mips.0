@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643596;
-	b=gJ7aqVBZ5fLc6xZvzg2Kkt0wzW+VZXoknekuDIoXM/kvuxvS6Oh4dcglyLcbstdHHHxl
-	 bCmPlo/C8/MjIE6eAc64qdFrH5fWY6IbdsNUEOtlF5v0Q1pIlmdCIj5aIXigSxTapjDoa
-	 Z9S6UBP6Ll9AUscQHU5YS4Vko/Tq92WN2ISGXtYfD5IbllSv2lJW9cplhc7ozNU5nr0Pk
-	 EVBoK3IporycPLbab2OsVskgjInKIQ1t9/nRfKcg6DdsGznRJ3Wcq9YcmVSlWTLUjl+Yq
-	 glkYqUc7c7QkTm601ei/y8Tl9w93+2W7lXkw+lOCWc334wsVJw2+0+zbqxKkWOz2lxw==
+	t=1796643599;
+	b=YriimTGLHltyUzlw7ge+WnF3dNloTOKNvwJZoQn74DyxjmEFQ/pnXnMlTp9LXr3Mxed0
+	 4aCNID1Iya03ez8mfquX987woZTUeOHxuuue6CXXmXbH28XeZWaXb5JqQxkAgD34H13rp
+	 pNNeERf33fUExwn+QCTZ7fvkM2VwFisr15kcM2rxF4CLyG/MvmooC6w18759ZuEWc5mgZ
+	 VkxIgpQ70fcWbbeK/DSQWPkezhEoB5dQmBEeQw0rWScJ5peY72793ZRKDSMlfLsNMKcDO
+	 zOatTKRnRFZYvy2mLL7KM2ndbrurOUAKKb7Tmzy0MJgy/h+QgjmsGGgOeBIxD5s5i2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643599;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dsIEnnN1F05DbTaMJv9QYFnegzoEVc94V1HYtLk6ls8=;
-	b=PyJw/IjvAGeftLpQFNjH8WBgwTD0yYK4mhsEcYOxG3Z4WDg5+ZL5ppXDIDIbC5qgmO0J
-	 BqHAhvqllMRv2IfeFKT8jmfHbZWdqxNjy6Nnv7WOinlbApeeVBw3olW9ykSnMGqsyL16M
-	 1YHmcemIbAgdHUE60LzoIDELL3V9VjZ3vuc9TpF8U7Bw8O3yYE8S9rHXn6zskZ69VJimp
-	 U+pT2rNS3Le5Lw2bqAOY9WGMBMYrXYvVKrzE0lXxx/c2RMnKOOlVEaOyCFdBf/0X5T7pB
-	 RdfVVavfDvocRJoxoQ4ws4gzEkOFbXnymJz4qifvDyai8vy5hiMv1jZ4ra113MiLIaw==
+	bh=i2Ef95XGzwTsJNds1ZoaPSFuW160dc/F/APHLMdrvHc=;
+	b=gcttjvuYkywcAOoUQ4GBLX21qG74BHwjQAJ7JE+wywISQN4uQEf7ALGtzpfbpyx/mwxw
+	 FKfets2F7IQJ7xSLXSjoWn1dIRlHINuRtgwpG0m8updWwU3g67Kt63l/Z6wM7gEU+MpLT
+	 9r2hdI0BLZmYIbG+XVLZ5G5lZU/7YWhU5yxC2tcFNTkEIIctYdgfWceeMrwDm+QYgGcMz
+	 9Hb0hqP/OMEaYQEOB5VCu3n0Gdg00RDIcKqiwuIACu8Igb3jWmlio9WUdHzc5JsrHrLXc
+	 AT3o9zmzrOz8awDZVq8KJ0IqNpPTQFvi+flvQAbAs+s1s52pebM+AcdprQbclS+P3vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XYP/6kte";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZuFQAnCm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAD5606A686;
-	Mon,  7 Dec 2026 11:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F11606A682;
+	Mon,  7 Dec 2026 11:39:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYP/6kte
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A2531F00A14;
-	Mon,  7 Dec 2026 11:39:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZuFQAnCm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E13EF1F00A14;
+	Mon,  7 Dec 2026 11:39:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643596;
-	bh=dsIEnnN1F05DbTaMJv9QYFnegzoEVc94V1HYtLk6ls8=;
+	s=k20260515; t=1796643597;
+	bh=i2Ef95XGzwTsJNds1ZoaPSFuW160dc/F/APHLMdrvHc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XYP/6kteyXstU2dR8mxlOYxuFoxH78Je59SnJiWg5NKN9aIde4RG/MyIGxTiQvz7t
-	 XVGu5/yeDrriZybynGPhEvBWhFgSf0EQot8xnnMQlRQFWlxP+wkVeMj3h7ndaT/o9U
-	 CP6qhqwzrWHqE3HppGYcZLQxDlrGYVhgGLxT+uGXaXiK3XJ7zMgAW8OLV+UgRdAfdH
-	 tCCOejSd/Lms5DYIW1/fecBWacvcpeNqJj1GKg/lw1qrU+Es6qJT3wjtGDa6dsIUrX
-	 apg9hc9D2kJMP69W4hs0fwy5NdmKGaT2UQgj6Uq5pDZ1HuknR7bbKT3vwubhJPVux0
-	 QnnX5ZK/I1+rA==
+	b=ZuFQAnCmFowdAzFvcF1PlBx2KLdL+S0GyLjrwHWmXg+4fXw2CfXEXHXPObvRmuhTb
+	 +GKfbtm5zuk7XUeJaQiPh2Rsq97REe0FGL8QoxIGYpLcejfetlKgzZ+B7h8hIjDO/a
+	 w29rGQRhHY7c4/O1Un8H0Qosp8qd9RNGnsXd7HXO0f/CP96mjTtcLUXFbmVyHmrEC4
+	 Y5V8QJwPcxDWFWw/itMLtn6AITNRiEKACjJ3YoSq7m1vxJi68nJFm8eXGDtxHpY9ID
+	 9I1IagHqTJLcegnm6U9gIlu+4TJpm1VgFsm/7yVNzBqZDqhMupqImMNQKX3wAJNEQN
+	 xEsTs37dPSwIg==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 01/30] MIPS: SGI-IP27: mark system_is_ip35 __ro_after_init
-Date: Mon,  7 Dec 2026 12:39:15 +0100
-Message-ID: <98f52e5e2f1ff5c4676644dffa75635a2d953890.1796598827.git.kaloz@kernel.org>
+Subject: [PATCH v3 02/30] MIPS: PCI: xtalk-bridge: comment on multifunction slots
+Date: Mon,  7 Dec 2026 12:39:16 +0100
+Message-ID: <9cdafa32c6fd53a316639c20eafb07c39591808b.1796598827.git.kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
 References: <cover.1796598827.git.kaloz@kernel.org>
@@ -60,27 +60,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-prom_init() sets system_is_ip35 once during early boot and nothing
-writes it afterwards.
+bridge_setup_slot() leaves a slot alone once any of its functions has a
+resource, so on a multifunction device the PROM configured only in
+part, the other functions stay unconfigured. Say so at the check.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/sgi-ip27/ip27-init.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/mips/pci/pci-xtalk-bridge.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/mips/sgi-ip27/ip27-init.c b/arch/mips/sgi-ip27/ip27-init.c
-index 6394c2076041..3cb3e3bc8a81 100644
---- a/arch/mips/sgi-ip27/ip27-init.c
-+++ b/arch/mips/sgi-ip27/ip27-init.c
-@@ -39,7 +39,7 @@
+diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
+index 827007344493..2107c0f2e19b 100644
+--- a/arch/mips/pci/pci-xtalk-bridge.c
++++ b/arch/mips/pci/pci-xtalk-bridge.c
+@@ -809,6 +809,10 @@ static void bridge_setup_slot(struct bridge_controller *bc,
+ 	unsigned long flags = 0;
+ 	int i;
  
- static DECLARE_BITMAP(hub_init_mask, MAX_NUMNODES);
- nasid_t master_nasid = INVALID_NASID;
--bool system_is_ip35;
-+bool system_is_ip35 __ro_after_init;
- 
- struct cpuinfo_ip27 sn_cpu_info[NR_CPUS];
- EXPORT_SYMBOL_GPL(sn_cpu_info);
++	/*
++	 * A slot is left as the PROM set it up if any of its functions has a
++	 * resource, so a function the PROM did not configure stays without one.
++	 */
+ 	list_for_each_entry(pdev, &bus->devices, bus_list) {
+ 		if (PCI_SLOT(pdev->devfn) != slot)
+ 			continue;
 -- 
 2.47.3
 

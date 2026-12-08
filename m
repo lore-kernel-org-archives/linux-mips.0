@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744578;
-	b=SXW0wQN2PSxpl4XXoR/yzZUNe1kpUdceC0NH4YP/cJ8fmMFHOQMxcn4U+1544EXEajvV
-	 i8H21VuoBCvpoXCYf5pfBGvkJIJYVikpxATggusP7OdD3cqYzRwMg81Puzvw5SyGdjKpU
-	 0QI0V92LUgmwAEvwpoz7uwSRKdVTJ/Tm6JNXF+EmWddGkqeDLMOUXJbm5d5MmkcsRsJs4
-	 28llN87dXon0GbkBOdHtHoiEds1INGJ8D2Igan08ARvNNHfTQ8RXkYDczwATQfZcwVJzY
-	 /i3zmpTCja7rS6wAW2XuFsVQ+O2n5Y/zED5nGoFCOISnEMRi0SVmKM3kbwh52EmBP8A==
+	t=1796744588;
+	b=dBBE//IXCclbJw2onoXN1EPx2G1xOMxuY8M56GZN2OkBQh/ApaADfRBrGREMyy/p1Apz
+	 wGTGe5Gwy8NRBuCcg+y67kUtNji+qaixoXhteiQDtHpxL5IXBqZN6cGr94Rb9d5cmPEjj
+	 lGCbMFJ2gTDpnYa3qA34kC4CoMkrf5XK2jC/HN3VarWLhBbA4bX1dqjAsJgGT1rF/P3gC
+	 2nKNQ5POa0NL69m5sdIIJNsOKcpGwNuFBOkHY5qP/MgZwgigOpKF7cYdtWQLPk4QCCxsb
+	 v07WR6f/OKsLNCpjEDyjWXUQs02AJx/uk/F5FsW2iMHzz8Y2T9vMz2rwkcVuEhprzrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744588;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eXmZtZoKXWb6WOAvX607UMFP5/kTc15uBFb5jeZXSJw=;
-	b=csH/31yiK6L8UABL1PIRkx50+tlVQDWDDlnPvLMYIRNgDOcZahIbL06ieLpEA7vEtgZr
-	 BA32SP502ZTvZYP0k/yRYYmO62xNHeIjLT4O2BQN3IfwHwSVGSWmJEsfytrFFdAPdji94
-	 zER+7eFvJmcrkYGMS/sre/+/KamL4AmUzzTRnBPnizIgC8b8X/zfkpo0A0k6CfrTymAmY
-	 kwe69OWqyWaq82wa+0VTOBopuEnpCM12s59P/tuDk4/SQSjo/HaGMxxk55RIcrrf4DzNe
-	 csCZEpwcFtc9zlHTYeeBs+heq8Ts25OnV3dE4E+jRyPcKlxVXoQ2bSbdZl/yeCXjGJw==
+	bh=BbYz98vBX9C6SvNojm2k66KiR2z+HV1Ca8mNKZ3OIVA=;
+	b=W0F1f98PaYk6teAHYhf8ibWvvwz6U/YF4/t5zX2eQd3m2ZPB6/zkb5J3VckUefhrMm0f
+	 MHstmQeJZOxT7oDA10H/P7sMFcEXT7uPYFYY/7rl0nctuZ4Msqb3KWcb1sP7VhclutNM4
+	 dT7fu1zWoTWCWvF3wRIyPmBkAjt7+NFBf8GF4pfhhwhONkXgn0nSdyHObr4whLQg9fSi1
+	 CABW9j2+KY9mmrsvrvwrWBRyekGDHPcsESgM1aVZvPzQUA/3RQZS8SD0++h+6NnmMLwiA
+	 55NleeNh9P6IpiVZylmhK1VLrSZb8LP+9Q94Qtuz869dWG0x1sGCFUvUlGNlZR/G2Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrH0G0O0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbMepno1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AE5606A330;
-	Tue,  8 Dec 2026 15:42:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C5B606A31D;
+	Tue,  8 Dec 2026 15:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrH0G0O0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C094C1F00A11;
-	Tue,  8 Dec 2026 15:42:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbMepno1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A981F00A04;
+	Tue,  8 Dec 2026 15:43:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744578;
-	bh=eXmZtZoKXWb6WOAvX607UMFP5/kTc15uBFb5jeZXSJw=;
+	s=k20260515; t=1796744588;
+	bh=BbYz98vBX9C6SvNojm2k66KiR2z+HV1Ca8mNKZ3OIVA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MrH0G0O0LHlpwN6+pr3nrWjwXU5oYG6RAN1vRyH4btRnqDgyTc2LtMrnkeaSHaYs7
-	 DtmXqP6/RmbdN1hJKaKiztTobk5H3Tr0dUv7P66HMzxPj3/pcBOLRbwKbNxo3tG1zU
-	 I0j9tIVJtGyIh44RQ8SydVtKydDu43T1qT1nngHUIbNkcgnhh3x9TS0sHwR7M3zPzY
-	 lgSgawAb/jW7XB+7A2cplOR7U/DbclCEwVkqiR7QNSACihiUNk6xiKRQMBt6GqwETK
-	 Zn1SFXijEhgneVswcU89jpSUpcy8QIu8Ld6JsqxbT95jXJLoQfioI0qHmOJUur4YQq
-	 FRJICLzypvvlg==
+	b=AbMepno1c0spQyUZxiar4ECaZRw0qKwq7hw5jVq66dbXqAWm7pxtJYx5h+SUcl3qn
+	 D6urOplCckkvcT7Ketn54GOixjRR/1uMbAOzFeqHo29Tg0viQ7+gfLxCpNnrWRsf10
+	 L8IO5xBRJEtTBpb9MU2pjJgSjEGWa8B/kjSNFs7Xx8F2pnmWE6ykDk7E9tfmOYbJwn
+	 4aa7T27wIKMPa3PRJF55VebI5UwvruyU0nucgWvFRQyLk2/KQio0AOeSQBJUnS5cPN
+	 oIq8f3LuBe2f/gzHmWWtiuHgUvSayF1ZfiY6w1+Yls6sxsM+28fHVeQ3Cr0Q9xICe6
+	 1+1uipK0rvSpA==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Simon Horman <horms@kernel.org>
 Cc: tsbogend@alpha.franken.de,
@@ -50,12 +50,12 @@ Cc: tsbogend@alpha.franken.de,
 	pabeni@redhat.com,
 	linux-mips@vger.kernel.org,
 	sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 1/2] net: sgi: ioc3-eth: apply the DMA attributes only to 64-bit addresses
-Date: Tue,  8 Dec 2026 16:42:51 +0100
-Message-ID: <20261208154252.25776-1-kaloz@kernel.org>
+Subject: Re: [PATCH net-next v3 2/2] net: sgi: ioc3-eth: take the MAC address from a device property
+Date: Tue,  8 Dec 2026 16:43:01 +0100
+Message-ID: <20261208154303.26473-1-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208145207.540119-1-horms@kernel.org>
-References: <20261128155146.2836-2-kaloz@kernel.org> <20261208145207.540119-1-horms@kernel.org>
+In-Reply-To: <20261208145220.540179-1-horms@kernel.org>
+References: <20261128155146.2836-3-kaloz@kernel.org> <20261208145220.540179-1-horms@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -69,33 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 Hi Simon,
 
-On Tue, Dec 08, 2026 at 02:52:06PM +0000, Simon Horman wrote:
-> [Severity: Low]
-> This isn't a bug introduced by this patch, but the TX completion path
-> seems to unmap with a handle that dma_map_single() never returned.
-
-This one is already fixed: patch 11 of the ioc3-eth fixes series I
-posted yesterday [1] keeps the dma_map_single() handles and unmaps
-those, in ioc3_tx() and ioc3_clean_tx_ring().
-
+On Tue, Dec 08, 2026 at 02:52:20PM +0000, Simon Horman wrote:
 > [Severity: Medium]
-> For a 32-bit direct window address, does this leave the RX path with no
-> source of the Bridge barrier attribute at all?
+>
+> Does anything in the tree supply this property?
 
-This patch does what ioc3-eth can do with a window address, which has
-no room for attributes. In-tree, IP27 and IP30 always get 64-bit
-addresses, so nothing changes for them. For the window, the barrier is
-a per-slot Bridge setting: the next version of the IP35 series sets
-BARRIER in Device(x) for the IOC3 slot, so this patch needs no change
-for it.
+Not yet; this patch is the consumer half, and on boards with a MAC
+PROM it behaves as before. The producer is an mfd/ioc3 change for the
+system-board IOC3 of the Fuel (IP34) and the Origin 300 (IO8), which I
+will post to the mfd tree; neither needs the other to build. It reads
+the address with eth_platform_get_mac_address(), which the IP35 series
+feeds from the L1 controller, and attaches it as "local-mac-address" on
+a software node.
+
+> Also, ioc3_eth_cells[] is one static array shared by every IOC3 instance.
+> A per-board MAC address can't simply be attached to it. How would the
+> producer work on multi-node systems?
+
+The software node and a copy of the cell table live in each IOC3's
+private data, so only those two system-board IOC3s get the property.
+Every other IOC3 keeps reading its 1-wire PROM.
+
+> [Severity: Low]
+>
+> ioc3eth_probe() declares the buffer as:
+>
+> 	u8 mac_addr[6];
+>
+> with no __aligned(2).
+
+Agreed. The buffer only reaches those helpers once a property exists,
+so nothing in-tree hits it today. I'll send the __aligned(2) as a small
+follow-up.
 
 > [Severity: High]
-> This is a pre-existing issue, but since this patch touches ioc3_init():
-> can the timer_delete_sync() at the top of ioc3_init() deadlock?
+>
+> This isn't a bug introduced by this patch, but can ioc3_interrupt() run
+> on a freed net_device after a probe failure or in ioc3eth_remove()?
 
-Also already fixed: patch 6 of the same series [1] removes that call.
-The timer is armed only in ndo_open, and ioc3_init() no longer waits
-for it.
+This one is already fixed: patch 3 of the ioc3-eth fixes series [1]
+moves the IRQ to ndo_open and frees it in ndo_stop, so it is gone
+before the netdev and the rings are freed.
 
 [1] https://lore.kernel.org/r/20261207115005.32526-1-kaloz@kernel.org
 

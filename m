@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.82
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.83
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796745393;
-	b=1cahQwcmVgr32uVgx6rmj2473f7HjKNnDGEwXinobJwU28Fal1SR5Mq0PqvazRgSzEGQ
-	 h7icCfz6iy45sGL+iHytPdIkTkZKlr7TuwebCytkmY1K/XeS1d2W4eayFGFMMWcB8l3Vt
-	 A9crOr5Xa+kBRovW7wuUY0q8ovS76D2bELseM0R+1Q3eO3hb3iXth60tZI1DjmiaqQMtX
-	 DGv6AwcU+G9rHoN7fxQpTknHs37MbBcu4U4Ok1JL9yRXL1PBfKKET9zM3aH7QSDDzdPao
-	 7xPk5k0uiGvuudKxQtZGzXo6H/+SqDBkuPuCN18kN+/kGJCv0+aR850jEekNKzYV75Q==
+	t=1796745398;
+	b=Qetqfif40suMy2hfIDCfMJEwAkYz+9HaDFhoZ0N+9qk7nLW3xTTzSIfg4Eb2XUjCDfZ0
+	 lNX4arM9gIYhOQaEEu9D7b3x3yxr1UbawA64XZqJYezwbJRSHQrZxfJtZNmuU4ZdMpmGY
+	 MDMatRNGirKBdSYNVU5hURV53MyJRPI30DyfZGfPTK3Y8tjVg4iJ1nhJcJdZyKcUWMVwx
+	 HWUlYl+k/bimGL2FzNucmxD+/4Xhdv54chw49dcthZBpjvbnJ/Sb4ef1tGt5Va8fEMwlc
+	 U5/9V8YZEQf9fPsTxEe1RHeTkCIC8dNN1Z9yhMLOQ/SOJzJTAxNjkZcqF4YFyKIIjig==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745398;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=JmiFaCR5Wg+8o1rrWBIuj9Z8lLQwFDyowR8kOqOWcSc=;
-	b=iFOiNkFHyzFNcWarDUmd1APpPMcEdKJXsrKFU+fWmJir6hzE8YaMW7Pl95tlL9facWIo
-	 IW98GB6YXRAB3ERohoA9OVl19lI5rur+SXHl5WYqvPx4uH2q3mCLTi6C/DPKHhzMejjda
-	 l4WRV7+k+VGEkD7ke93s76ojQzGGpb1VyDB34gi6VP2Afd7ap55GUa7+5o7kjPxJ6RCYo
-	 KK+gZWwZ3VEeIW1ljSdc/JE/ni5LliEGBxenDPkbmJknpaiHfmAsFjJm4DKxUBQurd1T2
-	 Tv++mvoUmAN0csXO+E+4QyrOXLkc0GabHamN6dWjgVdVqvzW5rTtEmPiIKFeD7wMEoQ==
+	bh=ZOzEVztu/nN06wRUuCqw2vAuppay/mGuv+/LFdargyc=;
+	b=F/zizbrNSFuRODm9TGirtnirt7H28TPjDdWINjYpV6eRrVrS8bnsb41+NidHhbUFH40c
+	 JduT2sVrnq4d1jOFNVRpWr8ug6KEQ+wzQQiCMIuqwCShcDoPyET0/zdYDMybLc1OfQMvn
+	 nIa603abTwT/oDwHRrbn0AW/B5zfO2ij6jPfy9SSmTtR/9NV7ws2zodwmChPI/VC0TbFG
+	 AE1Rs2Bpg47KBLIcNNhAtzNCxJpGUTT/zmMWb5wVoDqWgS4gZIjOjc/lpPZnH0RiLUHBt
+	 2oBuM4rB817o6VRxWv2fiDeidO36eJBwgrim49z3ULqs1t6mrKeEpt8Mg9/gShUERdw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goldelico.com;
 	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=UDsK3ewf;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=HyeJaqNw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.82
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.82])
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=l2mKJf8B;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=g5TPeKcY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.83
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.83])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D027606A31D;
-	Tue,  8 Dec 2026 15:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D027606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814DC606A31D;
+	Tue,  8 Dec 2026 15:56:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 814DC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=UDsK3ewf;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=HyeJaqNw
+	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=l2mKJf8B;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=g5TPeKcY
 ARC-Seal: i=1; a=rsa-sha256; t=1796745381; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=g7vLxzIy7oPPz5gnCOQhFOwpTV2zIdYHSPA8AAfZi7e52fnS40CG2Og6nr6aHCY4fy
-    klVGUVCnGPM29ibjcmjv+HphFaKaunOoEwR6/S+UorNbdiSI96b+M8/POJAAaXKW6l1J
-    A76NnoaNxutT3Dis1qSL372XFouYQdyPex7x8WlUUAa63LKsRaX1qvZQIBNvWa7szd1m
-    QZbyjJIb0Grqfm8zISJJNKWfNq/inZgvDzfjmK+SOde3YAhnp0u8pU3+iLDDK82eQoOV
-    d+JQhGBZIhUhh996IpEGnZtmZ+Kk/aJGViSUPHjYD7TMNSh+4XbwGTNAmkYf76tkvDUa
-    RZjQ==
+    b=UarSDU624GiR0ghIYsZ8BrMh/8MJKosSAv/UIQTmqX+TrAzLC41pO7V/u0ODoJDuZ2
+    N9fMgfyMazRnFVSWHlpT9Dxy4kDCqTYqdoulPAAz34AAmyvlvTFJbQPa/OJyu6zUxFcL
+    mChqvMpFroLV7HMMUtsUMITXGXkEYECpeQEADNhYkzILqYjc+mOB1qk6oZ9pOkIop3dX
+    QPyrvWY0FytPeGYqTRxM532lyJ0ruMtXU4QSj4UDxX1+CMsS5t9zIQ3T0/Q7HGBnOUC9
+    vp1EUku+uQ29TyFn+/ngguEHKdab+6/MGImy9yiuIq4t+WSiwHXEaSL56PBYGHLBOBoZ
+    sWTQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796745381;
     s=strato-dkim-0002; d=strato.com;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=JmiFaCR5Wg+8o1rrWBIuj9Z8lLQwFDyowR8kOqOWcSc=;
-    b=gYQ92HTbTkMu/sDI4EbjiMz24QjPR0OqPlnZlR4zLBmJAXZDxz56WdIrMYc0CEI0wL
-    tUhb7Hunqfmakxc/ivnZ1VbkvDMsAIoFR67MmafzVxiHfBMHP7YnfiWUZFOXMq24ot//
-    7V1m1hBk+36OT9qt4lzS7twYKL9j2A9bCM2x1eVzpI8rYbHl+0Uhu4wyTWrsA8Ddr5+O
-    2MoZbHK8B9D8q82SutTiNikLgGLd7Q/BQH+r65HLZ6xvygKW4QnwLhi9LKPz3+DUCVe2
-    QXh6My5uQgcTso7o4sW/kaQPQqYiE56lOSsnRl0DtpE9CinnQ+yewv0XqS0QYEbkSh/x
-    7IjQ==
+    bh=ZOzEVztu/nN06wRUuCqw2vAuppay/mGuv+/LFdargyc=;
+    b=gnYEoovfLWJzrEtUIbZlnOyJaJBjsIdg3OGLEAOW4isk+uicJ12n8o1L5PAlT3JgUs
+    zdviOXsaYPociMsYvQKbTO99yCVj7H9BCIL9DdLvr7jA9aJyzOSPB4eA1xQgP9psoaK3
+    Z7ikFkzk0pvPmNNgzwokAU6EaWs3uuQjShOFLqcTb0OR6VZivY1h3LbHnadZvSxOyo2e
+    lyNtoTnc/xrfIXx6zeFPOD4sYh61Zzla2ulr3CiTRrt9nhNznSlrUZ9lKExqp/lbTINi
+    Q4hrlhQyNN23/eqBBzX9TJnJkybVAfktnKwLyEqPCiK9dAhskbMF0a5mMM1KIXBDbrxF
+    V0Ag==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
@@ -62,27 +62,27 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796745381;
     s=strato-dkim-0002; d=goldelico.com;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=JmiFaCR5Wg+8o1rrWBIuj9Z8lLQwFDyowR8kOqOWcSc=;
-    b=UDsK3ewfxFtrCtRkQrt2tzNbu4gll27r7iJkdHTqC2OJcM5f4J4vgStaxyRerq72M8
-    m8pVdtDKqabnjDGAOmt4dxOuLaXmwCRyMnSxOEAo32tlNPiU4c4J6a7LcILafDJjtwPX
-    IKuVnR1DSWqt+gsyjZEeWaCuy+DUA5iArYqyFuc2mXVi7seobUs/HznQ1mzR1UitjqY5
-    mKKBaumqUUbyZj+sAfovqBoUnn/TIB5+kSUn9FGjH5kWa9CWjr4ipwcFolcIXVamfYmI
-    bfkm6e1TgEJIcGB+YaCCmhDo52B0Wt0mR9um3aps9ZE2ibXBrFo538jVWqAsKokyk8Tl
-    ICbQ==
+    bh=ZOzEVztu/nN06wRUuCqw2vAuppay/mGuv+/LFdargyc=;
+    b=l2mKJf8B5VtD/oT6ceZppwibP8Y/aHZhcC0kpVXl2D5MkYUhmFr+bbk2xx0Kkzn7wn
+    CHp/PoJA/XZeLKNIUqctJtApczJDFoTKkk5HVdOp3Qevc08EL6QUCwrWRHeNoyhpPwdx
+    4/e0a6so4SxrprfYKIYKeq1sqZQnsS7fK3ny4PM/YrnDXQD6wWppC8XBhSVAdOhS7oB+
+    iW4BZMl9LaHcLVZ4wWZUqV6thpWwFYRxm2yDfUiVTXkrmc8ctp6m+UlqMoM+S/muAB8i
+    O48ZGp9qbbo0MrhIGg5OAvi+/zV+jQ27oW+9svz4WiVr6sVjfwlHpFmyQPZg519BrCxD
+    3OLQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796745381;
     s=strato-dkim-0003; d=goldelico.com;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=JmiFaCR5Wg+8o1rrWBIuj9Z8lLQwFDyowR8kOqOWcSc=;
-    b=HyeJaqNwZnIRZSWurR3SrpltKYjIhK9P6i78+I0AFEHOLJ0x8+lK9gbV6LHA60s7XT
-    28kYBoUHJ3waloGKlpCg==
+    bh=ZOzEVztu/nN06wRUuCqw2vAuppay/mGuv+/LFdargyc=;
+    b=g5TPeKcY5jwWzIr4CSQtVWOg5VnXHXYajwZoqvwQgSsGrOkL0T2LOw8j/txZgvOTxJ
+    3c/CgP8ix9NiPAaMR7BA==
 X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrT0JpZy8iNhzIDQiLvrZQQRMqiU3GIDqhyrsPf"
 Received: from iMac.fritz.box
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22B8FuL3tT
+    with ESMTPSA id Qb56a22B8FuK3tS
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
-    Tue, 8 Dec 2026 16:56:21 +0100 (CET)
+    Tue, 8 Dec 2026 16:56:20 +0100 (CET)
 From: "H. Nikolaus Schaller" <hns@goldelico.com>
 To: Paul Cercueil <paul@crapouillou.net>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -96,9 +96,9 @@ Cc: linux-mips@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	letux-kernel@openphoenux.org,
 	"H. Nikolaus Schaller" <hns@goldelico.com>
-Subject: [PATCH 2/2] clk: ingenic: jz4780: fix indentation of constants
-Date: Tue,  8 Dec 2026 16:56:19 +0100
-Message-ID: <df70a885971d17033198ee2d97a51e0e886027f7.1796745379.git.hns@goldelico.com>
+Subject: [PATCH 1/2] dt-bindings: clock: fix indentation of constants for ingenic,jz4780-cgu
+Date: Tue,  8 Dec 2026 16:56:18 +0100
+Message-ID: <1a80f89b9697cf188bde2909312d45c372ab0bc3.1796745379.git.hns@goldelico.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796745379.git.hns@goldelico.com>
 References: <cover.1796745379.git.hns@goldelico.com>
@@ -118,93 +118,33 @@ No functional change.
 
 Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
 ---
- drivers/clk/ingenic/jz4780-cgu.c | 50 ++++++++++++++++----------------
- 1 file changed, 25 insertions(+), 25 deletions(-)
+ include/dt-bindings/clock/ingenic,jz4780-cgu.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/clk/ingenic/jz4780-cgu.c b/drivers/clk/ingenic/jz4780-cgu.c
-index 1e88aef7ac0f3..7fda387848947 100644
---- a/drivers/clk/ingenic/jz4780-cgu.c
-+++ b/drivers/clk/ingenic/jz4780-cgu.c
-@@ -19,8 +19,8 @@
- #include "pm.h"
+diff --git a/include/dt-bindings/clock/ingenic,jz4780-cgu.h b/include/dt-bindings/clock/ingenic,jz4780-cgu.h
+index 85cf8eb5081b7..d8bab9fe71a4a 100644
+--- a/include/dt-bindings/clock/ingenic,jz4780-cgu.h
++++ b/include/dt-bindings/clock/ingenic,jz4780-cgu.h
+@@ -31,8 +31,8 @@
+ #define JZ4780_CLK_VPU			16
+ #define JZ4780_CLK_I2SPLL		17
+ #define JZ4780_CLK_I2S			18
+-#define JZ4780_CLK_LCD0PIXCLK	19
+-#define JZ4780_CLK_LCD1PIXCLK	20
++#define JZ4780_CLK_LCD0PIXCLK		19
++#define JZ4780_CLK_LCD1PIXCLK		20
+ #define JZ4780_CLK_MSCMUX		21
+ #define JZ4780_CLK_MSC0			22
+ #define JZ4780_CLK_MSC1			23
+@@ -85,7 +85,7 @@
+ #define JZ4780_CLK_DES			70
+ #define JZ4780_CLK_X2D			71
+ #define JZ4780_CLK_CORE1		72
+-#define JZ4780_CLK_EXCLK_DIV512	73
++#define JZ4780_CLK_EXCLK_DIV512		73
+ #define JZ4780_CLK_RTC			74
  
- /* CGU register offsets */
--#define CGU_REG_CLOCKCONTROL	0x00
--#define CGU_REG_LCR				0x04
-+#define CGU_REG_CLOCKCONTROL		0x00
-+#define CGU_REG_LCR			0x04
- #define CGU_REG_APLL			0x10
- #define CGU_REG_MPLL			0x14
- #define CGU_REG_EPLL			0x18
-@@ -55,31 +55,31 @@
- 
- /* bits within the USBPCR register */
- #define USBPCR_USB_MODE			BIT(31)
--#define USBPCR_IDPULLUP_MASK	(0x3 << 28)
-+#define USBPCR_IDPULLUP_MASK		(0x3 << 28)
- #define USBPCR_COMMONONN		BIT(25)
- #define USBPCR_VBUSVLDEXT		BIT(24)
--#define USBPCR_VBUSVLDEXTSEL	BIT(23)
--#define USBPCR_POR				BIT(22)
-+#define USBPCR_VBUSVLDEXTSEL		BIT(23)
-+#define USBPCR_POR			BIT(22)
- #define USBPCR_SIDDQ			BIT(21)
- #define USBPCR_OTG_DISABLE		BIT(20)
--#define USBPCR_COMPDISTUNE_MASK	(0x7 << 17)
-+#define USBPCR_COMPDISTUNE_MASK		(0x7 << 17)
- #define USBPCR_OTGTUNE_MASK		(0x7 << 14)
--#define USBPCR_SQRXTUNE_MASK	(0x7 << 11)
--#define USBPCR_TXFSLSTUNE_MASK	(0xf << 7)
--#define USBPCR_TXPREEMPHTUNE	BIT(6)
--#define USBPCR_TXHSXVTUNE_MASK	(0x3 << 4)
--#define USBPCR_TXVREFTUNE_MASK	0xf
-+#define USBPCR_SQRXTUNE_MASK		(0x7 << 11)
-+#define USBPCR_TXFSLSTUNE_MASK		(0xf << 7)
-+#define USBPCR_TXPREEMPHTUNE		BIT(6)
-+#define USBPCR_TXHSXVTUNE_MASK		(0x3 << 4)
-+#define USBPCR_TXVREFTUNE_MASK		0xf
- 
- /* bits within the USBPCR1 register */
--#define USBPCR1_REFCLKSEL_SHIFT	26
--#define USBPCR1_REFCLKSEL_MASK	(0x3 << USBPCR1_REFCLKSEL_SHIFT)
--#define USBPCR1_REFCLKSEL_CORE	(0x2 << USBPCR1_REFCLKSEL_SHIFT)
--#define USBPCR1_REFCLKDIV_SHIFT	24
--#define USBPCR1_REFCLKDIV_MASK	(0x3 << USBPCR1_REFCLKDIV_SHIFT)
--#define USBPCR1_REFCLKDIV_19_2	(0x3 << USBPCR1_REFCLKDIV_SHIFT)
--#define USBPCR1_REFCLKDIV_48	(0x2 << USBPCR1_REFCLKDIV_SHIFT)
--#define USBPCR1_REFCLKDIV_24	(0x1 << USBPCR1_REFCLKDIV_SHIFT)
--#define USBPCR1_REFCLKDIV_12	(0x0 << USBPCR1_REFCLKDIV_SHIFT)
-+#define USBPCR1_REFCLKSEL_SHIFT		26
-+#define USBPCR1_REFCLKSEL_MASK		(0x3 << USBPCR1_REFCLKSEL_SHIFT)
-+#define USBPCR1_REFCLKSEL_CORE		(0x2 << USBPCR1_REFCLKSEL_SHIFT)
-+#define USBPCR1_REFCLKDIV_SHIFT		24
-+#define USBPCR1_REFCLKDIV_MASK		(0x3 << USBPCR1_REFCLKDIV_SHIFT)
-+#define USBPCR1_REFCLKDIV_19_2		(0x3 << USBPCR1_REFCLKDIV_SHIFT)
-+#define USBPCR1_REFCLKDIV_48		(0x2 << USBPCR1_REFCLKDIV_SHIFT)
-+#define USBPCR1_REFCLKDIV_24		(0x1 << USBPCR1_REFCLKDIV_SHIFT)
-+#define USBPCR1_REFCLKDIV_12		(0x0 << USBPCR1_REFCLKDIV_SHIFT)
- #define USBPCR1_USB_SEL			BIT(28)
- #define USBPCR1_WORD_IF0		BIT(19)
- #define USBPCR1_WORD_IF1		BIT(18)
-@@ -89,13 +89,13 @@
- #define USBRDT_USBRDT_MASK		0x7fffff
- 
- /* bits within the USBVBFIL register */
--#define USBVBFIL_IDDIGFIL_SHIFT	16
--#define USBVBFIL_IDDIGFIL_MASK	(0xffff << USBVBFIL_IDDIGFIL_SHIFT)
--#define USBVBFIL_USBVBFIL_MASK	(0xffff)
-+#define USBVBFIL_IDDIGFIL_SHIFT		16
-+#define USBVBFIL_IDDIGFIL_MASK		(0xffff << USBVBFIL_IDDIGFIL_SHIFT)
-+#define USBVBFIL_USBVBFIL_MASK		(0xffff)
- 
- /* bits within the LCR register */
--#define LCR_PD_SCPU				BIT(31)
--#define LCR_SCPUS				BIT(27)
-+#define LCR_PD_SCPU			BIT(31)
-+#define LCR_SCPUS			BIT(27)
- 
- /* bits within the CLKGR1 register */
- #define CLKGR1_CORE1			BIT(15)
+ #endif /* __DT_BINDINGS_CLOCK_JZ4780_CGU_H__ */
 -- 
 2.56.0
 

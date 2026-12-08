@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796738585;
-	b=eSBOAz1tN/LVlWULVcz4fJI7iOSb8NImXyb+raO6t8+RTR+SRb0djXg6x/TZD+pKBFHw
-	 H0quKdataQEsZ6sNWZtXv49u82wWDyPHRdzd44UDYI8qFGXq6ezp4ClU2CPftoICcm9XE
-	 fa1n5y9aatKajaHw/cA7ykimtyvhcvFFGMVuXZlxlUWsvAhIeHKsY8+6G8h9r6Hy7UkZ6
-	 ZbI2ZZJWDjAP/OqDtLNpQmJdjUnlHmb/UxW+mMbVY8bgzcBiDwDM86h9h6xLeyXXWakkh
-	 zv55b3KUwJfEwU9c0+p26qxzu/8TnsqFkwVAx5f8XIonYRLYidH6CFV+27cRrjMeLTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738585;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=PpmwuyXV27wGNrsqFv0wupu/O8zk09PV9/8vSl+hRuc=;
-	b=xVNPDE2QMjZaiwCJohVuCcsLBXMEP9DZEYRB822WbDB7Tf6hZlY+jS0U5jsPXdkFBDy8
-	 Ql+fcixQpo7uWzBGI+7+TO4V2Eak2wbuRy4Q0o+KNaJGOcbuScSf/+6usC07VtZ43OLU9
-	 mhUiLf1YF+zSjkHLH9s/8SNPAHwlPeQc+PWzM0DZJr5gAWt9oh5YPhfg/5c551sbHvFdc
-	 koCYSdJI7PXDoGrDiZpY//aCIjeC+E3xecErxljLym/yX4Mcut1kqzbbwE4N0T80gXqys
-	 ffAQquwPtDOoNzR5TuMD5/60c7mEIgXhCABSKHS8sK6AUP2daY6ke/1DtZ+6SfbZtOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fGYWu8ag;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=8IFqXgJp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.54
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.54])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796738746;
+	b=sb6Gcx0v/ec7pyVHsdLOlqTnGG2wQvje55Vrxtem701BWI8TljfSxNSDvXNU1rw4ZZlb
+	 SUQZhYs+7NIWUnKV3uG3jm4VWJlfKaSOrIN54ODLEYAm7S8Bs7dBpTj1xJFFlMDDXkLvb
+	 EAlNnE4lvXi2r3dVg7Q/9wC8AeE/dpTRlAmg6rc+9MLzaPA0s7Xl8PG+JwYME1CBHHU8m
+	 IrX/XR/msa/H67s+gqj2eQ/NXcu9QdnBq4EWycOIIRUmGpDWOPSSYHGNJY8uQSAChz/cC
+	 ju7pg8gag0lu+Syb8BW/iZzNybfY7jgD2jBupxeZE4bZ+Bc4fKqM7FN0DtNN546Xohw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738746;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kXqgeVc0Mn+DzOoFlRj42dA6CTqnPfAophhWVSmzRpE=;
+	b=l7NKPv1YeF7bwTcI7fJMRFvKStuIF+//tGpeSP62+CfUP8YxY7ZtkdLyNVFXocMPjNf/
+	 6t80AR1aRNJMEATKc0cAJP5HO+wMr9yft8MS/DmXbRfY0ux4p+mtmaRwv1IZWJcjl5fRN
+	 +RBB/d/B3aXuffCjjMQzvAQzz2qLg2kj6wtwXRUzs766UU8excQH545LgZ3vStAE0y1yy
+	 QqaS71ofdHXWRu3mATvW69oQkXSrj3j15cPZtE9JOAyBik8xRzNHeK7mG5q0Va4Okwvns
+	 ZVzbZ9qn3OoUm8XQl9mSsw5UQZ+jjy2N9dObDceDlVUs6y/R/7OTn+FdxiR2NJY3NlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiOznXrC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4B6606A31D
-	for <linux-mips@vger.kernel.org>; Tue,  8 Dec 2026 14:03:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA4B6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E84606A690;
+	Tue,  8 Dec 2026 14:05:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fGYWu8ag;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=8IFqXgJp
-ARC-Seal: i=1; a=rsa-sha256; t=1796738559; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=i9RCEZPjH/ocFU0BrLWDb4WfRSknjZsJu1oYVJlWoBynooHPLt6HNbhLvZlz/raD6O
-    p+E1cLHw2PJlEQU+VZQyUdtXaDKraT02j1JJdnc6+jQs8apt4Q9QJ/SjgLU1V/jNTUac
-    psETJCPjR7+lDMVBXoxxR+/uZPGDY8dIFDUfIiFCnG+OohcqaxYG3N9XQr8FFFvF39WD
-    JyZrr8CLrHaNKOW1Fnyia59AcW/K2058+f6AEyp64OXDngzEb9wI6a4L55L6Cm2NBRQo
-    UyU4Xr7mtoCdgAGw1wIXS6mpOkAQVLyu5zx4W+zNqjn4f8LvJWtpro84UQW3Zc99WUyu
-    Bi/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796738559;
-    s=strato-dkim-0002; d=strato.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=PpmwuyXV27wGNrsqFv0wupu/O8zk09PV9/8vSl+hRuc=;
-    b=hZlMAxBbc2F4DxbarIgdGHGoFO0ZjYtTNJTjygqkKX5kPPUaEyKD6CeYhcnDNpCnp8
-    g67NUsLbCTpvXd805C5mY1u6Qdi7eQjL3HbX7Mqahg16k/aEYlVGrG3/S34fQfKahriN
-    WaWka14f7WSTRPTAg/aE9vo90IJM9fzEU0N6ZaVp8fXakSdYr3MQn6Yh6DVQRyHyb4v3
-    HsnPLK/1HSXCgBJmRvICbIqPeJ/S3qbhfyewIVHS4c5mejZrhdxPz5RRc+DLoDT0N55C
-    D0ew2KVrky2KAqHmXtvVlxvh8ohAZl5eBGXiZDDvhz7hNav4m/ZvoNRZibMfGE0pmTGQ
-    QHsA==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796738559;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=PpmwuyXV27wGNrsqFv0wupu/O8zk09PV9/8vSl+hRuc=;
-    b=fGYWu8agc4TI+Ni9jcwG6HdHa7cfmHSmFmM/cEnI30UmAHQKUcVPbz2ls1BjGnV4ss
-    /LUJZyDqwgmfZzIjpW9bVhHihnAEF36pEKW+C2g/HpAImlUPKJ/+xuJx+kFHnYs6JGhl
-    4KplQxQ+tRrK5eA+9ZJVw8PkFoiP+oRisMiQQ9bBN7iV1jh0dP6TlqrDSUTQQULB7u41
-    xHqT3NM1CO51BPKYdnB2Xx8ibyMGj7IlRGqjZOjrRI14Z/b4pA5x5di+q90EkWqq7UkQ
-    LDiu9rTbjeLmfEaVZmlYXhalsyiO3dXZseOI+2lAAX2l1+ggkj4M7j8JWzUbHx3PT03R
-    riKw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796738559;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=PpmwuyXV27wGNrsqFv0wupu/O8zk09PV9/8vSl+hRuc=;
-    b=8IFqXgJpgxmgPhbClzwp4+cL6GGYy+Rz/MY5oiz7emnynEClWFmTvv/FBA7nTCX2iE
-    Nuf+JTjy1ZT940odtRDg==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrT0JpZy8iNhzIDQiLvrZQQRMqiU3GIDqhyrsPf"
-Received: from iMac.fritz.box
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22B8E2c3O9
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Tue, 8 Dec 2026 15:02:38 +0100 (CET)
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-To: Paul Cercueil <paul@crapouillou.net>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: linux-mips@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	letux-kernel@openphoenux.org,
-	"H. Nikolaus Schaller" <hns@goldelico.com>
-Subject: [PATCH] drm/ingenic: Initialize connector polling helpers
-Date: Tue,  8 Dec 2026 15:02:37 +0100
-Message-ID: <f3c6133246f6889bb186dec980ff8497d4c79f41.1796738557.git.hns@goldelico.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiOznXrC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D3A1F0092B;
+	Tue,  8 Dec 2026 14:05:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796738746;
+	bh=kXqgeVc0Mn+DzOoFlRj42dA6CTqnPfAophhWVSmzRpE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QiOznXrCjk87qLmMgBSj3fw6n8JnLkuM/zuC8oiPly/1REytJ3U3rkUyb4CItgW75
+	 iqc/swMplMFvqEX0NHrY3LIV8XqtECxqI4C/Ang6yeYI15YCawSManzwGJd8REpICu
+	 81YYn+d3moAz0P0/L8OMutku225KkQLjEBEynK5WAafddR/x+/oylD00f+lNRdeLaA
+	 67hT7rXyIZQG25tSOcO59ApWvMRV6WL9P5VP2WpZ+2Rc6/Svzp8rP7UUhylWJoiAZ6
+	 7rDUmw/my4LAplOMtMVu71EMn4L7FWCM3v0pfyFsrDVrwSoj4EQ4+7LE592kXJd2i0
+	 S4S6cLTp96bAQ==
+Date: Tue, 8 Dec 2026 14:05:41 +0000
+From: Lee Jones <lee@kernel.org>
+To: Paul Cercueil <paul@crapouillou.net>
+Cc: Harvey Hunt <harveyhuntnexus@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-mtd@lists.infradead.org, linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register
+ offset in jz4725b_correct()
+Message-ID: <20261208140541.GV12361@kernel.org>
+References: <20261207133948.3527519-1-lee@kernel.org>
+ <20261207133948.3527519-2-lee@kernel.org>
+ <b83e68eb65e18e29afa80fc69d964ecbd3dcdd35.camel@crapouillou.net>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -104,56 +64,37 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="us-ascii"
+In-Reply-To: <b83e68eb65e18e29afa80fc69d964ecbd3dcdd35.camel@crapouillou.net>
 
-The DW HDMI bridge reports hotplug changes through the DRM HPD
-helper. Without polling helper initialization, the helper returns
-without updating connector status.
+On Tue, 08 Dec 2026, Paul Cercueil wrote:
 
-Initialize the polling infrastructure before registering the DRM
-device and clean it up on registration failure and unbind. This
-also enables polling for connectors that explicitly request it.
+> Hi Lee,
+> 
+> Le lundi 07 décembre 2026 à 13:38 +0000, Lee Jones a écrit :
+> > Each 32-bit BCH_BHERRn register holds two 13-bit bitflip indices, so
+> > the even-iteration branch in jz4725b_correct() reads one register per
+> > two errors.  Using BCH_BHERR0 + (i * 4) advances by 8 bytes per
+> > register
+> > instead of 4, reading the wrong BCH_BHERRn and adjacent interrupt
+> > registers for i >= 2 and corrupting NAND data.
+> > 
+> > Index the error register at BCH_BHERR0 + (i / 2) * 4.
+> > 
+> > Fixes: 3e6ac2ad90b3 ("mtd: rawnand: ingenic: Add support for the
+> > JZ4725B")
+> > Closes:
+> > https://sashiko.dev/#/bug/linux-b26b7ca0-2e90-4e2c-8a1d-90642d1ffb85
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> 
+> I just checked with the manual and that's a valid fix.
+> 
+> Reviewed-by: Paul Cercueil <paul@crapouillou.net>
 
-Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
----
- drivers/gpu/drm/ingenic/ingenic-drm-drv.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Thank you for the effort, Paul.  Much appreciated.
 
-diff --git a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-index b222e7f50e429..2f82c2f45e8fe 100644
---- a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-+++ b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-@@ -1427,16 +1427,20 @@ static int ingenic_drm_bind(struct device *dev, bool has_components)
- 	if (ret)
- 		goto err_clk_notifier_unregister;
- 
-+	drm_kms_helper_poll_init(drm);
-+
- 	ret = drm_dev_register(drm, 0);
- 	if (ret) {
- 		dev_err(dev, "Failed to register DRM driver\n");
--		goto err_clk_notifier_unregister;
-+		goto err_poll_fini;
- 	}
- 
- 	drm_client_setup(drm, NULL);
- 
- 	return 0;
- 
-+err_poll_fini:
-+	drm_kms_helper_poll_fini(drm);
- err_clk_notifier_unregister:
- 	clk_notifier_unregister(parent_clk, &priv->clock_nb);
- err_devclk_disable:
-@@ -1459,6 +1463,7 @@ static void ingenic_drm_unbind(struct device *dev)
- 	struct ingenic_drm *priv = dev_get_drvdata(dev);
- 	struct clk *parent_clk = clk_get_parent(priv->pix_clk);
- 
-+	drm_kms_helper_poll_fini(&priv->drm);
- 	drm_dev_unregister(&priv->drm);
- 	drm_atomic_helper_shutdown(&priv->drm);
- 
 -- 
-2.56.0
-
+Lee Jones

@@ -1,60 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738746;
-	b=sb6Gcx0v/ec7pyVHsdLOlqTnGG2wQvje55Vrxtem701BWI8TljfSxNSDvXNU1rw4ZZlb
-	 SUQZhYs+7NIWUnKV3uG3jm4VWJlfKaSOrIN54ODLEYAm7S8Bs7dBpTj1xJFFlMDDXkLvb
-	 EAlNnE4lvXi2r3dVg7Q/9wC8AeE/dpTRlAmg6rc+9MLzaPA0s7Xl8PG+JwYME1CBHHU8m
-	 IrX/XR/msa/H67s+gqj2eQ/NXcu9QdnBq4EWycOIIRUmGpDWOPSSYHGNJY8uQSAChz/cC
-	 ju7pg8gag0lu+Syb8BW/iZzNybfY7jgD2jBupxeZE4bZ+Bc4fKqM7FN0DtNN546Xohw==
+	t=1796738788;
+	b=03jTVTgsHrMCMq76uQtCm/LupyS+FxmAZ5UKIfxmNtsbunVUwtW/frwplI29Hlw/5BRG
+	 8zFe2ugUjPttWr6qZixXxO8uNJGsUs0p+MDmozgWxMNp3FthnHKAdU5BNk0gYHYMIoae1
+	 iOS9NVCcZViWSjCMPsUSSA4rGhxM5Na4KYdoGOwH+JhZ5vs7X+JO6LRRinccYsn5G9PfK
+	 aXBFfmMzcxPH7M54SgcP/HJkIJjc3d+vAvitq7y3PKttop5ERxvAtxoNdGp3pIuzygIHE
+	 BMiZq+XWRiqEr2LIqKnGGsW7gwCO/yr+SCrFv/NBdKPzaFvsJl/GIjQrN1cMr3zdIaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738788;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=kXqgeVc0Mn+DzOoFlRj42dA6CTqnPfAophhWVSmzRpE=;
-	b=l7NKPv1YeF7bwTcI7fJMRFvKStuIF+//tGpeSP62+CfUP8YxY7ZtkdLyNVFXocMPjNf/
-	 6t80AR1aRNJMEATKc0cAJP5HO+wMr9yft8MS/DmXbRfY0ux4p+mtmaRwv1IZWJcjl5fRN
-	 +RBB/d/B3aXuffCjjMQzvAQzz2qLg2kj6wtwXRUzs766UU8excQH545LgZ3vStAE0y1yy
-	 QqaS71ofdHXWRu3mATvW69oQkXSrj3j15cPZtE9JOAyBik8xRzNHeK7mG5q0Va4Okwvns
-	 ZVzbZ9qn3OoUm8XQl9mSsw5UQZ+jjy2N9dObDceDlVUs6y/R/7OTn+FdxiR2NJY3NlA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y2yJ9Mh6uVHjt1GlvzzVI+TCt01vNHJNw3QpV8R5+NQ=;
+	b=bbABRuQOXI7TOHSPjRVYV326M1qZvIeNwry80xNPL1rDIWjlYkVnZtKMcq/Z0NybZfyH
+	 DxT7V+vIb/5HATcLSF/WdDD6TZTQq5HZCB3M/0bXUy4wV1Kur13fp+bnUW/ukrfs39ue6
+	 9UgFVsF+cc7zaw9vIGTSUjBPv5oy2FPARBTGIHyzRacsC9GmLrOhE7/E78iMLOgIc27Bv
+	 738dWB67irXUiWVzkxbjSRaKYyld1NpR0IYE6wJt4utcuKgzzQevuy5RpOOqQ+7Mu7nAg
+	 fAPnCO5qzqSKRk3KxHD/AgMzKjBtfQoaD6whwLqF2L35L7WSu9Vkr8CvdzMEB/gW1/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiOznXrC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clNKgZJi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E84606A690;
-	Tue,  8 Dec 2026 14:05:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB01606A68D;
+	Tue,  8 Dec 2026 14:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiOznXrC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D3A1F0092B;
-	Tue,  8 Dec 2026 14:05:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clNKgZJi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11A711F0092B;
+	Tue,  8 Dec 2026 14:06:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738746;
-	bh=kXqgeVc0Mn+DzOoFlRj42dA6CTqnPfAophhWVSmzRpE=;
+	s=k20260515; t=1796738788;
+	bh=y2yJ9Mh6uVHjt1GlvzzVI+TCt01vNHJNw3QpV8R5+NQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QiOznXrCjk87qLmMgBSj3fw6n8JnLkuM/zuC8oiPly/1REytJ3U3rkUyb4CItgW75
-	 iqc/swMplMFvqEX0NHrY3LIV8XqtECxqI4C/Ang6yeYI15YCawSManzwGJd8REpICu
-	 81YYn+d3moAz0P0/L8OMutku225KkQLjEBEynK5WAafddR/x+/oylD00f+lNRdeLaA
-	 67hT7rXyIZQG25tSOcO59ApWvMRV6WL9P5VP2WpZ+2Rc6/Svzp8rP7UUhylWJoiAZ6
-	 7rDUmw/my4LAplOMtMVu71EMn4L7FWCM3v0pfyFsrDVrwSoj4EQ4+7LE592kXJd2i0
-	 S4S6cLTp96bAQ==
-Date: Tue, 8 Dec 2026 14:05:41 +0000
+	b=clNKgZJiL9Jb2uZpYcFaJjNPyehmh9qGNncD4IxUyiOom6e+dEwY9iHV2EDIafXux
+	 WhZk+L0Lw0AJuaorQFqVjfLBRrjCyH+ZvbtuXzcXFAH/oLOLdfizFBK3OfQb3b+UQa
+	 C5mA6mRod1dRYZNLH299fAN9RfhDSFEeRP72lmUP8vEAycrKmLn9f97eXfHnPYOj0q
+	 er8zGFlvLoXXV+5dMor4EUkV+ipE1Bkb6oi7gqJm7TvcgYyLasEPeP85vAOWggQnvk
+	 71Eraq3YcVc5lle84RNVAJprN/gReHqkwMOQFLKLR2Nw0QTP4G1HLOs2wktkZ/uMWQ
+	 QSXMmYW3fRUMw==
+Date: Tue, 8 Dec 2026 14:06:20 +0000
 From: Lee Jones <lee@kernel.org>
-To: Paul Cercueil <paul@crapouillou.net>
-Cc: Harvey Hunt <harveyhuntnexus@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Abhishek Sahu <absahu@codeaurora.org>,
+	Andy Gross <agross@codeaurora.org>,
+	Archit Taneja <architt@codeaurora.org>,
+	Artem Bityutskiy <artem.bityutskiy@linux.intel.com>,
+	Bastian Hecht <hechtb@googlemail.com>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	Brian Norris <computersforpeace@gmail.com>,
+	David Woodhouse <David.Woodhouse@intel.com>,
+	Gabor Juhos <j4g8y7@gmail.com>,
+	Guennadi Liakhovetski <g.liakhovetski@gmx.de>,
+	Harvey Hunt <harveyhuntnexus@gmail.com>,
+	Hui-Ping Chen <hpchen0nvt@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-mtd@lists.infradead.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Md Sadre Alam <quic_mdalam@quicinc.com>,
+	Paul Cercueil <paul@crapouillou.net>,
 	Richard Weinberger <richard@nod.at>,
+	Stephen Boyd <sboyd@codeaurora.org>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-mtd@lists.infradead.org, linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register
- offset in jz4725b_correct()
-Message-ID: <20261208140541.GV12361@kernel.org>
+	Vipin Kumar <vipin.kumar@st.com>, Viresh Kumar <vireshk@kernel.org>
+Subject: Re: [PATCH 00/10] mtd: nand: Fix 10 critical and high bugs across
+ NAND drivers
+Message-ID: <20261208140620.GW12361@kernel.org>
 References: <20261207133948.3527519-1-lee@kernel.org>
- <20261207133948.3527519-2-lee@kernel.org>
- <b83e68eb65e18e29afa80fc69d964ecbd3dcdd35.camel@crapouillou.net>
+ <87se086p5y.fsf@bootlin.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -64,37 +79,30 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <b83e68eb65e18e29afa80fc69d964ecbd3dcdd35.camel@crapouillou.net>
+In-Reply-To: <87se086p5y.fsf@bootlin.com>
 
-On Tue, 08 Dec 2026, Paul Cercueil wrote:
+On Tue, 08 Dec 2026, Miquel Raynal wrote:
 
 > Hi Lee,
 > 
-> Le lundi 07 décembre 2026 à 13:38 +0000, Lee Jones a écrit :
-> > Each 32-bit BCH_BHERRn register holds two 13-bit bitflip indices, so
-> > the even-iteration branch in jz4725b_correct() reads one register per
-> > two errors.  Using BCH_BHERR0 + (i * 4) advances by 8 bytes per
-> > register
-> > instead of 4, reading the wrong BCH_BHERRn and adjacent interrupt
-> > registers for i >= 2 and corrupting NAND data.
-> > 
-> > Index the error register at BCH_BHERR0 + (i / 2) * 4.
-> > 
-> > Fixes: 3e6ac2ad90b3 ("mtd: rawnand: ingenic: Add support for the
-> > JZ4725B")
-> > Closes:
-> > https://sashiko.dev/#/bug/linux-b26b7ca0-2e90-4e2c-8a1d-90642d1ffb85
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
+> On 07/12/2026 at 13:38:53 GMT, Lee Jones <lee@kernel.org> wrote:
 > 
-> I just checked with the manual and that's a valid fix.
+> > These issues were reported by Sashiko.
+> >
+> > This series addresses ten critical and high issues across Ingenic,
+> > Qualcomm, QPIC, Renesas FLCTL, FSMC, and Nuvoton MA35D1 NAND drivers,
+> > grouped by driver.  The fixes cover ECC register offsets, return codes,
+> > and buffer bounds, raw read and bad-block error handling, command
+> > descriptor validation, DMA completion and unmap paths, and per-chip
+> > subpage buffer allocation.
 > 
-> Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+> Thanks for addressing those. I believe patches 2, 4, 5, 7, 8 are fine
+> (at least), there is a bit of rework required on the others so I'll let
+> you set up a v2 for that.
 
-Thank you for the effort, Paul.  Much appreciated.
+Would you like me to submit the whole set again, or just the reworked ones?
 
 -- 
 Lee Jones

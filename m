@@ -1,84 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725799;
-	b=EZPsqZty29/+tsECjI2RoivHQQ/3lzJ84vHOL59MzFyEh5z2CWjBZ63M9zcuCJNbVJqn
-	 t4zJ0E0w/990X2M0wwq2l6NjOw7gZZTxzz8pA7EJ+DLhThkuSCPrOoIacMb4F374jaeig
-	 fV/XUEohWiAvtQP1PBepMMmOpEZF9saVeJzxdEZCbUdH5GY7vWtH2jcBlX5jqEIy9eiSE
-	 PgKULMvczvFjppU8yZJbLEo4KQ++AJMovdtvlNNzg9hboMKC8XDUH9TZecE4DnmO/oBM7
-	 QhgRDNEeNqVFuobKjmaGmRMZN2fTeNVRuSdnwG0ViCZ2elsHv1eodPb/QRRF6mUU7sg==
+	t=1796729753;
+	b=uhnwH+2JAPwExJ3UDivNN4gkQ1EdwqKL/TTz+a3ZRfWV1Cdr3OMj8nUXPJrShGnUQYzu
+	 H7azd+QiCeITmpjyBwip1k9walXI60+vQR14xp8XikcU98nH3UH5Jvi0etbmJpQGoEGfs
+	 QOGMlB1/INVpU5K4ATcmicWDZU4+juz72YQM+0iikarFyQUb6bZ9v21m7eOmQXZLRcmhb
+	 1yu+sPx+y++sNkzZ8CdN5fYS/K/5HJVPCfOQZIfphVxuukfs2tevPP3hvbsRh/8R4l2md
+	 AGuATmbwPyAxfDLju0odhYDHprl49syN2AWQojuY/rCEC3QSAhUv14nGE6kG/hjNHpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725799;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=7CXXSJTNETr7NA8+9GxcXazVjf6ccQ0xhxszXoewgjI=;
-	b=Y8W4FsFu2Lzpcok4fccHKEKvJsyxSAFmDkYHHxaVMQPjUFQvS5fqYE1MxqlgeGVVyXII
-	 c2Q8AcuJi1ENDIZOBbHikbka6pP8GfkfltOYHi18qVxMFBFIVDdVPXBPnxKHa2sTMM1+1
-	 xTyDNSQq9LEY4GC/fG+woJiPw1PtecfPOs7XtFsRgokFx7+qUqMnDG6RdHjLRiwipVdCx
-	 dlzlh9ZJ3cVXnKsE/ZPaVr5KW/k+YMddJr9hM5uZ1cJTEmn+V2c8h2fOOMX5We/6TlBOH
-	 ygFqUTAj+Ol0/vi3+xrOXaidroNIDjwij5ZjSitR2LFpufFh2TIs4ubbuP4lBI/gNMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729753;
+	h=DMARC-Filter:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=aUBarLY8txYxlWFSunvX9l+Ypaq/IFJ/bu51cS/yU6Q=;
+	b=yizL7WKU1HSn88SeQDlo1lXes0JVUrRcUwMEkIlXI+xINvzsqSgcgPIUplWASuYuR7fI
+	 WV96pjYUp0bTl2VJqxgTawt5u9NcVUpVckxY67/iuFI3Fxyaga930mkOGXy6KViT+xGNM
+	 7O23G2jYorKG0M4U6zPPckWgNGkGwmBLKfBDnraKYVl6gmKAiyMRP5Dss7Q1vyM+WU25L
+	 AUI3gjStGqWE5QKrqBYKKmwLu8vpGxliZ1FwZVMuJnHmGBpTTyjgkpk/kcEb7dbQMHE8/
+	 YmbETDg+KWHKC+zdnn7lTYC0K4du3qCYoawuQv+c1dNdfECmcS7E+xj8npVIO//iyAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CAIHMZ7I;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=crapouillou.net;
+	spf=pass smtp.mailfrom=crapouillou.net;
+	arc=none smtp.remote-ip=185.119.170.32
+Received: from aposti.net (aposti.net [185.119.170.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F1B606A31D;
-	Tue,  8 Dec 2026 10:29:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F1B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CAIHMZ7I
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 014954E41908;
-	Tue,  8 Dec 2026 10:29:57 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BDF3960259;
-	Tue,  8 Dec 2026 10:29:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A2AE511EA0C52;
-	Tue, 08 Dec 2026 11:29:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796725792; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7CXXSJTNETr7NA8+9GxcXazVjf6ccQ0xhxszXoewgjI=;
-	b=CAIHMZ7Il/mJA5kG1/t140mCLK1qENK7PaoeYd9/5x5gt+ku1homgWUNAhd/pUcgappjRT
-	MVjotSv9TUDlVK8BN5UVPE7/bs8zWetFNfqm+fxFMUWlxIj/utbfasc/I2Cb6+xp7+u+CR
-	u5bHcf36rw/r38tlDHoCd4lrYq2qwNO2ntJtymoUYkT0LRZtGYQTRWwqCMn4skhM3MgEHS
-	5CFXggXDLPmh2hz4e5dicgruWKZ9RUM7a8dpafxSmkV/d//eX3CRL1/gSsO8W2ULkDH6be
-	HKpi4bBaqHb+nyd6Hil2Tod1ba0tuUuk/j2dWW8HDFH/UwBT6pj9/KymYNboOw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Jacky Huang <ychuang3@nuvoton.com>,  Shan-Chun Hung
- <schung@nuvoton.com>,  linux-arm-kernel@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  Abhishek Sahu <absahu@codeaurora.org>,
-  Andy Gross <agross@codeaurora.org>,  Archit Taneja
- <architt@codeaurora.org>,  Artem Bityutskiy
- <artem.bityutskiy@linux.intel.com>,  Bastian Hecht
- <hechtb@googlemail.com>,  Boris Brezillon <bbrezillon@kernel.org>,  Brian
- Norris <computersforpeace@gmail.com>,  David Woodhouse
- <David.Woodhouse@intel.com>,  Gabor Juhos <j4g8y7@gmail.com>,  Guennadi
- Liakhovetski <g.liakhovetski@gmx.de>,  Harvey Hunt
- <harveyhuntnexus@gmail.com>,  Hui-Ping Chen <hpchen0nvt@gmail.com>,  Kees
- Cook <kees+treewide@kernel.org>,  linux-arm-msm@vger.kernel.org,
-  linux-mips@vger.kernel.org,  linux-mtd@lists.infradead.org,  Manivannan
- Sadhasivam <mani@kernel.org>,  Md Sadre Alam <quic_mdalam@quicinc.com>,
-  Paul Cercueil <paul@crapouillou.net>,  Richard Weinberger
- <richard@nod.at>,  Stephen Boyd <sboyd@codeaurora.org>,  Vignesh
- Raghavendra <vigneshr@ti.com>,  Vipin Kumar <vipin.kumar@st.com>,  Viresh
- Kumar <vireshk@kernel.org>
-Subject: Re: [PATCH 00/10] mtd: nand: Fix 10 critical and high bugs across
- NAND drivers
-In-Reply-To: <20261207133948.3527519-1-lee@kernel.org> (Lee Jones's message of
-	"Mon, 7 Dec 2026 13:38:53 +0000")
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166BD606A336;
+	Tue,  8 Dec 2026 11:35:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 166BD606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
+Message-ID: <b83e68eb65e18e29afa80fc69d964ecbd3dcdd35.camel@crapouillou.net>
+Subject: Re: [PATCH 01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register
+ offset in jz4725b_correct()
+From: Paul Cercueil <paul@crapouillou.net>
+To: Lee Jones <lee@kernel.org>, Harvey Hunt <harveyhuntnexus@gmail.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, Richard Weinberger
+ <richard@nod.at>, Vignesh Raghavendra	 <vigneshr@ti.com>,
+ linux-mtd@lists.infradead.org, linux-mips@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 08 Dec 2026 12:35:37 +0100
+In-Reply-To: <20261207133948.3527519-2-lee@kernel.org>
 References: <20261207133948.3527519-1-lee@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Tue, 08 Dec 2026 11:29:45 +0100
-Message-ID: <87se086p5y.fsf@bootlin.com>
+	 <20261207133948.3527519-2-lee@kernel.org>
+Autocrypt: addr=paul@crapouillou.net; prefer-encrypt=mutual;
+ keydata=mQENBF0KhcEBCADkfmrzdTOp/gFOMQX0QwKE2WgeCJiHPWkpEuPH81/HB2dpjPZNW03ZM
+ LQfECbbaEkdbN4YnPfXgcc1uBe5mwOAPV1MBlaZcEt4M67iYQwSNrP7maPS3IaQJ18ES8JJ5Uf5Uz
+ FZaUawgH+oipYGW+v31cX6L3k+dGsPRM0Pyo0sQt52fsopNPZ9iag0iY7dGNuKenaEqkYNjwEgTtN
+ z8dt6s3hMpHIKZFL3OhAGi88wF/21isv0zkF4J0wlf9gYUTEEY3Eulx80PTVqGIcHZzfavlWIdzhe
+ +rxHTDGVwseR2Y1WjgFGQ2F+vXetAB8NEeygXee+i9nY5qt9c07m8mzjABEBAAG0JFBhdWwgQ2VyY
+ 3VlaWwgPHBhdWxAY3JhcG91aWxsb3UubmV0PokBTgQTAQoAOBYhBNdHYd8OeCBwpMuVxnPua9InSr
+ 1BBQJdCoXBAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEHPua9InSr1BgvIH/0kLyrI3V0f
+ 33a6D3BJwc1grbygPVYGuC5l5eMnAI+rDmLR19E2yvibRpgUc87NmPEQPpbbtAZt8On/2WZoE5OIP
+ dlId/AHNpdgAtGXo0ZX4LGeVPjxjdkbrKVHxbcdcnY+zzaFglpbVSvp76pxqgVg8PgxkAAeeJV+ET
+ 4t0823Gz2HzCL/6JZhvKAEtHVulOWoBh368SYdolp1TSfORWmHzvQiCCCA+j0cMkYVGzIQzEQhX7U
+ rf9N/nhU5/SGLFEi9DcBfXoGzhyQyLXflhJtKm3XGB1K/pPulbKaPcKAl6rIDWPuFpHkSbmZ9r4KF
+ lBwgAhlGy6nqP7O3u7q23hRU=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -88,26 +67,54 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
 
 Hi Lee,
 
-On 07/12/2026 at 13:38:53 GMT, Lee Jones <lee@kernel.org> wrote:
+Le lundi 07 d=C3=A9cembre 2026 =C3=A0 13:38 +0000, Lee Jones a =C3=A9crit=
+=C2=A0:
+> Each 32-bit BCH_BHERRn register holds two 13-bit bitflip indices, so
+> the even-iteration branch in jz4725b_correct() reads one register per
+> two errors.=C2=A0 Using BCH_BHERR0 + (i * 4) advances by 8 bytes per
+> register
+> instead of 4, reading the wrong BCH_BHERRn and adjacent interrupt
+> registers for i >=3D 2 and corrupting NAND data.
+>=20
+> Index the error register at BCH_BHERR0 + (i / 2) * 4.
+>=20
+> Fixes: 3e6ac2ad90b3 ("mtd: rawnand: ingenic: Add support for the
+> JZ4725B")
+> Closes:
+> https://sashiko.dev/#/bug/linux-b26b7ca0-2e90-4e2c-8a1d-90642d1ffb85
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-> These issues were reported by Sashiko.
->
-> This series addresses ten critical and high issues across Ingenic,
-> Qualcomm, QPIC, Renesas FLCTL, FSMC, and Nuvoton MA35D1 NAND drivers,
-> grouped by driver.  The fixes cover ECC register offsets, return codes,
-> and buffer bounds, raw read and bad-block error handling, command
-> descriptor validation, DMA completion and unmap paths, and per-chip
-> subpage buffer allocation.
+I just checked with the manual and that's a valid fix.
 
-Thanks for addressing those. I believe patches 2, 4, 5, 7, 8 are fine
-(at least), there is a bit of rework required on the others so I'll let
-you set up a v2 for that.
+Reviewed-by: Paul Cercueil <paul@crapouillou.net>
 
-Thanks,
-Miqu=C3=A8l
+Cheers,
+-Paul
+
+> ---
+> =C2=A0drivers/mtd/nand/raw/ingenic/jz4725b_bch.c | 2 +-
+> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
+> b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
+> index f2e048efe91c..7e0e4c9c43b0 100644
+> --- a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
+> +++ b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
+> @@ -255,7 +255,7 @@ static int jz4725b_correct(struct ingenic_ecc
+> *bch,
+> =C2=A0=09=09if (i & 1) {
+> =C2=A0=09=09=09bit =3D (reg & BCH_BHERR_INDEX1_MASK) >>
+> BCH_BHERR_INDEX1_SHIFT;
+> =C2=A0=09=09} else {
+> -=09=09=09reg =3D readl(bch->base + BCH_BHERR0 + (i *
+> 4));
+> +=09=09=09reg =3D readl(bch->base + BCH_BHERR0 + (i / 2)
+> * 4);
+> =C2=A0=09=09=09bit =3D (reg & BCH_BHERR_INDEX0_MASK) >>
+> BCH_BHERR_INDEX0_SHIFT;
+> =C2=A0=09=09}
+> =C2=A0

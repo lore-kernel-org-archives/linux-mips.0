@@ -1,99 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796745521;
-	b=ghMyFUV6jkNavh/HzCcWHSamSRC45cJ3VScvUmdyI6e/q4gwnLwAmfJjbwriyt1eLFnm
-	 mbNFkeHmD4lbxcwNyuBZoKL2ChYv+W5lnmNUSrvoxKGMSjj2aahVI9plcWnWHW929yiwG
-	 Dunl17vOpp4Zx3RRVEmAfC6DBZgNL/kL3MD++w8dAkwA0j1hqPGBejXeZGUtXX35SZKUI
-	 /1mKh4OLwrvKECxxFVz3otILwpcovPHwA7JM7XJOJATzi0xMsFw9rtJRlPhpLen0+IfsK
-	 wz/wPlOAEWG4ukESHikuZu9B+oXTo3N1XqOoOBgeB+UH55zo57nK8ejPFubT1zARPTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745521;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=QV6AkCPOensgeZkMGldGz+LRXM4UKse94bpsKoaVv/s=;
-	b=pxHXUXm92NuuwA3UWAQUQwuyuRRyOBZNq7NqZohPlZ34R9w3DYS2I/lmvBQnkt8+PciO
-	 pdyg275/8Pn3qBgOXD8jIAFB+cx4fwVJ6qWSgE5B4h0i7dQXHSPp/EcrhYFINX62J2YDK
-	 gAGQLX0yblPEf8i6e0ZWdJrjUzWjG3TjBrIqsKuPgXK6OBie1YREKO09KYgObg+gt4fv5
-	 dOrOW0tnYgO2jFD3VfsZmxFhURV8AnhvBmKlHk1CSK7rRRTGX7rJ/TjGGJOFBcunKOtUC
-	 WuvIphq00NMnb/t4cpvc+PVutYuGCy2MmhpsqIRiuSLry+NDVTxeWKyvcMx+Sckn6iA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fffITwwn;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=iXMr42bS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.168])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796747842;
+	b=JddbEiBFfCn87nsfsuUfXL/3kCKfRgRgFH6VeCh8JHTdCQ+LSMcbkQDq8R98OUmF22Kj
+	 d90+KQ00AciG2mgVGX8WNVZ5kT5EiWggSot8wHZTIEkrFtxCDJJ2oM7phlJ/OH2nnQSjF
+	 dAsR7vJnyi1RLLK9bIhhSRj3OUoBTC8dowMXCWheee5NgqzNk0NfWZ2WpreYfHnqlrvHV
+	 j+Ng5DfjzS/wL1kgZe9sU2qoEDEuwGV1y0HLiu2XmWT84yUXrHAMNxH42t2XpbG5whNJ1
+	 hZiVpGdbw33nc9WDPm0Lb9Saw3A5nzlP7xvTlddYzJ8vKuhm9sFKuaDGJ7J1QB3UliA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747842;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=9KQDupwS6s/4FobwBzyWdgCHX6AwvHkeL4+fOIlezd4=;
+	b=Zdq1gPDhC718hFExjY437eRhtyludV34cBmDPiP2L0dnAtdqhzdxQzCW/d3KTIc7XbWn
+	 vJ2nk5iWUQ97eDk5rP6KvQXwQl2to+qk0JtrNFkor+WKnVOqYGXy7VYXxQVJklFxJlRE6
+	 F88emnyrwFetAb7kQfonZhqAmS6VZDXfNfeArQwATF+6fGN0zZoPlADx4wC+NIuC0IkpJ
+	 uF34Tt5tC11rYxnIBMkq/irCLlniJzksrb94t9a+Whf6M8J+bPd7qryv55/AteT5FeqzB
+	 BKf9jFV3kjrWIK6MQPQ/rObU2M8DG/TW+MNoVia6BFeQVCIyiXpqLp0zLJpkS0wPPuA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OC0tjV0S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B692606A31D;
-	Tue,  8 Dec 2026 15:58:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B692606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D6C606A333;
+	Tue,  8 Dec 2026 16:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fffITwwn;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=iXMr42bS
-ARC-Seal: i=1; a=rsa-sha256; t=1796745506; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=pmzGSQnxAPal4yWkI84U8ZQo1W+nrYCoJ69DuVWXBig5X7AL+/S1u3nfC7mvI4KBxR
-    N6pQEaD/lhi58yFB8QQ5tPlWZSQKMTX6G/WlfHObA3LAK6Y7lAic/MlKehuyyCKuo4v0
-    fUsAUkBeQY6AnD2LfGP5UA3fnhL6/XiA4CDOCkgXxzEoNgSB8uglIY1NpaFsCZilFPv4
-    lL4vzlS1DKhzQuCjw9Ojc3MT10PMACFlu3sRBm+7qeeY9zfVdppGQaFneElWiX1JKEPo
-    pgq9BAlhItdw8Wg4+52pgKWZTwmC79MxgyUjy7FAiHPDGF02aC7xbDtSILXCItKpOyO5
-    X6cQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796745506;
-    s=strato-dkim-0002; d=strato.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=QV6AkCPOensgeZkMGldGz+LRXM4UKse94bpsKoaVv/s=;
-    b=dFZuGzUOLKJcx5PCppiCnrD21tWtpJBmYjFWMBhZeS2RlxJVBg1eWmIhKi/EJgPUr1
-    6pQQnfelDuDDbLstxb1Yz2ImyLsh82pW3XC9UhRzX2goh49bhk/0hlibq4O+/T1fZvAz
-    O01j3piFLl4JSgA5qkiP6z+qtHPxWqLK38LAfmwjgPAnRx6sUIwVpr7/VDJQQmLyABqW
-    qUEPBmLkfyWlHIRyHMVCtNEyD/s2CrmWw8liErIMguLah5gJY40Zgfr4P/FFfMEDdXVO
-    I+AYcEenNfABgiK8C0c6KWOrqQ16klUdX8u/IPVZ+M3exYAjMyzvyjMrYxLn7E0OSW5X
-    +zlA==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796745506;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=QV6AkCPOensgeZkMGldGz+LRXM4UKse94bpsKoaVv/s=;
-    b=fffITwwnHlaH8iP1ZkI0alZM1J2FCXgxyhqbwfLQlODakZ9pBRwfwnJBhniKmJJkKy
-    /6ctwglLap7wCj7SS0wGmZKio3I6QwvN1qI8yVuDdnjm3ApFLTksya6io4UVgCXehHIB
-    VOe1P4ZapipZGnwyhGSmDlQXdzEvGJtho2Eeh/iUAqMZlDA+XlxwcyF9GpUSgPy5tDlW
-    pnjTzWFvEvB2z9jX8v1k3VhiIthVmj8/giLOuqZHpvsOgEbdl2nCoNcE2n5Kt00mkqIS
-    FeY2tsqwREM2ebCTEqeIt38pHkUFnzFWgSRYj4QYWGmlMc3hYeQhpZcXJD/7CO8BQryg
-    8hvA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796745506;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=QV6AkCPOensgeZkMGldGz+LRXM4UKse94bpsKoaVv/s=;
-    b=iXMr42bSgi7S9s0U2ATobn4C0/pi/9i8ubvDEbBswTAjqtSmcvHLNbY6huDIgIiVmv
-    qBv/SfZ5iHBZ/np4abCg==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrT0JpZy8iNhzIDQiLvrZQQRMqiU3GIDqhyrsPf"
-Received: from iMac.fritz.box
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22B8FwQ3uB
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Tue, 8 Dec 2026 16:58:26 +0100 (CET)
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-To: Paul Cercueil <paul@crapouillou.net>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-mips@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	letux-kernel@openphoenux.org,
-	"H. Nikolaus Schaller" <hns@goldelico.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] clk: ingenic: jz4780: fix the CGU gate bit for JZ4780_CLK_SMB2
-Date: Tue,  8 Dec 2026 16:58:25 +0100
-Message-ID: <29a4e27e5efbfd835f9f35ea68d00a5e74ce2a8d.1796745505.git.hns@goldelico.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OC0tjV0S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 378D81F0092B;
+	Tue,  8 Dec 2026 16:37:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796747842;
+	bh=9KQDupwS6s/4FobwBzyWdgCHX6AwvHkeL4+fOIlezd4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=OC0tjV0Sq2FSGV/XKZWPlyhYKJ+tqQvPIuS43PnPWt2ETkgp+X0Hfk1tXbXCAg5og
+	 jby76n1eY4KrwgEZ+6YSbQu938zxarg0k5qQuGZd5FznwMQMnAQBaLl+7/VJrm6hD5
+	 dKMz+JIvp7NBYsPuE/MlG8ilnxuZMxUBzUkxQn7ogCLTBrJueLUfDbGOqjB/bXLbAK
+	 0Aj2xJexHAtD6paZCl10UhgJKrObbyEgH3JUUi6OLoQOfxPyPwsqwWK+7476cEI/cZ
+	 EpQKrNE4zCIMZSUxsizmcmD0W1CK/xGAI2czsAlpDE6gaalEbYsMFF2v11p+ibk2gO
+	 EDacm0RmhDY3Q==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Gregory CLEMENT <gregory.clement@bootlin.com>, Vladimir Kondratiev
+ <vladimir.kondratiev@mobileye.com>, =?utf-8?Q?Beno=C3=AEt?= Monin
+ <benoit.monin@bootlin.com>, =?utf-8?Q?Th=C3=A9o?= Lebrun
+ <theo.lebrun@bootlin.com>, Radu
+ Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Thomas
+ Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, Gregory CLEMENT <gregory.clement@bootlin.com>
+Subject: Re: [PATCH v7 2/5] irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI
+ controller driver
+In-Reply-To: <20261207-eyeq5_msi-v7-2-aee08bc49c87@bootlin.com>
+References: <20261207-eyeq5_msi-v7-0-aee08bc49c87@bootlin.com>
+ <20261207-eyeq5_msi-v7-2-aee08bc49c87@bootlin.com>
+Date: Tue, 08 Dec 2026 17:37:18 +0100
+Message-ID: <87y09ziv9d.ffs@fw13>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -103,31 +66,222 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain
 
-It is bit 25 in CLKGR instead of duplicating bit 24 (responsible for UHC).
+On Mon, Dec 07 2026 at 16:45, Gregory CLEMENT wrote:
 
-Fixes: 29136ad58164c ("clk: ingenic: add JZ4780 CGU support")
-Cc: stable@vger.kernel.org
-Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
----
- drivers/clk/ingenic/jz4780-cgu.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Just a few nits. Otherwise this looks great.
 
-diff --git a/drivers/clk/ingenic/jz4780-cgu.c b/drivers/clk/ingenic/jz4780-cgu.c
-index 1e88aef7ac0f3..d90734951ee1b 100644
---- a/drivers/clk/ingenic/jz4780-cgu.c
-+++ b/drivers/clk/ingenic/jz4780-cgu.c
-@@ -673,7 +673,7 @@ static const struct ingenic_cgu_clk_info jz4780_cgu_clocks[] = {
- 	[JZ4780_CLK_SMB2] = {
- 		"smb2", CGU_CLK_GATE,
- 		.parents = { JZ4780_CLK_PCLK, -1, -1, -1 },
--		.gate = { CGU_REG_CLKGR0, 24 },
-+		.gate = { CGU_REG_CLKGR0, 25 },
- 	},
- 
- 	[JZ4780_CLK_CIM] = {
--- 
-2.56.0
+> +static void __eyeq_msi_mask_irq(struct eyeq_msi *msi, unsigned int bit)
+> +{
+> +	u16 value;
+> +
+> +	lockdep_assert_held(&msi->lock);
+> +
+> +	value = READ_ONCE(msi->mask_cache);
 
+You can move the declaration down here.
+
+> +	value &= ~FIELD_PREP(GCSR_IRQMASK_MASK, BIT(bit));
+> +	WRITE_ONCE(msi->mask_cache, value);
+> +	writew(value, msi->gcsr_base + GCSR_IRQMASK);
+> +}
+> +
+> +static void __eyeq_msi_unmask_irq(struct eyeq_msi *msi, unsigned int bit)
+> +{
+> +	u16 value;
+> +
+> +	lockdep_assert_held(&msi->lock);
+> +
+> +	value = READ_ONCE(msi->mask_cache);
+
+Ditto
+
+> +	value |= FIELD_PREP(GCSR_IRQMASK_MASK, BIT(bit));
+> +	WRITE_ONCE(msi->mask_cache, value);
+> +	writew(value, msi->gcsr_base + GCSR_IRQMASK);
+> +}
+> +
+> +static void __eyeq_msi_ack_irq(struct eyeq_msi *msi, unsigned int bit)
+> +{
+> +	/* Write-one-to-clear the status bit. */
+> +	writew(FIELD_PREP(GCSR_IRQSTATUS_MASK, BIT(bit)),
+> +	       msi->gcsr_base + GCSR_IRQSTATUS);
+> +}
+> +
+> +#ifdef CONFIG_SMP
+> +/*
+> + * The status is acked in eyeq_msi_pre_redirect() before a deferred flow
+> + * handler runs, so the flow-handler ack is a no-op.
+> + */
+> +static void eyeq_msi_ack_irq(struct irq_data *data) { }
+> +
+> +/*
+> + * Runs with desc->lock held on every dispatch, before the flow handler may
+> + * be deferred to another CPU. Ack the status so the level parent deasserts.
+> + * A disabled vector is already masked by IRQ_DISABLE_UNLAZY; keep its status
+> + * latched so unmask retriggers it.
+> + */
+> +static void eyeq_msi_pre_redirect(struct irq_data *data)
+> +{
+> +	struct eyeq_msi *msi = irq_data_get_irq_chip_data(data);
+> +
+> +	if (irqd_irq_disabled(data))
+> +		return;
+> +
+> +	__eyeq_msi_ack_irq(msi, data->hwirq);
+> +}
+> +#else
+> +/*
+> + * Runs under desc->lock, which serializes with irq_disable(). Leave the
+> + * status bit latched while disabled so unmask retriggers it.
+> + */
+> +static void eyeq_msi_ack_irq(struct irq_data *data)
+> +{
+> +	struct eyeq_msi *msi = irq_data_get_irq_chip_data(data);
+> +
+> +	if (irqd_irq_disabled(data))
+> +		return;
+> +
+> +	__eyeq_msi_ack_irq(msi, data->hwirq);
+> +}
+> +#endif
+> +
+> +static struct irq_chip eyeq_msi_irq_chip = {
+> +	.name			= "EyeQ5-MSI",
+> +	.irq_mask		= eyeq_msi_mask_irq,
+> +	.irq_unmask		= eyeq_msi_unmask_irq,
+> +	.irq_ack		= eyeq_msi_ack_irq,
+> +	.irq_compose_msi_msg	= eyeq_msi_compose_msg,
+> +#ifdef CONFIG_SMP
+> +	.irq_set_affinity	= irq_chip_redirect_set_affinity,
+> +	.irq_pre_redirect	= eyeq_msi_pre_redirect,
+> +#endif
+> +};
+
+> +static int eyeq_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
+> +				 unsigned int nr_irqs, void *args)
+> +{
+> +	struct eyeq_msi *msi = domain->host_data;
+> +	unsigned long bit;
+> +
+> +	if (WARN_ON_ONCE(nr_irqs != 1))
+> +		return -EINVAL;
+> +
+> +	scoped_guard(raw_spinlock_irqsave, &msi->lock) {
+
+raw_spinlock_irq(). This is preemptible thread context.
+
+And you don't need that lock to protect the bitmap. alloc/free are fully
+serialized in the core code through the root domain mutex.
+
+> +		bit = find_first_zero_bit(msi->used, EYEQ_MSI_MAX_VECTORS);
+> +		if (bit >= EYEQ_MSI_MAX_VECTORS)
+> +			return -ENOSPC;
+> +
+> +		set_bit(bit, msi->used);
+
+> +		/*
+> +		 * Drop a stale latch left by a previous owner so the new
+> +		 * owner does not receive a spurious MSI on unmask.
+> +		 */
+> +		__eyeq_msi_ack_irq(msi, bit);
+
+This does not need the lock either, right?
+
+> +	}
+> +
+> +	irq_domain_set_info(domain, virq, bit, &eyeq_msi_irq_chip, msi,
+> +			    handle_edge_irq, NULL, NULL);
+> +
+> +	/* Mask on the first disabled edge; the state-aware ack keeps it latched. */
+> +	irq_set_status_flags(virq, IRQ_DISABLE_UNLAZY);
+> +
+> +	return 0;
+> +}
+> +
+> +static void eyeq_msi_domain_free(struct irq_domain *domain, unsigned int virq,
+> +				 unsigned int nr_irqs)
+> +{
+> +	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
+> +	irq_hw_number_t hwirq;
+> +	struct eyeq_msi *msi;
+> +
+> +	if (WARN_ON_ONCE(nr_irqs != 1))
+> +		return;
+> +
+> +	if (WARN_ON_ONCE(!data))
+> +		return;
+> +
+> +	msi = irq_data_get_irq_chip_data(data);
+> +	hwirq = data->hwirq;
+> +
+> +	guard(raw_spinlock_irqsave)(&msi->lock);
+
+See above.
+
+> +	if (!test_and_clear_bit(hwirq, msi->used)) {
+> +		pr_warn("attempt to free unused hwirq %lu\n", (unsigned long)hwirq);
+> +		return;
+> +	}
+> +
+
+The mask needs it obviously.
+
+> +	__eyeq_msi_mask_irq(msi, hwirq);
+> +	__eyeq_msi_ack_irq(msi, hwirq);
+> +}
+> +
+> +/*
+> + * The same callbacks serve the PCI MSI parent (root complex mode) and the
+> + * platform MSI parent (endpoint mode).
+> + */
+> +static const struct irq_domain_ops eyeq_msi_domain_ops = {
+> +	.alloc	= eyeq_msi_domain_alloc,
+> +	.free	= eyeq_msi_domain_free,
+> +	.select	= msi_lib_irq_domain_select,
+> +};
+> +
+> +#define EYEQ_MSI_FLAGS_REQUIRED		(MSI_FLAG_USE_DEF_DOM_OPS |	\
+> +					 MSI_FLAG_USE_DEF_CHIP_OPS |	\
+> +					 MSI_FLAG_PCI_MSI_MASK_PARENT)
+> +
+> +#define EYEQ_MSI_FLAGS_SUPPORTED		(MSI_FLAG_PCI_MSIX |		\
+
+Alignment fail.
+
+> +					 MSI_GENERIC_FLAGS_MASK)
+> +
+> +static bool eyeq_msi_init_dev_msi_info(struct device *dev, struct irq_domain *domain,
+> +				       struct irq_domain *real_parent,
+> +				       struct msi_domain_info *info)
+> +{
+> +	if (!msi_lib_init_dev_msi_info(dev, domain, real_parent, info))
+> +		return false;
+> +
+> +#ifdef CONFIG_SMP
+
+This can be
+
+     if (IS_ENABLED(...)) {
+
+No?
+
+> +	/*
+> +	 * Ack in the parent irq_data before a redirect, and make the device
+> +	 * chip ack a no-op so it is not acked twice.
+
+That reads odd. How do you ack in the parent irq_data?
+
+Something like this perhaps:
+
+        Let the MSI parent domain chip ack before a redirect and make
+        the device chip ack() a no-op so it is not acked twice.
+
+> +	 */
+> +	info->chip->irq_ack = eyeq_msi_ack_irq;
+> +	info->chip->irq_pre_redirect = irq_chip_pre_redirect_parent;
+
+Thanks,
+
+        tglx

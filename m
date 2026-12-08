@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729753;
-	b=uhnwH+2JAPwExJ3UDivNN4gkQ1EdwqKL/TTz+a3ZRfWV1Cdr3OMj8nUXPJrShGnUQYzu
-	 H7azd+QiCeITmpjyBwip1k9walXI60+vQR14xp8XikcU98nH3UH5Jvi0etbmJpQGoEGfs
-	 QOGMlB1/INVpU5K4ATcmicWDZU4+juz72YQM+0iikarFyQUb6bZ9v21m7eOmQXZLRcmhb
-	 1yu+sPx+y++sNkzZ8CdN5fYS/K/5HJVPCfOQZIfphVxuukfs2tevPP3hvbsRh/8R4l2md
-	 AGuATmbwPyAxfDLju0odhYDHprl49syN2AWQojuY/rCEC3QSAhUv14nGE6kG/hjNHpA==
+	t=1796730027;
+	b=GlmyLJ64Ijl0b8uakQ5eyWFdIr460OeFtAZ+4bCXz5Lax1CzjoTeKqmBcMrWn9gWRvxp
+	 SexdYFm2D3Tq59Ar9g1u3/Mu5oCr1LGKwLzVTQ+eKZNB4nbUkMUmMC1dbaaCrUfpitRvm
+	 5MkBJbFGHCTlkawbYhYxlHQZOb23z2f2UJ2qwtIUmRvngbmptkGvpSYAf2bfsOvQjIWGS
+	 gedYYYUcZT2Fcl/mD5LeWy//NDsFIXJUwm1zxKhiDrGEpBdCYo9VxIMKPAZ8GSvcNsjSg
+	 nT0edJ4mQOW3qxA6CWrAWWvh9VYoA6FPQs81QH1ETQu08D7rhRG+gbsX976LtSW1Nug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730027;
 	h=DMARC-Filter:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
 	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version;
-	bh=aUBarLY8txYxlWFSunvX9l+Ypaq/IFJ/bu51cS/yU6Q=;
-	b=yizL7WKU1HSn88SeQDlo1lXes0JVUrRcUwMEkIlXI+xINvzsqSgcgPIUplWASuYuR7fI
-	 WV96pjYUp0bTl2VJqxgTawt5u9NcVUpVckxY67/iuFI3Fxyaga930mkOGXy6KViT+xGNM
-	 7O23G2jYorKG0M4U6zPPckWgNGkGwmBLKfBDnraKYVl6gmKAiyMRP5Dss7Q1vyM+WU25L
-	 AUI3gjStGqWE5QKrqBYKKmwLu8vpGxliZ1FwZVMuJnHmGBpTTyjgkpk/kcEb7dbQMHE8/
-	 YmbETDg+KWHKC+zdnn7lTYC0K4du3qCYoawuQv+c1dNdfECmcS7E+xj8npVIO//iyAg==
+	bh=nsBkI0C/wW4Raa6tv0vFNKX87ecwv416Lo5hXwdkXF0=;
+	b=NMgRfwilevgom5XhLazXWJksTzG8YOesJUYwFpR+8u1ZmMFY+YMYOxCIyVUvKvN9XS3u
+	 xUbwIMnvzO5Q4L5FqZ42Ym2Kps1RiuVd4VSurFL5bKNwXcgEVM/Y/3Avx0szzdRzlUqWc
+	 LqhPmhZgR4VeSifNSYXoBvd7e5RsrCmQf1BHRadnb+AJ1lIXt4dlQqcviL9c9FO8dnhFc
+	 RsuqehyOr5GcLQ4qfipgQ2deG4jycKtqhQw903VJ4Mcjzhb9lgLCRdSu32tF9MbTpFcN7
+	 PAvn24XKQMitIs8kKFnxl7MGqgm3EHRAXMfDCzTA8+MgspxP6r3gpnDOt/73rnWu5Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=crapouillou.net;
 	spf=pass smtp.mailfrom=crapouillou.net;
 	arc=none smtp.remote-ip=185.119.170.32
 Received: from aposti.net (aposti.net [185.119.170.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166BD606A336;
-	Tue,  8 Dec 2026 11:35:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 166BD606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23DE606A31D;
+	Tue,  8 Dec 2026 11:40:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C23DE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
-Message-ID: <b83e68eb65e18e29afa80fc69d964ecbd3dcdd35.camel@crapouillou.net>
-Subject: Re: [PATCH 01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register
- offset in jz4725b_correct()
+Message-ID: <27551aa48fc3118921d91a1ca00cf552f1b521c6.camel@crapouillou.net>
+Subject: Re: [PATCH 02/10] mtd: rawnand: ingenic: Return corrected bitflip
+ count in jz4725b_correct()
 From: Paul Cercueil <paul@crapouillou.net>
 To: Lee Jones <lee@kernel.org>, Harvey Hunt <harveyhuntnexus@gmail.com>, 
  Miquel Raynal <miquel.raynal@bootlin.com>, Richard Weinberger
  <richard@nod.at>, Vignesh Raghavendra	 <vigneshr@ti.com>,
- linux-mtd@lists.infradead.org, linux-mips@vger.kernel.org
+ linux-mips@vger.kernel.org, linux-mtd@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 08 Dec 2026 12:35:37 +0100
-In-Reply-To: <20261207133948.3527519-2-lee@kernel.org>
+Date: Tue, 08 Dec 2026 12:40:20 +0100
+In-Reply-To: <20261207133948.3527519-3-lee@kernel.org>
 References: <20261207133948.3527519-1-lee@kernel.org>
-	 <20261207133948.3527519-2-lee@kernel.org>
+	 <20261207133948.3527519-3-lee@kernel.org>
 Autocrypt: addr=paul@crapouillou.net; prefer-encrypt=mutual;
  keydata=mQENBF0KhcEBCADkfmrzdTOp/gFOMQX0QwKE2WgeCJiHPWkpEuPH81/HB2dpjPZNW03ZM
  LQfECbbaEkdbN4YnPfXgcc1uBe5mwOAPV1MBlaZcEt4M67iYQwSNrP7maPS3IaQJ18ES8JJ5Uf5Uz
@@ -72,23 +72,23 @@ Hi Lee,
 
 Le lundi 07 d=C3=A9cembre 2026 =C3=A0 13:38 +0000, Lee Jones a =C3=A9crit=
 =C2=A0:
-> Each 32-bit BCH_BHERRn register holds two 13-bit bitflip indices, so
-> the even-iteration branch in jz4725b_correct() reads one register per
-> two errors.=C2=A0 Using BCH_BHERR0 + (i * 4) advances by 8 bytes per
-> register
-> instead of 4, reading the wrong BCH_BHERRn and adjacent interrupt
-> registers for i >=3D 2 and corrupting NAND data.
+> After correcting bitflips in jz4725b_correct(), ret still holds the 0
+> returned by jz4725b_bch_wait_complete(), so the function always
+> returns
+> 0 instead of the number of corrected bitflips.=C2=A0 This prevents the MT=
+D
+> core and UBI from tracking corrected bitflips and scrubbing degrading
+> blocks.
 >=20
-> Index the error register at BCH_BHERR0 + (i / 2) * 4.
+> Assign ret =3D errors after completing the correction loop, matching
+> jz4780_correct().
 >=20
 > Fixes: 3e6ac2ad90b3 ("mtd: rawnand: ingenic: Add support for the
 > JZ4725B")
 > Closes:
-> https://sashiko.dev/#/bug/linux-b26b7ca0-2e90-4e2c-8a1d-90642d1ffb85
+> https://sashiko.dev/#/bug/linux-5dc2808f-fde8-49c6-bb9d-c4a5661ec11e
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Lee Jones <lee@kernel.org>
-
-I just checked with the manual and that's a valid fix.
 
 Reviewed-by: Paul Cercueil <paul@crapouillou.net>
 
@@ -96,25 +96,21 @@ Cheers,
 -Paul
 
 > ---
-> =C2=A0drivers/mtd/nand/raw/ingenic/jz4725b_bch.c | 2 +-
-> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
+> =C2=A0drivers/mtd/nand/raw/ingenic/jz4725b_bch.c | 2 ++
+> =C2=A01 file changed, 2 insertions(+)
 >=20
 > diff --git a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
 > b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
-> index f2e048efe91c..7e0e4c9c43b0 100644
+> index 7e0e4c9c43b0..d8a1305426e2 100644
 > --- a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
 > +++ b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
-> @@ -255,7 +255,7 @@ static int jz4725b_correct(struct ingenic_ecc
+> @@ -266,6 +266,8 @@ static int jz4725b_correct(struct ingenic_ecc
 > *bch,
-> =C2=A0=09=09if (i & 1) {
-> =C2=A0=09=09=09bit =3D (reg & BCH_BHERR_INDEX1_MASK) >>
-> BCH_BHERR_INDEX1_SHIFT;
-> =C2=A0=09=09} else {
-> -=09=09=09reg =3D readl(bch->base + BCH_BHERR0 + (i *
-> 4));
-> +=09=09=09reg =3D readl(bch->base + BCH_BHERR0 + (i / 2)
-> * 4);
-> =C2=A0=09=09=09bit =3D (reg & BCH_BHERR_INDEX0_MASK) >>
-> BCH_BHERR_INDEX0_SHIFT;
-> =C2=A0=09=09}
+> =C2=A0=09=09buf[(bit >> 3)] ^=3D BIT(bit & 0x7);
+> =C2=A0=09}
 > =C2=A0
+> +=09ret =3D errors;
+> +
+> =C2=A0out:
+> =C2=A0=09jz4725b_bch_disable(bch);
+> =C2=A0=09mutex_unlock(&bch->lock);

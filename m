@@ -1,55 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806787;
-	b=Vk8eEhA18DdCotxRWyfvvDCfMFAyzZSgFmFDWtFAOrqfSTQAfGzBEcmDfLKF6ATc+f+5
-	 BdYGOQjB3O9XmE1YUZ51DRK2Di7CZRaCJZJth+1oOpp4HLJDBKrIvjBKbdoSjLdrnd19H
-	 xCm8GaizaRXqFtyJkE5STPwSGF2aCHDZG2cmG94nSKErJleJmVF2e/f87l++U0gXoDL1e
-	 3pptX7GAY3zH/Ry1QBVbdnMZeC53PjyqvCkY60pNe/RWMyOkMyMvLQMffN1mqJdnefIRc
-	 7MATnvej3n9YKI2zruaj0sOqs8WeqH79vYc4X54Ty6lTw7l1EGl+cs/jqR/hCTvjh1g==
+	t=1796806859;
+	b=NzSO79iOMtVSxh/QVxK7LyV+Et1zRbrHoIpDaCDoGkHsHvbz8SGj46WzUoSMGo2h6gIB
+	 w2nEZfKhk55x2vLZEMGGNTUjIK7HG/RfgQEO9MVWcrHB4Yazf2tnnDWkXsXT4MqE/fj3i
+	 RsoP0kA67wL99iHtV7GJChKIdE503BUszpA18zBvDXFg5BNt1wtsArsxcdEo47ykBvNoW
+	 JJaaf/8tWXxjnpm5gcaH8Jp4ntRu5Zrxakmk1oA7f02f4S0Nupbq5RattWz2OrjO2Pus4
+	 nx+lOn+/hprbGBOw19YsDT5bv8PByN9Ix5BeQUFkqbEcaGxzcshowMy2VgSKVFN0YDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806787;
-	h=DMARC-Filter:DKIM-Signature:From:Date:X-Original-From:Message-Id:
-	 User-Agent:To:Mime-Version:In-Reply-To:Content-Type:X-Lms-Return-Path:
-	 Cc:Subject:References:Received:Content-Transfer-Encoding;
-	bh=xG7sUUWYNVXyNj4nzB3wNqQq5WO5i6HR+xim1//XAJ4=;
-	b=j1a3V1lcfOMU6i3cK7HM9XwrHVPUZe46SRZ2Rwtg6jK2JXMO3y3NwaMuFSGVdnuRIduZ
-	 IQqR3B5QOvWWwXCw+uJwHeMalfw5hkgkyR8EdOgrbCJx6FtGD4jUbbszi3Y2ttFDP5NCS
-	 Fx84Wt7BLbSFZJT/2G4mdBLOZ8NOTuFWXYkTyApbB4I57SyMzYB2VmHkDlfJx+lUHB7JI
-	 J2ukrnEM38vxQ6anlOq8RNmocT9uFZIeqcWzhuNidEL/Shio7rakI1c9eapcCGR+2TQjK
-	 zZ3B1REtrw6bdvwrpqwNKt3UXyjws31SDEtVNE/U9ZulgRh421ZEMyzqDRNXtfNq11Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806859;
+	h=DMARC-Filter:DKIM-Signature:To:Message-Id:Content-Transfer-Encoding:
+	 Cc:Subject:X-Original-From:In-Reply-To:X-Lms-Return-Path:Mime-Version:
+	 Received:User-Agent:From:Date:Content-Type:References;
+	bh=Z2xJL87YECWaHU0/bV5KhMn5QxJyfs1pTqqUPRy+xe4=;
+	b=rbdKYFfDzXCtP7utrkSWbqaRyx2WBW9HLOIcKTnqXECdXi4pBa1Iug91TaxJhb5x9FGb
+	 /DSzd7TTEIf2+X/E5t/mOGLrwDKIWDkLHxK7xl1+wzvnm3F6sz+EoBixeEgmduCvjS48k
+	 G1YoroolFL7XDIu+MumOCG8rBpQWoSr0V18b/9h69sr2APtRKj92CGFB2jYEN+0S/CxTN
+	 TWcDuQdk70AEbuQ/ecK7hufuTBHJKEc9sSddRsmiZKjChvdnG75YHkj7tq5WEu9K1lNpi
+	 Iq3N4EiA4JYiOEpGBWGDfKYPZubN12fWqQFJstFjlxRd6Oheb7gN/yjS/I7O17YPwAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.cipunited.com;
 	spf=pass smtp.mailfrom=oss.cipunited.com;
-	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=7ID6eCIZ;
-	arc=none smtp.remote-ip=209.127.231.20
-Received: from va-2-20.ptr.blmpb.com (va-2-20.ptr.blmpb.com [209.127.231.20])
+	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=PnOOImxR;
+	arc=none smtp.remote-ip=209.127.231.43
+Received: from va-2-43.ptr.blmpb.com (va-2-43.ptr.blmpb.com [209.127.231.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E73FE606A32F
-	for <linux-mips@vger.kernel.org>; Wed,  9 Dec 2026 08:59:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E73FE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30359606A335
+	for <linux-mips@vger.kernel.org>; Wed,  9 Dec 2026 09:00:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30359606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=7ID6eCIZ
+	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=PnOOImxR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2303200042; d=oss.cipunited.com; t=1796806780;
+ s=feishu2303200042; d=oss.cipunited.com; t=1796806854;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=xG7sUUWYNVXyNj4nzB3wNqQq5WO5i6HR+xim1//XAJ4=;
- b=7ID6eCIZUxI4Am3UbMZICCzmtVLiNbm1M9pEA8tF29bOGbgvfJ6FrRSkoJKsdskzDkRaU5
- nclpnuh/QoZGNpfogkuJ2g5pGscWAQKyF8wQuvbLZshT+MAmF7d668lzSs3PYoTehq7ftt
- I0wKz0vdrFvnTilXJfT8kNsvgiKIkCYziZqKXuYEtwUgsh5KGj0LvGwRyDjAVjuUO0bFfa
- wtOX3dHZ+LA61FfmedPK3N++CpJcjDCNMswCQoN8qgGlTVg4EoqBRbWww+wvuX9CMZcTbx
- gffrY4mf6uthQWWrvBLFCOlx/eFwr4gC8FuucJmqEN3NRiPDtSLcqqlluOs5Ig==
-From: "Rong Zhang" <rongrong@oss.cipunited.com>
-Date: Wed, 09 Dec 2026 16:54:35 +0800
-X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
-Message-Id: <f71233279e8938a453799b013cb283a520cefbd3.camel@oss.cipunited.com>
-User-Agent: Evolution 3.62.2-1
+ bh=Z2xJL87YECWaHU0/bV5KhMn5QxJyfs1pTqqUPRy+xe4=;
+ b=PnOOImxRuuvagAGYRIF2EW7GoFPzzcuAMvKXaW8AkCNOldveBIx3jboOqo9CPmUX74w2Y9
+ 6m8co7Y0RpqorhLfqBO5BaTgRX9SSuRKE9ou/vqD9I7l0fWu1f4A37K9C/yXKalBR3ZdIA
+ Ij4XKfn19Rk/6XRW/Ffs7urgeMxMlA24DfyAehfxaORY7pJlLdRA9Q6XEW2HlkwgDWlPfb
+ R0k0yCMBZu3JjrGSaIPXlv4fPu0xL2Z0NHCvOX7IRKx8e4G+QhDCCrQ4H1PnAUhMBzvSeO
+ OFHGg6JH466VbnDErtWF2jkOCczUn7vPeUr5Eh8wNJdF3LMejht1RVHDV7hdzA==
 To: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
-	"David Daney" <ddaney@caviumnetworks.com>
+	"Paul Burton" <paulburton@kernel.org>, "John Crispin" <john@phrozen.org>, 
+	"James Hogan" <jhogan@kernel.org>
+Message-Id: <5461ae4e4fe677af5351c9d4581af77fab26e0d7.camel@oss.cipunited.com>
+Content-Transfer-Encoding: 7bit
+Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
+	"Icenowy Zheng" <uwu@icenowy.me>, 
+	"Jiaxun Yang" <jiaxun.yang@flygoat.com>, <linux-mips@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] MIPS: tlb-r4k: Only apply 'ntlb' option to VTLB
+X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
+In-Reply-To: <20261110-mips-ntlb-only-vtlb-v1-1-41a40980f072@oss.cipunited.com>
+X-Lms-Return-Path: <lba+26b1918be+7484a8+vger.kernel.org+rongrong@oss.cipunited.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -59,18 +65,12 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-In-Reply-To: <20261119-mips-kprobes-bp-v1-0-eff03ea13503@oss.cipunited.com>
+Received: from [192.168.8.156] ([123.161.203.225]) by smtp.feishu.cn with ESMTPS; Wed, 09 Dec 2026 17:00:44 +0800
+User-Agent: Evolution 3.62.2-1
+From: "Rong Zhang" <rongrong@oss.cipunited.com>
+Date: Wed, 09 Dec 2026 16:55:19 +0800
 Content-Type: text/plain; charset=UTF-8
-X-Lms-Return-Path: <lba+26b19187a+90807a+vger.kernel.org+rongrong@oss.cipunited.com>
-Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
-	"Icenowy Zheng" <uwu@icenowy.me>, 
-	"Jiaxun Yang" <jiaxun.yang@flygoat.com>, <linux-mips@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, 
-	"Mike Yang" <reimu@sudomaker.com>
-Subject: Re: [PATCH 0/2] MIPS: kprobes fixes
-References: <20261119-mips-kprobes-bp-v1-0-eff03ea13503@oss.cipunited.com>
-Received: from [192.168.8.156] ([123.161.203.225]) by smtp.feishu.cn with ESMTPS; Wed, 09 Dec 2026 16:59:37 +0800
-Content-Transfer-Encoding: 7bit
+References: <20261110-mips-ntlb-only-vtlb-v1-1-41a40980f072@oss.cipunited.com>
 
 Hi All,
 
@@ -79,40 +79,47 @@ Gentle ping.
 Thanks,
 Rong
 
-On Thu, 2026-11-19 at 18:38 +0800, Rong Zhang wrote:
-> arch_prepare_kprobe() writes the copied instruction and a single-step
-> completion breakpoint into an out-of-line instruction slot, but does not
-> synchronize the instruction cache for it. Due to arch_arm_kprobe() only
-> flushing the probed instruction by calling flush_insn_slot(), the
-> executable slot may remain unflushed when the kprobe is hit. This
-> becomes critical when get_insn_slot() reuses a just-freed slot.
+On Tue, 2026-11-10 at 11:36 +0800, Rong Zhang wrote:
+> FTLB entries cannot be wired and thus are inapplicable to the 'ntlb'
+> option.
 > 
-> Fix it by calling flush_icache_range() to really finish the preparation.
+> Print a notice message when FTLB is enabled, and ignore any ntlb value
+> larger than the size of VTLB.
 > 
-> Additionally, the breakpoint exception handler executes STI, which
-> enables interrupts even when the breakpoint is located in an
-> interrupt-disabled critical section. Such situations usually correlate
-> with kprobes, where breakpoints are used to trap into the handlers and
-> single-step the original instruction.
-> 
-> Fix it by building the breakpoint handler with KMODE to enter kernel
-> mode with interrupts left as they are.
-> 
-> Fixes: c1bf207d6ee1 ("MIPS: kprobe: Add support.")
-> Co-developed-by: Mike Yang <reimu@sudomaker.com>
-> Signed-off-by: Mike Yang <reimu@sudomaker.com>
+> Fixes: 75b5b5e0a262 ("MIPS: Add support for FTLBs")
 > Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
 > ---
-> Rong Zhang (2):
->       MIPS: kprobes: Flush out-of-line instruction slots before use
->       MIPS: Keep interrupts as they are in breakpoint handler
+>  arch/mips/mm/tlb-r4k.c | 13 +++++++++++--
+>  1 file changed, 11 insertions(+), 2 deletions(-)
 > 
->  arch/mips/kernel/genex.S   | 6 +++++-
->  arch/mips/kernel/kprobes.c | 9 +++++++++
->  2 files changed, 14 insertions(+), 1 deletion(-)
+> diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
+> index 78bafa317fa6..288fcfb8990a 100644
+> --- a/arch/mips/mm/tlb-r4k.c
+> +++ b/arch/mips/mm/tlb-r4k.c
+> @@ -839,8 +839,17 @@ void tlb_init(void)
+>  	r4k_tlb_configure();
+>  
+>  	if (ntlb) {
+> -		if (ntlb > 1 && ntlb <= current_cpu_data.tlbsize) {
+> -			int wired = current_cpu_data.tlbsize - ntlb;
+> +		int tlbsize = current_cpu_data.tlbsize;
+> +
+> +		/* Disabling FTLB will suppress the message. */
+> +		if (current_cpu_data.tlbsizeftlbways && current_cpu_data.tlbsizeftlbsets) {
+> +			pr_notice("FTLB is enabled. The 'ntlb' option will only apply to VTLB\n");
+> +			pr_notice("Consult 'noftlb' to disable FTLB when desired\n");
+> +			tlbsize = current_cpu_data.tlbsizevtlb;
+> +		}
+> +
+> +		if (ntlb > 1 && ntlb <= tlbsize) {
+> +			int wired = tlbsize - ntlb;
+>  			write_c0_wired(wired);
+>  			write_c0_index(wired-1);
+>  			printk("Restricting TLB to %d entries\n", ntlb);
+> 
 > ---
-> base-commit: 20eef29b7c8465ac98d7dd6d6f2ac07a8d8056ca
-> change-id: c0497927-mips-kprobes-bp-eb8d4af0a685
+> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> change-id: f0ec6aac-mips-ntlb-only-vtlb-e1d248e397f7
 > 
 > Thanks,
 > Rong

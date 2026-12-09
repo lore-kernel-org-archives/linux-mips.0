@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800406;
-	b=uXAntbXa5rVEXK7cI7mRb4K2zK7RfKGU+8JAahkSPeDbi/rI48O5os6shzwMHbauNzV0
-	 6/e/YE0Vs8AsUF+3b7I0rZjk/JoR9+4BECEuKvVt1cOYVkPXxZaYMe5ur4En1YkGy4U1d
-	 S2Zb8JMLt7u2aFARoDsBvp+VQqLTWlJEHRtyj4LRdU9TvenjEt9mi2vMwOdK0He+8lgjI
-	 Dh77uPtFCtbrHqaDJSwOICTwhu5kQ+dyQIWLe1DpJsuuLB8n4nP2yuxJPyoqkXqCdLQ5w
-	 g/NT04SUcURvdcokzM/OrKPEl1wu+ruiciQVrjyQdMUSoOI8ORtfoTpesos6TRNBNmQ==
+	t=1796806787;
+	b=Vk8eEhA18DdCotxRWyfvvDCfMFAyzZSgFmFDWtFAOrqfSTQAfGzBEcmDfLKF6ATc+f+5
+	 BdYGOQjB3O9XmE1YUZ51DRK2Di7CZRaCJZJth+1oOpp4HLJDBKrIvjBKbdoSjLdrnd19H
+	 xCm8GaizaRXqFtyJkE5STPwSGF2aCHDZG2cmG94nSKErJleJmVF2e/f87l++U0gXoDL1e
+	 3pptX7GAY3zH/Ry1QBVbdnMZeC53PjyqvCkY60pNe/RWMyOkMyMvLQMffN1mqJdnefIRc
+	 7MATnvej3n9YKI2zruaj0sOqs8WeqH79vYc4X54Ty6lTw7l1EGl+cs/jqR/hCTvjh1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800406;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b2Szok9+yzhXBRZtTfSNzRveboTkFueb0JJ6Qhi7A+E=;
-	b=TiRYTnLaA1FmvrYBh3puE47TnyhecPcn45F5hK95wmdOU1/AfWEPBmpmQTtwHui0nZD5
-	 vIn7cmE2EvnYSfTOKUFjBQ8CMSlumUkkL4hTu2+wU+HHfFvBk9nvOx+TqsyDXr2oBBlxH
-	 nWyZvqldbTZzWThTtefB5IjWemSO1vdXZNIVHQlwP4uuyMA/i38FDRkHFMq/oW9y9mihe
-	 3pAeGWohThnifdHFUmJ3btVtizwaV3ghL6wgsh6gyjsVy+MzX3KOYXQJYjvilPadxcWBV
-	 PEWU4r2pas6dMnebqLeHgRyvhnGImpJfs9etpSApycIVDxObWTCXOX5ayYmTaJ+Wwvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806787;
+	h=DMARC-Filter:DKIM-Signature:From:Date:X-Original-From:Message-Id:
+	 User-Agent:To:Mime-Version:In-Reply-To:Content-Type:X-Lms-Return-Path:
+	 Cc:Subject:References:Received:Content-Transfer-Encoding;
+	bh=xG7sUUWYNVXyNj4nzB3wNqQq5WO5i6HR+xim1//XAJ4=;
+	b=j1a3V1lcfOMU6i3cK7HM9XwrHVPUZe46SRZ2Rwtg6jK2JXMO3y3NwaMuFSGVdnuRIduZ
+	 IQqR3B5QOvWWwXCw+uJwHeMalfw5hkgkyR8EdOgrbCJx6FtGD4jUbbszi3Y2ttFDP5NCS
+	 Fx84Wt7BLbSFZJT/2G4mdBLOZ8NOTuFWXYkTyApbB4I57SyMzYB2VmHkDlfJx+lUHB7JI
+	 J2ukrnEM38vxQ6anlOq8RNmocT9uFZIeqcWzhuNidEL/Shio7rakI1c9eapcCGR+2TQjK
+	 zZ3B1REtrw6bdvwrpqwNKt3UXyjws31SDEtVNE/U9ZulgRh421ZEMyzqDRNXtfNq11Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=oss.cipunited.com;
+	spf=pass smtp.mailfrom=oss.cipunited.com;
+	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=7ID6eCIZ;
+	arc=none smtp.remote-ip=209.127.231.20
+Received: from va-2-20.ptr.blmpb.com (va-2-20.ptr.blmpb.com [209.127.231.20])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07488606A32D;
-	Wed,  9 Dec 2026 07:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E73FE606A32F
+	for <linux-mips@vger.kernel.org>; Wed,  9 Dec 2026 08:59:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E73FE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C09021F00936;
-	Wed,  9 Dec 2026 07:13:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800405;
-	bh=b2Szok9+yzhXBRZtTfSNzRveboTkFueb0JJ6Qhi7A+E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nr3wbQwWzLkEOBUwoYHeDCrYgFR/HS/ba5uHhQmNZc1zumNfrTQhlf9qkgDoyCbSh
-	 UvgVu8Rw7evRxq+WXLjitWLRv0vl4CtjwNpZ6Y/1j9SUDKJXf3sdGMtdjxCIhhrNSZ
-	 64/4B4JCb2fuG+bCGm5yNJHZ76hZ+LLHSDY856IsQyuOMl3NJq1vrXfeEHeQe3OMAh
-	 lGfOsOJ+IHn2tHljvhJX7yFpCOLd2/Mt8LBBZLjbFq8ziMPjfTJtqPj287nH6CRTQo
-	 mX4z9Nsii/HdyZCk3Pyz1cAg0qyykaaArhSxMI6XU/LT2RGaBqHxILrli3Jm+ffIc3
-	 rCwTg6EKjfUzA==
-Date: Wed, 9 Dec 2026 08:13:22 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Ajay Neeli <ajay.neeli@amd.com>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, 
-	Andi Shyti <andi.shyti@kernel.org>, Abdurrahman Hussain <abdurrahman@nexthop.ai>, 
-	linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, imx@lists.linux.dev, openbmc@lists.ozlabs.org, 
-	linux-omap@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>, Michal Simek <michal.simek@amd.com>, 
-	Thomas Richard <thomas.richard@bootlin.com>, Jochen Friedrich <jochen@scram.de>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, 
-	Stefan Roese <sr@denx.de>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
-	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
-	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
-	Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Aaro Koskinen <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, 
-	Tony Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, 
-	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Peter Griffin <peter.griffin@linaro.org>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, Alain Volmat <alain.volmat@foss.st.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Ard Biesheuvel <ardb@kernel.org>
-Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
- the drivers
-Message-ID: <20261209-great-bald-dugong-2e9cdb@quoll>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=7ID6eCIZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2303200042; d=oss.cipunited.com; t=1796806780;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=xG7sUUWYNVXyNj4nzB3wNqQq5WO5i6HR+xim1//XAJ4=;
+ b=7ID6eCIZUxI4Am3UbMZICCzmtVLiNbm1M9pEA8tF29bOGbgvfJ6FrRSkoJKsdskzDkRaU5
+ nclpnuh/QoZGNpfogkuJ2g5pGscWAQKyF8wQuvbLZshT+MAmF7d668lzSs3PYoTehq7ftt
+ I0wKz0vdrFvnTilXJfT8kNsvgiKIkCYziZqKXuYEtwUgsh5KGj0LvGwRyDjAVjuUO0bFfa
+ wtOX3dHZ+LA61FfmedPK3N++CpJcjDCNMswCQoN8qgGlTVg4EoqBRbWww+wvuX9CMZcTbx
+ gffrY4mf6uthQWWrvBLFCOlx/eFwr4gC8FuucJmqEN3NRiPDtSLcqqlluOs5Ig==
+From: "Rong Zhang" <rongrong@oss.cipunited.com>
+Date: Wed, 09 Dec 2026 16:54:35 +0800
+X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
+Message-Id: <f71233279e8938a453799b013cb283a520cefbd3.camel@oss.cipunited.com>
+User-Agent: Evolution 3.62.2-1
+To: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
+	"David Daney" <ddaney@caviumnetworks.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -85,22 +58,61 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+Mime-Version: 1.0
+In-Reply-To: <20261119-mips-kprobes-bp-v1-0-eff03ea13503@oss.cipunited.com>
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b19187a+90807a+vger.kernel.org+rongrong@oss.cipunited.com>
+Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
+	"Icenowy Zheng" <uwu@icenowy.me>, 
+	"Jiaxun Yang" <jiaxun.yang@flygoat.com>, <linux-mips@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>, 
+	"Mike Yang" <reimu@sudomaker.com>
+Subject: Re: [PATCH 0/2] MIPS: kprobes fixes
+References: <20261119-mips-kprobes-bp-v1-0-eff03ea13503@oss.cipunited.com>
+Received: from [192.168.8.156] ([123.161.203.225]) by smtp.feishu.cn with ESMTPS; Wed, 09 Dec 2026 16:59:37 +0800
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 06:46:35PM +0100, Andy Shevchenko wrote:
-> The drivers may use predefined constants where it is appropriate.
-> Some of them are already using these under slightly different names.
-> We will convert them later to use newly introduced defines.
+Hi All,
+
+Gentle ping.
+
+Thanks,
+Rong
+
+On Thu, 2026-11-19 at 18:38 +0800, Rong Zhang wrote:
+> arch_prepare_kprobe() writes the copied instruction and a single-step
+> completion breakpoint into an out-of-line instruction slot, but does not
+> synchronize the instruction cache for it. Due to arch_arm_kprobe() only
+> flushing the probed instruction by calling flush_insn_slot(), the
+> executable slot may remain unflushed when the kprobe is hit. This
+> becomes critical when get_insn_slot() reuses a just-freed slot.
 > 
-> While at it, replace the kernel.h with units.h.
+> Fix it by calling flush_icache_range() to really finish the preparation.
 > 
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com> # s3c2410
-
-Best regards,
-Krzysztof
-
+> Additionally, the breakpoint exception handler executes STI, which
+> enables interrupts even when the breakpoint is located in an
+> interrupt-disabled critical section. Such situations usually correlate
+> with kprobes, where breakpoints are used to trap into the handlers and
+> single-step the original instruction.
+> 
+> Fix it by building the breakpoint handler with KMODE to enter kernel
+> mode with interrupts left as they are.
+> 
+> Fixes: c1bf207d6ee1 ("MIPS: kprobe: Add support.")
+> Co-developed-by: Mike Yang <reimu@sudomaker.com>
+> Signed-off-by: Mike Yang <reimu@sudomaker.com>
+> Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+> ---
+> Rong Zhang (2):
+>       MIPS: kprobes: Flush out-of-line instruction slots before use
+>       MIPS: Keep interrupts as they are in breakpoint handler
+> 
+>  arch/mips/kernel/genex.S   | 6 +++++-
+>  arch/mips/kernel/kprobes.c | 9 +++++++++
+>  2 files changed, 14 insertions(+), 1 deletion(-)
+> ---
+> base-commit: 20eef29b7c8465ac98d7dd6d6f2ac07a8d8056ca
+> change-id: c0497927-mips-kprobes-bp-eb8d4af0a685
+> 
+> Thanks,
+> Rong

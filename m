@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817618;
-	b=glxma2h8qpD2Z/RRDQFB+6Dt+RSE9Ft5aTXmRdsBROvoPbWLPZ5qIf33/Bdx45vyNBbw
-	 7Dx6hhHeT81GWjIbTtZgpqqjYrWuqlE/lilH5wpD5iKSXtVdKTUIRxE9S3ddVIQt+yPGX
-	 xQmfLwy7qQP132zMarh1py3nb1iZUlWxQPdCnwQkFZTHuBC0kcuFWWfHdOO4Kkr7eR5kL
-	 QaMAaPG8KKDBRdYMfwFkFxcPYvw3rca82r789FG5rI4HtypodgL8pRcAS0KZ089QpPQa8
-	 ba0puITOhPCYbZOJawTTX16O6C0AumLn30OkvLEBuTkLdPKHP+xA/AUGfeknS60Zg4g==
+	t=1796817747;
+	b=4Jgi6Iv4NJXY+6Gbb9fuLy4plQvo2ytULQW7K0WF6Vv99qbR4owslOtm9fPC6EPBxxXS
+	 oNWWCsHiQfm/c3QDB8NgZcwYne/+ebqQ/gSo1rd4IhKSSaCpiEp15p+YnnCDbW4ntwUKx
+	 1qIUUu1YsST1phOMgz/80p91rBjGuJtM/XVlv2uKgGrUn75u1n9+ON2fvEpRc8AqZng/Q
+	 wPd3x31MpxUGqXWfRDkYrn045fgN2hqVvLNVcS+4TCItOkRvdurKlmVamDPDS8qfUowdI
+	 VNPijfWwNfnM5pbJPQSbv3XuqRm9WLz4atPVuAleFenS5GlFaZ+fqCZKdem3O16aFyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817747;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=wRPoyOOJ/9UykuqhQHwy+Zq8nDHsk+OeCtCoVFnT7mI=;
-	b=E6SnZuOWbZgFPikuLSDURFwp/k/uDYp6szpwVYL18kMvQe+62vjRa0bMF5ZrUZr+9xar
-	 gEel/ACIgV14rEqnb5ejW358nXgtk51b3NfhgbPSbSZWln1Mynq9TM+ZvVLqvOHD4I3xd
-	 HvfTNdZ8TsS1Qoc4FnwS9F7s7BGarmvRYuia5uEP0F+nSHhM0QqK6XiSVRBBcQc0KvL4k
-	 HNgc7LpC2pOPD4L1p8MPji8T5ZWpw1cFA15JxzmLDKjIO3yc7qY82+hVZJvypNPYAIM6Y
-	 OsAoljbhsp8XVUD0agi2HEWtdZQv0YLjeER0xk2nSmN84DUB3W09kQxrtkHVdz7W2Ag==
+	bh=yu759H5903Y/VPdElpjg4LBodS9DI87n6fcBvEJahfw=;
+	b=IPK/L1sVmcc+H6VH2m+o7fT7FVz3bPUzbM2SqCInw1LJSUkjWeblAD1uFz72XnNZlQek
+	 Mog28NApMVB+ZZnIhaXFUrNOsrwxWGCoICFn0XF17tv0NskSJ7xo96HSIH++huns33rO/
+	 PwkPoMej7gGQE/t/sC9TsLPaYuJAuKJ/hVrqsMceFaf7JZMn9uAQYAsRU94Kcyzla+Vw3
+	 WxhvrHurYBI45jsu2a+A5kCxY5Yp34Or8z9ggyXNQg3djTfEBQzA+tqUkIgD2u6WsJJM4
+	 3VsuxK20mNH6wECepDg9N3qHGoC/+q0vJ6RjB4dqMSlPncDaeVn44dclvXeolkTVODA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=flygoat.com;
 	spf=pass smtp.mailfrom=flygoat.com;
-	dkim=pass header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm2 header.b=KGtAHGHH;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="J/TGOoEW";
+	dkim=pass header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm2 header.b=LJuDdiwS;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bv2iZ6kp;
 	arc=none smtp.remote-ip=103.168.172.153
 Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D09606A335
-	for <linux-mips@vger.kernel.org>; Wed,  9 Dec 2026 12:00:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74D09606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2646606A32D
+	for <linux-mips@vger.kernel.org>; Wed,  9 Dec 2026 12:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2646606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=flygoat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flygoat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm2 header.b=KGtAHGHH;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=J/TGOoEW
+	dkim=pass (2048-bit key, unprotected) header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm2 header.b=LJuDdiwS;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bv2iZ6kp
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id A5FCB1400185
-	for <linux-mips@vger.kernel.org>; Wed,  9 Dec 2026 07:00:17 -0500 (EST)
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 2FB0F140013F
+	for <linux-mips@vger.kernel.org>; Wed,  9 Dec 2026 07:02:26 -0500 (EST)
 Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-02.internal (MEProxy); Wed, 09 Dec 2026 07:00:17 -0500
+  by ams-compute-02.internal (MEProxy); Wed, 09 Dec 2026 07:02:26 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flygoat.com; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796817612;
-	 x=1796904012; bh=wRPoyOOJ/9UykuqhQHwy+Zq8nDHsk+OeCtCoVFnT7mI=; b=
-	KGtAHGHHJn5mpZvKKbJbC8PqSAit/REl7+aMkquJMLwpe13fxpUtUp9HlEs/HPUI
-	OjxznTmm73NKUPDohgNEpH3rG8MdRAmoPocj/37S6VuiWe39rigOi38zxILcdCKn
-	uv1WjdU89jVmPnb0apCk44bu3KwU+2gPrlxVkNGpJgaZZ9kDiIF9+ocq8UinNmk1
-	c7z+dRr5tY2eBk/ajxGfnRM6W/8OFFjVuxYARpRm+6EROnidjatz7bFqqoCHfSMV
-	n3nwJR+WCNSJS4KPPi38udd5h+rza2iN0FDJGgUEe3OvLJn6Cd6CKnUm0tzT2FcH
-	YjELTbDKw6zWXkAHNkiUDQ==
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796817742;
+	 x=1796904142; bh=yu759H5903Y/VPdElpjg4LBodS9DI87n6fcBvEJahfw=; b=
+	LJuDdiwSHFero5zcF75MaUFtXnmKNfkbXpK389moUVaCMUi3xwjJhJQd1SSnPvuZ
+	uYNuLHv+bPzHAKgcLX3u9gVb2AJXs1o8Xu/0slcu57J7dLecZIPi47nXExMua8yC
+	h8Yy6avj8N2G84w2i52z/4SQ6ILYDV3EHinHwq/wBofEcIELvTYyFdUnm2It6cm/
+	mfIYQy22K8dueCIA7tlwew+yOL5jrNdYhdfcN8ZkdLvH16cZX8Nk31QO8pPfcB+6
+	92IsBRurFsUOjCtJsEwe1wgNjA0uXDeT/9iNgI6RDnRPAdirmHZ0wWwLO2hficfV
+	TlWZ08e00Q8X5JjTW3bimA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796817612; x=
-	1796904012; bh=wRPoyOOJ/9UykuqhQHwy+Zq8nDHsk+OeCtCoVFnT7mI=; b=J
-	/TGOoEW9YOPR1kbueybPiKAw3BvO2XdFBd5la8cxQCvpNlcx6n/YNb92yPvYzDP/
-	junicONpRptYY+xBbisT3DLH2zH0LV6PXYDlmsZKs4pDSXfgslIN0ntD/013UD5U
-	+HV5qqZfl2OiRyHLiuOlHVJPGqaRzYq5J6iv+cwmT8Vclws4kwGlQFrGfemI9YzJ
-	oXpSfUaZcg5PsifhSIDoG2QmNbm3QF4nItzM/q14/tsy3kfq/dMMIpqA7f07BM1d
-	KZ1bPqWAkscpFN6DWBHt7NOwzudFhwCtStxQTE3kDp1RmtDZWUgBt3GJqdU43pTH
-	QLsiI38FzfCeMSYFsylWg==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796817742; x=
+	1796904142; bh=yu759H5903Y/VPdElpjg4LBodS9DI87n6fcBvEJahfw=; b=b
+	v2iZ6kp4gLNv4JcohGForZogxmO3mQtftJG92huqkpf3qDoB9ovwnnC9hazlPJRM
+	ehANCkg3saSM5eEAJlBuhZ3b8NBrJUOH3EnPgdlwpjUCCjGS65QE5C1GPZMbnMKh
+	ouLaf1mLEbLfj0kKl7lEXSSsDarK50S202qg9ONL+5wjoaW/wso/nG3WkyPykHv6
+	Z3SpNutaHoyFb8U15tbazDLHUAWunFMiztpA/pVMmFEDgmdtksaCtnH3i7IV8JP8
+	CdOWmkrlpn8Y/ta/nvLSX+oWnV5hUuhG8hyqFWq5Jhz1g24lPyqxODX16tE1JNoQ
+	U6dYmZ+unc7vc7M2VJmJA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=flygoat.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796817612; d=flygoat.com;
+DKIM2-Signature: i=1; m=1; t=1796817742; d=flygoat.com;
 	mf=PGppYXh1bi55YW5nQGZseWdvYXQuY29tPg==;
 	rt=PGxpbnV4LW1pcHNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm2:rsa-sha256:Mk8XlzhGRebR/I+3qi+hDIbRl/veS+R6X4nl0usuGs4P2GI
-	lGjDlGIgiYlk2hyAz1gMaGXKrJsAOjZXhioY7y/9WHCTSR+APcL7bw4nNOlmj+SW
-	21XKCqT8Nu8Y7dQKrnDkDOj88rHucnku/vLhYF2VJh+B8XzSqlbCI36o+XaRMAZ5
-	S3u5fJomxrS1ZVPNqZCTl3BfQXHquqPCCML6d4lfgxzakB960g+O8G7aX4ViuXKY
-	DXwMtgqqHdm5ttODh640kYP+JBQGqqSUg30krshvpeQTtpacbEKb0c5H0m9eDYPi
-	kBzvwjBRm1uHfscFDhxLT4i1Yc0lbWg6E2jtPwA==;
+	s=fm2:rsa-sha256:XNaBl4KKh7ca/QwVzMvWE3axgiYjxa9pBJq42Zo1pbPkfq/
+	VsGjzU0dPJZMX0iQMhJVeweC1w9JLY9uXZFa/APyIS/LPgpgjxhVID81c7Iu5m76
+	YEjrCF14525ZwrJ2MqcN8RFdlDjgJtDF6mVK87ccC9QLNTH7Cd4sBaz3Gg+gz35n
+	LmQXI2vrPpEd7uUqLVxoAQVlfsgtPsEjMGLuhS5s+AnHVO92Tr0ZYW7Ox2RZon5a
+	ViP0JFyaBlJwha5at2FVxtUrxqMjRCipcoNbNcOco8jq1mH16KYSLh+VtM9JwCIc
+	gA/FWh7MwFdLZzKJdyvsf1iP1Ib7X8Q1J6AHokA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:rAXqIgjNqs4J9PX3Nfm8dINEH/aAzpXFK6UkF6jPZP8=:YKS0apQs1ioPoWX5AwKwqFHraDhjZo78fM7QQustaD4=;
-X-ME-Sender: <xms:xEIZa3y-4-E2O1PFeq9PatKwCuGPhLcW_0FPTpULj5-SA8YFVywDjQ>
-    <xme:xEIZa6FW-shj3-FPf0ZWqUDb_Gg6xvcfh4cATAtujqL9ty0kgCd2sPykoeJnInUec
-    pSWoBPbuxbSXpFpWzHsFw_tyEgSyGHCS6ZHAhVPrwMPByamD2RULH4>
-X-ME-Proxy-Cause: dmFkZTFGV4OpKTJZi2MO5Z0nMpBvr8ghnQZObORmBchYY3ndN5ULCqDz0ZCs72e86TyFDf
-    XNSwzv/2K27YoJQbNGvt30lW4sdKbHNM8mFgAdXVzOeyi39jEDcAQd2CGYKC0TPbbamVr/
-    l1UnS9B5aedaUdx5up1P7b8CqNqtCkNig+4liJpsSOtruer5CIL8GwLnW2eU9yLgg58YWH
-    IaPDENQivytqL1BTjIfmY4lwz/URaEcYPfYHXXtVYlO3RYrL4pa0fwIfRFj0WFMJUz8k8n
-    IED/rG37StbYdmYNaLFnEVH78Rzdcd1q4/RngXCmF0R64Rjr91zDLX/iBFpUjg1xxRdPYh
-    RNiMSUeCv6QnOXPMnOyS0TGyo9UBCLOxrHF8lU5Wujmt/2X17lP7VeTuG/BLUfQ1JqCnQT
-    3gG5MUZoUpWn1E9igANMXaqTusB8TKQOb2lBB8+z+y1wL2fZeRx1Tz8uVAG/TSOrVUGKa3
-    74+h0JvQKZZgIkeVnyiAlb3ligFOyWNyfDp7e2tIdM3Sr6CEFyfwsfvPzF+YuGF3W8BvDw
-    0SqHuofqRbL6LOdNmfTkekLJS3jQ/OlDhv02ZqgdMktqCqOQg3bdNaFtBP0Tmipd57QQz6
-    dR8RtMto1+8yQz+KNr2dG2rxR7PJcvxHSGfYJSsd2eeUjBhfkXTrpNAgDCcw
-X-ME-Proxy: <xmx:x0IZa7AkfUjEikqtOzAbeJcfazQuJBQN2_8BKfJs2Ulo9tx-qnKfAg>
-    <xmx:x0IZa4Be7CO3cRyw-muPXnFd0MMRYVFWmHHANQgeO8rjfm-szVid8A>
-    <xmx:x0IZa0lHdV8HfbJmSOLpdatRqYcUKSZ-GXyjrkanBhVS5A_V8FGNNQ>
-    <xmx:x0IZawg88RW6Iea7XM1Thz9EgU6nEImj8JL0fs2k0qe8HRSZ1p-OUg>
-    <xmx:zEIZa6ZNbZOWYLxz4bxqetwvbE6UpDb5DKUUdt8--pj39lXAFiXxD05J>
+Message-Instance: m=1; h=sha256:1fFsDpEAHQUy1xo1KoxCXzvSWCtFbQDbnWjX++efejo=:2YxHYFLX3DnGELOovLEDI98ZRzgNYmPsMykVmERCY0s=;
+X-ME-Sender: <xms:SUMZazLxAZfNSx2XqQhn99tRVjf6WhJrMh81G5dCptel0IX8xV0m5A>
+    <xme:SUMZax9yLZzC8QpN_Kslo0wMg-4VeH2gh0zykEUDDrydRSWCI96rAZthMDaOLWUq_
+    bs7ASJjNQ6kI55czWbgUrNHtJHG3T7_mKlIZP_2k0W48g-Zh_GfAQ>
+X-ME-Proxy-Cause: dmFkZTEYUrPd20Y0+a1yBgs+zeF/bXp8bcRp3pvqf4EAwj+v5CEodLx8ZSwR/QIGEN1C2e
+    UgoZp4zR9jGbJWwYP2PiwMoIcIr+A1Z1OKdDRyp7kGMppm5WoCpUbJDCbIrcuckTwKHTbd
+    ZhHr1aHEsghp3baESp13Vj3es2FE9+4OeOvlqSJHwuKhlcYYBuCKLcEg5dcQ/xwSxBvCzC
+    chfZMTBc3n4io+a5OesezUSJnn9CuqrQdpyaiX/YFixnh8hhGhYN7okaYhXbZq39Cx79ZV
+    6YZSf/clhTXds2NezKRl0ekkgnV5EOxuMj/b+2SscpoTeDKfklp6zStPmy9jX6CiCbDbkF
+    3LGL07LDxjcugGfAHXNUDiIMeYK757Sfw2coxWmT58pUodf9qi+ymXQmtBk04WN6qR/Kfo
+    899n4zfX3s1wlDGbPDdbfSXaFgbf1B6gR3IGLiB61rDrIXQIx5eTIWDIqepLQJ4KDN8hdb
+    VD5Dh8+29eN10wEwPTmqP5rzpIVDgXZEeUGVAHAFwy/3ZDIkpxd/6cllPCKQT6mSdBNize
+    9gBJbkH82/eld981DDspr4wf0zSHElzWaGgIOrdgWsuaQdKHus9G9L3/kIGV1hNypKHN67
+    vlgedh61IIrOh3i0dNc0AVh7bLV0QETgM1amjl7DxTezeITHjqyzLri9QrMg
+X-ME-Proxy: <xmx:S0MZa0uk1TCdiEC2whFFKkGVhSi4Vg3r9V9EAMkkrQT38O2QwWouew>
+    <xmx:S0MZa9UomzLpKSts1PCeOgUxEaPbivYmzBsxRPFPasqpsvMtkTyKUA>
+    <xmx:S0MZa8zb5hysTp1G_F1NpIhNlZgfE7FSQUT0JnT7lzMHQPReBKD-cA>
+    <xmx:S0MZa8FIBv07HmuEo2OcYiKW3fGTgV_hIhxDCsycq7r8SNtRtxZevw>
+    <xmx:TkMZa0lZqeNFDQQzv0cMao5AB0RzD1eBSUxvtii6dsgxCA3ERE4Nvt1O>
 Feedback-ID: ifd894703:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E39412F8005B; Wed,  9 Dec 2026 07:00:04 -0500 (EST)
+	id 4C74D2F8005C; Wed,  9 Dec 2026 07:02:17 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
@@ -115,75 +115,68 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ANfkCD-Gl_b7
-Date: Wed, 09 Dec 2026 11:59:44 +0000
+X-ThreadId: A4YJHw2J8JRF
+Date: Wed, 09 Dec 2026 12:01:57 +0000
 From: "Jiaxun Yang" <jiaxun.yang@flygoat.com>
 To: "Rong Zhang" <rongrong@oss.cipunited.com>,
  "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "Markos Chandras" <markos.chandras@imgtec.com>,
- "paulburton@kernel.org" <paulburton@kernel.org>,
- "John Crispin" <john@phrozen.org>,
- "Leonid Yegoshin" <Leonid.Yegoshin@imgtec.com>,
- "James Hogan" <jhogan@kernel.org>
-Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>,
- "Icenowy Zheng" <uwu@icenowy.me>,
+ "David Daney" <ddaney@caviumnetworks.com>
+Cc: "Yao Zi" <me@ziyao.cc>, "Icenowy Zheng" <uwu@icenowy.me>,
+ "Rong Zhang" <i@rong.moe>,
  "linux-mips@vger.kernel.org" <linux-mips@vger.kernel.org>,
- linux-kernel@vger.kernel.org
-Message-Id: <5abd848e-fab4-44db-b526-6585a56b2295@app.fastmail.com>
-In-Reply-To: 
- <20261110-mips-ntlb-only-vtlb-v1-1-41a40980f072@oss.cipunited.com>
-References: 
- <20261110-mips-ntlb-only-vtlb-v1-1-41a40980f072@oss.cipunited.com>
-Subject: Re: [PATCH] MIPS: tlb-r4k: Only apply 'ntlb' option to VTLB
+ linux-kernel@vger.kernel.org,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ "Mike Yang" <reimu@sudomaker.com>
+Message-Id: <80e8bce8-4cb1-484c-89f4-a28ccc6d3e88@app.fastmail.com>
+In-Reply-To: <20261119-mips-kprobes-bp-v1-0-eff03ea13503@oss.cipunited.com>
+References: <20261119-mips-kprobes-bp-v1-0-eff03ea13503@oss.cipunited.com>
+Subject: Re: [PATCH 0/2] MIPS: kprobes fixes
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 
 
-On Tue, 10 Nov 2026, at 3:36 AM, Rong Zhang wrote:
-> FTLB entries cannot be wired and thus are inapplicable to the 'ntlb'
-> option.
+On Thu, 19 Nov 2026, at 10:38 AM, Rong Zhang wrote:
+> arch_prepare_kprobe() writes the copied instruction and a single-step
+> completion breakpoint into an out-of-line instruction slot, but does not
+> synchronize the instruction cache for it. Due to arch_arm_kprobe() only
+> flushing the probed instruction by calling flush_insn_slot(), the
+> executable slot may remain unflushed when the kprobe is hit. This
+> becomes critical when get_insn_slot() reuses a just-freed slot.
 >
-> Print a notice message when FTLB is enabled, and ignore any ntlb value
-> larger than the size of VTLB.
+> Fix it by calling flush_icache_range() to really finish the preparation.
 >
-> Fixes: 75b5b5e0a262 ("MIPS: Add support for FTLBs")
+> Additionally, the breakpoint exception handler executes STI, which
+> enables interrupts even when the breakpoint is located in an
+> interrupt-disabled critical section. Such situations usually correlate
+> with kprobes, where breakpoints are used to trap into the handlers and
+> single-step the original instruction.
+>
+> Fix it by building the breakpoint handler with KMODE to enter kernel
+> mode with interrupts left as they are.
+>
+> Fixes: c1bf207d6ee1 ("MIPS: kprobe: Add support.")
+> Co-developed-by: Mike Yang <reimu@sudomaker.com>
+> Signed-off-by: Mike Yang <reimu@sudomaker.com>
 > Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
 
 Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 
+Maybe worth stable backport :-)
+
+Thanks
+
 > ---
->  arch/mips/mm/tlb-r4k.c | 13 +++++++++++--
->  1 file changed, 11 insertions(+), 2 deletions(-)
+> Rong Zhang (2):
+>       MIPS: kprobes: Flush out-of-line instruction slots before use
+>       MIPS: Keep interrupts as they are in breakpoint handler
 >
-> diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
-> index 78bafa317fa6..288fcfb8990a 100644
-> --- a/arch/mips/mm/tlb-r4k.c
-> +++ b/arch/mips/mm/tlb-r4k.c
-> @@ -839,8 +839,17 @@ void tlb_init(void)
->  	r4k_tlb_configure();
-> 
->  	if (ntlb) {
-> -		if (ntlb > 1 && ntlb <= current_cpu_data.tlbsize) {
-> -			int wired = current_cpu_data.tlbsize - ntlb;
-> +		int tlbsize = current_cpu_data.tlbsize;
-> +
-> +		/* Disabling FTLB will suppress the message. */
-> +		if (current_cpu_data.tlbsizeftlbways && current_cpu_data.tlbsizeftlbsets) {
-> +			pr_notice("FTLB is enabled. The 'ntlb' option will only apply to VTLB\n");
-> +			pr_notice("Consult 'noftlb' to disable FTLB when desired\n");
-> +			tlbsize = current_cpu_data.tlbsizevtlb;
-> +		}
-> +
-> +		if (ntlb > 1 && ntlb <= tlbsize) {
-> +			int wired = tlbsize - ntlb;
->  			write_c0_wired(wired);
->  			write_c0_index(wired-1);
->  			printk("Restricting TLB to %d entries\n", ntlb);
->
+>  arch/mips/kernel/genex.S   | 6 +++++-
+>  arch/mips/kernel/kprobes.c | 9 +++++++++
+>  2 files changed, 14 insertions(+), 1 deletion(-)
 > ---
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-> change-id: f0ec6aac-mips-ntlb-only-vtlb-e1d248e397f7
+> base-commit: 20eef29b7c8465ac98d7dd6d6f2ac07a8d8056ca
+> change-id: c0497927-mips-kprobes-bp-eb8d4af0a685
 >
 > Thanks,
 > Rong

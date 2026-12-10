@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903607;
-	b=jcvUIabgLZ1dGaoz77JlHIV+OtQ15VStvX6ZJfXnuPhDMTHaUANEOc3kHCo85BKvtSc+
-	 XRKmx4XKl1PTPv09SZ94AU5w9ZoPNG8dOB+qYWNN7SgUgMmNYE46j1XjSoOqzr2AAHUzF
-	 hFFsLZA6H5JQpBjN6Z5TeqdL3BTw4sj/dYcLsSKxo17P/4B2zijXGPEJ5VamTGdwz4r2g
-	 guGVh5lrjdFliUDKUMspZml+j+npk7TB/WN16L3Zyj4kPBYfyvL+HKD6PjGb21fUGBxRK
-	 IlG4kroQtXzU4fIqWPpVaqBKoCau2UU9CbAo4zdbZmTOdrS0DKHfdP+ZdMh4fIWuOsw==
+	t=1796903608;
+	b=eiqlJKmzNB1MtouTOIIFMpbCAg6zo/oqXZXEKm622YsIF+gffzf8/b+ZSNFCvdMNiMSb
+	 JbKjvzpWpj/8rq0kF86U0s7WfnmGHb2VEuo0TFh9DgqYW3f/6QdZeaP4HmlZ8N6+VV9f6
+	 tcqfV0oFGhhI7I/Lf1TeregS3aFyrRfElbfB8kYTS5kYE5P5bktzTbQxsjnEdbR05bVKF
+	 Wl8N7j92N8BsBqUUle9CtT1RXh/UACflWoUuGzVkO0/HFq/zcVqakBGXQL+YTz9uevMFF
+	 iWJGFDZJPq1R4g4m0QK/Np+uu7/9iZH+ym/tlLjX2lW4E6/JC1PD35C0kh3owTURAIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903608;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=OyMYfLZfeuT42fGQ6Cv4UbUCU37CwYCPhfIjdZxT+ss=;
-	b=k60LeNsuDuHNJu6HaVnXX25AmCk9m27vuChpFHnE+3okuxxELjwuhFZlWTkgo996x+vx
-	 dxWQwkk1cQ8TrTQZGNuThXF7U7TF8FNaxBO1DbrfTLBwk1rvSmf77k3QozOZqHdRR7LjM
-	 +1jRob5dMYhZ/E1LUDQtQxfkuk2rwaFpsFXCO6hApUzc+XfBQz1eQPGUP0SoMBPvBxBTM
-	 DVOJ+oYAO7CpZztTodVEsPXS/PDAqODtJ7J079a0IkfMXQm0VVDqcfGJNPXYLsmhu7Urk
-	 DAEfTJdLd1dt1MKYmGiy6+q0VxsWNP85izFxfSdrsFdP1tYX9FVBIotwlxcSztciE0w==
+	bh=LXeYFYPlJZxGFtGR77mhDPmQ0c/dhh81SG6hAgmCc8A=;
+	b=R1f8ZPWHcQnzalElXagdkDpotZvJVk7+jKhn5OQEhVblp6sZNaA91915RN2zbdYu0a+9
+	 PogaZPtw5MIR00Bey27yOzYvuUGkUKoi5anSrEwoBNXGx6ghRxe2mPuSW3v6ba5lyQ2zw
+	 XAinpevpbi83z5N/O5PLnlmwNMDkBeh6GwtcMuAPTh+uUWn0fqDUfRNEkuWmD1DAmxF1u
+	 IPumWUdd/Ui0p0rqdY2IuKt8avxB2bdo+u8YSo5BV3t2D7qrf/F/6rYQhmRlK5xXavpjY
+	 tYGM5KhT/vfdvWWJDf71gwI1GbUZIbLO5uPy7fnvpGGM72eUFlt28AWH9IEnTfWO3rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzaLA3PE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kpJ0w/Do";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB6F606A338;
-	Thu, 10 Dec 2026 11:53:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18AC2606A68D;
+	Thu, 10 Dec 2026 11:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzaLA3PE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68CBF1F00A04;
-	Thu, 10 Dec 2026 11:53:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpJ0w/Do
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 757801F00A17;
+	Thu, 10 Dec 2026 11:53:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903606;
-	bh=OyMYfLZfeuT42fGQ6Cv4UbUCU37CwYCPhfIjdZxT+ss=;
+	s=k20260515; t=1796903608;
+	bh=LXeYFYPlJZxGFtGR77mhDPmQ0c/dhh81SG6hAgmCc8A=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kzaLA3PEdF3VvmGk2daaiGZIpDRPBRMDnVxoQXkQop8IwIiRSRZYLo5okxAN7ccAG
-	 w54ghG9Cg3vng2thFz1phy4EZJJc7KmKlB1eWppSMmtBAksVGIGk+CnMxIxfdyvCeC
-	 X0NpnjV6FAx59ccG0qUu0nLPoFNKHtEeNOukm9YykGGaEOpvqZ8DS8jbYNd/r7Tg5K
-	 JHIzRvCCK87nsQecDgYZzhf1XGPIS/CoZ8d0hJw0mm7vIoSz/gnqMB6BT8lq9rfP/g
-	 JHPC/3kfVU4PQGS10hq+T2rACUT9lhD2giFy3nhNOoDejLV8ivD1NRvKrBwFTQIonA
-	 bAxmrIUNj7nCg==
-Subject: Re: [PATCH net-next v3 06/13] net: sgi: ioc3-eth: do not wait for the
- link timer in ioc3_init
+	b=kpJ0w/Do4ednVR0pHPCk6rD+NFqot5ro6n7dhU3CqGE3wV99DsMFnGC31D1cqctgD
+	 xwWPvngX3gFnqFM3Z6ah1oEqxs427WlCxEfrn/GMumQsr93Kmw7JQRnWtkj7zChstt
+	 KUrA3lu948rtP7Rqk1ZHblDtlr4RgDiTYMNN4ts1miJTrGzWgRDGllJQErtVwf5ZQJ
+	 uTFade4WLZzzB2rhhqRxzbsHJpaeNeA6jJSoYpjV9z8mNqVYxPYyvlEkiyPzsLqM94
+	 9W9r4wLUvKrcBbq7vGYbGivmKNgVAFHkAg14u6TE2IKRktg1hqn2QmZa3mVNUQ861Y
+	 R2Ozd2va7Cljg==
+Subject: Re: [PATCH net-next v3 07/13] net: sgi: ioc3-eth: stop the chip under
+ ioc3_lock in ioc3_close
 From: netdev-bot+sashiko@kernel.org
 To: kaloz@kernel.org
 Cc: tsbogend@alpha.franken.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-mips@vger.kernel.org
-Date: Thu, 10 Dec 2026 11:53:26 +0000
-Message-ID: <179690360600.3148.3058134114461204884@kernel.org>
-In-Reply-To: <20261207115005.32526-7-kaloz@kernel.org>
-References: <20261207115005.32526-7-kaloz@kernel.org>
+Date: Thu, 10 Dec 2026 11:53:27 +0000
+Message-ID: <179690360703.3148.6164397922570552916@kernel.org>
+In-Reply-To: <20261207115005.32526-8-kaloz@kernel.org>
+References: <20261207115005.32526-8-kaloz@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,82 +70,88 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The patch removes timer_delete_sync(&ip->ioc3_timer) from
-  ioc3_init() (drivers/net/ethernet/sgi/ioc3-eth.c, around line 726).
+- [Low] This patch needs the previous patch in the series, but its commit
+  message does not say so.
 
 --
 
-net: sgi: ioc3-eth: do not wait for the link timer in ioc3_init
+net: sgi: ioc3-eth: stop the chip under ioc3_lock in ioc3_close
 
-This patch removes timer_delete_sync() from ioc3_init(). ioc3_init() can
-run from hardirq context, or with ioc3_lock held. The link timer now keeps
-running across resets, and ioc3_stop() clears the RX/TX enable bits in
-ip->emcr so the timer cannot write them back. The ioc3_mii_start() re-arm
-in ioc3_timeout() is also dropped.
-
-Closes: https://lore.kernel.org/all/179504054981.3136.8539477779059154181@kernel.org/
+This commit takes ioc3_lock around the ioc3_stop() call in ioc3_close().
+The goal is to stop a concurrent ndo_set_rx_mode on another CPU from
+writing the RX and TX enables in ip->emcr back to the chip after it has
+been stopped.
 
 > diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-> index d2cff1c912119..1373a2f0357f8 100644
+> index 1373a2f0357f8..35917de1a4d44 100644
 > --- a/drivers/net/ethernet/sgi/ioc3-eth.c
 > +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-> @@ -728,8 +728,6 @@ static void ioc3_init(struct net_device *dev)
->  	struct ioc3_private *ip = netdev_priv(dev);
->  	struct ioc3_ethregs *regs = ip->regs;
+> @@ -826,7 +826,9 @@ static int ioc3_close(struct net_device *dev)
 >  
-> -	timer_delete_sync(&ip->ioc3_timer);	/* Kill if running	*/
-> -
+>  	netif_stop_queue(dev);
+>  
+> +	spin_lock_irq(&ip->ioc3_lock);
+>  	ioc3_stop(ip);
+> +	spin_unlock_irq(&ip->ioc3_lock);
+>  
+>  	ioc3_free_rx_bufs(ip);
+>  	ioc3_clean_tx_ring(ip);
 
 [Severity: Low]
+Does this fix depend on the previous patch in the series, "net: sgi:
+ioc3-eth: do not wait for the link timer in ioc3_init"?
 
-Without this timer_delete_sync(), ioc3_open() no longer makes sure the
-link timer is idle before it arms it:
+The lock here only closes the race because that earlier patch made
+ioc3_stop() clear the enable bits in the software copy:
 
-ioc3_open()
-    ioc3_init(dev);
+drivers/net/ethernet/sgi/ioc3-eth.c:ioc3_stop() {
     ...
-    ioc3_start(ip);
-    ioc3_mii_start(ip);
-        add_timer(&ip->ioc3_timer);
-
-Within this series that works, because the earlier patch "net: sgi:
-ioc3-eth: finish PHY setup before registering the netdev" removed the
-probe-time arming. Without that patch, ioc3eth_probe() arms the timer
-before register_netdev():
-
-ioc3eth_probe() {
-    ...
-	ioc3_mii_start(ip);
-	ioc3_ssram_disc(ip);
-	eth_hw_addr_set(dev, mac_addr);
+	/* Keep later writes of ip->emcr from re-enabling DMA */
+	ip->emcr &= ~(EMCR_TXDMAEN | EMCR_TXEN | EMCR_RXDMAEN | EMCR_RXEN);
+	writel(0, &regs->emcr);			/* Shutup */
     ...
 }
 
-The callback then keeps re-arming itself. So the timer is pending at the
-first ndo_open, and the timer_delete_sync() in ioc3_init() was the only
-thing that cleared it.
+Without that line, ioc3_stop() only does writel(0, &regs->emcr). The
+enable bits that ioc3_start() set in ip->emcr stay set.
 
-This patch carries Fixes: cfadbd298e8b and a bare Cc: stable. What
-happens if it is backported without the probe change?
+In that case the race does not need a second CPU. __dev_close_many()
+calls ndo_stop() before it clears IFF_UP:
 
-The first "ip link set up" would then call add_timer() on a pending
-timer. In this tree that hits WARN_ON_ONCE(timer_pending(timer)), which
-is fatal with panic_on_warn. In v6.1 and older stable trees, add_timer()
-has BUG_ON(timer_pending(timer)) instead.
+net/core/dev.c:__dev_close_many() {
+    ...
+		if (ops->ndo_stop)
+			ops->ndo_stop(dev);
 
-Could the Cc: stable tag note that "net: sgi: ioc3-eth: finish PHY setup
-before registering the netdev" has to be applied first?
+		netif_rx_mode_cancel_retry(dev);
+		netif_set_up(dev, false);
+    ...
+}
 
-The commit message also leaves out two things. ioc3_timeout() no longer
-re-arms the timer through ioc3_mii_start(). And ioc3_open() now depends
-on nothing arming the timer before open, and on the timer_delete_sync()
-in ioc3_close(). Could the message say this?
+ioc3 has no ndo_set_rx_mode_async and no ndo_change_rx_flags, so
+__dev_set_rx_mode() takes the synchronous path. A dev_mc_add() in that
+window reaches ioc3_set_multicast_list(), which does:
 
->  	writel(EMCR_RST, &regs->emcr);		/* Reset		*/
->  	readl(&regs->emcr);			/* Flush WB		*/
->  	udelay(4);				/* Give it time ...	*/
+	ip->emcr &= ~EMCR_PROMISC;
+	writel(ip->emcr, &regs->emcr);
 
-[ ... ]
+At that point the old TX/RX DMA enable bits are still set. Can this turn
+DMA back on after ioc3_free_rx_bufs() and ioc3_clean_tx_ring() have freed
+the buffers? Holding ioc3_lock in ioc3_close() would not prevent it.
+
+Mainline is fine once both patches are applied, so the concern is the
+stable backports. This two-line hunk will probably apply cleanly to older
+trees. The prerequisite may not: it removes a timer_delete_sync() line,
+and older trees probably still call it del_timer_sync(). If this commit
+is backported alone, the bug would look fixed but would still be there.
+
+Could the commit message name the dependency? For example:
+
+    Cc: stable@vger.kernel.org # depends on "net: sgi: ioc3-eth: do not wait for the link timer in ioc3_init"
+
+Another option is for the earlier patch's commit message to say that its
+ip->emcr clear is also what stops ndo_set_rx_mode from re-enabling DMA
+after close.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207115005.32526-1-kaloz%40kernel.org

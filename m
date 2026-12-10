@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900967;
-	b=DdlP8D8B4bFmt9VXUcDr6L9Pn+ZjXgCPRkziq7KW4+CqRXwAIlpnivyrc6fL+h2V00i6
-	 nIqHrYdoL1WmCJPCe89bvjOs6m6Jx8qbnNQgXNWwfYlmpq4w1b6qOFBaVYtKI14dT5E54
-	 LiMCQzkQGoAD3dEJIG9s/PR65vsfyuLj82GOs6Rt6b0W3P2Wa/1Vn5IpqiKxm6xOCl/EX
-	 RY7b5bu4+X7kXJulEbepZcMYSDCSioqiF/of8z0EVA3WPdSkaz+ixn8kCTcQOjFhUpKOt
-	 AClL5SEa8uJ+f6TIHWKjp5Q1mPCRchAj6vSxkczoOqJJa40ULYkhHYjBdOkEJ/7lN/w==
+	t=1796903602;
+	b=F8BFD5wFsRoCgVk1XLzkupb5w/LCeCRyCywbGbiAbmxTz33xuRY7zMlYCgnP+kMmg4Q+
+	 zJ5w3Ucc0yrs8uWFrp1naZQ9w9Db05d7k06mZJNaqT2TusN80RkCSHl+KJ/mCp0MXcLQy
+	 +12Ts5wjkgbyYZ4QZh2tTKJG8qymtden1RtMIovg85WvHFgOnI0YHE5vTkr/HnG/v0sSa
+	 Z9ZKWC5AZXynvXo/HIesfq+5Dxm85vDQ9yVWVT7Qu+SQIFiCUu3gIQFyqN76QCs5lxa5C
+	 g2bLj3TaxHYqnxyhfkgmQBp+mBQhil24gBoUndpubZPuR4ZwBO5TwEgU33JD5aBpAKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900967;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+da1nfUGdCaJXy1Py5UvJ6q3aBP6kE4ni9YHeYTZWVw=;
-	b=Ia58B6OacNkb4UyGawxzFGuO/6hC2qBipMAfShfWdKQzGe/7GM/kEY8q35uKUcNKOePq
-	 pIcywlfjLwE+ZlQeaZb5dgsPrR1L95oDvbUa0DTMhaxYJ7INCBb5fhJC9L/pnpz9Ea7T+
-	 Xf/1+rtCzT67bAa5Sn3kmklhwSMAGkPSpSsm6jajrryQuKrgpbG1Nmqr3tHYpYHnmZt5y
-	 c5460ZDO9kV2qlARa7+mznjE8jQd3A2c3X7UUC/gV+/9+VOmelPwUKNYHzpfKUAnPofdS
-	 P/RVcSUR9hjVpNjeB0WHcndN7BNpnKU4dztWXuhWqAXznW/5Yt+XxYU1Sk3PTiLntDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903602;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xZo4EaKiGwCLzb428S0dDxjSfhKFihpcCgi7Ho0ZMOM=;
+	b=oKO77PDm5nusK2hoHrF4za0UGFaKFkembhBbobqTspUOpO6EfhdGMyd3CzIKPQKMFAI7
+	 g+w9sWr57qu0bhBQ5cYqLpNFWrniU45Q9KebpwkWmR4M9HQAU37C8UwCL+89aN/i3Vvhr
+	 sVvtIsRLwCptgs96vOBMDukR/AXaPLBNyx4B14bxm+PPfNhf/5weoYtX1aiES00n0cie0
+	 mnjWHQOOyO8a5a7FU22CoSLrDbC3VSvSrVD9ZdLIQEXEE/gBOD0e5C+vFTRvh8xoCbnpQ
+	 q1wFHjpYEWzLvAz7dK8cEaQEO64Qn58essmF02hx6Eql/d8z5q1rTCvTP9ZYHiPdABA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alpha.franken.de;
-	spf=pass smtp.mailfrom=alpha.franken.de;
-	arc=none smtp.remote-ip=193.175.24.41
-Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBiADG5v;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6952606A31D;
-	Thu, 10 Dec 2026 11:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6952606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id 15A6510041D; Thu, 10 Dec 2026 12:09:17 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 3B256C07CF; Thu, 10 Dec 2026 10:17:16 +0100 (CET)
-Date: Thu, 10 Dec 2026 10:17:16 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Brian Masney <masneyb@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Alban Bedel <albeu@free.fr>,
-	Antony Pavlov <antonynpavlov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, Nicolas Thibert <nithibert@gmail.com>
-Subject: Re: [PATCH v6 0/7] clk: add a driver for the ath79 PLL controller
-Message-ID: <axpuHB45Zt7yZZoj@alpha.franken.de>
-References: <20261208232309.156415-1-rosenp@gmail.com>
- <axoGL6B8q5x8Teko@x1g10>
- <CAKxU2N_t+w_R2oCh0bZrd-evK7UYrC9LSuSeKXP1KDedMrNsJg@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE40B606A31A;
+	Thu, 10 Dec 2026 11:53:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBiADG5v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E95531F0092B;
+	Thu, 10 Dec 2026 11:53:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903602;
+	bh=xZo4EaKiGwCLzb428S0dDxjSfhKFihpcCgi7Ho0ZMOM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iBiADG5vHUtmR/H/e+I6Zyi6ePbJMjGbbjBAmNanlYftrh0uyAGeObYSRudYZiLmC
+	 TY4I8aCcbWKWx6rS8o5Oig2JgYyz53PQUy2ZvMi2JBbh4ktu1rPLJ9APB+vcXJ7Pc0
+	 GHjwmPwN03pREhva6BieWGtVShUzh+k5u7MXtut5bx829ANW1EHBofUKBtTi/64jJL
+	 R36Lav1xqvN1DJj4bpfjRdjf2EGwRJj4Vlg0LV5F0wplqa2brWEi32vK63kWFNd+zW
+	 bPZYuDUdDEhfUwNxLW7Ga0F6PjN2Cc+1I/3SmG9aw4dcEwZhE0ux6nWt/2EVjv/V1P
+	 gpBRnlEeoXdrw==
+Subject: Re: [PATCH net-next v3 01/13] net: sgi: ioc3-eth: stop handling
+ events after an error reset
+From: netdev-bot+sashiko@kernel.org
+To: kaloz@kernel.org
+Cc: tsbogend@alpha.franken.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-mips@vger.kernel.org
+Date: Thu, 10 Dec 2026 11:53:21 +0000
+Message-ID: <179690360152.3148.11476494728374563548@kernel.org>
+In-Reply-To: <20261207115005.32526-2-kaloz@kernel.org>
+References: <20261207115005.32526-2-kaloz@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -61,165 +63,110 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKxU2N_t+w_R2oCh0bZrd-evK7UYrC9LSuSeKXP1KDedMrNsJg@mail.gmail.com>
 
-On Wed, Dec 09, 2026 at 06:11:46PM -0800, Rosen Penev wrote:
-> On Wed, Dec 9, 2026 at 5:53 PM Brian Masney <masneyb@kernel.org> wrote:
-> >
-> > Hi Rosen,
-> >
-> > On Tue, Dec 08, 2026 at 03:23:02PM -0800, Rosen Penev wrote:
-> > > The clocks of the Atheros/Qualcomm ath79 MIPS SoCs are set up by
-> > > arch/mips/ath79/clock.c, a CLK_OF_DECLARE driver that registers every
-> > > clock before the driver core is up. This series replaces it with a new
-> > > driver in drivers/clk.
-> > >
-> > > Only the reference and CPU clocks are registered early, with
-> > > CLK_OF_DECLARE_DRIVER(), because the MIPS timer needs the CPU rate from
-> > > plat_time_init(). A platform driver bound to the same node registers the
-> > > DDR, AHB, MDIO, UART1 and PCIe clocks. Until it does, the early provider
-> > > returns -EPROBE_DEFER for them. clk-mt7621 uses the same scheme.
-> > >
-> > > Patches 1 and 2 move the two remaining non-clock duties out of the arch
-> > > clock code, so that it only uses its own registers and the clk API: the
-> > > QCA956x timer interrupt workaround, and the reference clock that is
-> > > read from the bootstrap pins when the device tree has no rate. Patches 3
-> > > and 4 drop ATH79_CLK_END, which is not ABI, from the binding header, and
-> > > patch 5 adds the UART1 and PCIe PLL clock IDs. Patch 6 adds the new
-> > > driver, and patch 7 removes the old code.
-> > >
-> > > Tested on a TP-Link Archer C7 v2 (QCA9558) with an LLVM build. The CPU,
-> > > DDR, AHB and reference rates (960, 800, 266.67 and 40 MHz) match those
-> > > of the old code. The serial console, both GMACs, the PCIe PLL with a
-> > > QCA9880 behind it, and the WMAC all work, and no devices are left
-> > > deferred. The debugfs clk_summary, consumers included, is the same as
-> > > with v2, and stays the same when the clock-frequency of the reference
-> > > clock node is removed. These results are from v3; v4 only changes the
-> > > QCA956x rate calculation and v5 the QCA953x one, which the C7 doesn't
-> > > use. v6 was booted on the C7 again: same rates and clk_summary, no
-> > > deferred devices, and the PLL and watchdog drivers bound. The other SoCs are
-> > > not tested on hardware. For each SoC the rate calculation was compiled
-> > > in userspace together with the old code and fed 2 million random
-> > > register sets. The results are identical, except where the old code
-> > > overflowed 32 bits with register values that no real setup uses, and on
-> > > QCA956x, where v4 fixes the upper fractional part of the PLLs.
-> > >
-> > > The series is based on next-20261207, which has commit ee9a78f4e103
-> > > ("MIPS: ath79: qca953x: use the mean CPU PLL fraction when dithering")
-> > > from the MIPS tree. That fix is to arch/mips/ath79/clock.c, which patch
-> > > 7 removes, so patch 6 carries it over to the new driver.
-> > >
-> > > Changes in v6:
-> > > - Make COMMON_CLK_ATH79 impossible to disable on ATH79, so that
-> > >   COMPILE_TEST can't build an ath79 kernel without a PLL driver, and
-> > >   make it depend on HAS_IOMEM (review feedback).
-> > > - Take the early provider down while the platform driver fills in its
-> > >   clocks, and register it again, so that no lookup races with the
-> > >   update and orphans of the new clocks are reparented (review feedback).
-> > > - Register the platform driver at arch_initcall, so that the DDR and
-> > >   AHB clocks are there before the drivers that use them probe (review
-> > >   feedback). The ath79 watchdog, which got stuck at -EBUSY after a
-> > >   deferred probe, is fixed in a separate patch to the watchdog tree.
-> > > - Register the reference clock from the bootstrap pins only for an
-> > >   available fixed-clock node without a rate, and skip disabled PLL nodes
-> > >   (review feedback). A PLL node without the clocks property, which the
-> > >   binding has always required, is reported and not handled; the commit
-> > >   message of patch 2 now says so.
-> > >
-> > > v5: https://lore.kernel.org/linux-clk/20261207204207.55818-1-rosenp@gmail.com
-> > >
-> > > Changes in v5:
-> > > - Rebase on next-20261207.
-> > > - Use the mean of the dithered QCA953x CPU PLL fraction in the new
-> > >   driver, as commit ee9a78f4e103 now does in the arch code. Not tested
-> > >   on QCA953x hardware.
-> > >
-> > > v4: https://lore.kernel.org/all/20261114234222.88337-1-rosenp@gmail.com/
-> > >
-> > > Changes in v4:
-> > > - Fix the upper fractional part of the QCA956x PLLs, which the old
-> > >   code computed as (hfrac >> 13), always 0, and follow the formula in
-> > >   the QCA9563 datasheet. NFRAC[17:5] is not zero at reset, so rates now
-> > >   differ from the old code on QCA956x (review feedback). This part tested on
-> > >   Archer C7 v4.
-> > >
-> > > v3: https://lore.kernel.org/linux-clk/20261111215729.10683-1-rosenp@gmail.com/
-> > >
-> > > Changes in v3:
-> > > - Register the reference clock read from the bootstrap pins as the
-> > >   provider of the reference clock node instead of with clkdev, so that
-> > >   its other consumers, such as the AR933x UART, find it and fw_devlink
-> > >   doesn't hold the platform driver back when the device tree has no
-> > >   rate. Drop the clk_get_sys() fallbacks (review feedback).
-> > > - Wait for the PCIe PLL update to finish after each write in unprepare
-> > >   too (review feedback).
-> > > - Add the UART1 and PCIe PLL clock IDs in one patch (review feedback).
-> > > - Drop ATH79_CLK_END from the binding header instead of growing it, as
-> > >   the number of clocks is not ABI, after moving the old clock code off
-> > >   it (review feedback).
-> > >
-> > > v2: https://lore.kernel.org/linux-clk/20261110013646.1582970-1-rosenp@gmail.com/
-> > >
-> > > Changes in v2:
-> > > - Post the new driver as one patch, instead of moving
-> > >   arch/mips/ath79/clock.c to drivers/clk and cleaning it up over six
-> > >   patches (review feedback).
-> > > - Register only the reference and CPU clocks with CLK_OF_DECLARE, and
-> > >   the others from a platform driver (review feedback).
-> > > - Describe the SoCs with match data, and read the CPU, DDR and AHB
-> > >   selection of AR934x and later with one function.
-> > > - Keep mapping the AR934x SRIF block from its fixed address. It lies
-> > >   inside the wireless MAC registers, which ath9k claims, so it can't be
-> > >   a reg entry of the PLL node.
-> > > - Drop the clkdev registrations, which have no users.
-> > >
-> > > Claude Code (Claude Opus 5.5) was used while preparing this series. It
-> > > wrote most of the new driver from the old one, together with the
-> > > userspace test of the rate calculation. I reviewed and tested every
-> > > change and take responsibility for it.
-> > >
-> > > Rosen Penev (7):
-> > >   MIPS: ath79: apply the QCA956x timer workaround in setup
-> > >   MIPS: ath79: move the bootstrap reference clock to setup
-> > >   MIPS: ath79: stop using ATH79_CLK_END
-> > >   dt-bindings: clock: ath79: drop ATH79_CLK_END
-> > >   dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
-> > >   clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
-> > >   MIPS: ath79: remove the old clock code
-> > >
-> > >  MAINTAINERS                           |   8 +
-> > >  arch/mips/ath79/Makefile              |   2 +-
-> > >  arch/mips/ath79/clock.c               | 688 ---------------------
-> > >  arch/mips/ath79/setup.c               | 119 ++++
-> > >  drivers/clk/Kconfig                   |  12 +
-> > >  drivers/clk/Makefile                  |   1 +
-> > >  drivers/clk/clk-ath79.c               | 823 ++++++++++++++++++++++++++
-> > >  include/dt-bindings/clock/ath79-clk.h |   4 +-
-> > >  8 files changed, 966 insertions(+), 691 deletions(-)
-> > >  delete mode 100644 arch/mips/ath79/clock.c
-> > >  create mode 100644 drivers/clk/clk-ath79.c
-> > >
-> > >
-> > > base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-> >
-> > This series doesn't apply to my tree, and I don't know which tree the
-> > commit 065bc586f60ad077f3887e9d1ebf3b8b9600aecf is from.
-> linux-next
-> Turns out, it doesn't apply to clk-next since it's missing a commit
-> from arch/mips . I'll just include it in the new driver.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-having the same patch in two trees doesn't sound like a way forward.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-As this series also touches arch/mips merging via mips-next might be
-the better option.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Brian, if you are ok with that, I need your Acked-bys for the clk parts.
+- [Medium] In ioc3_interrupt() (drivers/net/ethernet/sgi/ioc3-eth.c), the
+  new early return only covers the invocation that called ioc3_error().
 
-Thomas.
+--
+
+net: sgi: ioc3-eth: stop handling events after an error reset
+
+This patch makes ioc3_interrupt() return right after ioc3_error(). That
+way ioc3_rx() and ioc3_tx() do not run against rings whose buffers the
+reset just freed. It fixes a NULL skb dereference in ioc3_tx() that
+happens when ioc3_alloc_rx_bufs() fails and the chip is left stopped.
+
+> diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
+> index ee284a4f75ff2..0199b10bdf1e4 100644
+> --- a/drivers/net/ethernet/sgi/ioc3-eth.c
+> +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
+> @@ -540,8 +540,11 @@ static irqreturn_t ioc3_interrupt(int irq, void *dev_id)
+>  	readl(&regs->eisr);				/* Flush */
+>  
+>  	if (eisr & (EISR_RXOFLO | EISR_RXBUFOFLO | EISR_RXMEMERR |
+> -		    EISR_RXPARERR | EISR_TXBUFUFLO | EISR_TXMEMERR))
+> +		    EISR_RXPARERR | EISR_TXBUFUFLO | EISR_TXMEMERR)) {
+> +		/* The reset freed the buffers these RX/TX events refer to */
+>  		ioc3_error(dev_id, eisr);
+> +		return IRQ_HANDLED;
+> +	}
+>  	if (eisr & EISR_RXTIMERINT)
+>  		ioc3_rx(dev_id);
+>  	if (eisr & EISR_TXEXPLICIT)
+
+[Severity: Medium]
+This covers the call that ran ioc3_error(). Is the next call to
+ioc3_interrupt() also covered?
+
+ioc3_interrupt() is registered IRQF_SHARED and acts on the raw EISR value.
+It does not mask that value with the EIER it programmed. It also has no
+way to tell that a failed reset tore down the rings.
+
+There is a window between the writel(eisr, &regs->eisr) acknowledge and
+the ioc3_stop() call in ioc3_error(), because the net_err_ratelimited()
+calls run first. A TX completion or RX timer event in that window can
+latch EISR_TXEXPLICIT or EISR_RXTIMERINT again.
+
+ioc3_stop() only writes 0 to EMCR and EIER, and ioc3_init() only pulses
+EMCR_RST. Nothing on the failure path clears EISR. By contrast,
+ioc3_setup() in drivers/mfd/ioc3.c clears it explicitly:
+
+    writel(0, &ipd->regs->eth.eier);
+    writel(~0, &ipd->regs->eth.eisr);
+
+That suggests EISR is a sticky write-1-to-clear register.
+
+Suppose the handler runs again in this state. ioc3_tx() starts at
+tx_ci == 0 and walks up to the stale ETCIR index. ioc3_clean_tx_ring()
+has already set every tx_skbs[] entry to NULL:
+
+ioc3_tx() {
+    ...
+	while (o_entry != tx_entry) {
+		packets++;
+		skb = ip->tx_skbs[o_entry];
+		bytes += skb->len;
+    ...
+}
+
+The RX side has a similar problem. ioc3_alloc_skb() does not write *skb
+when it fails. So rx_skbs[rx_ci] can be NULL, or an skb that
+ioc3_free_rx_bufs() already freed, and ioc3_rx() then reads skb->data
+from it.
+
+The handler can run again with EIER == 0 in several ways:
+
+- the Bridge/Hub latched an interrupt during the ioc3_error() window
+- another device on the shared line raises one
+- free_irq() in ioc3_close() calls the handler under CONFIG_DEBUG_SHIRQ
+- later in this series, the handler waits on ioc3_lock on another CPU
+  while the reset in ioc3_timeout() fails, then reads EISR after the
+  teardown
+
+Later patches in the series stop the engines from being re-enabled.
+ioc3_stop() clears the enable bits in ip->emcr, and the queue is stopped
+on failure. Those patches do not seem to add a failed-state check or an
+EISR clear, so this path stays open at the end of the series.
+
+All of this depends on whether EMCR_RST or EIER = 0 clears EISR, and the
+code does not show that. The commit message does rely on ETCIR surviving
+EMCR_RST.
+
+Could EISR be cleared after ioc3_stop(), once the engines are off?
+Another option is to mask eisr with the programmed EIER, or with a
+rings-valid flag kept under ioc3_lock. Then ioc3_rx() and ioc3_tx()
+would be skipped when the rings are not set up.
 
 -- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207115005.32526-1-kaloz%40kernel.org

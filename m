@@ -1,59 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903612;
-	b=dAWNyPwXam9HNXLVfkTmCZ+1r5YPCyJ4W1q8Lrny4G4gEw8wna4NIJBIZM4lJGZDEK6U
-	 nlG3eraycCo2vkY1nSk5AgVqXAhjYWt/PQCGFQSAnzKOS2waLBxAZFx62zdyBG3Xg1zcf
-	 tUqHHyWrWrEHQR/+FSXX/XL5Z68a+Xyhwt0wNnm7A5uiKxPmW//z2LRHTgaG1oH3vqeak
-	 c8O1zye85ynH237yORBqiL2C/GzFg7DNUAYndx5YsomS61X3Up6SldMDsk6iqawR6GoQ2
-	 JtmEUquT6DC4Ay+KRj6uEpV/d3O2rGyBRYK7VU8b8kzpimHVx62VBd2EbfIHJO2kDmQ==
+	t=1796904265;
+	b=2zOA/5Qc37qYpPqEhp7pOcdKZpRJj73j79lnRmjAjmvRyTOwO4MKX72slRsIMA5driR5
+	 ckgSgANqgm+sw3lVLhT/ygadRW31ATKcFy5EHm1Sm16vHBSUpNOerJbxW/Q1AT80eyiUW
+	 7pNbd0iY35Yq6rM8OIEeZClagRphYR890j2z2YoZdwDA/3spGhOk/nYgJmU0OD0nML62C
+	 55ZA6kEbb0sJq4QNg0pYwG0NBXoC2h+hHy7NwSGlO9SJZAuhhxEvAFmoPF9C6WSgDUZz/
+	 hOE4fBOZGDHFOxxbsJk1y+waWCpgc6pwDJEDi1N8W4yZihw+SYlrn77Xt5+TKhP0qmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903612;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=8qcLGrcHHefJc+7EUL/mVX36BduXwPy0KdikxiQTGc0=;
-	b=fhNkXNFVovxu4ZBqkrztXSsoMTc2BKSOKtq+lpmmoQawkd5HBC5kg0UP19AFLypnm6Ug
-	 qvxiaK5fBxI8mo6XlOTAiSKLdYtBVGtK2yv7MXufQJ2Nsu1me401iTD99CBnUAc1vxwnD
-	 4Uko0NXiMBJ09aGd52f1tgXlkpPwbdRdWnAaTqVrPgNJibRuRNCJQ0bnTEY4Tfo/BYuxQ
-	 S2aSt2X2T90AjehfXnD9/mmlwFgO+LcbVXpk6ZAaOus9doWGYlUg+v+Xf9BHPRxVegl2V
-	 3JJjw6KNP3eTRTtqw9pAd7M1SOlGWOXRGP+N9MHT+UOEOQBYwU/E1VIf3Jst+cVH31Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904265;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=DnmUS62Io37ZJ7MvEPU9U5zkyAiKxQ+GMqBhsTgHBVk=;
+	b=3G1pq1DG4bA101lUb8997VBLMBGBpyfSOoSiibcgnuTzd9IbDA8U0GlzA8iA0x/nlVb5
+	 QYoE6nL9E+Ny+pWC1k5sGwTPRixgE03bWxPtL0JERuZtL1G99a6JiCBJi306rPRkbNDaE
+	 NobIvS+u74QpFQ7qnul+nbmdibv0ry2fvDgio2qem4d+Sv7iuFd/Ea0dyQePrrYAy9FVq
+	 obYPiIK5l+gp4W98Mp2sPXpLPJHtPjfit5DLy4dimhOxnchowF7kXsevemywTcPDcj+Hf
+	 GWgXzmiOONhm/Z0emIjR8xYS7Q/66TJ9Rd5dz1tQbJ+rdmMKxK5ZSxNOaIZMgIZCXzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwqeSqgH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Olemmiz8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD18606A6B2;
-	Thu, 10 Dec 2026 11:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44286606A31A;
+	Thu, 10 Dec 2026 12:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwqeSqgH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E403B1F00A10;
-	Thu, 10 Dec 2026 11:53:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Olemmiz8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6E61F00A04;
+	Thu, 10 Dec 2026 12:04:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903612;
-	bh=8qcLGrcHHefJc+7EUL/mVX36BduXwPy0KdikxiQTGc0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CwqeSqgHFYsH6vTJ8pTGLcC3Oz0ZWl4TqFesIm6LZUU/uorjfctqU5vG5uUX6aOfm
-	 T7AOFa31iQd5QrReUgVpSnh6DQAvXlVfZDHzHZJRXTjALf1oPhbaAxnBP5h30tphUV
-	 6QKLirmbczvOnuNX2WqCsXE4Az2CxOP65o7S6yriGvzau2DD/HZjZwk5tyN8T/tUXf
-	 Qb8ARcTO9fBjk8wqLaPERDl6M79y1RBNuyBEOS6y9NeLvvRClGDnTeaSJQypHMkBSG
-	 N8z0NYskLpyQIGQ4KllIKBWaFynty1E3rSTyXi7En27JMuGz8wwdNe8cZsHVThe2MV
-	 qsI7fYPbCb21Q==
-Subject: Re: [PATCH net-next v3 12/13] net: sgi: ioc3-eth: bound MDIO waits,
- scan for the PHY only in probe
-From: netdev-bot+sashiko@kernel.org
-To: kaloz@kernel.org
-Cc: tsbogend@alpha.franken.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-mips@vger.kernel.org
-Date: Thu, 10 Dec 2026 11:53:31 +0000
-Message-ID: <179690361146.3148.4136238616844925363@kernel.org>
-In-Reply-To: <20261207115005.32526-13-kaloz@kernel.org>
-References: <20261207115005.32526-13-kaloz@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796904264;
+	bh=DnmUS62Io37ZJ7MvEPU9U5zkyAiKxQ+GMqBhsTgHBVk=;
+	h=From:To:Cc:Subject:Date;
+	b=Olemmiz8w6uSYoPic/8ubx44IPkbQB4pbwUg3fjMEZ6PGCtRc+OtKz3rdoMXNwEWj
+	 8DGiRD5jcrGJkFjltTmWKPe3qLM17qNVNooNfrDg8ajAyxTuVvWUa7C9bzlLQVM5RZ
+	 7Nj9urs4cOKA32zDj3NhzdE7/NdiNsfEVOo5XhXow5NZUMFGrJW+ILpqZGcXxp9rRu
+	 N+K20QfLhpmkBfiNOEEKdV/F0VzfgvTff2FmbzrxApFCUvvoUCDlq5KHJZzNw36qDf
+	 a6sBIyal+4u/JrjDsB+KGHWQZXXdBNx/42n1wJP77ltaz/0ElIISUSPoKRlh6YwkxW
+	 /XpabcKZbl6Iw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	Abhishek Sahu <absahu@codeaurora.org>,
+	Andy Gross <agross@codeaurora.org>,
+	Archit Taneja <architt@codeaurora.org>,
+	Artem Bityutskiy <artem.bityutskiy@linux.intel.com>,
+	Bastian Hecht <hechtb@googlemail.com>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	Brian Norris <computersforpeace@gmail.com>,
+	Gabor Juhos <j4g8y7@gmail.com>,
+	Guennadi Liakhovetski <g.liakhovetski@gmx.de>,
+	Harvey Hunt <harveyhuntnexus@gmail.com>,
+	Hui-Ping Chen <hpchen0nvt@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	linux-mtd@lists.infradead.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Md Sadre Alam <quic_mdalam@quicinc.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Paul Cercueil <paul@crapouillou.net>,
+	Richard Weinberger <richard@nod.at>,
+	Stephen Boyd <sboyd@codeaurora.org>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Vipin Kumar <vipin.kumar@st.com>
+Subject: [PATCH v2 00/10] mtd: nand: Fix Critical and High issues reported by Sashiko
+Date: Thu, 10 Dec 2026 12:03:24 +0000
+Message-ID: <20261210120417.2190495-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -63,181 +82,85 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+These issues were reported by Sashiko.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+This series addresses ten Critical and High severity reports across the
+MTD raw NAND and QPIC drivers, rebased onto mtd/nand/next.  The fixes
+cover Ingenic BCH register offset and ECC error-correction bounds,
+Qualcomm NAND raw codeword length, bad-block error propagation, and BAM
+DMA descriptor lifecycle, Renesas SH FLCTL DMA completion and unmap
+handling, FSMC dead DMA removal, and Nuvoton MA35 controller subpage
+buffer sizing.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+v1 => v2:
+ - Collect Reviewed-by tags from Paul Cercueil on the JZ4725B patches
+ - Clarify the 9-bit Reed-Solomon symbol vs byte-offset bounds in
+   jz_nand_correct_data()
+ - Terminate and synchronise BAM DMA channels on submission error in
+   qcom_submit_descs() and update the commit message for nand/next
+ - Replace the FSMC DMA fix with dead-DMA removal as suggested by
+   Miquel Raynal (dropping the Stable tag)
+ - Rework the Nuvoton MA35 fix to grow the shared controller buffer via
+   devm_krealloc() under nand->controller.lock as suggested by Miquel
+   Raynal
+ - Rebase onto mtd/nand/next
 
-- [Medium] When ioc3_mdio_wait() times out (MICR_BUSY still set after 1
-  ms), ioc3_mdio_read() in drivers/net/ethernet/sgi/ioc3-eth.c returns a…
-- [Medium] If the first MICR_BUSY wait in ioc3_mdio_write()
-  (drivers/net/ethernet/sgi/ioc3-eth.c) times out, the function returns…
+Cc: Abhishek Sahu <absahu@codeaurora.org>
+Cc: Andy Gross <agross@codeaurora.org>
+Cc: Archit Taneja <architt@codeaurora.org>
+Cc: Artem Bityutskiy <artem.bityutskiy@linux.intel.com>
+Cc: Bastian Hecht <hechtb@googlemail.com>
+Cc: Boris Brezillon <bbrezillon@kernel.org>
+Cc: Brian Norris <computersforpeace@gmail.com>
+Cc: Gabor Juhos <j4g8y7@gmail.com>
+Cc: Guennadi Liakhovetski <g.liakhovetski@gmx.de>
+Cc: Harvey Hunt <harveyhuntnexus@gmail.com>
+Cc: Hui-Ping Chen <hpchen0nvt@gmail.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-mips@vger.kernel.org
+Cc: linux-mtd@lists.infradead.org
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Md Sadre Alam <quic_mdalam@quicinc.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Paul Cercueil <paul@crapouillou.net>
+Cc: Richard Weinberger <richard@nod.at>
+Cc: Shan-Chun Hung <schung@nuvoton.com>
+Cc: Stephen Boyd <sboyd@codeaurora.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+Cc: Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Vipin Kumar <vipin.kumar@st.com>
 
---
+Lee Jones (10):
+  mtd: rawnand: ingenic: Fix BCH_BHERRn register offset in
+    jz4725b_correct()
+  mtd: rawnand: ingenic: Return corrected bitflip count in
+    jz4725b_correct()
+  mtd: rawnand: ingenic: Bound byte offset in jz_nand_correct_data()
+  mtd: rawnand: qcom: Pass raw_cw to nandc_set_read_loc() on raw reads
+  mtd: rawnand: qcom: Propagate read errors in qcom_nandc_block_bad()
+  mtd: nand: qpic_common: Clear and validate last_cmd_desc before
+    submission
+  mtd: rawnand: sh_flctl: Reinitialise dma_complete before DMA
+    submission
+  mtd: rawnand: sh_flctl: Fix DMA unmap on mapping and prep errors
+  mtd: rawnand: fsmc: Remove unreachable DMA support
+  mtd: rawnand: nuvoton: Grow controller subpage buffer for larger chips
 
-net: sgi: ioc3-eth: bound MDIO waits, scan for the PHY only in probe
-
-This commit replaces the unbounded MICR_BUSY spin loops in
-ioc3_mdio_read() and ioc3_mdio_write() with a 1 ms
-readl_poll_timeout_atomic() wait. It also removes the ioc3_mii_init() PHY
-rescan from ioc3_error() and ioc3_timeout(), so the PHY found at probe
-time is kept.
-
-> diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-> index 5be0d0b04c6bb..d1774399b62ff 100644
-> --- a/drivers/net/ethernet/sgi/ioc3-eth.c
-> +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-
-[ ... ]
-
-> @@ -256,6 +257,14 @@ static int ioc3_set_mac_address(struct net_device *dev, void *addr)
->  	return 0;
->  }
->  
-> +static int ioc3_mdio_wait(struct ioc3_ethregs *regs)
-> +{
-> +	u32 micr;
-> +
-> +	return readl_poll_timeout_atomic(&regs->micr, micr,
-> +					 !(micr & MICR_BUSY), 1, 1000);
-> +}
-> +
->  /* Caller must hold the ioc3_lock ever for MII readers.  This is also
->   * used to protect the transmitter side but it's low contention.
->   */
-> @@ -264,12 +273,15 @@ static int ioc3_mdio_read(struct net_device *dev, int phy, int reg)
->  	struct ioc3_private *ip = netdev_priv(dev);
->  	struct ioc3_ethregs *regs = ip->regs;
->  
-> -	while (readl(&regs->micr) & MICR_BUSY)
-> -		;
-> +	/* The mii library takes any value as register content.  0 reads as
-> +	 * no PHY and no link, and adds no BMCR bit to a read-modify-write.
-> +	 */
-> +	if (ioc3_mdio_wait(regs))
-> +		return 0;
->  	writel((phy << MICR_PHYADDR_SHIFT) | reg | MICR_READTRIG,
->  	       &regs->micr);
-> -	while (readl(&regs->micr) & MICR_BUSY)
-> -		;
-> +	if (ioc3_mdio_wait(regs))
-> +		return 0;
-
-[Severity: Medium]
-On a timeout, ioc3_mdio_read() returns 0 and logs nothing. The mii
-library can't tell that 0 apart from real register content.
-
-The comment says this is harmless. That holds for BMSR and PHYSID1, but
-does it also hold for MII_LPA, MII_BMCR and MII_ADVERTISE?
-
-In the link timer, when the carrier goes from off to on:
-
-ioc3_timer()
-  mii_check_media(&ip->mii, 1, 0)
-    lpa = mdio_read(MII_LPA)          /* 0 on timeout */
-    media = mii_nway_result(lpa & advertise);   /* LPA_10HALF */
-    mii->full_duplex = 0;
-  ioc3_setup_duplex(ip)
-    writel(ETCSR_HD, &regs->etcsr);
-    ip->emcr &= ~EMCR_DUPLEX;
-
-Later ticks see old_carrier == new_carrier and return early, so MII_LPA
-is not read again. Can the MAC then stay at half duplex while the PHY is
-at full duplex until the link drops?
-
-The ethtool get path looks similar. mii_ethtool_get_link_ksettings(),
-reached through ioc3_get_link_ksettings(), always ends with:
-
-    mii->full_duplex = cmd->base.duplex;
-
-A 0 BMCR takes the autoneg-off branch and gives DUPLEX_HALF. A good BMCR
-followed by a 0 BMSR gives lp_advertising = 0, which resolves to 10 Mbps
-half duplex. Can a plain read-only "ethtool ethX" during a short MDIO
-stall push half duplex into the MAC on the next ioc3_timer() tick?
-
-There is also the ADVERTISE read-modify-write in
-mii_ethtool_set_link_ksettings():
-
-    advert = mii->mdio_read(dev, mii->phy_id, MII_ADVERTISE);
-    tmp = advert & ~(ADVERTISE_ALL | ADVERTISE_100BASE4);
-    ...
-    tmp |= ethtool_adv_to_mii_adv_t(advertising);
-    ...
-    if (advert != tmp) {
-        mii->mdio_write(dev, mii->phy_id, MII_ADVERTISE, tmp);
-
-If that read returns the fake 0, ADVERTISE_CSMA (the selector field) is
-dropped, and ethtool_adv_to_mii_adv_t() never sets it again. The write
-reaches the PHY if busy clears before the write's own wait expires.
-
-Wouldn't this write an advertisement word with no selector to the PHY?
-
-The old code spun until busy cleared, so it never returned a made-up
-value. As far as I can tell, the later patch in this series ("net: sgi:
-ioc3-eth: set ETCSR in ioc3_start") only touches ioc3_setup_duplex() and
-the ioc3_timer() locking, so the mdio helpers still behave this way at
-the end of the series.
-
->  
->  	return readl(&regs->midr_r) & MIDR_DATA_MASK;
->  }
-> @@ -279,16 +291,13 @@ static void ioc3_mdio_write(struct net_device *dev, int phy, int reg, int data)
->  	struct ioc3_private *ip = netdev_priv(dev);
->  	struct ioc3_ethregs *regs = ip->regs;
->  
-> -	while (readl(&regs->micr) & MICR_BUSY)
-> -		;
-> +	if (ioc3_mdio_wait(regs))
-> +		return;
->  	writel(data, &regs->midr_w);
->  	writel((phy << MICR_PHYADDR_SHIFT) | reg, &regs->micr);
-
-[Severity: Medium]
-If the first wait times out, ioc3_mdio_write() returns without writing
-MIDR_W or MICR. It logs nothing, and the void return gives callers no
-way to know the write was dropped.
-
-Callers update their software state as if the write succeeded. In the
-forced-media branch of mii_ethtool_set_link_ksettings():
-
-    if (cmd->base.duplex == DUPLEX_FULL) {
-        tmp |= BMCR_FULLDPLX;
-        mii->full_duplex = 1;
-    } else {
-        mii->full_duplex = 0;
-    }
-    if (bmcr != tmp)
-        mii->mdio_write(dev, mii->phy_id, MII_BMCR, tmp);
-
-    mii->force_media = 1;
-
-In the autoneg branch, mii->advertising is cached and the BMCR
-ANRESTART write can also be dropped, so autonegotiation never restarts.
-ioc3_set_link_ksettings() still returns 0 in both cases.
-
-generic_mii_ioctl() does the same for SIOCSMIIREG. It updates
-full_duplex, force_media or advertising from the value it intends to
-write, then calls mdio_write and returns 0.
-
-On the next tick, mii_check_media() in ioc3_timer() returns early
-because force_media is set, and ioc3_setup_duplex() programs ETCSR and
-EMCR_DUPLEX from the software duplex. The PHY keeps its old mode.
-
-Can this leave the MAC and PHY with different duplex settings, with
-nothing to correct it later? The old unbounded spin could not drop a
-write.
-
->  	ioc3_mdio_wait(regs);
->  }
-
-[ ... ]
+ drivers/mtd/nand/qpic_common.c                |  19 +-
+ drivers/mtd/nand/raw/fsmc_nand.c              | 181 +-----------------
+ drivers/mtd/nand/raw/ingenic/jz4725b_bch.c    |   4 +-
+ drivers/mtd/nand/raw/ingenic/jz4740_ecc.c     |  15 +-
+ .../nand/raw/nuvoton-ma35d1-nand-controller.c |  17 +-
+ drivers/mtd/nand/raw/qcom_nandc.c             |  19 +-
+ drivers/mtd/nand/raw/sh_flctl.c               |  17 +-
+ 7 files changed, 67 insertions(+), 205 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207115005.32526-1-kaloz%40kernel.org
+2.56.1.987.g2ec0ab4260-goog
+

@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903609;
-	b=3UxBNE2KAuDEhHSawFKRGv3mhoXeRu/WnesL4ttG2PRIIzRtHz99BFjY8MjiMxryYD4N
-	 X7qQA9rIXiJcADApqP4RHD2pPCrRmSCYbrM67fAKNGXKy58H98qWTfA+DJExsCISotJIP
-	 8p8FdLOJtDvNDP/LlG6ccNrfNiX88tALXOUfJY942YeeKFmlgFmunW9Py++rCBcqUv+jC
-	 a8lSBdHACvWDs7nk65egEUbdx/5uxBro3hSbq0GRaCBuGuVh9V18PGoBLreDf0r58oGj5
-	 d4v1PwlYJcNaMEa3iuubPqqSgZThaDIdRHFTq9kPOm98Pt4SySq02YJwX7IyOfc5b+w==
+	t=1796903610;
+	b=2NLB9xtaLAD/Dxpbely3QvHHT/J1DtWIJcqVCcxJsNQnyGMp8tT2cJHIh29F2wDw5h1M
+	 WgjPbTDmRt4eNlaWSeYGbk0j1V/AYTYWBVXayhzxskyHr+5HXF4QunMjsuiRZJqFWmKEJ
+	 LXvaMEbj7Y+LL0Abt5K7gJRvOE9f+hm3MZG6AEoMmxjv0pNy19YFrsEzIgEm2ZPdTYPkf
+	 mFpDE4VzhM6kv30V/BXf4uX1BetJv1Vm/FfogydX2PMxwh9t6oJlb8gd+G/E1H7eX9H2X
+	 bP8UntWuB0XBsPohdygWc2HEbxb61L/ehmL9CCj5nWjFZ5kQX96Mh4WQW+6uLMhmSTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903610;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yju74lvgCskDTAZUTOnziA33mjcjyLQTJMWeaO2qU68=;
-	b=S0XTrE+dE8pW7X1mUmNsS0ZCpGca8Hg6cIip8AQEk20oei4fBadjjJ2S2i2di3N469vg
-	 /7Cdzki383u7190avKtdPYqnMhmwZ6tsoFic3hHpKPL1iYajP6RykQDIRgRjARrMRlSO0
-	 m39GJyaqUsM7c3Lhyku8bbrpmYjnJdy2nuEGcVt7JZxFDhEFxAZ7yl16nwDLQSpefzRPv
-	 eGRmO0UvO7oA3Obf+vC0AKn3AdjSJU80PyXq9jx+fmepe9kdX5+jmcidZUK6Bxh3VkcGK
-	 we+vCnK9ub7jw+tWuGEZnaEc5AKqgzrztMnFA4QxpzBJ8mkCaJbx0S7V6O1yDquNC9w==
+	bh=6fX2PNEm29v4uH2oLhNisiFj3QG80NvZ+tQBVOMRYE8=;
+	b=N/HfoQ11X5d5cUuTwxOWquyXhuLtqAwr9ifujWtz3U3CrdW2KdRvUipVLFZyR1rewowR
+	 sXyP1wuYocshMaacQR11tknK0eBrmK0HKHMgIqu2mATcWzHQAtN5/iRuSyfOof8jWtKaM
+	 6mBy2uyfDoQYXdqNVl1zCtCJ/eHllL2RlMYuRfaORPIJPHE55Aqv8BA09QDGT1Ij9zQ0C
+	 OR4bmE33bIelwlwknpYtdoTvvakrdcOOodG/Mnx2Kjf1lSq0tt9Iv9RqochAkgnqDreqG
+	 wYJbfsYFoKp0j1exAd0S9ylHl7fvP2CD1U0t/4BZnRvNS7nA6DJMGLDFZlJmr3npxmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtkNfVvW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SemhfG81;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F87606A330;
-	Thu, 10 Dec 2026 11:53:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A94B8606A68D;
+	Thu, 10 Dec 2026 11:53:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtkNfVvW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9596E1F00A18;
-	Thu, 10 Dec 2026 11:53:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SemhfG81
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF8461F0092B;
+	Thu, 10 Dec 2026 11:53:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903609;
-	bh=yju74lvgCskDTAZUTOnziA33mjcjyLQTJMWeaO2qU68=;
+	s=k20260515; t=1796903610;
+	bh=6fX2PNEm29v4uH2oLhNisiFj3QG80NvZ+tQBVOMRYE8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BtkNfVvW42ftjnphYz2/hze+9bVPfIxY/uikeTx6YKKl83C6Ckia37eaSoLHFaJKz
-	 jpxh5huiiPw1xWsPorkfZcksfkdLOfFwlHdjdaC3SxMwxRP9JhY2+RbTy2VleeBrfX
-	 QYZ3yQZDwD3W5TjWPQXl+WC4BMsmP1nvdIItG3CdwjTVNSA+9ATf0yJQBG56HFrFK/
-	 qrZXNvI6AE4fMFtCJwlZhsB3ujVZ3WnICU5M8yVCebqbvf4VjctIbBmSR0R1YG+qXK
-	 b4wDXei32L6u84S+Qd1xOYZ1pXwmSL9DpHu71AOUmCEH0qXmno73E36XXSTSp8QNlS
-	 cXn7pmq74/PCA==
-Subject: Re: [PATCH net-next v3 08/13] net: sgi: ioc3-eth: allocate the RX
- refill before consuming the skb
+	b=SemhfG8192+h1xrENAMRIAvZeoGs5WSYvIdxY1c39meW1HkDfKtpyQZJUpbNB9Ta8
+	 /IfGHkxOXlo2nHKgl5LKo55AxXsNSKMYIF6Ur4H4sz69aIbrlY6TToQaABcANM1xEI
+	 Hb4TyDioVu3QtzzoY33AmQ7zHYvTpwKQt3yyTzDyiYpx/hOE69P3B8CBBRE8ycenZn
+	 XUB56N7XkiPavWrSkZmTlYeHheQgt2xBep8HOnnsISp6XsefTFeXpjG+cubAXHmiV0
+	 QeupL8AGAnFdzIVaWRYrvdz61L0MQWa0lhQEmNfaTkwiwK/Xz68zyPNwSxPutLWpA9
+	 l8zcVzDFZYpeg==
+Subject: Re: [PATCH net-next v3 09/13] net: sgi: ioc3-eth: stop the queue when
+ an error reset fails
 From: netdev-bot+sashiko@kernel.org
 To: kaloz@kernel.org
 Cc: tsbogend@alpha.franken.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-mips@vger.kernel.org
-Date: Thu, 10 Dec 2026 11:53:28 +0000
-Message-ID: <179690360813.3148.4359598312892568237@kernel.org>
-In-Reply-To: <20261207115005.32526-9-kaloz@kernel.org>
-References: <20261207115005.32526-9-kaloz@kernel.org>
-X-sashiko-severity: Low
+Date: Thu, 10 Dec 2026 11:53:29 +0000
+Message-ID: <179690360930.3148.12004308077698978831@kernel.org>
+In-Reply-To: <20261207115005.32526-10-kaloz@kernel.org>
+References: <20261207115005.32526-10-kaloz@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-mips@vger.kernel.org
@@ -64,75 +64,85 @@ List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The patch adds a new drop path to ioc3_rx() in
-  drivers/net/ethernet/sgi/ioc3-eth.c.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch only closes the gap partly.
 
 --
 
-net: sgi: ioc3-eth: allocate the RX refill before consuming the skb
+net: sgi: ioc3-eth: stop the queue when an error reset fails
 
-This patch changes ioc3_rx() so the replacement RX skb is allocated
-before skb_put() and eth_type_trans() run on the received skb. If the
-allocation fails, the skb is recycled unmodified. It also checks the
-hardware byte count before calling skb_put().
+When ioc3_error() cannot allocate RX buffers, it leaves the chip stopped
+with the TX queue still running. This patch stops the queue in that
+failure path, so the TX watchdog retries the reset.
 
 > diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-> index 35917de1a4d44..b6708c2196772 100644
+> index b6708c2196772..c4c2647656d2d 100644
 > --- a/drivers/net/ethernet/sgi/ioc3-eth.c
 > +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-> @@ -382,11 +382,9 @@ static inline void ioc3_rx(struct net_device *dev)
->  
->  	while (w0 & ERXBUF_V) {
->  		err = be32_to_cpu(rxb->err);		/* It's valid ...  */
-> -		if (err & ERXBUF_GOODPKT) {
-> -			len = ((w0 >> ERXBUF_BYTECNT_SHIFT) & 0x7ff) - 4;
-> -			skb_put(skb, len);
-> -			skb->protocol = eth_type_trans(skb, dev);
-> -
-> +		len = ((w0 >> ERXBUF_BYTECNT_SHIFT) & 0x7ff) - 4;
-> +		if ((err & ERXBUF_GOODPKT) && len >= ETH_HLEN &&
-> +		    len <= RX_BUF_SIZE - RX_OFFSET - 4) {
+> @@ -516,6 +516,7 @@ static void ioc3_error(struct net_device *dev, u32 eisr)
+>  	ioc3_init(dev);
+>  	if (ioc3_alloc_rx_bufs(dev)) {
+>  		netdev_err(dev, "%s: rx buffer allocation failed\n", __func__);
+> +		netif_stop_queue(dev);
+>  		spin_unlock(&ip->ioc3_lock);
+>  		return;
+>  	}
 
-[Severity: Low]
-Should these length-based drops also increment rx_length_errors?
+[Severity: Medium]
+Can a concurrent ioc3_timeout() undo this netif_stop_queue()?
 
-A frame with ERXBUF_GOODPKT set but len < ETH_HLEN or
-len > RX_BUF_SIZE - RX_OFFSET - 4 now goes to the existing else branch
-in ioc3_rx(). That branch only counts rx_errors:
+In ioc3_timeout(), the error interrupts are turned back on by ioc3_start()
+while the lock is held. The queue is woken only after the lock is dropped:
 
-	} else {
-		...
-		new_skb = skb;
-		d = rxr[rx_entry];
-		dev->stats.rx_errors++;
-	}
-	if (err & ERXBUF_CRCERR)	/* Statistics */
-		dev->stats.rx_crc_errors++;
-	if (err & ERXBUF_FRAMERR)
-		dev->stats.rx_frame_errors++;
+drivers/net/ethernet/sgi/ioc3-eth.c:ioc3_timeout() {
+    ...
+	ioc3_start(ip);
+	ioc3_mii_init(ip);
 
-The CRCERR and FRAMERR checks that follow won't catch a frame rejected
-only for its length. So rx_length_errors stays at zero for these drops.
+	spin_unlock_irq(&ip->ioc3_lock);
 
-The struct rtnl_link_stats64 kernel-doc in include/uapi/linux/if_link.h
-defines rx_length_errors as the "Number of packets dropped due to
-invalid length". It also says rx_errors must include it.
+	netif_wake_queue(dev);
+}
 
-Before this patch, GOODPKT frames were always delivered, so this drop
-path is new. Could the GOODPKT-with-bad-length case be split out so it
-increments dev->stats.rx_length_errors along with rx_errors?
+Suppose one of the EISR_RX*/EISR_TX* errors is latched while IRQs are
+still off. It would be delivered on the same CPU at spin_unlock_irq():
 
->  			if (ioc3_alloc_skb(ip, &new_skb, &rxb, &d)) {
->  				/* Ouch, drop packet and just recycle packet
->  				 * to keep the ring filled.
+ioc3_timeout()
+  ioc3_start()               /* eier re-enabled */
+  spin_unlock_irq()
+    ioc3_interrupt()
+      ioc3_error()
+        ioc3_stop()          /* emcr = 0, eier = 0 */
+        ioc3_alloc_rx_bufs()
+          ioc3_alloc_skb()   /* alloc_skb(..., GFP_ATOMIC) fails */
+        netif_stop_queue()
+  netif_wake_queue()         /* clears the stop again */
 
-[ ... ]
+After this the chip is stopped with interrupts masked, but the queue is
+running. That is the state the commit message describes.
+
+ioc3_start() in the timeout path has reset txqlen to 0. So
+ioc3_start_xmit() would fill the dead TX ring until TX_RING_ENTRIES - 1
+packets are queued, and only then would the 5 second watchdog fire again.
+
+ioc3_error() wakes the queue while it holds ioc3_lock, but ioc3_timeout()
+wakes it without the lock. At this commit the window is wider because
+ioc3_mii_init() still runs under the lock after ioc3_start(). The later
+patch in the series that removes that call still leaves the wake outside
+the lock.
+
+Would moving netif_wake_queue() in ioc3_timeout() to before
+spin_unlock_irq() close this race?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207115005.32526-1-kaloz%40kernel.org

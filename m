@@ -1,59 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897935;
-	b=ufphaUkvir49ATlnZoNTGEmFerXeuJpGr5Y3JltXW3+weSZiM2D6OCS4NkFXOH2/kbEb
-	 Arm1xUgMveIxuFxcJVXMCm1LqRHLyF2UbQzZh7TPaxooq9swkCQJHbjAU8ezGvQ7fP14/
-	 P3JZBgOO7eNtGKMgOjpPQqFpral1i2gCEaZ0xHWEMjNdBiCSpWx1pj8M9555vw0yvKb84
-	 QDVEWVut4YgVFPj/UuDWsRLQz3FWBjRKuSy0A3Tes9DNJWUNJ/5Mxj3Dpf8ovzcb+lLu6
-	 44kwvHJenrMIlK1Qfo462aRJc9TwHR83hIIgfMR1LVEKjaVJKTd83p1r+x6hMormMLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897935;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=tLlyGtghFnmMXisoDFYfB/JCxL0PQE3N8zMCt0B0NEs=;
-	b=NK7l0hUEadvOAc5jRaxcQReQe8tK5LVoYr+W5kxX3rGkgWI6p9INN0bzqITaJdZj7i6l
-	 fKEccsD17XSmSADQqyUDc79tTLapIW7mex8zIAq0hJPugjII5KeIhFEmTEXLJf2qILe6v
-	 znyQ1lCJfK6Jg0WupY5cmpAOXLM7n7s2TLHQHfJ9gC4CP9HTqJKtcECiV3t9qPKQoPfB+
-	 QWw+X/leGp5mgvabA3BD0rVS+sE39XNJfYlAOjSj4CNiFBUocAq/HRv0kMVnc9HlW4ws4
-	 xHP/fx2/qbsFpPtAksYOb6N4OWGQnWsaJ9BPPThfDmqHWX/J/dxJ2iawT+3K1f5+BkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crapouillou.net;
-	spf=pass smtp.mailfrom=crapouillou.net;
-	dkim=pass header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=K+3zWdrK;
-	arc=none smtp.remote-ip=185.119.170.32
-Received: from aposti.net (aposti.net [185.119.170.32])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796898566;
+	b=BP9YoW4Y9zqYp4NcPPzBFxwBBJseuIPM0BaWZaBBhGlUuHkhl0pvCpQMntK0sVKVzNMg
+	 4VwAZNb1jws/POBK4RviwJDhZV0An/iuTWTuaPYBbSfZWCtS4BA4LJp32bFTsHLNaibtK
+	 jliIUGtUewKltP7ezSUou/4RkiRYfx+cRFbUnc+7SChn9Ir1k7fkB+RZAswdAHJ2loHtV
+	 8rwh6oQjHU3Nfq6XwusFQiC6zTB/gCNKry4+D+cwIIhS51kYxYckJYTVDJga8Hgyf17qD
+	 z9i6ga/tXfKHOeTA1u1ApggX4cK0PBn9W/w9KMVJx0+yivHZAOGQ2rxccoiVy7UdX9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898566;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=PzTrbpzCetAHbYJ2LNH6Y3bhHNOUY0tA9ar25V9D4EA=;
+	b=L6oMFwAyBrnwQPf61jEBnflM+XfQPW6s+jvgE3F1FdpB9wuXIvWhNWxYIxg0NilwLpT5
+	 oqGM5383Ni0bwftdsokAbC+aLryZEFe1g6bBP5SXSbGb628CtXsMkjADoe/lZXgVCmb8i
+	 jRfvFWHNh8X9UppLeAUgxaCZJBFREsIwPSC9mUXW3SoI3pqWLHqlq9dXtBoiB1BWjmf5g
+	 AsdKYpyAF/LgfhCsk1ZYXxR4sJQNnX1TmSo4C3TIyKN2BpkohAvkJPEMkTyzLhoRYlpWn
+	 UyUan7lAAuXLU0pckEHStQptCqpaR4yOq4mzhOYcLGlkSfS2NwK1kT26JbmztTzmu8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=B2mkHWW8;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=+vmdgdFz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E93606A682;
-	Thu, 10 Dec 2026 10:18:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3E93606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47118606A323;
+	Thu, 10 Dec 2026 10:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47118606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=crapouillou.net header.i=@crapouillou.net header.a=rsa-sha256 header.s=mail header.b=K+3zWdrK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=crapouillou.net;
-	s=mail; t=1796897931;
-	bh=L20aM3UhMVZCB1JYjN0I+tDZvXuTmLO1Clonil4FaQM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=K+3zWdrKN3DIOFJj2K5kvgKuXzgw7+GPnRA1orccvuKBMFBN8YJ0YFcgx2uvrYrA1
-	 iCckvlUhesv+kzDaeCpaGYWGLDFWFzItPnPK5gyrs2Ek/gPMnAN+9Z3mNzULTvvevD
-	 D9jksyXCLuV/NI/wMpNqa36alW2Ij8Uv8yVeo9R8=
-Message-ID: <853da49c61a3f3ffed0c4de611d8a657afe1ba9a.camel@crapouillou.net>
-Subject: Re: [PATCH] pinctrl: ingenic: Use raw spinlock for regmap
-From: Paul Cercueil <paul@crapouillou.net>
-To: ShanShanZhang <shanshanzhang711@gmail.com>, Linus Walleij
-	 <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	linux-mips@vger.kernel.org, linux-gpio@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams
-	 <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Date: Thu, 10 Dec 2026 11:18:48 +0100
-In-Reply-To: <20261210100914.417267-1-shanshanzhang711@gmail.com>
-References: <20261210100914.417267-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=B2mkHWW8;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=+vmdgdFz
+ARC-Seal: i=1; a=rsa-sha256; t=1796898549; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=l1LvQXVb6U7kCXR1u3ANAADZA0e8exqGMOFFixeh0Fu8if1atbTfDPfDuPZAi5maht
+    ExPCyfDYrTcsT6R2IChCm9ZlZtylZeu6pgCCfyYV+ocCNvNiEVI+r+CLNbdM8n2UplH8
+    0j1v6XvThpzQWV4F+1spz2Up2+b51NfXVc7KL/WeHJ+Xgc5ZebaY3CIofxOFVtmJlCJt
+    T3j3i4irziaMDbioSWalD6apdfpGzdvmVqavh6wt/NHf5oPHXKqLpA1F4OKsHeraNhYY
+    JWH2RzV6fqflH6VJzJm4R92ajOgmEE/BjqVs5iT72r/Mcr5vnuzKJYPmddSBYPhuZVyI
+    dJVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796898549;
+    s=strato-dkim-0002; d=strato.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=PzTrbpzCetAHbYJ2LNH6Y3bhHNOUY0tA9ar25V9D4EA=;
+    b=D0UdfrqDlpjgiqM5KSAkqKne/E9SQt7f7DKoJBAOhRFt+BQ0m21snUOnWz/ScC2djR
+    tmXMv6seD8ENa9TcScXKjsSg8fNcAsi9goEybRkegDAnfVZFcgtgtVQ1OsDOFRJV//j4
+    jRO+3s2Vu8Fc4RFtscTDhDq91TcIVLsdRrcVDfaLvGIIz7puP16qy/Lm5oUOLJy0LY4t
+    ctms2VDlEn7z58Afq8nfigZ1bg0ziIijNt1CQJ+JFuhjdOKTOlJ6c0acm43fY4LZn+Ea
+    pdEoIN3PulaJku+9JeTfkgMyJ4w94Mazbx+nCnHbXmm0XBRYSshOXhDseicHaaEx3bCa
+    UXwg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796898549;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=PzTrbpzCetAHbYJ2LNH6Y3bhHNOUY0tA9ar25V9D4EA=;
+    b=B2mkHWW8FprzktDdHBOudwXSlRU4fsXhEcI7DXuorRsTvw4YxsNnSCX4tCmY89Cv7s
+    Y/de8HmLuulu0Z2xUJ1bdR+l5DEdbJ9aIrfaw6Wcren2pxDNNoI1RA7iut+HTon0ctMJ
+    n57auzeWw0IhDC5sc/nPKkoAwU1BPbUPd2jZTWSZKYQ3uaIdVW4TJb+pUMfFFlgnNDgb
+    K19rPJU15G01JAS1lItxzlOWF38vHwukK9CONUtR23G44Y1g3AEEkKyDSO4N+gL/czYE
+    JHDSV5M/SWdOJe0y1hiFrni/ZlM1w6a1PHzJiZ1OkPug33ufvzGj/Zv1W95P+vDpjAgQ
+    wR0w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796898549;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=PzTrbpzCetAHbYJ2LNH6Y3bhHNOUY0tA9ar25V9D4EA=;
+    b=+vmdgdFzpyEq/3ndc5lLEdwtZz0OQKEG96roa0hKQyUIwaIMrd4mXdBGHliZNKvpnD
+    FxsO0yCgDX1DF0hssIAQ==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrQj5pZn8iNhl/NHsjO9Re0/20l/7JnG3uOSY9y"
+Received: from smtpclient.apple
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Qb56a22BAAT9C2Q
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
+	(Client did not present a certificate);
+    Thu, 10 Dec 2026 11:29:09 +0100 (CET)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -62,54 +93,59 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
+Subject: Re: [PATCH] pinctrl: ingenic: Fix X2000 MSC0 4-bit pin group
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+In-Reply-To: <B617857D-006D-4373-99E3-E98D5B5B0800@goldelico.com>
+Date: Thu, 10 Dec 2026 11:28:38 +0100
+Cc: Linus Walleij <linusw@kernel.org>,
+ linux-mips@vger.kernel.org,
+ linux-gpio@vger.kernel.org,
+ letux-kernel@openphoenux.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <6A0B2143-1F55-46AE-B615-720BD83E9FA8@goldelico.com>
+References: <13f36888f308127fdfb0ab44d568bc484369a4ba.1796897263.git.hns@goldelico.com>
+ <e423822584057536d515b8073b0256a812c977d0.camel@crapouillou.net>
+ <B617857D-006D-4373-99E3-E98D5B5B0800@goldelico.com>
+To: Paul Cercueil <paul@crapouillou.net>
+X-Mailer: Apple Mail (2.3826.700.81.1.11)
 
-Hi,
 
-Le jeudi 10 d=C3=A9cembre 2026 =C3=A0 18:09 +0800, ShanShanZhang a =C3=A9cr=
-it=C2=A0:
-> The Ingenic GPIO irqchip callbacks run in atomic context: irq_mask(),
-> irq_unmask(), irq_enable(), irq_disable(), irq_ack() and irq_set_type()
-> are invoked by genirq with the raw interrupt descriptor lock held, and
-> the chained parent handler enters the same raw context before calling
-> the GPIO domain.
+
+> Am 10.12.2026 um 11:16 schrieb H. Nikolaus Schaller =
+<hns@goldelico.com>:
 >=20
-> These callbacks reach the MMIO regmap through ingenic_gpio_set_bit()
-> and ingenic_gpio_read_reg().=C2=A0 On PREEMPT_RT, the default regmap
-> spinlock_t is sleeping, so regmap_write(), regmap_update_bits() and
-> regmap_read() can sleep in this raw atomic context.
+> Hi Paul,
 >=20
-> Because the MMIO bus uses fast I/O, setting .use_raw_spinlock makes
-> regmap use a raw spinlock.=C2=A0 The protected sections only perform shor=
-t
-> MMIO accesses; behavior on non-RT builds is unchanged.
+>> Am 10.12.2026 um 11:10 schrieb Paul Cercueil <paul@crapouillou.net>:
+>>=20
+>> Hi Nikolaus,
+>>=20
+>> Le jeudi 10 d=C3=A9cembre 2026 =C3=A0 11:07 +0100, H. Nikolaus =
+Schaller a =C3=A9crit :
+>>> PD21 is listed twice, leaving PD22 (MSC0 DAT3) unconfigured.
+>>> Correct the pin assignment according to the X2000 programming =
+manual.
+>>>=20
+>>> Fixes: 943e0da153703 ("pinctrl: Ingenic: Add pinctrl driver for =
+X2000.")
+>>> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+>>=20
+>> Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+>>=20
+>> Cheers,
+>> -Paul
 >=20
-> Fixes: e72394e2ea19 ("pinctrl: ingenic: Merge GPIO functionality")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-
-That's an old commit, you'll have to Cc: stable@vger.kernel.org.
-
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
-
-Cheers,
--Paul
-
-> ---
-> =C2=A0drivers/pinctrl/pinctrl-ingenic.c | 1 +
-> =C2=A01 file changed, 1 insertion(+)
+> Thanks for the quick review!
 >=20
-> diff --git a/drivers/pinctrl/pinctrl-ingenic.c b/drivers/pinctrl/pinctrl-
-> ingenic.c
-> index f4ad9bda92f2..37adf3e126fa 100644
-> --- a/drivers/pinctrl/pinctrl-ingenic.c
-> +++ b/drivers/pinctrl/pinctrl-ingenic.c
-> @@ -4394,6 +4394,7 @@ static const struct regmap_config
-> ingenic_pinctrl_regmap_config =3D {
-> =C2=A0	.reg_bits =3D 32,
-> =C2=A0	.val_bits =3D 32,
-> =C2=A0	.reg_stride =3D 4,
-> +	.use_raw_spinlock =3D true,
-> =C2=A0};
-> =C2=A0
-> =C2=A0static const struct of_device_id ingenic_gpio_of_matches[] __initco=
-nst =3D {
+
+Well it appears that I made the same omission as ShanShanZhang did for =
+another patch:
+
+	That's an old commit, you'll have to Cc: stable@vger.kernel.org.
+
+Should I send a v2?
+
+BR,
+Nikolaus
+

@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796898566;
-	b=BP9YoW4Y9zqYp4NcPPzBFxwBBJseuIPM0BaWZaBBhGlUuHkhl0pvCpQMntK0sVKVzNMg
-	 4VwAZNb1jws/POBK4RviwJDhZV0An/iuTWTuaPYBbSfZWCtS4BA4LJp32bFTsHLNaibtK
-	 jliIUGtUewKltP7ezSUou/4RkiRYfx+cRFbUnc+7SChn9Ir1k7fkB+RZAswdAHJ2loHtV
-	 8rwh6oQjHU3Nfq6XwusFQiC6zTB/gCNKry4+D+cwIIhS51kYxYckJYTVDJga8Hgyf17qD
-	 z9i6ga/tXfKHOeTA1u1ApggX4cK0PBn9W/w9KMVJx0+yivHZAOGQ2rxccoiVy7UdX9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898566;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=PzTrbpzCetAHbYJ2LNH6Y3bhHNOUY0tA9ar25V9D4EA=;
-	b=L6oMFwAyBrnwQPf61jEBnflM+XfQPW6s+jvgE3F1FdpB9wuXIvWhNWxYIxg0NilwLpT5
-	 oqGM5383Ni0bwftdsokAbC+aLryZEFe1g6bBP5SXSbGb628CtXsMkjADoe/lZXgVCmb8i
-	 jRfvFWHNh8X9UppLeAUgxaCZJBFREsIwPSC9mUXW3SoI3pqWLHqlq9dXtBoiB1BWjmf5g
-	 AsdKYpyAF/LgfhCsk1ZYXxR4sJQNnX1TmSo4C3TIyKN2BpkohAvkJPEMkTyzLhoRYlpWn
-	 UyUan7lAAuXLU0pckEHStQptCqpaR4yOq4mzhOYcLGlkSfS2NwK1kT26JbmztTzmu8w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=B2mkHWW8;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=+vmdgdFz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796900967;
+	b=DdlP8D8B4bFmt9VXUcDr6L9Pn+ZjXgCPRkziq7KW4+CqRXwAIlpnivyrc6fL+h2V00i6
+	 nIqHrYdoL1WmCJPCe89bvjOs6m6Jx8qbnNQgXNWwfYlmpq4w1b6qOFBaVYtKI14dT5E54
+	 LiMCQzkQGoAD3dEJIG9s/PR65vsfyuLj82GOs6Rt6b0W3P2Wa/1Vn5IpqiKxm6xOCl/EX
+	 RY7b5bu4+X7kXJulEbepZcMYSDCSioqiF/of8z0EVA3WPdSkaz+ixn8kCTcQOjFhUpKOt
+	 AClL5SEa8uJ+f6TIHWKjp5Q1mPCRchAj6vSxkczoOqJJa40ULYkhHYjBdOkEJ/7lN/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900967;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+da1nfUGdCaJXy1Py5UvJ6q3aBP6kE4ni9YHeYTZWVw=;
+	b=Ia58B6OacNkb4UyGawxzFGuO/6hC2qBipMAfShfWdKQzGe/7GM/kEY8q35uKUcNKOePq
+	 pIcywlfjLwE+ZlQeaZb5dgsPrR1L95oDvbUa0DTMhaxYJ7INCBb5fhJC9L/pnpz9Ea7T+
+	 Xf/1+rtCzT67bAa5Sn3kmklhwSMAGkPSpSsm6jajrryQuKrgpbG1Nmqr3tHYpYHnmZt5y
+	 c5460ZDO9kV2qlARa7+mznjE8jQd3A2c3X7UUC/gV+/9+VOmelPwUKNYHzpfKUAnPofdS
+	 P/RVcSUR9hjVpNjeB0WHcndN7BNpnKU4dztWXuhWqAXznW/5Yt+XxYU1Sk3PTiLntDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47118606A323;
-	Thu, 10 Dec 2026 10:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47118606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=B2mkHWW8;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=+vmdgdFz
-ARC-Seal: i=1; a=rsa-sha256; t=1796898549; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=l1LvQXVb6U7kCXR1u3ANAADZA0e8exqGMOFFixeh0Fu8if1atbTfDPfDuPZAi5maht
-    ExPCyfDYrTcsT6R2IChCm9ZlZtylZeu6pgCCfyYV+ocCNvNiEVI+r+CLNbdM8n2UplH8
-    0j1v6XvThpzQWV4F+1spz2Up2+b51NfXVc7KL/WeHJ+Xgc5ZebaY3CIofxOFVtmJlCJt
-    T3j3i4irziaMDbioSWalD6apdfpGzdvmVqavh6wt/NHf5oPHXKqLpA1F4OKsHeraNhYY
-    JWH2RzV6fqflH6VJzJm4R92ajOgmEE/BjqVs5iT72r/Mcr5vnuzKJYPmddSBYPhuZVyI
-    dJVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796898549;
-    s=strato-dkim-0002; d=strato.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=PzTrbpzCetAHbYJ2LNH6Y3bhHNOUY0tA9ar25V9D4EA=;
-    b=D0UdfrqDlpjgiqM5KSAkqKne/E9SQt7f7DKoJBAOhRFt+BQ0m21snUOnWz/ScC2djR
-    tmXMv6seD8ENa9TcScXKjsSg8fNcAsi9goEybRkegDAnfVZFcgtgtVQ1OsDOFRJV//j4
-    jRO+3s2Vu8Fc4RFtscTDhDq91TcIVLsdRrcVDfaLvGIIz7puP16qy/Lm5oUOLJy0LY4t
-    ctms2VDlEn7z58Afq8nfigZ1bg0ziIijNt1CQJ+JFuhjdOKTOlJ6c0acm43fY4LZn+Ea
-    pdEoIN3PulaJku+9JeTfkgMyJ4w94Mazbx+nCnHbXmm0XBRYSshOXhDseicHaaEx3bCa
-    UXwg==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796898549;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=PzTrbpzCetAHbYJ2LNH6Y3bhHNOUY0tA9ar25V9D4EA=;
-    b=B2mkHWW8FprzktDdHBOudwXSlRU4fsXhEcI7DXuorRsTvw4YxsNnSCX4tCmY89Cv7s
-    Y/de8HmLuulu0Z2xUJ1bdR+l5DEdbJ9aIrfaw6Wcren2pxDNNoI1RA7iut+HTon0ctMJ
-    n57auzeWw0IhDC5sc/nPKkoAwU1BPbUPd2jZTWSZKYQ3uaIdVW4TJb+pUMfFFlgnNDgb
-    K19rPJU15G01JAS1lItxzlOWF38vHwukK9CONUtR23G44Y1g3AEEkKyDSO4N+gL/czYE
-    JHDSV5M/SWdOJe0y1hiFrni/ZlM1w6a1PHzJiZ1OkPug33ufvzGj/Zv1W95P+vDpjAgQ
-    wR0w==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796898549;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=PzTrbpzCetAHbYJ2LNH6Y3bhHNOUY0tA9ar25V9D4EA=;
-    b=+vmdgdFzpyEq/3ndc5lLEdwtZz0OQKEG96roa0hKQyUIwaIMrd4mXdBGHliZNKvpnD
-    FxsO0yCgDX1DF0hssIAQ==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrQj5pZn8iNhl/NHsjO9Re0/20l/7JnG3uOSY9y"
-Received: from smtpclient.apple
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22BAAT9C2Q
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
-	(Client did not present a certificate);
-    Thu, 10 Dec 2026 11:29:09 +0100 (CET)
-Content-Type: text/plain;
-	charset=utf-8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6952606A31D;
+	Thu, 10 Dec 2026 11:09:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6952606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id 15A6510041D; Thu, 10 Dec 2026 12:09:17 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id 3B256C07CF; Thu, 10 Dec 2026 10:17:16 +0100 (CET)
+Date: Thu, 10 Dec 2026 10:17:16 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: Brian Masney <masneyb@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Alban Bedel <albeu@free.fr>,
+	Antony Pavlov <antonynpavlov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, Nicolas Thibert <nithibert@gmail.com>
+Subject: Re: [PATCH v6 0/7] clk: add a driver for the ath79 PLL controller
+Message-ID: <axpuHB45Zt7yZZoj@alpha.franken.de>
+References: <20261208232309.156415-1-rosenp@gmail.com>
+ <axoGL6B8q5x8Teko@x1g10>
+ <CAKxU2N_t+w_R2oCh0bZrd-evK7UYrC9LSuSeKXP1KDedMrNsJg@mail.gmail.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -93,59 +60,166 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
-Subject: Re: [PATCH] pinctrl: ingenic: Fix X2000 MSC0 4-bit pin group
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-In-Reply-To: <B617857D-006D-4373-99E3-E98D5B5B0800@goldelico.com>
-Date: Thu, 10 Dec 2026 11:28:38 +0100
-Cc: Linus Walleij <linusw@kernel.org>,
- linux-mips@vger.kernel.org,
- linux-gpio@vger.kernel.org,
- letux-kernel@openphoenux.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <6A0B2143-1F55-46AE-B615-720BD83E9FA8@goldelico.com>
-References: <13f36888f308127fdfb0ab44d568bc484369a4ba.1796897263.git.hns@goldelico.com>
- <e423822584057536d515b8073b0256a812c977d0.camel@crapouillou.net>
- <B617857D-006D-4373-99E3-E98D5B5B0800@goldelico.com>
-To: Paul Cercueil <paul@crapouillou.net>
-X-Mailer: Apple Mail (2.3826.700.81.1.11)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKxU2N_t+w_R2oCh0bZrd-evK7UYrC9LSuSeKXP1KDedMrNsJg@mail.gmail.com>
 
+On Wed, Dec 09, 2026 at 06:11:46PM -0800, Rosen Penev wrote:
+> On Wed, Dec 9, 2026 at 5:53 PM Brian Masney <masneyb@kernel.org> wrote:
+> >
+> > Hi Rosen,
+> >
+> > On Tue, Dec 08, 2026 at 03:23:02PM -0800, Rosen Penev wrote:
+> > > The clocks of the Atheros/Qualcomm ath79 MIPS SoCs are set up by
+> > > arch/mips/ath79/clock.c, a CLK_OF_DECLARE driver that registers every
+> > > clock before the driver core is up. This series replaces it with a new
+> > > driver in drivers/clk.
+> > >
+> > > Only the reference and CPU clocks are registered early, with
+> > > CLK_OF_DECLARE_DRIVER(), because the MIPS timer needs the CPU rate from
+> > > plat_time_init(). A platform driver bound to the same node registers the
+> > > DDR, AHB, MDIO, UART1 and PCIe clocks. Until it does, the early provider
+> > > returns -EPROBE_DEFER for them. clk-mt7621 uses the same scheme.
+> > >
+> > > Patches 1 and 2 move the two remaining non-clock duties out of the arch
+> > > clock code, so that it only uses its own registers and the clk API: the
+> > > QCA956x timer interrupt workaround, and the reference clock that is
+> > > read from the bootstrap pins when the device tree has no rate. Patches 3
+> > > and 4 drop ATH79_CLK_END, which is not ABI, from the binding header, and
+> > > patch 5 adds the UART1 and PCIe PLL clock IDs. Patch 6 adds the new
+> > > driver, and patch 7 removes the old code.
+> > >
+> > > Tested on a TP-Link Archer C7 v2 (QCA9558) with an LLVM build. The CPU,
+> > > DDR, AHB and reference rates (960, 800, 266.67 and 40 MHz) match those
+> > > of the old code. The serial console, both GMACs, the PCIe PLL with a
+> > > QCA9880 behind it, and the WMAC all work, and no devices are left
+> > > deferred. The debugfs clk_summary, consumers included, is the same as
+> > > with v2, and stays the same when the clock-frequency of the reference
+> > > clock node is removed. These results are from v3; v4 only changes the
+> > > QCA956x rate calculation and v5 the QCA953x one, which the C7 doesn't
+> > > use. v6 was booted on the C7 again: same rates and clk_summary, no
+> > > deferred devices, and the PLL and watchdog drivers bound. The other SoCs are
+> > > not tested on hardware. For each SoC the rate calculation was compiled
+> > > in userspace together with the old code and fed 2 million random
+> > > register sets. The results are identical, except where the old code
+> > > overflowed 32 bits with register values that no real setup uses, and on
+> > > QCA956x, where v4 fixes the upper fractional part of the PLLs.
+> > >
+> > > The series is based on next-20261207, which has commit ee9a78f4e103
+> > > ("MIPS: ath79: qca953x: use the mean CPU PLL fraction when dithering")
+> > > from the MIPS tree. That fix is to arch/mips/ath79/clock.c, which patch
+> > > 7 removes, so patch 6 carries it over to the new driver.
+> > >
+> > > Changes in v6:
+> > > - Make COMMON_CLK_ATH79 impossible to disable on ATH79, so that
+> > >   COMPILE_TEST can't build an ath79 kernel without a PLL driver, and
+> > >   make it depend on HAS_IOMEM (review feedback).
+> > > - Take the early provider down while the platform driver fills in its
+> > >   clocks, and register it again, so that no lookup races with the
+> > >   update and orphans of the new clocks are reparented (review feedback).
+> > > - Register the platform driver at arch_initcall, so that the DDR and
+> > >   AHB clocks are there before the drivers that use them probe (review
+> > >   feedback). The ath79 watchdog, which got stuck at -EBUSY after a
+> > >   deferred probe, is fixed in a separate patch to the watchdog tree.
+> > > - Register the reference clock from the bootstrap pins only for an
+> > >   available fixed-clock node without a rate, and skip disabled PLL nodes
+> > >   (review feedback). A PLL node without the clocks property, which the
+> > >   binding has always required, is reported and not handled; the commit
+> > >   message of patch 2 now says so.
+> > >
+> > > v5: https://lore.kernel.org/linux-clk/20261207204207.55818-1-rosenp@gmail.com
+> > >
+> > > Changes in v5:
+> > > - Rebase on next-20261207.
+> > > - Use the mean of the dithered QCA953x CPU PLL fraction in the new
+> > >   driver, as commit ee9a78f4e103 now does in the arch code. Not tested
+> > >   on QCA953x hardware.
+> > >
+> > > v4: https://lore.kernel.org/all/20261114234222.88337-1-rosenp@gmail.com/
+> > >
+> > > Changes in v4:
+> > > - Fix the upper fractional part of the QCA956x PLLs, which the old
+> > >   code computed as (hfrac >> 13), always 0, and follow the formula in
+> > >   the QCA9563 datasheet. NFRAC[17:5] is not zero at reset, so rates now
+> > >   differ from the old code on QCA956x (review feedback). This part tested on
+> > >   Archer C7 v4.
+> > >
+> > > v3: https://lore.kernel.org/linux-clk/20261111215729.10683-1-rosenp@gmail.com/
+> > >
+> > > Changes in v3:
+> > > - Register the reference clock read from the bootstrap pins as the
+> > >   provider of the reference clock node instead of with clkdev, so that
+> > >   its other consumers, such as the AR933x UART, find it and fw_devlink
+> > >   doesn't hold the platform driver back when the device tree has no
+> > >   rate. Drop the clk_get_sys() fallbacks (review feedback).
+> > > - Wait for the PCIe PLL update to finish after each write in unprepare
+> > >   too (review feedback).
+> > > - Add the UART1 and PCIe PLL clock IDs in one patch (review feedback).
+> > > - Drop ATH79_CLK_END from the binding header instead of growing it, as
+> > >   the number of clocks is not ABI, after moving the old clock code off
+> > >   it (review feedback).
+> > >
+> > > v2: https://lore.kernel.org/linux-clk/20261110013646.1582970-1-rosenp@gmail.com/
+> > >
+> > > Changes in v2:
+> > > - Post the new driver as one patch, instead of moving
+> > >   arch/mips/ath79/clock.c to drivers/clk and cleaning it up over six
+> > >   patches (review feedback).
+> > > - Register only the reference and CPU clocks with CLK_OF_DECLARE, and
+> > >   the others from a platform driver (review feedback).
+> > > - Describe the SoCs with match data, and read the CPU, DDR and AHB
+> > >   selection of AR934x and later with one function.
+> > > - Keep mapping the AR934x SRIF block from its fixed address. It lies
+> > >   inside the wireless MAC registers, which ath9k claims, so it can't be
+> > >   a reg entry of the PLL node.
+> > > - Drop the clkdev registrations, which have no users.
+> > >
+> > > Claude Code (Claude Opus 5.5) was used while preparing this series. It
+> > > wrote most of the new driver from the old one, together with the
+> > > userspace test of the rate calculation. I reviewed and tested every
+> > > change and take responsibility for it.
+> > >
+> > > Rosen Penev (7):
+> > >   MIPS: ath79: apply the QCA956x timer workaround in setup
+> > >   MIPS: ath79: move the bootstrap reference clock to setup
+> > >   MIPS: ath79: stop using ATH79_CLK_END
+> > >   dt-bindings: clock: ath79: drop ATH79_CLK_END
+> > >   dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
+> > >   clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
+> > >   MIPS: ath79: remove the old clock code
+> > >
+> > >  MAINTAINERS                           |   8 +
+> > >  arch/mips/ath79/Makefile              |   2 +-
+> > >  arch/mips/ath79/clock.c               | 688 ---------------------
+> > >  arch/mips/ath79/setup.c               | 119 ++++
+> > >  drivers/clk/Kconfig                   |  12 +
+> > >  drivers/clk/Makefile                  |   1 +
+> > >  drivers/clk/clk-ath79.c               | 823 ++++++++++++++++++++++++++
+> > >  include/dt-bindings/clock/ath79-clk.h |   4 +-
+> > >  8 files changed, 966 insertions(+), 691 deletions(-)
+> > >  delete mode 100644 arch/mips/ath79/clock.c
+> > >  create mode 100644 drivers/clk/clk-ath79.c
+> > >
+> > >
+> > > base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+> >
+> > This series doesn't apply to my tree, and I don't know which tree the
+> > commit 065bc586f60ad077f3887e9d1ebf3b8b9600aecf is from.
+> linux-next
+> Turns out, it doesn't apply to clk-next since it's missing a commit
+> from arch/mips . I'll just include it in the new driver.
 
+having the same patch in two trees doesn't sound like a way forward.
 
-> Am 10.12.2026 um 11:16 schrieb H. Nikolaus Schaller =
-<hns@goldelico.com>:
->=20
-> Hi Paul,
->=20
->> Am 10.12.2026 um 11:10 schrieb Paul Cercueil <paul@crapouillou.net>:
->>=20
->> Hi Nikolaus,
->>=20
->> Le jeudi 10 d=C3=A9cembre 2026 =C3=A0 11:07 +0100, H. Nikolaus =
-Schaller a =C3=A9crit :
->>> PD21 is listed twice, leaving PD22 (MSC0 DAT3) unconfigured.
->>> Correct the pin assignment according to the X2000 programming =
-manual.
->>>=20
->>> Fixes: 943e0da153703 ("pinctrl: Ingenic: Add pinctrl driver for =
-X2000.")
->>> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
->>=20
->> Reviewed-by: Paul Cercueil <paul@crapouillou.net>
->>=20
->> Cheers,
->> -Paul
->=20
-> Thanks for the quick review!
->=20
+As this series also touches arch/mips merging via mips-next might be
+the better option.
 
-Well it appears that I made the same omission as ShanShanZhang did for =
-another patch:
+Brian, if you are ok with that, I need your Acked-bys for the clk parts.
 
-	That's an old commit, you'll have to Cc: stable@vger.kernel.org.
+Thomas.
 
-Should I send a v2?
-
-BR,
-Nikolaus
-
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]

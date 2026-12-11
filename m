@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999099;
-	b=fT0aWdPiIE3jn8vFI6PWQFmOwdK8S1Yt333ZbPdhrRkdw13BGhi0rnAiha8y4OafxzFj
-	 y4eNExtJj4v6ExiW3X/hf1C2GKoLxwFONPJyXGW9+biGBsdNu4Kfs9SeGO7pTlD8Of9bo
-	 KafbxrNdRClBC2N+giBAUf0HJ5uG9WhSQAcJBNy9u41RdQWd6TFebvCUEYqdLZBUhyDQj
-	 c0fQvX+dmYFlLumgxgPxEVHiLeP30aPpfNeuwKvfOSPivHgW5uU9KBz6hBO4tdeU4nFZp
-	 4DYJR18ROVWPba+HdEil711UwWnbPuTyfU/CuoyiAqQrFj2zedX7Jxddx8iNa6CkYpg==
+	t=1797000287;
+	b=tADFIzvyF72hAQtgOyHR6KH87rYchwmXnJssKyYifsVb5qra4ADUuQH4BnCXrcsEBMwf
+	 rrgAeekjDugwYPgCtwDzg/TEKmz5iFXKRemSKwczBlh6Lw274PZMsIwsHX817ewIUp95+
+	 6oLykgvmPKltHu91A0Gnm2OilqnzT7W3v8uujqATyItnUlQ3/Cg4NEeqHL+JzMMiJhHk5
+	 oDwTfk1pDg0UuxSFwcKAHhwbDc9GSN5kbojcPCu3PlEITrkXd9SiIs7cIni9+FSGuGzQs
+	 af9PC7V9NVRYnXNZxvrqWoDL5TP+aaL8YxGmjeIXNnKkbQ5ycYTGGEzJ3a+von88J4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000287;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=byV7JF1k3p+ZI+wXtKBn9074Q5J92NqrBkFN3/ybNCE=;
-	b=A0c7QEd9gKsU1uxk3WTUnFf7lJr4m7GbQNHuWPWTkx6KEETj7ovLK61YG3ToTIhTYOsX
-	 omEB9lb2u9+NdX+L0td6F0cHEoeu3WbVOHa5uitqBFgVCKDiESqZrr0T+ZXir+gj2vxW5
-	 XQr7IkZkvzA6h1E2o0ffk//GAZfTg7HZBsx0iaNSyNSITL8xl2inZqcTsvcnGRAAvRGKK
-	 VeFgECnfvb6ujo19xb61E7bNyK7Hy/2jE8/+hFk1IBj5VbL5Cxr/2pAXSH+4vdR/toCnL
-	 Tg2ONCjZNn0kEzaYm+z1S9AkDmy1sR9YXr7V7cTJi/PmUbUShsvHXhXJLeVALuNWL8A==
+	bh=nk/TdbevO3vws3wCQXbf93dN9vAo/S+JPEeh0c6VFN4=;
+	b=jUpnxwzI7joiXj/eASMHIJbwC+4+0E+2h/0qFkogCxd4W20FKusOp/+YY9HpIv+z7W2H
+	 /cb49EO6hljhgs3waOdY30a2Wp8oKOgpuoA7cYzsGXS3dKQU7POWADioUHiFkszN9qbqp
+	 B5O4vhCDjLyOEnMofgPVJ3UM3dKpPvy332gfuRHBJqhLlndt/HByWpU/YkXzej/qLV3W5
+	 oG/KgjGBN5AClblRaca1twjS6VGzgmYGh8s4zMlLTOF3JyLGIn2KoyGgtqVJDqvayjvNq
+	 tP7bP20SgB2gFXow+o08Evy4eKPgRXyEtkMpyBAODwKEAdsXIB9tl2LWNn4fjrr62pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,39 +24,33 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C2F606A32D;
-	Fri, 11 Dec 2026 14:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92C2F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837EF606A31A;
+	Fri, 11 Dec 2026 14:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837EF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id A66FD100417; Fri, 11 Dec 2026 15:24:56 +0100 (CET)
+	id 458FD100417; Fri, 11 Dec 2026 15:44:44 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 1CBC8C07CF; Fri, 11 Dec 2026 15:21:34 +0100 (CET)
-Date: Fri, 11 Dec 2026 15:21:34 +0100
+	id B4118C07CF; Fri, 11 Dec 2026 15:44:27 +0100 (CET)
+Date: Fri, 11 Dec 2026 15:44:27 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+To: Gregory CLEMENT <gregory.clement@bootlin.com>
+Cc: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
 	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
 	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
-	Fu Chao-Ying <chao-ying.fu@globalfoundries.com>,
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-doc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v4 4/6] perf: add MIPS Coherence Manager 3 (CM3) PMU
- driver
-Message-ID: <axwG7qh4Xn0X22f0@alpha.franken.de>
-References: <20261123-i6500-cm3-pmu-v4-0-5a9f5351688f@mobileye.com>
- <20261123-i6500-cm3-pmu-v4-4-5a9f5351688f@mobileye.com>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	linux-mips@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org
+Subject: Re: [PATCH 3/4] clk: eyeq: add EyeQ6H I2C clocks
+Message-ID: <axwMSxWONnvGcXwD@alpha.franken.de>
+References: <20261127-b4-eyeq6h-i2c-v1-0-d3232984fe83@bootlin.com>
+ <20261127-b4-eyeq6h-i2c-v1-3-d3232984fe83@bootlin.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -68,61 +62,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261123-i6500-cm3-pmu-v4-4-5a9f5351688f@mobileye.com>
+In-Reply-To: <20261127-b4-eyeq6h-i2c-v1-3-d3232984fe83@bootlin.com>
 
-On Mon, Nov 23, 2026 at 01:37:14PM +0200, Vladimir Kondratiev wrote:
-> The CM3 of the MIPS I6500 multiprocessing system serializes the requests
-> of all cores, IOCUs and the hardware prefetcher before they reach the
-> shared L2 and the memory interface. It provides two programmable 32-bit
-> event counters and a 32-bit cycle counter to observe this traffic:
-> coherence manager requests, I/O and memory interface requests, AXI bus
-> utilization and PDTrace statistics. Each event is refined by a 64-bit
-> qualifier split into groups of bits (port, thread, command, CCA, L1/L2
-> state, ...), where a request is counted when it matches a set bit in
-> every group.
+On Fri, Nov 27, 2026 at 05:09:51PM +0100, Gregory CLEMENT wrote:
+> Add the EyeQ6H I2C serial and peripheral clocks. The I2C controllers
+> need these clocks.
 > 
-> Expose the counters as uncore PMUs bound to the coherency-manager DT
-> node, using the GCR block already mapped by mips_cm_probe(). Events are
-> described by 'event' (config:0-8, 0x100 selecting the cycle counter)
-> and 'qual' (config1:0-63); a qualifier of 0 picks a per-event default
-> that counts every occurrence. Named events are provided for the common
-> combinations and double as templates for custom qualifiers.
-> 
-> Every cluster has its own CM3 and its own counters, so one PMU named
-> mips_cm3_pmu_<cluster> is registered per cluster found in GCR_CONFIG.
-> A cluster does not need CPUs, online or at all, for its L2 and memory
-> interface to be busy, so the counters of other clusters are accessed
-> through the GCR redirect block from whichever CPU runs the PMU. This
-> only requires the CM of that cluster to be powered, which is checked
-> in the CPC (CM core STAT_CONF) when an event is opened: the counters
-> of a powered down cluster are initialized lazily on first use and
-> events on it fail with -ENODEV meanwhile. A cluster that Linux booted
-> powers down with the last of its cores (CPC_PWRUP_CTL.CM_PWRUP is
-> left clear), so when the last online CPU of a cluster goes offline
-> its PMU is paused: counts are harvested, running events keep their
-> state but stop counting, new events are refused; it resumes when a
-> CPU of the cluster comes back. The counters are shared by the whole
-> cluster: events are system-wide only, pinned to a single CPU which
-> follows CPU hotplug; sampling, task events and the exclude_*
-> attributes are rejected.
-> 
-> Overflow interrupt not used, counters are polled with 250ms interval,
-> it is sufficient to guarantee no overflow with reasonable CPU
-> frequencies
-> 
-> Document the perf interface, the event numbers and the qualifier layouts
-> in Documentation/admin-guide/perf/mips_cm3_pmu.rst.
-> 
-> Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+> Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
 > ---
->  Documentation/admin-guide/perf/index.rst        |    1 +
->  Documentation/admin-guide/perf/mips_cm3_pmu.rst |  317 +++++++
->  drivers/perf/Kconfig                            |   12 +
->  drivers/perf/Makefile                           |    1 +
->  drivers/perf/mips_cm3_pmu.c                     | 1128 +++++++++++++++++++++++
+>  drivers/clk/clk-eyeq.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/clk/clk-eyeq.c b/drivers/clk/clk-eyeq.c
+> index ae0faee316890..712824d6bb1b3 100644
+> --- a/drivers/clk/clk-eyeq.c
+> +++ b/drivers/clk/clk-eyeq.c
+> @@ -828,7 +828,10 @@ static const struct eqc_match_data eqc_eyeq6h_west_match_data = {
+>  };
+>  
+>  static const struct eqc_clock eqc_eyeq6h_east_clks[] = {
+> -	PLL_FRACG(0, PARENT_BY_FWNAME, "pll-east", "ref", 0x074),
+> +	PLL_FRACG(EQ6HC_EAST_PLL, PARENT_BY_FWNAME, "pll-east", "ref", 0x074),
+> +
+> +	FF(EQ6HC_EAST_PER_OCC, EQ6HC_EAST_PLL, "east-per-occ", NULL, 1, 10),
+> +	FF(EQ6HC_EAST_I2C_SER, EQ6HC_EAST_PLL, "east-i2c-ser", NULL, 1, 40),
+>  };
+>  
+>  static const struct eqc_match_data eqc_eyeq6h_east_match_data = {
+> @@ -1237,6 +1240,7 @@ static const struct eqc_clock eqc_eyeq6h_west_early_clks[] = {
+>  
+>  	FF(EQ6HC_WEST_PER_OCC, EQ6HC_WEST_PLL_PER, "west-per-occ", NULL, 1, 10),
+>  	FF(EQ6HC_WEST_PER_UART, EQ6HC_WEST_PER_OCC, "west-per-uart", NULL, 1, 1),
+> +	FF(EQ6HC_WEST_I2C_SER, EQ6HC_WEST_PLL_PER, "west-i2c-ser", NULL, 1, 40),
+>  };
+>  
+>  static const struct eqc_early_match_data eqc_eyeq6h_west_early_match_data __initconst = {
+> 
+> -- 
+> 2.53.0
 
-the other parts of this series looks good to me, as this is touching
-drivers/perf I'd like to get a Acked-by before applying it to mips-next.
+If I get an acked-by from CLK People, I'll pick this series up for mips-next.
 
 Thomas.
 

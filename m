@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796992551;
-	b=HCBolVFnqKcQdiQdRsvYzpFq2/nYHo6NdzX9atUjiFy2bfnHyncvyLIRQzlv7F6oCh8x
-	 2JHxhmyS5g7f2VSxlDYmV3drjhQF71nIbp+AC2ZETuzyk1fHWn75bg9lvIn46uMf2OXxg
-	 VGgoQbUFeLQA/OAxCAomAR6OsnXFOIR5acRrSWj51eX/luG5kzuhMjRu0xGrkxXCmyzJ3
-	 A/rqrDCkWcRhFUzRq8vfwUS9vC7LGeCGq8emO07HkysbU+N/5+qxICJU9+cgGyVDxjNFy
-	 vtqbgAKFNkx7vN7nBxrZfZmxfvWIo9bnscpo6jb+UHfRMgbe0+/pR3MBMeWhl6z2Aig==
+	b=EikuViUDrUMtxdblPX51G6Rt7DLvLV9UGXVvO020+pZZlI/M/NUjmEqsJssQoEAD3R9B
+	 LEcKEPWkVGwWXFK40pCeXbxd9V5uBK2oyFc6nEo5BlIOVmAxe5oaasRlB7dwzrQ6yHEKm
+	 hVflQcIrSxaTYA/loBa0kAGTGnAHFRtPiERkCYhDjrgYK9gvrMy1rbepI7qbeEAZeYjBY
+	 JF3jn9tvDg8cjVEG1RrYRM6c/ey/1dAIkVa9aiKcePQ6Jy9tzZuLHu7F0TQykdSZcHlPC
+	 LrzgmAZ2Healrphe7Zd7eVpT9YCmmSGB94VbBhSBbuZROvyM4Mli1y/jgGToH7bsnsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796992551;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pDimvt4SVFpNHWcjnn/lLSRDl1IflS/foumd3VxfRr4=;
-	b=mIhwisGind3Yse7YLBSfa7cyFqhYLFOinGE8kiPDkiaOyv3CSpntq5opszt9VG8Y+DkS
-	 fnSKBqudj8/PgKc0kmcJGrjQ9AklyG19RS9DHLwERrqGmniWksw+qta9nWBGJMpXFfTVZ
-	 I022Oluqe88Q82LRhVxU+OVOILrjo3yUWbowPxrkHYwWwNXEH5DzOxZzDpYg79+h6+zV6
-	 dIixo+k/Hmb4bVBQfb29CAR8WEQdJSl6ABCYNqdi3LmG1KBQGxDUL5Zpem4TeCckpd6F8
-	 BvIex6EcZ+MESRa8zMEk2ugvLX81Kztv/jXb9O0diBwN7LQuvx1C8+BNsnX2ARRIvpg==
+	bh=heMn3RD+kkYJzU+ezc2zFyiiG1x6bxIRRT+VSYbyzT0=;
+	b=oS9Rt8+RsPtH+HoVu8gNhRs2kObPqqj9GNDoCVA8COlmpjBo7Qg+sdwcXdSkTH/Gdphl
+	 9WHbTBBZ6UQYvLVxADasyy1w+ctlAOkrZkTQMfOG/vfpbCRtno9imZy/YaYRDTzT2l9+v
+	 6Jil5dw3cyOyDCGG+DusxYeqzYw7gov51qbVk1H5MLu5gkF5KUI9s1qif65qZJ1EtFptr
+	 lPXj8D1xwrpOF1XJ4BF7scGO8mozqYsVmx0TYHrLUAGY1nJPv0aSMeuuSy1GvkFv2D6IC
+	 Mnb+cts015yRYlZ3nmz1ZLlL/Xaj6AzllTJwiGsFiddTJ4mH0NSrPQeDBknPSCiC+1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,25 +24,24 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C58606A6B2;
-	Fri, 11 Dec 2026 12:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C58606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6108860A262B;
+	Fri, 11 Dec 2026 12:35:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6108860A262B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 1E5A110045A; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
+	id 6A8AA100453; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 47EA7C11DA; Fri, 11 Dec 2026 13:33:43 +0100 (CET)
-Date: Fri, 11 Dec 2026 13:33:43 +0100
+	id 91328C07CF; Fri, 11 Dec 2026 12:51:24 +0100 (CET)
+Date: Fri, 11 Dec 2026 12:51:24 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Florian Fainelli <f.fainelli@gmail.com>
-Cc: linux-mips@vger.kernel.org, "Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Paul Cercueil <paul@crapouillou.net>,
-	open list <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] MIPS: Ingenic: Allow assembler reordering in the XBurst
- secondary entry
-Message-ID: <axvtpzUvdbrHKpAj@alpha.franken.de>
-References: <20261120050827.804767-1-f.fainelli@gmail.com>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 01/30] MIPS: SGI-IP27: mark system_is_ip35
+ __ro_after_init
+Message-ID: <axvjvNptVUqpq-XR@alpha.franken.de>
+References: <cover.1796598827.git.kaloz@kernel.org>
+ <98f52e5e2f1ff5c4676644dffa75635a2d953890.1796598827.git.kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -54,27 +53,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261120050827.804767-1-f.fainelli@gmail.com>
+In-Reply-To: <98f52e5e2f1ff5c4676644dffa75635a2d953890.1796598827.git.kaloz@kernel.org>
 
-On Thu, Nov 19, 2026 at 09:08:26PM -0800, Florian Fainelli wrote:
-> Remove .set noreorder and the two explicit delay-slot nops from the
-> XBurst secondary CPU reset entry. GNU as emits identical reset-entry
-> instructions with reordering enabled in both the CI20 and generic
-> MIPS64r2 Ingenic SMP builds.
+On Mon, Dec 07, 2026 at 12:39:15PM +0100, Imre Kaloz wrote:
+> prom_init() sets system_is_ip35 once during early boot and nothing
+> writes it afterwards.
 > 
-> On CI20, two baseline and three updated cold boots brought both CPUs
-> online. Each boot passed the CPU affinity check and 100 cross-core
-> idle-wakeup round trips in each direction. Codex assisted with the
-> assembly comparison and hardware test campaign.
-> 
-> Suggested-by: Maciej W. Rozycki <macro@orcam.me.uk>
-> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
-> Thomas, feel free to fixup into "MIPS: Ingenic: Add XBurst SMP support"
-> if that is simpler. Thanks!
+>  arch/mips/sgi-ip27/ip27-init.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
->  arch/mips/ingenic/ingenic-smp-entry.S | 3 ---
->  1 file changed, 3 deletions(-)
+> diff --git a/arch/mips/sgi-ip27/ip27-init.c b/arch/mips/sgi-ip27/ip27-init.c
+> index 6394c2076041..3cb3e3bc8a81 100644
+> --- a/arch/mips/sgi-ip27/ip27-init.c
+> +++ b/arch/mips/sgi-ip27/ip27-init.c
+> @@ -39,7 +39,7 @@
+>  
+>  static DECLARE_BITMAP(hub_init_mask, MAX_NUMNODES);
+>  nasid_t master_nasid = INVALID_NASID;
+> -bool system_is_ip35;
+> +bool system_is_ip35 __ro_after_init;
+>  
+>  struct cpuinfo_ip27 sn_cpu_info[NR_CPUS];
+>  EXPORT_SYMBOL_GPL(sn_cpu_info);
+> -- 
+> 2.47.3
 
 applied to mips-next
 

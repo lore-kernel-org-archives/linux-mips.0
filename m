@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796987956;
-	b=gX1wUva7yLJ5hKjbTWa2G6A9ILKvOHS7PWo5scakgWvcVonKNN9sJyWywByI3ugDdqwv
-	 pfD5aYE40kYFq0CvweFSbvQVnq/IgXKRt64JsEDHzcQ0u0jgdrQFNVR4EjlxMNTPRgtlX
-	 k4en80aqNLbo1/yQGYcsgbokL33RPulyLa5oQOkN2ZwxByCVCeZ+sVKyvx+QonGWEf1mJ
-	 aNny+S2iwC3qZbbhBDpAsywzU6K8IKGbre0d0SNwimMQn3sxWi7D5b/ft4fq810ZSGgdS
-	 OKgfFeR5WvuaeYTig2Q2MB8Pi4TBe8yTHyfig2manrptnDEECRktTSy8Ix/AdlhD7pw==
+	b=FKUgqAijdb5o153J2j0R1koWlmXANG+Gtd4agoMNmwHoeRrCfvYCZamAb5gScUasbjNl
+	 6Fdgq0xllndJNQFB3CpPAov1TAnHb7flm+7ValCh/ZQh129l7x/x5Ky3xG3ZWsGQmcdPQ
+	 9hMhsJF6ZRg5bqgavN3TnRJ1ls5lNife7qM2FbKZR+gI73LFuUjHTpgwxs/I9GE7Y3+5/
+	 BLFWVEhVxfHklk63kX6xweeBKNTDEVPveeQicMvCsH+x3EoChzhk90xm8FuGq6e7j7x8A
+	 WPVxdJPdrrY1YqSJsj7P9yzgt9vM6LMKKzM06oNYV2EhDgbBl/NwPmkQCYn6rJY3cRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796987956;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iVXQ6YK8L4o8G52boDzz2pdt/rmkbxbEKjYKRokQ1H4=;
-	b=q7QXa2ln7JikbpDkpC6h5zsqaSQF+GaAbe42Z8hJ2udCvZpUb8yhgCn9BKJxl/lAnGIu
-	 W3i8LEzigyGsXlr+ofNh9y9N872WBu6d9tQfkuU5sNXnCLMY/lArRo0oWdq2qr0BYfEco
-	 W+USLvItaDY4YnXATKWWM4C9MOQ5tirVX8QVfZJurZ0p1+foXHRG1ucYL8cUVNMT21KY0
-	 9nucB/quAo+3tPN8oEoyxlcUszeIUKWo9z0QTaPjmUYMdeSeQM/sE75/kQRrjOpksw0v7
-	 bkFPTfwaDbQetN95INxJau8CYD0p7JIfvtadYlybZOxvTeSuRUO2cB3LW5BJUhmg6xg==
+	bh=yJ22v0eapGNyg0Cp6fw5OzOjrMoj3h+69fCzUub4o1g=;
+	b=f/W/vmT6R9puJV6XAMdpd1QnuA2g7XF9wR8xWp9YVCRIMiHKQHK5tAnaQ0OclVrfSfML
+	 rGz0QTnHTKleGY5fXWtOBrmw/j2GFGgLxlnVvWhkcNoXvcw0/gh56+Hztn1KtciSroPhk
+	 6+cZwbOlzorqwQOitqLVIzqH3AUP6OGI1Pse/wPVyWP3PiS1VDQiQpwu+dH0hssQXA/jj
+	 saVtAG/0swYQCGE096XgHSD/J1Kv8941en8s6ajqiezA95dblBn1+x/8ywheIh3D3Iv47
+	 uBEM2JKcZWwYPaswMWhc3/YfOT9ckmPiVHJCjVAL2ynIAzl4SUP0kNepGat8NL+ybRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,22 +24,26 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8EE5606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F26606A329;
 	Fri, 11 Dec 2026 11:19:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8EE5606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F26606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id BB914100451; Fri, 11 Dec 2026 12:19:05 +0100 (CET)
+	id B3C4F100417; Fri, 11 Dec 2026 12:19:05 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id AC14EC0E24; Fri, 11 Dec 2026 12:05:04 +0100 (CET)
-Date: Fri, 11 Dec 2026 12:05:04 +0100
+	id CB1D6C0F7C; Fri, 11 Dec 2026 12:11:54 +0100 (CET)
+Date: Fri, 11 Dec 2026 12:11:54 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: shyckless@gmail.com
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] MIPS: rtlx: Fix two error paths in rtlx_open()
-Message-ID: <axvY4ELtL6ofs_ws@alpha.franken.de>
-References: <20261121-rtlx-v1-0-bc05d6763ec1@gmail.com>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: linux-mips@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Nicolas Schier <n.schier@fritz.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Kees Cook <kees@kernel.org>, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH] MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link
+Message-ID: <axvaejM7cVegTq0o@alpha.franken.de>
+References: <20261130151047.14743-1-kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -51,26 +55,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261121-rtlx-v1-0-bc05d6763ec1@gmail.com>
+In-Reply-To: <20261130151047.14743-1-kaloz@kernel.org>
 
-On Sat, Nov 21, 2026 at 03:33:00PM +0000, Suyuan Wang via B4 Relay wrote:
-> Two error paths in rtlx_open() leave state behind: a failed
-> rtlx_init() skips the in_open decrement, so the channel stays busy for
-> good, and a signal while waiting for the SP program leaves the stack
-> wait entry on the queue.
+On Mon, Nov 30, 2026 at 04:10:45PM +0100, Imre Kaloz wrote:
+> Since commit 8050568e0a46 ("kbuild: only emit vmlinux relocations when
+> required"), MIPS CONFIG_RELOCATABLE builds with zero-sized local
+> objects, such as a lock_class_key without LOCKDEP, fail with
+> "Inconsistent kallsyms data".
 > 
-> Found with a static analysis tool and checked by hand. Compile tested
-> on mips (maltaaprp_defconfig, W=1); I don't have the hardware.
+> gas puts a local common in .sbss when its size is at most -G, so with
+> -G 0 every zero-sized one lands there. ld drops an empty .sbss and its
+> symbols, except in the final link that emits relocations.
 > 
+> Keep .sbss in every link with ". = .", which means open-coding
+> BSS_SECTION(). A non-relocatable vmlinux gains an empty .sbss.
+> 
+> Fixes: 8050568e0a46 ("kbuild: only emit vmlinux relocations when required")
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
-> Suyuan Wang (2):
->       MIPS: rtlx: Drop in_open count when rtlx_init() fails
->       MIPS: rtlx: Call finish_wait() when rtlx_open() is interrupted
+> Reproducer: a MIPS build with CONFIG_RELOCATABLE=y and zero-sized
+> local objects in .sbss, for example malta_defconfig plus
+> CONFIG_RELOCATABLE=y without LOCKDEP, fails at the System.map check
+> since v7.4-rc1.
 > 
->  arch/mips/kernel/rtlx.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+> Build-tested with gcc 13.3.0 and binutils 2.44: relocatable malta, and
+> 64r2el with CONFIG_RELOCATION_TABLE_SIZE=0x200000, link again,
+> System.map matches the last kallsyms pass, and the final vmlinux link
+> output does not change. Non-relocatable malta builds still link.
+> 
+> Boot-tested on QEMU Malta: 32-bit and 64-bit relocatable kernels with
+> and without KASLR, and non-relocatable before and after the change.
+> Not tested with ld.lld.
+> 
+>  arch/mips/kernel/vmlinux.lds.S | 17 ++++++++++++++++-
+>  1 file changed, 16 insertions(+), 1 deletion(-)
 
-series applied to mips-next
+applied to mips-next
 
 Thomas.
 

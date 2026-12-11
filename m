@@ -1,101 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796980224;
-	b=uSKnpwpF2A1p1bGryGj1qW/58kFFz5vQplU5RMMTaezpRGTZ8oFoWuvYJjbw24FWcBp8
-	 Mpv3oN8W2ePhdVS/EQ1iKewqfU8i3sAqU5ikTLuSB+adLwFRprnoodO3jy2kcxkk9I5ur
-	 De7WTOxfciRYoiROMIsEkgB35hv92ZmP9kZAplnR5JE7U7cx/uAW3ByruzanwMVVoRjuI
-	 jxzO0Lp2ZBiyYm6bUGZ+rMRL9qma2Mt9uNDglMT6bPT8wt6htfvV11Bm9jydSyJvxByBB
-	 W92bojBCitcjLtAmt5a9DGMjDFRCM6AbMfwss5sv/85c6X6VBDlWK1HCJI6hOZAGgcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980224;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-	b=SSUcDZSZpTOw7vBKErCAlcKY6O2GTF70s5zQAOZ/2MjJ10XWePiv2daimW97wwobnq9W
-	 XS8WliZjQ2l8oUnlsqA6oWkRKYXHnjKoScS8aTxzKmx4sjpGCq/aUZZJpA64ZdxcOQ3/j
-	 Y8B/TO0U/Sg9fb1Nmkl1YjOaGr7+uzhsKomLexyL2OvK/YZOtZFAXEx3e3MyaY3M6PWuK
-	 Yf4H1d+1RfOg2z3q1myP1BPZfIEEIi//suuR2MdGUM1Rs91LzHxdrnJbvSVnrBenMo8no
-	 hiBgjgMmQdoSywU5ZlK9aDuxbX8X8CSXc30oI6zvzhP1Xm7sg90mgFOt/lZwQyGj4uw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=NADDQJKI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796987370;
+	b=3hJ92VlZxRM1gv9065zBa7cKYkj0KcyDYgAH/DwUQS1TCwGqEwiP/Vm3BMTwwWua/WSU
+	 924HuWo39FiNO5MliXGSvvnZk0RWKSsjtvrWDfOb7ZHFLf6KtK3iTDKLcEYDRP/GfzPrM
+	 qa7RR+b4kyIqAu6/owEHUswVzpIp8UTCPayQ8rtom6B4vPKJ8vO8hLeWqqXsFVcai/PV3
+	 kgoigfoy8iyjU9GHa61UslVfX1L1qz5uT2MbI3zx2nxi+97elabX2PIMzZ7dKJ2R8CGap
+	 06dj5xi3SY60Ks++fPEMSWS1XhubBpYWmk1f9I9uviINQgEAFUYiTY+XFduHa4/t2uw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987370;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=n6U1KC3bW23dysNGfbvhk9HreFYKLpc+SdoP+joMYvk=;
+	b=T0dsgT8k6yo7ZO2Y5w/KVBjCbZ+dNzrlOYJt97kDayVxgGr+MkxBhrZ+JL21dgc+ENL6
+	 lBAKHSc3t/IR8uwStp5V8EJ4Tx+QcId8U44tZKLpaxb9kJOMsDeKA5UdL8r8knQmcZBOd
+	 cy70qc9i/23AsZ2Qu3OB3hoa7V4feBv9TcdRFPLwckYThQsSPppbnyM8mO/go4hGLNvl9
+	 IZ2vBcIAKJGwJ/54DoIL/nFtmq+b/Qg4LoLbh1wKD+eTBfMM/ZKWu5/dnW2aXNLGF51S1
+	 mBfhVLFacXQcusFmQ+z2aAPk0t+Yhp0/Bkhiq7XNI3nSYONxNwjGk5z3wSLxY6tllWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X8E3lNnk;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB780606A32E
-	for <linux-mips@vger.kernel.org>; Fri, 11 Dec 2026 09:10:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB780606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D71A606A325;
+	Fri, 11 Dec 2026 11:09:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D71A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=NADDQJKI
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5198302d38so80227866b.0
-        for <linux-mips@vger.kernel.org>; Fri, 11 Dec 2026 01:10:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796980222; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hpphSKcC12TuzWhsVrpuirTqosjHGTbnSBk1uT5xsUet+Nv0zU2HEgnrEoU+Q/kCOK
-         GpWJHM+KKrDjBlCCccMrdfbWNHi1ZvosYCh0HOQtvIBEpBfoRZi/7C9Ne46zc6sKc+bm
-         kxr1ZJnbQ0GMmp8gkSuIN7yyO5J1hrFoihjllnBsG5H8sPB8F68EVWQBefe6X8TCEAYx
-         HzVyPtB6Mf0RBN63s1dUsnms04AiF46Z5P3JKWW2RNfuNC5oMN6oMOS4094kcvXR/Xpo
-         NE+hU/1FKNPTdLFFFmPXTbZsX33WJ3LeBWM+RwQlUhmUfY/URUgCmVNirHfa0kbUDRAu
-         BObg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        fh=w/B7Rn3upwGAIFelvgYLpV/gaCDFy2fNFomzj+Sl96U=;
-        b=hGo28jZWfw7+Mg/Bfrma0HeDitUcXWmlWc+x/Dv6TgzuxlaOJa9JYHkN4OWyKuWQI9
-         FpH7mD63AUQx7zg4mDBlDXTwCT/XMR9PI6srVePkWaiI6u12ucmNRueahMzWH4ZfcyaA
-         pIRXKgWmNIapVScYk9GK+elsSqBKqr4lBBHVJ7UmEg7lXjWwtMI3iAxR2wRPj5rFi/uM
-         rdoqk3Gsi+xtd8Scz0OQ10blIztTkACKv/shkLbcWH0EXLvvqySUiNEW062sy/RsSts3
-         7q8WtSyioXPYT3fPCnMLSDuTluGMt49hGsesachXJXUxUwOgaAecA4Zv7wtDJpK0Vykg
-         rIAg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X8E3lNnk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796980222; x=1797585022; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        b=NADDQJKI637nSk0mD+1/7z60L5KcNf1g3Wkj+39aeZ2IQHtMz/sX1nCogabvIvelj4
-         DNZNEZIxdDQLyOBjDyqvgjY4uajoU8Mu1TKOwsDyyGwo6LYy8VosrE6dYDTtx7j+DVZZ
-         qyX4k9BgdPHt8scBwDfT6t0mZSM4x2fomW7hniiAI5qxOYoBbSGY3a1MKACWRcIM8aEc
-         ODZpZqgMyW8eOkPKKUviwwmALD66jKlBY5zn6Hd923qOgvdtMxU9e3xeYlg0ICH5awaT
-         BBdDY0I7g5P07QB4db87FbmetpWcb0FjkVGHUN4o22UA3SwSbJeejpJ2IcBsbSvvWo9G
-         +5sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980222; x=1797585022;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        b=LknzodCcgxVzzcODR2NvHWFNmBtqPxRIQPul1oJnadPYk1n/AIRrJjMzbQjjwztMI0
-         Z4MX8aM2pAZmLxNeA52OqQdS+4DXl1K0m3EZxlzJzULf7SL7pHkZgbPo1p74p1+8kWgM
-         CStSdmDLGzeiZCW2BhZkvo8hiUjwuj98v7qdEC1my6pvsUsANJyn0Uu/aKwm9ZgLm6lk
-         ahf1fqNcfuKabZ0cQuqEnx2OWIlNiTMWiOQD+QbPgg7ArIdOSkaE/P5+RQA8hpsN/gD0
-         tuKLZnI1H8JuOCH65UDqhzSDuOMIzCDHwTdjgFtwmbB/wWtjD3ZHgYKNFQ/2Mn30Q2sI
-         Yy2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEBLtYN/C/4Si7Rj/BJaJV7dlWMfHGB6606CN1yeOTIKW77HznEXHnbK6EMDQFAEWHJNk4A24MD9Li5@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgsizwQ0QYWqfVBans/o5tzdNZ99J+8+hh42wisKfB38EgCv7j
-	zTA7H4Kzo4fu/IGeD223bvUT2jtfgTtlq/UahgIe75ugpuIQHRkf7ffVfTVzyG1HC8npKPIig1g
-	zABVapEgvxUpzrsKaopEJ4Tb+d94ewu4SUEkoUsW6Mw==
-X-Gm-Gg: AZFdTZffdSPmTgkHcT1jwGcFBmi4T531lpRoP+WtDey8vvHmMrB+vnLCGfvp//VVV72
-	yCMZYrkPurcq1KIBODKU0J4+Y/VxE1cqnQ4EWhZrTUQBKM7aDGWjZIsNq4g1lQMTUXh7Vzyoliw
-	twwYzMYmlRHdkQyK7S4wQoyQs/vgXtv7kFee5yMFO7YoYEKpw3h9A6RASSdJ2AxMTSQtIvVIXGE
-	4+xZiCy8iyQObiuD7cVGTDF7hLNAi+8EPadY2CcRyDSIq+3vYlexAAwnXHMdMT7y/ZkMR7zhbCo
-	wbQpweLejpuZgud8dThkiqY5zfm931lLPFwd1gqk+U78lN+bPaHJg0+xItDh8UEBwTHsICmCLuc
-	y3oc/6vg/CeOTGqQ8+ISuwE9HAI/zgbkQO82r0vCWIUXhvrR6VlbunPXo8GDt58M8mZxwr/9C7Q
-	FMG5Vv3Y7+iqexGwE=
-X-Received: by 2002:a17:907:1ca6:b0:c55:48e6:d65e with SMTP id
- a640c23a62f3a-c55d11832d2mr117359066b.34.1796980222192; Fri, 11 Dec 2026
- 01:10:22 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796987370; x=1828523370;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=n6U1KC3bW23dysNGfbvhk9HreFYKLpc+SdoP+joMYvk=;
+  b=X8E3lNnkFGgr9N8QiHm0NKX+snF/nC8sP0CW0yuBJe68s+koc6Za/dxp
+   DHolJC+wn4yhMtGMmP/xcorWisWtoMX+hTYuctPq45EWW7U+UatlUFRJh
+   Yrb1c8gpZc9gQsiq1WG8lBGssTMrD5mheMFCliJKl7/06fWDbjeGbPShL
+   gMDLmZFxBS62SR8onHkFTDv7bKn/aH1sbJEnjInbVh3Gv1+Tnu7rB9sZq
+   wa4VoNh5atf/yQXYsjlWlA8GU5ftmW1LjMaiglnQigks5cBArAk1Qt4wh
+   Wl8MsYCYMpWtqN+FCoWxwpuhH8yjbFOQ3KLpz7C/8Lil4s0kskDOa7Ta1
+   w==;
+X-CSE-ConnectionGUID: 4yYVEw+aQqqONq+nPmDHSA==
+X-CSE-MsgGUID: ptudto3RT96+be6yG4T7AQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5931392"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5931392"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:09:30 -0800
+X-CSE-ConnectionGUID: +PaONrjPSqOoS+D1F1q5vQ==
+X-CSE-MsgGUID: DhzUXaQCT6O+8XV9wQMtbw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="16387356"
+Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
+  by orviesa009.jf.intel.com with ESMTP; 11 Dec 2026 03:09:29 -0800
+From: Kris Pan <kris.pan@intel.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Jonas Gorski <jonas.gorski@bisdn.de>,
+	Kris Pan <kris.pan@intel.com>
+Subject: [PATCH] MIPS: bcm63xx: Do not consult IRQD_AFFINITY_SET when unmasking
+Date: Fri, 11 Dec 2026 19:06:40 +0800
+Message-ID: <20261211110640.3338948-1-kris.pan@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -105,103 +81,45 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net> <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
-In-Reply-To: <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Fri, 11 Dec 2026 13:10:14 +0400
-X-Gm-Features: Aa3M54rvlOczYqxT9M0pokKvRL9DK_2gin0uIv-Gh1W5u17n_U9v6LQKilQPzkE
-Message-ID: <CAKTNdwEZMaXtS+qdG7Z=XqERJvVWcaKaCX+inXMZ2gb2TfCNwQ@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform devices
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Romain Gantois <romain.gantois@bootlin.com>, Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com, 
-	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>, 
-	Jia Wang <wangjia@ultrarisc.com>, 
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Giuseppe Cavallaro <peppe.cavallaro@st.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, imx@lists.linux.dev, 
-	linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-msm@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	sophgo@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-sunxi@lists.linux.dev, 
-	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Maxime,
+When m is NULL, enable_irq_for_cpu() only applies the recorded affinity
+mask if irqd_affinity_was_set() is true and enables the interrupt on all
+online CPUs otherwise. Because irq_setup_affinity() records the initial
+mask without setting IRQD_AFFINITY_SET, a subsequent plain unmask
+clobbers the default affinity.
 
-On Fri, Dec 11, 2026 at 12:49=E2=80=AFPM Maxime Chevallier
-<maxime.chevallier@bootlin.com> wrote:
->
-> Hi Alexey,
->
-> On 12/10/26 09:42, Alexey Charkov wrote:
-> > Close a running interface on shutdown, so that the DMA stops before
-> > kexec hands its memory to the next kernel. Do it in a helper shared by
-> > the platform glue drivers, as none of them but dwmac-sun8i has a
-> > .shutdown callback and nothing else on the platform bus stops the
-> > controller: received frames otherwise keep landing in buffers the old
-> > kernel had posted, until the next kernel probes the device and resets
-> > it. Leave the PCI glue drivers alone, as the PCI core clears bus
-> > mastering ahead of kexec.
-> >
-> > Don't rely on userspace taking the interface down first, as kexec-tools
-> > does by default but not with --no-ifdown, nor an initramfs loader that
-> > issues the kexec syscalls itself: on an RK3576 board with the link up
-> > and LAN traffic flowing, the next kernel then fails to unpack its
-> > initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
-> > frames sent after the handover found in its memory.
-> >
-> > Leave an interface armed for Wake-on-LAN alone on power-off, as closing
-> > it detaches the PHY and asserts its reset, while a running DMA is
-> > harmless once the power is cut.
-> >
-> > Hook the helper up in every platform glue driver, and call it from the
-> > dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
-> > leaves the DMA running.
-> >
-> > Cc: stable@vger.kernel.org
-> > Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet =
-controllers.")
-> > Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> > Signed-off-by: Alexey Charkov <alchark@flipper.net>
->
-> That's better, thanks.
->
-> However I think we should split that :
->
->  - Send to -net the new helper + rockchip using it, as it's the one
->    you've tested on.
->
->  - All the other glue conversions should go to net-next in a separate
->    patch (once this one is merged in net, then net merged into net-next).
->
->    We can't test on all these and having all of that in one
->    patch will make a potential revert break RK again.
+Always fall back to irq_data_get_affinity_mask(d) when m is NULL, which
+also drops the only user of irqd_affinity_was_set().
 
-Sounds good, will do. There are also some valid suggestions from
-Sashiko, so I'll resend v3 for -net with those folded in, and then
-follow up with non-RK platforms separately.
+Fixes: b37f0f691e69 ("MIPS: BCM63xx: Allow setting affinity for IPIC")
+Signed-off-by: Kris Pan <kris.pan@intel.com>
+---
+Build-tested on MIPS bcm63xx (UP and SMP).
 
-Best regards,
-Alexey
+Note: Routing this via tip/irq/core with a MIPS maintainer Ack would be
+appreciated, as a follow-up genirq series removes irqd_affinity_was_set()
+and IRQD_AFFINITY_SET.
+
+ arch/mips/bcm63xx/irq.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/arch/mips/bcm63xx/irq.c b/arch/mips/bcm63xx/irq.c
+index 6240a8f88ea36..cb568301fddf8 100644
+--- a/arch/mips/bcm63xx/irq.c
++++ b/arch/mips/bcm63xx/irq.c
+@@ -56,10 +56,7 @@ static inline int enable_irq_for_cpu(int cpu, struct irq_data *d,
+ 	bool enable = cpu_online(cpu);
+ 
+ #ifdef CONFIG_SMP
+-	if (m)
+-		enable &= cpumask_test_cpu(cpu, m);
+-	else if (irqd_affinity_was_set(d))
+-		enable &= cpumask_test_cpu(cpu, irq_data_get_affinity_mask(d));
++	enable &= cpumask_test_cpu(cpu, m ?: irq_data_get_affinity_mask(d));
+ #endif
+ 	return enable;
+ }
+-- 
+2.43.0
+

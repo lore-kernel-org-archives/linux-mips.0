@@ -1,60 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007351;
-	b=K93Md4jLVjjd45UWzeGvJMNnJbcPeyHpQGtcRncxXZia054NgYPHJLoaLiSU3dH3/Yuj
-	 ExBoqTQClA/wmUAy+Yp3AnaAjk1U4MhWDhdYibzKJkRofa0mG6e0Un4DeyF9nTbps35CJ
-	 O+yg2Yqn+iUaAodbwUbMQs8ocNZ2Jkbs2NOwqpie71/+KXKXUBjAuN4/SozEI6aQS6n1z
-	 SZ4UsP8ln+ys10IoQw67wYduCEEhAU23/n4QRmkDsvKgjQUSV34IeuxEJOHaCZ9VSKFqM
-	 SPtDAix1vmnUYcjvdP2UdXlYNOi4knhfnCncvgD9zFa8TSBfq5m7T2nrAbVkZHzT0BQ==
+	t=1797020903;
+	b=O2AfJm4qvsRXk60qNl6u+c78NIWpOOVg9+0oTf+3KNOS9M0r3T2MZPktQjLdT0UnLj48
+	 U0I2TW7PXJ5kfH2OgI99azri2hmdp5NGGvV/QYuzh2w+8ygBSrjyjEnZCuKhkMHL6vdFG
+	 z+pe7u3CldQpEBnT+Hc4PvHDq8quoViTY6ert5ESaY9uRUpVHRVlsyxTnuSmRrOeujTUY
+	 j8WYdoxUDF4Bl5le8BtZ8s+CHa6jqwHrBRv12JvhoZDof3YQfRObVs4HZXv4gRZY2XQo0
+	 8iDxx4FRSKvtYubUKLPKEs3J9JBgYLO1bgQTg/hWpaROES6+FpVTdSb28lLf27tv0DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007351;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=XyrJPtveK6X+fIwXYganlA2ycGpBlT0MbijGylwilg4=;
-	b=RvSLKXuzcXC/uWijfuFf1tVFxBoaRltAwzSlW3ent6JHbqRb/JkRT8hZZvoJsoWZRHx9
-	 Eaobl+gOdxvVL1gWzpLddC0+Ciybj6QwdxlpjI4W8JZVoe6CXOpZBhWsi5EDbszSKzO87
-	 8lUZt/4kjdKBFASzYe5DubSZkFqxnvbV9dKvld11OgHVLPeJukr8fBbk2ij/x5WKO8rnp
-	 AGJiZENaSTbnFrG/uglKLHr9YsyDJUORABBBw9fVJr1Ogee2K5XSLb3OLTuK2heKfYfcp
-	 F9o7RhsaeMzhD6OIZsaGf2ImoBdqLxcj4mDwFKfZ1xqp1yGRnA/znVgrOCwCNMiA1BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020903;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=t6jlLr4GAerzSBqZc1ZtJCw75/HDiEDF79UXtjOpsc4=;
+	b=UmmF5sPlWnwOIq7dqemh/Fo//lPJdlFMsw3vI4/cboXwTFh5KLCYuFBvePC5zrturvOC
+	 XiimLoNUVIownxBu1T0MVs0YDnYEc+TDiRfKuP3zVmCVQLbD5zrCnQxBJx3ILB15JPlWk
+	 aRsqPcxGVS1Hib/psUZUKTY6Ap/3+iR8f5mdQqvfHoHYB5iJZaUd6CbpEekqW1ybsfnlX
+	 59xLAuOoYEoZlKDiAsh5AKszN3/GEqke80z+tEPzJlFUVgTLbblsSagybPX2TMsS8Gx+6
+	 KuAW2cdsalMjtQrGqKuQLBavDb4X2hpZrL3mKQSbcwpII38ULmfL0LknbEHc0wYm9Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBLeMbhx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8s3prx0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7AD606A32E;
-	Fri, 11 Dec 2026 16:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D17C8606A31A;
+	Fri, 11 Dec 2026 20:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBLeMbhx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E4B71F01564;
-	Fri, 11 Dec 2026 16:42:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8s3prx0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698D11F01564;
+	Fri, 11 Dec 2026 20:28:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007350;
-	bh=XyrJPtveK6X+fIwXYganlA2ycGpBlT0MbijGylwilg4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=oBLeMbhxrFP+UvkJCGOIlGrdrq4WstlctBYlwOPZZDvcLKkx0dbYk1bAgiVFq2xN7
-	 jHLv9anmhHq0FHR0NnguarLSgAL29lyNDCLnDn1QfJpKgQYrWvLFIP/dIntbxHAsb7
-	 DerIs/Pv+zM2S1DMj3yLibwbYzVpKaIYydHvIeLUeyz2xJR9rMAg6eAP/9gzsSXTDA
-	 XbvgHP4GhgaupgVItXsPr2LbswJ2UZdtjmZFacBzfQyw5Wg/cVMQBTwbDVICYM0337
-	 HikC3ee6/RHU5gNUHgKRtIYkOOr6y3p/51UeCsWp843+0RkbORxvWASlnTw6xLkYOz
-	 E4O4YbKtrST9w==
-From: Thomas Gleixner <tglx@kernel.org>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Radu Rendec <radu@rendec.net>, Sebastian Andrzej
- Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Paul Burton <paulburton@kernel.org>,
- Paul Cercueil <paul@crapouillou.net>, Marc Zyngier <maz@kernel.org>,
- linux-mips@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v4] irqchip/ingenic-tcu: Use direct MMIO access in IRQ path
-In-Reply-To: <20261211020457.496198-1-shanshanzhang711@gmail.com>
-References: <8733s5hyeh.ffs@fw13>
- <20261211020457.496198-1-shanshanzhang711@gmail.com>
-Date: Fri, 11 Dec 2026 17:42:27 +0100
-Message-ID: <877bhfhiq4.ffs@fw13>
+	s=k20260515; t=1797020903;
+	bh=t6jlLr4GAerzSBqZc1ZtJCw75/HDiEDF79UXtjOpsc4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=n8s3prx0/DpLWrKyM/QYl34wnpdM0sTy2Ckfo/iLco4W/WixVpvhEr20IUewFnnF4
+	 4sc+fSUc40Gli1d5b1CwcQxqg7CP4v76EDzxleDKnKQ1RPamUiWTfBqR586a226gek
+	 wSjKGpm6V77JGw9bZ0TTc1Q+RsvFVdM7gUQEmOFwt/+n2YkLwVzwMb2WxwAByaPSSb
+	 hp8/jve+ngBV03cv6zh/AxzhAjVMx/lgqxmptqaINRlvcZsTXIlNVJ5PYk1OVLyfAp
+	 6xfBPOJSRJIuErS8UQUR8DvUwCTw9Km4zPmSRlBV3rRda4HrfZ1aNaNpvspWOBv9b+
+	 jLenMtpL1bxqQ==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] MIPS: SGI-IP27: find the xbow board by midplane class
+Date: Fri, 11 Dec 2026 21:28:19 +0100
+Message-ID: <20261211202819.6310-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <axwSV8RZ_QdsOyhJ@alpha.franken.de>
+References: <axwSV8RZ_QdsOyhJ@alpha.franken.de>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -64,28 +58,43 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11 2026 at 10:04, ShanShanZhang wrote:
-> Changes in v4:
-> - Use the generic irq_gc_mask_disable_reg() callback.
-> - Drop the now-unused select MFD_SYSCON.
-> - Update Documentation/arch/mips/ingenic-tcu.rst.
-> - Correct the commit message hardirq and shared-regmap description.
+An IP35-family chassis records its crossbar board as
+KLTYPE_PBRICK_XBOW rather than the KLTYPE_MIDPLANE8 of an Origin
+200/2000 midplane, so xbow_probe() found no board record and never set
+up the crossbar. Both types are in KLCLASS_MIDPLANE; look the board up
+by class.
 
-First of all. This does not apply to the irq/drivers branch of the tip tree.
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+Changes in v4:
+- Use find_lboard_class(..., KLCLASS_MIDPLANE) as suggested by Thomas,
+  drop the fallback and the warning, and retitle the patch to match.
 
-> - Reorder the new base declaration per tip-tree rules.
+v3: https://lore.kernel.org/r/aa381e5f1cdc0c99d15d59657632dbf40ae14757.1796598827.git.kaloz@kernel.org
+v2: https://lore.kernel.org/r/052c08ad27b1b882b27b3ced51f56194ed670637.1791890466.git.kaloz@kernel.org
+v1: https://lore.kernel.org/r/ffd72498aac1c0da37e569952ccfb219880d0860.1790857966.git.kaloz@kernel.org
 
-Secondly I fail to see how this is according to the tip tree rules:
+ arch/mips/sgi-ip27/ip27-xtalk.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
->  static int __init ingenic_tcu_irq_init(struct device_node *np,
->  				       struct device_node *parent)
->  {
-> +	void __iomem *base;
->  	struct irq_chip_generic *gc;
->  	struct irq_chip_type *ct;
->  	struct ingenic_tcu *tcu;
-> -	struct regmap *map;
->  	unsigned int i;
->  	int ret, irqs;
+diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
+index c215bc7363c3..7d7809c61d07 100644
+--- a/arch/mips/sgi-ip27/ip27-xtalk.c
++++ b/arch/mips/sgi-ip27/ip27-xtalk.c
+@@ -197,7 +197,8 @@ static int xbow_probe(nasid_t nasid)
+ 	 * found xbow, so may have multiple bridges
+ 	 * need to probe xbow
+ 	 */
+-	brd = find_lboard((lboard_t *)KL_CONFIG_INFO(nasid), KLTYPE_MIDPLANE8);
++	brd = find_lboard_class((lboard_t *)KL_CONFIG_INFO(nasid),
++				KLCLASS_MIDPLANE);
+ 	if (!brd)
+ 		return -ENODEV;
+ 
+
+base-commit: 6db33d71bbb2f4c6e379c2291ae7640bf58ef09a
+-- 
+2.47.3
+

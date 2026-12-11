@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796972597;
-	b=s+i7tpoLoVT+ET4ocmtDY7ThEdQqEiWVCozxZSq6YgszTblGQdd4PN3hlr0j7DLH2OsZ
-	 OTTWAaReh9OesR/fmUuyYRudWWxmf/cWi5GVDz0fuXP1qQxhrsARee8X9BJ6pUOvgsAFY
-	 WGiOR9HDnTlijLdmrm/T1B2ZMLG6MqnuGnFw4UAJwT0bb/gOGq/8UsHztOZFxye2dC92M
-	 b+Iz2zp/z6NqVpjAkMJm6GJxFu6KHKQKCsVVSsVFk4kWnPBUKG94kV5njiYr8qgSLBfF2
-	 1pGaMKaxdJDrukctuf2KYvVwdU4L6BmVnDQVJAS6V1TcotxvqrLYyjsm9lsoduDbXkA==
+	b=W/tjl3P9HGcDvwOiaE7Ruc+xvWjg3Z8VvI2MbwxBTN/c+IFP2NYAU4TwwNITsBixGUvI
+	 rW1ni3+h+kaLFEKIBbyA2ocXCwam65qO0vjVQ8uMWg8VD3CaraMyC4MC8PuNVekSfuVVP
+	 GSIVIMx1jCCXPXo+sXMQtzvEcIa5JUt/dGf5MxJ6YTmX32Q3+BT5iAWdwAv3U+bOJ5or9
+	 kleB932xGRr5XCNal0swcctct6MJ2TvIfA5V7vFPqOYA83ZqC0wAp2IjQZ6WDF+nB0YkG
+	 YT5HIC73FTbhMTO86q0IiEk6FqjL6F6kZWKS41HBD1y+brKGbNCB+ILk5sObSM6HX5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796972597;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X7emYxroQwmNtHmtYZS3/yPeJq6dX3+YQ50ViOIpjDE=;
-	b=WKREPz3EGQ/558dne6OmqAuu2PAS11BbqkFOZ5s48Dbxr8Sb20hsLkEER8uznj19Ib3E
-	 AMsFl6mbKyUKXFpxOzLW3ribzCka/b8c4JG08ZRk92CFGk3niFYvCDCwe8aBtrAqhuFZJ
-	 I9a2PBFTXeAZUZcKS6v9Yqw/0YBPyHPd2urmR9qoVQl9ZIbUpGLxrrnZ5Z3k58cd8Shcb
-	 R1NG86mUNRjbHEcJPgew2LFjtSpyZjWHjeZS5PmXWD7HTmveBfwy8MpmjuMzbqCvlTX96
-	 A6ubeEQ4iVN+yzBWFZtSrygF2t2Izwn+dmvRyOzFejOlhtr1dBFIBzJmFaSSY5v+pCw==
+	bh=DeNaqff+sb/0xhQ/ObBG8N5xcg3ShCkwphA9PQ4T0hc=;
+	b=dX3SbnDyy6XVdyFuJixXXnchtyMsnpHn/cS0vrjuWcuyYOThA7hjUiqkivDo/YEWqMte
+	 9lkPQibFCu+JnR4Rkr+9ck0SdHz8L5MYgtA0E4vQatHGGjl41aVFqLTt6FWVWq6Tg/3jM
+	 uoW/50EjjjGqYIeSmodH2DvQ0tVmPRm9kU/wzkd0DkJwDRkeydgQs5bavA4us9VsvxSDp
+	 dLpnq8l6kxJp5xBDW5ZGCcZkzX9eGlaQpW6tjVW/Uga2JJKNfsXKullPOjYkBLlY0bfNP
+	 aD2HQc3GC1c1X9vJVV+ifrEvVeyGKf8QTzGKu7bncBednNlsH41x6DEf3/4/8b19zgQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld0xZARX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZB7aptPN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BA74606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74E9606A334;
 	Fri, 11 Dec 2026 07:03:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld0xZARX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZB7aptPN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796972597;
-	b=nbfST+ijGSTtc3j8yqFLSOoHRjR4jKTR8I/Ii3xycOaILL438Opt1bBfws9wYUUEmdIV
-	 QHiB4EWDsj/Rt2aFlL+unXIVOWi1e0qVmbTolopzfNjV8xO9km7JuqSr5IjgP8umzbF+u
-	 NlJErtZbYP+Th+A8Pa+fQE+l3yJQEhUuupmeYv3h43A8FUgJcGJ5/IguB5Q8XePr2l34C
-	 MGzicKrSJC9MdK/juYpSGjPbPqLtezsDYcqJwYRzvOuRyDvfIB9AJXX/CgB1ZV6gaBVkY
-	 dJTAn1QjPDnYKPJTV7A6A++8aHFFgQExqFNIN/Vn5/NjsLC1tRanKcHHnfeRQcZLz9Q==
+	b=XahIiCm+ssToS39wH90nILSk3IdVhlTHEyluZZ8MR62JLkJSiBHuV4r7UaxrwlShunbk
+	 tqXLdxW3nYSYDFWfjYYbW5BUk8SNZ73Dkq0Dha3dUup4hCq58cHKbMvHtU6Xl3TZpJdTY
+	 QBQrrbuYiO0CSo6bvnmTVopOpGcolYj0j+nswDMrRFVngJD/fZ97RmqqD/iwJrQamreor
+	 gLL7uYD0CoR5/PO6uGtzxs6+tv69OU84aOi4nXavIf5IokpQOUxaGMGsGQx3bfQdUVP2r
+	 uR9bLzssBEmipIMFoKAqNArsemlLBRG5Cx6qNkzg/jqTx5cg4F8Xq1s+9XASEGeIxqw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796972597;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X7emYxroQwmNtHmtYZS3/yPeJq6dX3+YQ50ViOIpjDE=;
-	b=r9AuP5mXrVkcLixpQEYadiuc2hUM+kuoZKa9iLSKVyajLpQIxof4VPOH82oiIbssvCuJ
-	 15WZwiiRYxxtCwieIf5H3a8/jY1D5ZpMefBuT/IXAyKloMbBL3Nof3NMZb3mSEcTnX3kX
-	 ZHLn42oHclsZ3Jv7z1vvT2Axb0Gbk21tOen6AS8Ez2QuTqIhiXurEWhisWw4S/0/vgJkU
-	 CBp39EpSx7aowIplBfMjv3xruP1BiZiBq89d0iexkFXI2AX86sfn8OMXxwqmsRp+Iiltn
-	 yz9Va33Qlyu77TU6NXZcdhxOjubVmO+UL5zfNzsTRk5PyGqNAXqdghy2zE3ZUqm9rPw==
+	bh=DeNaqff+sb/0xhQ/ObBG8N5xcg3ShCkwphA9PQ4T0hc=;
+	b=X+2oOJznHo6Ga9oCJayxXErmUZdSDKGkC7u6epQUeiOBeZsOfYCr+BExpcayBFAw8byM
+	 /JN8j+QnTPO0cZljGsggMDyTOAnZ9iKqGaYtn2CZEBkEaZrE2IY6WmnSdOgH0CS1ObC1W
+	 W+z5Ws4hilD7d0vUC7c34rzVzEIEMZvF/4OhxltvlajEfgTmOsdgDcvkPs2Q5L/2X5wy6
+	 ZcvsTdJmKesO7CQ7IEzw8pUTjqIT2KmJetBCEh2KhSeENViEUKeRevgkjAW0FEqj9vs69
+	 qUaUIBurHMGEkWw/Y1tylDsGB2qQ+LO4nv5LDQsnpzUkd3FF0QsCcRjQnWICXAo5jvg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C429A1F00A10;
-	Fri, 11 Dec 2026 07:03:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 019801F00A04;
+	Fri, 11 Dec 2026 07:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796972597;
-	bh=X7emYxroQwmNtHmtYZS3/yPeJq6dX3+YQ50ViOIpjDE=;
+	bh=DeNaqff+sb/0xhQ/ObBG8N5xcg3ShCkwphA9PQ4T0hc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ld0xZARXb4HXdV3A/sNfZFxtQRo46P54ij18q4LwFrpeg9mVzDLwHc+geeA4TOGkR
-	 PdTR7R+Gkp+gPjGHNDJkJvsraN3ygMrwnNso3uwuzaZnfaDJ3rPdqPUGATsipJvtgh
-	 N9eflODRtvvq7FqjaCOUxqRqnozHoeqUyVPyBFu/QrBjBNxpfne9zHwtokrXuhsKTo
-	 eI8XSH3lgYL25oDE+lyVu0CCZCDRsqUCKSWaM0IdXzd6lqSYYEUrfZ+KOQMUdPkfyM
-	 fIB0BQzRc7WNTahuZ5VN8wXHPtGZGgaMB0QTVz7/gZ7nRarCOs4JwoUEaBv9YJ6Kfd
-	 uD+Sw1qhI0ixg==
+	b=ZB7aptPNvEOM77nOS4WH0Hcal8pbrnJgN545eQ7x8c9N8q89ifersl6hMSaw7ohUR
+	 PQGwGgO6fqIlaQ3Culfd8D0pZyZAcG2jawJ/1ydbXv8WcwKJJTR5ccvPZjjPiW0DKB
+	 dB7VEN3Vh6KW0sT1ab4EXxOblC83a+m9Nx0IaR9OHtNrfwjdbsZIJFp6yBKM4Wlhie
+	 jtJV65Sn8LmsEXlRCd8SarWKDaezmilpF3gKfHGc9Ll35drNY8UWbhhW+8BP5uSRNl
+	 Q+e3RAKVb76YSswGF26RNf1oAJGA72+Hrg/0tN3F6mN8HnY6XyemVXrLnBjvjydvYV
+	 tYBe+wt7Vh1Lw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 516B6525BD;
+	by lkml.kernel.org (Postfix) with ESMTP id 8202F525C6;
 	Fri, 11 Dec 2026 07:03:16 +0000 (UTC)
 From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Date: Fri, 11 Dec 2026 02:03:13 -0500
-Subject: [PATCH 1/2] usb: dwc2: Disable power saving on the SF19A2890
+Date: Fri, 11 Dec 2026 02:03:14 -0500
+Subject: [PATCH 2/2] usb: dwc2: Keep the PHY on for host suspend on the
+ SF19A2890
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-dwc2-suspend-irq-v1-1-f1ef86da4a7d@telaak.dev>
+Message-Id: <20261211-dwc2-suspend-irq-v1-2-f1ef86da4a7d@telaak.dev>
 References: <20261211-dwc2-suspend-irq-v1-0-f1ef86da4a7d@telaak.dev>
 In-Reply-To: <20261211-dwc2-suspend-irq-v1-0-f1ef86da4a7d@telaak.dev>
 To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
@@ -92,11 +93,11 @@ Cc: Chuanhong Guo <gch981213@gmail.com>, linux-usb@vger.kernel.org,
  linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972595; l=1761;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972595; l=3794;
  i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=FDCe2CEy058cvw3fVzjRHV1gxbeaId4tSg7SQtKe3cw=;
- b=85zotmSOiaDUIbDUGnPHBTItYJqg22NCPaR35nnIO8mx/W7MKv1a/NdejKprqqG0a2pm8NExe
- zpPV9Tv7jeOBBoe5oYP2HbFzEwLK2u6Ke+iNbo/CnHNgt4XObo02WT4
+ bh=pJcQi2JbCmDWqVJNRf4/fDIwDKMOtOJPJ9nnzTbkxfY=;
+ b=FBb4RUL9mq4qKgA1ptgZNKd3X2FyjOq2atqgS17kQTyBUXAqKrRQ9hqHFM3DLujFdcj71OsRL
+ 8+fY2mMpsaACWaViQpZOqD/QEEgqhvVmpYdOalxyMPBaa2ZYBnXFXJ1
 X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
  pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
 X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
@@ -107,41 +108,96 @@ Content-Transfer-Encoding: 7bit
 
 From: Joseph Telaak <joseph@telaak.dev>
 
-The SF19A2890's dwc2 reports itself power optimized, so it defaults to
-partial power-down. When the system suspends with a device attached,
-the root hub suspend enters partial power-down, and dwc2_suspend() then
-reads core registers with the core still in it. On the SF19A2890 the
-first of those reads never completes and the SoC hangs.
+When the system suspends in host mode, dwc2_suspend() powers the PHY
+off unless a device below the root hub may wake the system. Powering
+the SF19A2890's PHY off resets it, and the device on the port is lost:
+after resume the port reads disconnected and at full speed. The USB
+core then resets the device, and the first transfer after that fails
+with -EPROTO until the PHY is power cycled again.
 
-Reading the core in partial power-down is a dwc2_suspend() problem of
-its own, which goes unnoticed on cores where the read returns. Nothing
-else uses partial power-down on the SF19A2890, and it has not been seen
-to work there, so turn it off. Clock gating, the fallback when
-power_down is none, gates the core's AHB clock (PCGCTL GATEHCLK) and
-hangs the same read. Turn both off, as Rockchip, s3c6400 and socfpga
-agilex do. The port then stays as it is until dwc2_suspend() powers the
-PHY off.
+The PHY has to be reset whenever the core is, though. If the PHY stays
+out of reset across a dwc2 unbind and bind, the core soft reset in
+probe times out. The PHY driver cannot tell the two apart: suspend and
+remove both go through __dwc2_lowlevel_hw_disable(), which powers the
+PHY off and exits it.
 
-On a GL.iNet GL-SFT1200 with a USB stick attached, the system hung on
-the first suspend without this patch. With it, four suspends in a row
-all resumed.
+Add a host_keep_phy_on parameter that keeps the PHY, and with it the
+core clock, on in host-mode suspend, and set it for the SF19A2890.
+
+On a GL.iNet GL-SFT1200 with a USB stick attached, the stick read back
+the same after each of four suspends and after two unbinds and binds of
+dwc2, where before it was lost after every suspend. With nothing
+attached, five suspends and two unbinds and binds were clean as well.
 
 Fixes: 53150bee132c ("usb: dwc2: Add Siflower SF19A2890 support")
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- drivers/usb/dwc2/params.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/usb/dwc2/core.h    | 7 +++++++
+ drivers/usb/dwc2/debugfs.c | 1 +
+ drivers/usb/dwc2/hcd.c     | 3 +++
+ drivers/usb/dwc2/params.c  | 1 +
+ 4 files changed, 12 insertions(+)
 
+diff --git a/drivers/usb/dwc2/core.h b/drivers/usb/dwc2/core.h
+index 1495bc75447d..55a342fa2711 100644
+--- a/drivers/usb/dwc2/core.h
++++ b/drivers/usb/dwc2/core.h
+@@ -372,6 +372,12 @@ enum dwc2_ep0_state {
+  *			has to be checked on every interrupt.
+  *			0 - No
+  *			1 - Yes
++ * @host_keep_phy_on:	Specifies whether to keep the PHY powered when the
++ *			system suspends in host mode, for PHYs whose power
++ *			off drops the device on the port.
++ *			0 - No (power it off unless a device may wake the
++ *			    system)
++ *			1 - Yes
+  * @lpm:		Enable LPM support.
+  *			0 - No
+  *			1 - Yes
+@@ -472,6 +478,7 @@ struct dwc2_core_params {
+ #define DWC2_POWER_DOWN_PARAM_HIBERNATION	2
+ 	bool no_clock_gating;
+ 	bool otg_int_unflagged;
++	bool host_keep_phy_on;
+ 
+ 	bool lpm;
+ 	bool lpm_clock_gating;
+diff --git a/drivers/usb/dwc2/debugfs.c b/drivers/usb/dwc2/debugfs.c
+index 198d92d50f65..9a5a546fd812 100644
+--- a/drivers/usb/dwc2/debugfs.c
++++ b/drivers/usb/dwc2/debugfs.c
+@@ -704,6 +704,7 @@ static int params_show(struct seq_file *seq, void *v)
+ 	print_param(seq, p, external_id_pin_ctl);
+ 	print_param(seq, p, power_down);
+ 	print_param(seq, p, no_clock_gating);
++	print_param(seq, p, host_keep_phy_on);
+ 	print_param(seq, p, lpm);
+ 	print_param(seq, p, lpm_clock_gating);
+ 	print_param(seq, p, besl);
+diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
+index 2d1ae507f0ce..05ec15aa8ba4 100644
+--- a/drivers/usb/dwc2/hcd.c
++++ b/drivers/usb/dwc2/hcd.c
+@@ -5769,6 +5769,9 @@ bool dwc2_host_can_poweroff_phy(struct dwc2_hsotg *dwc2)
+ {
+ 	struct usb_device *root_hub = dwc2_hsotg_to_hcd(dwc2)->self.root_hub;
+ 
++	if (dwc2->params.host_keep_phy_on)
++		return false;
++
+ 	/* If the controller isn't allowed to wakeup then we can power off. */
+ 	if (!device_may_wakeup(dwc2->dev))
+ 		return true;
 diff --git a/drivers/usb/dwc2/params.c b/drivers/usb/dwc2/params.c
-index 1668537a31b4..5d66b5d701eb 100644
+index 5d66b5d701eb..2e03ade12be0 100644
 --- a/drivers/usb/dwc2/params.c
 +++ b/drivers/usb/dwc2/params.c
-@@ -245,6 +245,8 @@ static void dwc2_set_sf19a2890_params(struct dwc2_hsotg *hsotg)
- 	p->max_transfer_size = 65535;
- 	p->ahbcfg = GAHBCFG_HBSTLEN_INCR4 << GAHBCFG_HBSTLEN_SHIFT;
+@@ -247,6 +247,7 @@ static void dwc2_set_sf19a2890_params(struct dwc2_hsotg *hsotg)
  	p->otg_int_unflagged = true;
-+	p->power_down = DWC2_POWER_DOWN_PARAM_NONE;
-+	p->no_clock_gating = true;
+ 	p->power_down = DWC2_POWER_DOWN_PARAM_NONE;
+ 	p->no_clock_gating = true;
++	p->host_keep_phy_on = true;
  }
  
  static void dwc2_set_stm32f4x9_fsotg_params(struct dwc2_hsotg *hsotg)

@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796997592;
-	b=sSi/uKdLPR5+orUAszyx94kyPOe7AzZm6qMcT1lBe9ltkLX32wj779ilIHtWyoSG9pwg
-	 U1vgsl9GlzjMB9zhSrPp1wh6B3Zw3xENdHrm7IC4Bmsvhmn+oZFSCOpiANZROhA68HnPV
-	 XDg9l2Z+w24Eo9lZiX7k631D9ryfgKVTApOGDLAO0RWds3HEul+IIj1OV6jaMWBQOSQeX
-	 5L+8HM1s4UxbiDqPLiBpRxTE94+yzO71JYiRJzls8NG7qv9k4L6oRdRNlS4CcXrLJYqc2
-	 0YYRi7pMXI0gUedtqJc3eWpmoZyPkK+3GOyosmBCeef04YwNpEIqP1aO1m/43CzJcHw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997592;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=9dZlTD3Z6+5qNII/iXpAY5g502RBqPoorsgbxK1nq5g=;
-	b=2IRX7Z3l3GwkWeJt7H4xGbyX8khBconT8fqVK3HiXTQno8gufe3nJRbkWrwDZ9wull7D
-	 mwLFf3aDB1gNPNmALT9OMVLc+SQkqsDfyEuBFdVdme1w47gzFsVVrXliZSlkl9mRBt6Vk
-	 Nx2n7SUjj1GuoFAWtgvXkejac0dJJrRK0i8wVQGHEfmkbCbDaexYMp9jTeADAVRjlNrCa
-	 PE3o0/czIXSXFL6PjbtZdvE1no8RXmosHRSaN2AdTD3OmsIq4fOqHkOVDdhWgvQxk1HRF
-	 WWJfhjkbzHagp1BPlIj/0vQSec7uaq6s9vr06Kvu7DsVnttQPpZD8x04iBtLDXCx4mA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="ejAOEW+/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796997729;
+	b=G4JMRde6JDqPLjC1K0dLXDwDusOPp27bMgS1NQ4X0hfvvDR4SosAXgyJNnpCmmvlptIg
+	 P3R4UW0WaklcNrfSWF2/tzSml9iQrCgeXy6ZlY7AHhyo1VzK4PVZ1U1m+tflrdYP4F/CB
+	 I9fruknK975M+bOcuH3YdelZ/utRZGzSpaLx9DMqQYv+ANdJVHNgkViKWcGMhx75dUhV+
+	 eCTZag873XwZaDPBmOalfg4THueGtirICqugjh5B9bzgbChKOPDj7OyltGrLzjPekVRwn
+	 PA+FSh+Hq0gsWLS1SKS0uE5Z1iDfuIHq5FaETtg0CGokV9jZn5aRHaFbhqXTQPPR2cA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997729;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OdqvVtpmeKHzTy+oIO7ecrHUR4xd/mu9lV4RfIcdl+g=;
+	b=Q1Wc8rcksi3mxHSzJUTygLwzN7N9+fK75FJExOASO8MQGlbsKYFjJrp4Hf6WJV6tAKWb
+	 UYj2efsnvr1B3xJkP5o+ExpEPaNAX77oUDwnlhtR82hZdK/jIBLTjLHWX0BDA/4GQD8RN
+	 YNRnT552vTVKnLk7mQT5SBLqKxpaNB/VtoW+BhzINL6TSlldHT00l+YzVITnTOB0zW8M3
+	 4lv5HtvUBIj+ZAg9KFxGIi0PoiIr6cqzHPHImbAx0hrDKJP2hhunY20gvCGDilUmOmCJ4
+	 xCVVKOte+vivslljqOlHXfARhJqpabvRxyvVra79kqv53kw/Bzs7hVS5t7ZOLdNJf0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGBHI6my;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8622606A327;
-	Fri, 11 Dec 2026 13:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8622606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B4F8606A325
+	for <linux-mips@vger.kernel.org>; Fri, 11 Dec 2026 14:02:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ejAOEW+/
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D9233202B03;
-	Fri, 11 Dec 2026 14:59:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796997588;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9dZlTD3Z6+5qNII/iXpAY5g502RBqPoorsgbxK1nq5g=;
-	b=ejAOEW+/whBFTMwzTHgQox6IHWARPzcK7xel+FpBl1eyF1IODbUlAe8m7s0tDd9wifuLei
-	Oprn2qyQXrdf9VWsIFzx2d3d4yUekrhuS7HzkvyrsZJu3viZo5S1aQeAHCjTxj/DJdlZ4s
-	XfLb4WWyB5Tgyb7i0MTWYjygBXL8V+jSb42TR7JwBGdFuZqN0xc7mofZDqiMbQWrRKiKNm
-	q4c3NJRDa8tWRv9WY8zi+fj0H83IXsZkt9zFgrF/ZAO4heykgVa0eXcv8QVpZ3uqz2MR/W
-	dT5AHOra32R/KewZJgQEMErPl7FJniMQlarz1Nf55Y/G513VG1pmjTfDmGgI6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796997588;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9dZlTD3Z6+5qNII/iXpAY5g502RBqPoorsgbxK1nq5g=;
-	b=EJRiiH7byw9NiGnVFzvwU5YZdhxfokMFTXFAw1/0M1EqrB6BN67qq9S7pH4l7Fv68JcZgF
-	kAPuYC/q0+df5SEZuD+ezi3d985/WYC1tdaziw9SFVd6Wgrc4HmY1sUpUTGBa8WZnnfvxv
-	ABVBzcqTcevCK2VuCY7Y9DS1vUNli9Dyz8OYIqJKGosxdzcnjQ7rrszuFZVadSzyDElncl
-	U6lvR0cUftj8rtUQJzRRcEBONyDXhCYg3jPiMD6Sywh3xbb4h8CDsWFPb00WBvLborodcH
-	Fa48oUUsanCAqqamPyCBehEnp5C3t6jd0ETqSB0YYa5kFxovphH/eONjX+yELg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796997588; a=rsa-sha256;
-	cv=none;
-	b=VJEwq/Eh7ZykcSvqNFnimcsVJQzUd+Jh5TAzwufYAbx4sVirQC9Z6gQz/2Om3Op8bs1PkM
-	X1I3lmIARE2SZhaHhO3O2xOSbVImLW9mRFkB+JpxeI8suKwhZBlX1KHIyvAZoxpaFiwW34
-	UOD1+nyYw2V59ovJfkSgGJ40fLgoktBf6zVWenF1toD4xwW5vjraIlRHH0dznAvclDL8G4
-	rHqY+vDbsBGXJujOGELpAUnkzf4l8j5ozHvTyaZNwIxiSPQepETBfZpHE6yBIPacvHyHIa
-	oZ5JQ9RAbMLqdJ1T1CNZBXcBLghOJaoGAdHCX3E5bnVDXdMIGbwI35E4KbSWIA==
-Message-ID: <c2f4a364d3ca1b63314b755190057a0ce72fe9b2.camel@pengutronix.de>
-Subject: Re: [PATCH v7 6/6] reset: Add Siflower SF19A2890 peripheral reset
- driver
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: joseph@telaak.dev, Stephen Boyd <sboyd@kernel.org>, Brian Masney	
- <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Rob
- Herring	 <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
- Dooley	 <conor+dt@kernel.org>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Chuanhong Guo
-	 <gch981213@gmail.com>, Yao Zi <me@ziyao.cc>, Uwe
- =?ISO-8859-1?Q?Kleine-K=F6nig?=
-	 <u.kleine-koenig@baylibre.com>, linux-mips@vger.kernel.org, 
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 14:59:48 +0100
-In-Reply-To: <20261210-sf19a2890-sysm-v7-6-5a360dda8091@telaak.dev>
-References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
-	 <20261210-sf19a2890-sysm-v7-6-5a360dda8091@telaak.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGBHI6my
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDF431F00A06
+	for <linux-mips@vger.kernel.org>; Fri, 11 Dec 2026 14:02:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796997728;
+	bh=OdqvVtpmeKHzTy+oIO7ecrHUR4xd/mu9lV4RfIcdl+g=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FGBHI6mydCXc76GWv8+V67kuBeh5NBnDIbJVEFtQbQPuamrdFf0hBYxJLLzTLBj1x
+	 VCVbJPoKRiC3OUvINJa7azmv4K/bLUMAWpW5MWhl2nr5G8CxVn7OisKf/68WNZ1hF+
+	 0XVWWRcamHmEzWKyhT+bv8CpuswtFfsX0vEJI0cdgAJRZ1jw3T6Q15JhQqKFDD5M7Y
+	 0Jrj/8vlTXnylZ5bWswxRqHjBl/pnpmetrIW74ozS/kqkW2zLGngOnQbimDfEdRrmG
+	 LsOC8aFwAb2sju+B0xzkv4rZ9gfP+RFVAOFi/RYUpS66mlCpHuSkhjvNuexB3+vOht
+	 d0UiIvSnIoDng==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso626968e87.0
+        for <linux-mips@vger.kernel.org>; Fri, 11 Dec 2026 06:02:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE1uxTe52ym2p7TdygLmvtuoNFT0MIH3KdRYAC0Ya27/tkt94K7VexQ6Pqhptz8GcE2BqpkC1BLSEzB@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1xd4flWFiXGYbDQNs+1W6h4s/yZn+YvL5wjPG2OXPibJK6cGC
+	3EjFf6UUE0gCpsmf3ZiAf7DbGqpNoLfYh0plikw9uHLMcOMc7qxVP2iOWgro+y+cVrFgp0PuhZ6
+	XOjUHFV7S7RCsurWUzluqyUzsGbRUEok=
+X-Received: by 2002:a05:6512:1590:b0:5b6:1a7c:59dc with SMTP id
+ 2adb3069b0e04-5c505569a20mr604654e87.54.1796997727575; Fri, 11 Dec 2026
+ 06:02:07 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -101,85 +59,35 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <13f36888f308127fdfb0ab44d568bc484369a4ba.1796897263.git.hns@goldelico.com>
+ <e423822584057536d515b8073b0256a812c977d0.camel@crapouillou.net>
+ <B617857D-006D-4373-99E3-E98D5B5B0800@goldelico.com> <6A0B2143-1F55-46AE-B615-720BD83E9FA8@goldelico.com>
+In-Reply-To: <6A0B2143-1F55-46AE-B615-720BD83E9FA8@goldelico.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 15:01:54 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=eeFvf=yMP1Z10dZRy5iOFzsF9f7Rb9pVcaYey_6t81w@mail.gmail.com>
+X-Gm-Features: Aa3M54qUgr_JGnK74kBVmtP5vOwGWYamgwj6YJN9mqdZGD7Cbg81M9lMmHd0F4w
+Message-ID: <CAD++jL=eeFvf=yMP1Z10dZRy5iOFzsF9f7Rb9pVcaYey_6t81w@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: ingenic: Fix X2000 MSC0 4-bit pin group
+To: "H. Nikolaus Schaller" <hns@goldelico.com>
+Cc: Paul Cercueil <paul@crapouillou.net>, linux-mips@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, letux-kernel@openphoenux.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Do, 2026-12-10 at 22:53 -0500, Joseph Telaak via B4 Relay wrote:
-> From: Joseph Telaak <joseph@telaak.dev>
->=20
-> Add a driver for the resets of the Siflower SF19A2890 peripheral clock
-> and reset managers. It binds to the auxiliary device that their clock
-> driver creates and uses the registers that driver has mapped. Where an
-> IP has a reset line for each of its clock domains, as the PL011 UARTs
-> and the PL022 SPI controller do, one reset drives all of them, since
-> they have to be asserted together.
->=20
-> Based on the reset part of the driver in Chuanhong Guo's SF19A2890
-> branch.
->=20
-> Link: https://github.com/981213/linux/commit/37c81bebaf54
-> Co-developed-by: Chuanhong Guo <gch981213@gmail.com>
-> Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-> ---
->  MAINTAINERS                               |   1 +
->  drivers/reset/Kconfig                     |  13 ++
->  drivers/reset/Makefile                    |   1 +
->  drivers/reset/reset-sf19a2890-periphcrm.c | 191 ++++++++++++++++++++++++=
-++++++
->  4 files changed, 206 insertions(+)
->=20
-[...]
-> diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
-> index 489fafd6bbe3..d4b707505c3d 100644
-> --- a/drivers/reset/Makefile
-> +++ b/drivers/reset/Makefile
-> @@ -39,6 +39,7 @@ obj-$(CONFIG_RESET_RASPBERRYPI) +=3D reset-raspberrypi.=
-o
->  obj-$(CONFIG_RESET_RZG2L_USBPHY_CTRL) +=3D reset-rzg2l-usbphy-ctrl.o
->  obj-$(CONFIG_RESET_RZV2H_USB2PHY) +=3D reset-rzv2h-usb2phy.o
->  obj-$(CONFIG_RESET_SCMI) +=3D reset-scmi.o
-> +obj-$(CONFIG_RESET_SF19A2890_PERIPHCRM) +=3D reset-sf19a2890-periphcrm.o
->  obj-$(CONFIG_RESET_SIMPLE) +=3D reset-simple.o
->  obj-$(CONFIG_RESET_SKY1) +=3D reset-sky1.o
->  obj-$(CONFIG_RESET_SKY1_AUDSS) +=3D reset-sky1-audss.o
-> diff --git a/drivers/reset/reset-sf19a2890-periphcrm.c b/drivers/reset/re=
-set-sf19a2890-periphcrm.c
-> new file mode 100644
-> index 000000000000..db6b5bef30a6
-> --- /dev/null
-> +++ b/drivers/reset/reset-sf19a2890-periphcrm.c
-> @@ -0,0 +1,191 @@
-[...]
-> +static int sf19a2890_periphrst_update(struct reset_controller_dev *rcdev=
-,
-> +				      unsigned long id, bool assert)
-> +{
-> +	struct sf19a2890_periphrst *rst =3D rcdev_to_periphrst(rcdev);
-> +	u32 mask =3D rst->masks[id];
-> +
-> +	return regmap_update_bits(rst->regmap, REG_RESET, mask,
-> +				  assert ? mask : 0);
+On Thu, Dec 10, 2026 at 11:29=E2=80=AFAM H. Nikolaus Schaller <hns@goldelic=
+o.com> wrote:
 
-	regmap_assign_bits(rst->regmap, REG_RESET, mask, assert);
+> Well it appears that I made the same omission as ShanShanZhang did for an=
+other patch:
+>
+>         That's an old commit, you'll have to Cc: stable@vger.kernel.org.
+>
+> Should I send a v2?
 
-[...]
+No need I added it when applying the patch for fixes.
 
-> +static int sf19a2890_periphrst_status(struct reset_controller_dev *rcdev=
-,
-> +				      unsigned long id)
-> +{
-> +	struct sf19a2890_periphrst *rst =3D rcdev_to_periphrst(rcdev);
-> +	u32 reg;
-> +	int ret;
-> +
-> +	ret =3D regmap_read(rst->regmap, REG_RESET, &reg);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return !!(reg & rst->masks[id]);
+Patch applied!
 
-Would instead checking for (reg & rst->masks[id] =3D=3D rst->masks[id]) be
-valid, given that they always have to be set together? If so you could
-use regmap_test_bits().
-
-regards
-Philipp
+Yours,
+Linus Walleij

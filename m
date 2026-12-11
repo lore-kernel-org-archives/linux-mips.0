@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796992550;
-	b=mRLdSsbcgsPZNRHe5sOJcLI8mGJ4kVo/CLHSqvmRVaGbeLEenxuSfb0h+IGrIzYNkquV
-	 DJc8/ucfHyZO9IfFpsfwrTP8A4YbyfK7oP4vy4njhCleWqh9HllnUxRBmzQgZ/X6l69wv
-	 1EOYpRCMMs210I6ifefpczasiS35rUdkdtVGIGiGCqcH2X8dFzq0UIsHnvVldaRw/00vr
-	 iEamyBkyodWI1K4Otjy63ClQD9WxVa8BsS0AiQyrrDVv0dXCJ29+aNanEbe+cFec5MZfa
-	 tmZF0YfQawNmWITxaY1S0oCTPd8ttyXHhlcISLftA0nUD8790wJbJKoMKTyhZqkKemg==
+	b=dMTYJqTxrlbreGZ3PXKKjUX0uSsPGti9YqQWzdtTEskkfrFOVdEMGmRq0EIpXqySBw3P
+	 24LwJdglY88APHTO7+uz0TRPqVLAP+MJfDjhxyzd5X4BkURdSdve3VJVCq4kptjlp5+iI
+	 2sKPyJDVgm3P374LxefGYrd+VTga+zRYgKwt/Qg/NMLzI6kgcQlV2/Y2ggsTb7peSg9ag
+	 cV0EtKsQNze1rWXKGXUGmp4RiraO49P/1xlKhNoKEwCnxaVJuW1BieyVMPHpPtpEfIDXC
+	 1VrTTFZ+EqK9oPxsA5GnZNJPknOFw4ML2Jb9avbCTAHCOSTO3UyuEb3BBINGUIO3FMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796992550;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ahi5ge7zGWM8pqXr65VBFZcB3Fu9mGStY8bwqB2wL9c=;
-	b=WMwKv5lkjEfCnofIfQb02Gt1DoV46HRlqZlBeNWsqdYyE2wY8ubMQW6AJhctnFpihNab
-	 dm2UJmyrTSXzL843lxOaQpeDpcTh/5AnFbR6H42W1bTOG96yWZ3swsUiHbE5ADjurmfvs
-	 VEn8jUJpV0A7RgI4Cfs8f9DYitRig9dBel+NlpBgg4Ds53zIZ2CKMJ6/d5DL3eyx3fDq7
-	 Y5oEGbu1ooD+HkbymOgQQuHqnm48HhY1d3t170a/9bFBvOilfWaOO3masDNB6/z3zWjVC
-	 NDNNvGeIQbsaEZFT2Um7lO9np0eS7RozcfRb5UcGM6u8e3eHhgX0/6XBYx44fg0Ml9w==
+	bh=6fNX446VCn0edBjDyFBZDvgoML9sM69f/YcH220MrCU=;
+	b=Tlk3y1z0GiwrylxWMi+Q0g/OgqvfXIaLA1oYNOpElXZoVbwH1KevrcPZhMSAe+JY9Gya
+	 NY5ubWegSlgmGCLT7KiJgKUC/bfV3XD/pJyrGadWL+Gabi2rbn8XyfEgq3euGJwfAhfxb
+	 jDQop4Qii1qIfuOakO57Bjkvm507SEAV9EBY+ma+M2vbQuhk4ugcBIU/8lGpdnpHRHOBA
+	 zKzHyJAKMH/xZFQmHGVl80smhYWk2Zt1BCImFIhGlBp/7Q2la/1n//IL9zU8bs6MZ+QNH
+	 Vm/FxWlFi6BYWjELeb/DteSXRn0BIs5G1OaYvNc12idpNge1yZ0zIe8SS9FP0GrQ0Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,25 +24,24 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BA2606A6AF;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C9D606A6B4;
 	Fri, 11 Dec 2026 12:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75BA2606A6AF
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C9D606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 12A5F10045D; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
+	id 5121C100498; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id EA4DFC1162; Fri, 11 Dec 2026 12:55:41 +0100 (CET)
-Date: Fri, 11 Dec 2026 12:55:41 +0100
+	id A7AF7C1181; Fri, 11 Dec 2026 12:56:44 +0100 (CET)
+Date: Fri, 11 Dec 2026 12:56:44 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 To: Imre Kaloz <kaloz@kernel.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
-Subject: Re: [PATCH v3 14/30] MIPS: SGI-IP27: pick the bridge DMA address
- form by mask
-Message-ID: <axvkvROyt2m6TW4g@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 16/30] MIPS: PCI: xtalk-bridge: recognize the PIC
+ widget's 64-bit-only registers
+Message-ID: <axvk_NPbkUrgQKej@alpha.franken.de>
 References: <cover.1796598827.git.kaloz@kernel.org>
- <0382ee824325dddf051cdd3b7e413903f3ebd37b.1796598827.git.kaloz@kernel.org>
+ <90cc44f343435736c19dc4bbc279a837770c0815.1796598827.git.kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -54,29 +53,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <0382ee824325dddf051cdd3b7e413903f3ebd37b.1796598827.git.kaloz@kernel.org>
+In-Reply-To: <90cc44f343435736c19dc4bbc279a837770c0815.1796598827.git.kaloz@kernel.org>
 
-On Mon, Dec 07, 2026 at 12:39:28PM +0100, Imre Kaloz wrote:
-> A device with a 64-bit mask gets the 64-bit direct-mapped DMA form,
-> which on XBridge and PIC needs bit 55; without it DMA buffers keep
-> stale data. Only ip27-xtalk.c flags XBridge and PIC. Outside PCI-X
-> mode, narrower devices behind any bridge use the 2GB 32-bit window,
-> with SWIOTLB bouncing buffers above it and ZONE_DMA32 serving coherent
-> ones.
-> 
-> The 64MB bounce pool comes from node 0 whenever DRAM passes 2GB. A
-> later patch flags PIC.
+On Mon, Dec 07, 2026 at 12:39:30PM +0100, Imre Kaloz wrote:
+> PIC replicates the Bridge/XBridge register layout, twice in one widget
+> window for its two PCI buses, and does not accept a 32-bit write to half
+> of a 64-bit register. Flag it, widen the register accessors to the
+> double word, and spawn a controller per bus.
 > 
 > Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  arch/mips/Kconfig                          |  3 +
->  arch/mips/include/asm/pci/bridge.h         |  7 ++
->  arch/mips/pci/pci-xtalk-bridge.c           | 96 +++++++++++++++++++++-
->  arch/mips/sgi-ip27/ip27-memory.c           | 18 ++++
->  arch/mips/sgi-ip27/ip27-xtalk.c            | 15 +++-
->  include/linux/pci_ids.h                    |  1 +
->  include/linux/platform_data/xtalk-bridge.h |  2 +
->  7 files changed, 137 insertions(+), 5 deletions(-)
+>  arch/mips/include/asm/pci/bridge.h | 71 +++++++++++++++++++++++++++---
+>  arch/mips/sgi-ip27/ip27-xtalk.c    | 30 ++++++++++---
+>  2 files changed, 90 insertions(+), 11 deletions(-)
 
 applied to mips-next
 

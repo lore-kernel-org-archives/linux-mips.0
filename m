@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796961215;
-	b=Y0lwuHtaNL2UOgmI8HSwprlYiuxLWau5mn4SrfDI0C+l68p/2mQeCri04Lfj15xmWj4S
-	 pSmIyINKABDVLoiJv/zc86/Xh1XQt+8+botsvel+N2OmaNBP9HyB7LfSr1a8CgkIFDC1k
-	 Q9jfr20g+jyoLnIBTtCKqA0blKx1+OwjMHrsxwqmyosRVl+QPts1nyaQJ9aYtGb513EIf
-	 nM5ttO2vxAcsGlgpiSDOj4pHi2vw6SgkaiFMdHfFhcYrDJ2GDoKCb2RgD9kmAsZoQSwpO
-	 c7QQSXUJbiFmgrKzsUXjicFDx3dnoxVbM5w5A4gXwYvDBx0adpfDbBsZxOfYdfAaUtQ==
+	t=1796961216;
+	b=yHimu2Nc/TbNOrDWlWy1gh79SVL9Pu98ZuMS1YaQb9tUm1/PGVuRi2upwMU6jQmsriet
+	 GUwgx+dgXShJZL9kCWvThACY5lgd1k9VyhLlnYwJVzzmtR1gR6dWMAY/sT5XDMkgPAayx
+	 u6p0pzT6OPk5W9QeZA7M+BkJaLpOFw4+8dAghIe5BkhTWqSkUgmlS5Qohvka+2KuF4wGT
+	 vfKKx/jj5XOVxVEIUMAAqaXrDR5AHB7i4d+RFAzWnXZAJ3dLqI/Dx5i9RmoJ+1VE/Whus
+	 JiUYZzPsn7g2u7mFdVtxF6rt5vIkFqa2EI1KT+vNYUCZtRa3nVdo0loqApNVAtsRGng==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961215;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961216;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
-	b=TCSCJyPBYn6O0pzXS5Mj9nqN5hU3Ve4fR4fA2gLZmQUdi2zEHmGc8UVY2284yNuae5Jd
-	 LOV74aPEM4SOzObA99+zCzHp7ps8utUg8lICqKW/Q8/AmDrs+Wxcb0lFTs2C0TvHlpdsg
-	 FyHHCSgXAHEgjJa/o/OMw4zIvoic0NPoTHT9PMQnesqxgrtq9YikX058gnDotrlf8h+uR
-	 QS7SIjD8tu6FK/OMdY70kGJIlTbdOMtPm/KPxlhXdcvTrPp4eB6WohprfDBiMENcw7EE1
-	 TImE0BBiQXsYNbJtGt3kPII+fgUq4TV9m7dO8wBpwfL1DrYCan4z28LpfijHn3OQ2cw==
+	bh=fJGTC8kIwttAX1No4HGzpeoTBG7WF2YRAnCBv+L5yHE=;
+	b=ULK2ZKpz1vAiai+bLpjrJigcygFg7PgwRzrCCTph1FTaAkpxc8z+4z5HtoiaMto5xSeU
+	 yFOEl5P40BKxCsMvVoYRwbs01V1CUy2ScZSYo+AnBxNzn8OQz0Ou3vt8WskQrUmgN/BSG
+	 NnzgzvjjtukuMg90os1oGW0xkMzStZXuqvUXa1FaR90GjQbfcavnvF13S75etMRXG5rLT
+	 AAQh8fWDIQTMS1QLR191DUVvbtQz8C7FMF1XXp90c42RKdjhL97POFzm4bhlYlAEsAiW2
+	 ifIcohLTvO5enOMXhRk0E7sm9q8AlQu7FBvUMJDBzlNKUKsX91qXB/Xkyu16rLWV2mw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHiy7GrP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeA2O7mY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB701606A31A;
-	Fri, 11 Dec 2026 03:53:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11272606A32D;
+	Fri, 11 Dec 2026 03:53:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHiy7GrP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeA2O7mY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796961215;
-	b=GUg844hcMXcwBpUQslvUgSfFkL+TzRlHI0j+GZNG4nOjyxwZKubdhu07o0kwtVfvThp1
-	 qo0sJtxZq5zjlEgnzOGVeP7TUICAMcNqO4LxYt7mhEZbjGbxIQMkpRU5dZz4Xr3s1FWAH
-	 Wn50wBA5X4UuRbTMFWvLRKrBZFrhLHC/bdoPzXOXu4+OBNPNtYCIAvOg03UICjJCyGiqg
-	 qrV4YZTNipRcKpe1DJQfVq7Tb/aNkJt9GsIGu/Sek2dj0W/TTvn5RXPgGT+JtV0feWsZp
-	 vNKUtRECZkXuV0azuQiMUTDx1ewCiMo80YA1lozYnXfsG3Xcf3xArdKpAI93xusYLpQ==
+	b=JWD17L5Xj51IgAAJ+IOnzc5U55/CnoyCcP7B+cbeZcBz7jkDdZqGopwG52u690Fzqg8D
+	 b2sctT0rFUfmrxG2tmFDRShRuM+9QS/3XwNejJEGAi6isg3LqhfLqf7sfIuPNyoGm1/gc
+	 g944i6YaIXRgS4ln/aisbE2Xaikd1NDgmG3pfw+hX1qnWb21PjKjuacf0q/B+xDSxTrYD
+	 rib99wDQ7xcAwYf4qemj6xXEUGqGfmT9Zqec2mp1c5gP05UiB8+UD1LqZKVpdsW44quYi
+	 +aBuVu8+CA76wTzdBNE9qIyBYvlJB6sUDi1PRiTD3QwCYGESr3fVLThOP2VZLdx5ylw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796961215;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
-	b=RKsX9my83XmlAnvaof8rcSLV43MSzkdLRolrD7es5JLQzc3ijpy/0xy9KxTlKfpYU6DY
-	 remfRYx8AtPmHXAP8ECyBnw4rN3N5CuBwX/GPr8wtmfRO+EoUprE9n0Hu6y26CYIUae1c
-	 Nwho58HKrukE5YeaCjlykGaYipzqzIb7FF5sEaFCSKdsSf7PRjk9NrAc91FsJ88SKXvGd
-	 eAl/zJ3NPgsD7X+9KemaLwlb+mk9lwkq3A0FER+Pts2xk2CUifIDsnNLDxwCvlcZhenBa
-	 57orn0jJNnUHhaJpMZo2gOIkVX9XPvmaWsVX4ZU44vGu0LbnzejoelIH7hLeYHYmWeQ==
+	bh=fJGTC8kIwttAX1No4HGzpeoTBG7WF2YRAnCBv+L5yHE=;
+	b=l68QCbKNEb6dFMolB5xXQreXFKexDmFINFPIaM4GHZ4E3ueQVK5HgB3j6QWMBhxitdAe
+	 H9MuXD84y9cIwunejLbA3pHzvMSJtQt8jRNrCEyfa399jJQKJd4pTwVXtlGrg5hlDw4TI
+	 eRuyHoUL+mE3SbcjUtPb2y0MTgA5beO0Jo2r1lAMNHAvOGED7AR+ZfaXcGpoU6CpnsVvU
+	 0FVpwL1uQtZTe0+OCSiSI1cxstv7JpQX0fAHB8Nrd5fXcq6Hgb3sGq+ZarBYjAdKgu/lA
+	 rZdSK+O+UrTgiTc2UVDN/r2nUqv8lSZU6AftBFaCGIvFAd87v8Q0RwzO3pQB6NFbKjg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9A49F1F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id 695EC1F00A04;
 	Fri, 11 Dec 2026 03:53:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796961215;
-	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iHiy7GrPL90xnGpVsKAuuNCVGXpBrHpXK43nxgpgwnL9kGPMF408Yjs7CUM5hlzee
-	 q5iKnOmqyF9RX16AOfqEsjVGYvJjM2aKITk+QT6ju0EwonDMqdgG/142CiFttehkbg
-	 kWIJOLacfehuICN/YQnq66OSKyPC1/n5I/aPZ03A6i9Mix1CErxOO1qFXdhk3n9q7F
-	 2gdRlo6pXk6yRSGN/H8uBWOZS34xg+En+iVKZDYbIvAkipPb8wMxpWdQoRak4yv6B7
-	 xohfkgZJaWRC3IkMICEdVNVfph6KTCuQknzrscE/h/fsdaeDg2DDR3eLzmx48RjwEw
-	 3Ht3PANZ1rqpQ==
+	bh=fJGTC8kIwttAX1No4HGzpeoTBG7WF2YRAnCBv+L5yHE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=EeA2O7mYk01WOA9XpXZunnPQGiTDjHhVzqut959XfTbtK541uKlMNiPoiS5bxxZd7
+	 HHJ/PXIetWnNTNnFNacdKD6DGDn4tsDfPRXDEvqtlVdxMJe64WlR6CdMC/jaWe5H4P
+	 22updEREFZsLovXIwKcnliyj2pI8u3baEZobpWok9ehzYIPKsI4a+teS6R8FEbezR5
+	 kkDlGNiJ87+p4c3+eBlqlQGqkmUfXZvdmmVuERv3oMNeXed6Os/HsHkCzw8IAXw+oy
+	 ifcHKyIV9pJjIECrzHcGB3T2KWLRiI0ob8ORndBrvhj5tHibP2J+kV+N1m4FjY7EhK
+	 Nvz0hJu4YEFSw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2724F524A6;
-	Fri, 11 Dec 2026 03:53:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E878F52491;
+	Fri, 11 Dec 2026 03:53:33 +0000 (UTC)
 From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Date: Thu, 10 Dec 2026 22:53:30 -0500
-Subject: [PATCH v7 1/6] clk: Allow handing out a clk_hw before registration
- is complete
+Subject: [PATCH v7 0/6] clk: Add the Siflower SF19A2890 clock manager and
+ peripheral clock and reset managers
+Date: Thu, 10 Dec 2026 22:53:29 -0500
+Message-Id: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -85,9 +86,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-sf19a2890-sysm-v7-1-5a360dda8091@telaak.dev>
-References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
-In-Reply-To: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
+X-B4-Tracking: v=1; b=H4sIALlzG2sC/2XQ3U4DIRAF4FdpuBbDDLBQr3wP4wU/g0Vtq8uW2
+ DT77rJV4yqXh8x3hsyFFRozFXa3ubCRai75eGjB3GxY2LnDE/EcW2YocAAQyEuCrUO7Fbycy56
+ 7AMkHjxCjZg29jZTyx7Xw4fErl5N/pjAtLd8TI72f2qbpd2yXy3Qcz9dvVFhefzaq/xsrcMGdS
+ i4IE5NFeT/Rq3Mvt5EqW7oqrjxA57H5iCl4g5JUgs7LtR86L5v3wvhgrJTOms6rlcfuYlUt3ie
+ CoLaakDqv1152XjevvFPKiejBxM4Pa687PzQPFqzRAcRg8Y+f5/kTpdq/0hQCAAA=
+X-Change-ID: 20261102-sf19a2890-sysm-ac1fbcb21dd5
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -97,13 +101,14 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
  linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>, Joseph Telaak <joseph@telaak.dev>
+ Brian Masney <masneyb@kernel.org>, Joseph Telaak <joseph@telaak.dev>, 
+ Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796961213; l=4022;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796961213; l=11672;
  i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=p60D3AUsJqegaiz+kRV/fdeRLpfyQMvhjy3+OpiN3xA=;
- b=ii2fukeSzShFyBXsKUGuECyYthCFvw4KT/g+WUfFSQBMFkewDiXagPObus909TDWCmpheXSS+
- kLVJFrwBSvFBGHEnamRmtuDe/uEfPvFA2YrxhFfqhwZxwuwl0/Cn4dK
+ bh=9Ft32zq9G7ooPPfMsgXYlMJRcBXDRIPbeT7/U0UYFqU=;
+ b=FsWFs/wOtt+Zm7jKglvfYlBmiriTqRH9n+pMpop5YmcRcdS80Gn19uRnI60xiwYZUc257EW6o
+ 0AsxZYsH0nWBb1gCAVs8WA+LRaUxPvVli4eMITf4zxTx6dp9GdfZQ06
 X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
  pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
 X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
@@ -111,122 +116,221 @@ X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
 X-Original-From: Joseph Telaak <joseph@telaak.dev>
 Reply-To: joseph@telaak.dev
 
-From: Brian Masney <masneyb@kernel.org>
+The Siflower SF19A2890, a MIPS SoC for home routers, has a clock manager
+with its PLLs and the muxes and dividers that feed the CPU, the buses
+and the peripherals, and for each peripheral block a small clock and
+reset manager with its gates, its resets and a bus output enable. This
+series adds bindings and drivers for both. The peripheral managers'
+resets have a reset driver of their own, which binds to an auxiliary
+device that their clock driver creates.
 
-A clk provider can register one or more clocks early using
-CLK_OF_DECLARE_DRIVER() for clocks needed before the driver model is up,
-add its OF provider there, and register the remaining clocks later from a
-regular platform driver. Assigning those clk_hws into the already
-registered provider's table (e.g. clk_hw_onecell_data) before or after
-registering the clocks causes separate issues:
+The drivers are based on Chuanhong Guo's, from his SF19A2890 branch [1].
+The peripheral managers' binding is rewritten: Chuanhong's described
+every block with one compatible and its bit layout in properties
+(siflower,valid-gates, siflower,reset-masks and so on); here each block
+has its own compatible and the layouts are tables in the drivers. Clock
+N of a block is its input clock N, gated.
 
-  - If the clk_hw is assigned before the clock is registered, a consumer
-    can look it up before __clk_core_init() has set hw->core.
-    clk_hw_create_clk() reads hw->core without a lock and dereferences
-    core->owner, so the consumer oopses on a NULL pointer. If
-    __clk_core_init() then fails, the core can be freed while a consumer
-    is using it.
+Following Conor's review of Chuanhong's SF21 clock binding, the header
+has no count at its end.
 
-  - If the clk_hw is assigned after the clock is registered, the orphans
-    waiting on it are not reparented until the next time that a new clk
-    is registered.
+The GIC timer runs from the CPU clock and probes before the platform
+bus, so the clock manager registers that clock and its PLLs from
+CLK_OF_DECLARE_DRIVER and the other clocks from a platform driver.
 
-Address the first issue by having clk_hw_create_clk() read hw->core
-under the clk prepare lock, where it is either NULL or fully
-initialized. If it's NULL, return -EPROBE_DEFER. Also move the
-kref_get() inside the prepare lock so that the clk_core is not freed
-prematurely.
+Patch 1 is Brian's clk core change for that split, carried as he posted
+it: a consumer that finds a clk_hw before its registration has finished
+now gets -EPROBE_DEFER instead of a NULL clk_core, and
+of_clk_hw_onecell_get() reads the table with READ_ONCE(), which patch 3
+pairs with WRITE_ONCE().
 
-Since such a provider writes to its table without holding of_clk_mutex,
-add a READ_ONCE() to of_clk_hw_onecell_get() that providers can pair
-with a WRITE_ONCE().
+The drivers depend on MACH_SIFLOWER_MIPS, which the MIPS series adds
+[2]. I've suggested it go through the MIPS tree with that series [3].
+Until it lands the drivers build with COMPILE_TEST; if both series are
+ready in the same cycle, an immutable branch with that patch could bring
+it into the clk tree.
 
-Providers that fill their table before adding their provider are not
-affected.
+Tested on a GL.iNet GL-SFT1200: the rates in clk_summary match the
+vendor firmware's (CMN PLL 1.5 GHz, buses 300, 300 and 375 MHz, PBUS
+100 MHz, UART 125 MHz, GMAC reference 125 MHz, USB PHY reference
+50 MHz), and the CPU clock reads 800 MHz, the rate the GIC timer was
+checked at against a reference clock with the MIPS series; the console,
+DDR and buses survive the unused clock sweep; the UART, SPI NAND, I2C,
+GPIO, GMAC, USB and watchdog drivers probe with these clocks and resets;
+and the I2C controller works again after an unbind and bind, which
+cycles its reset. v4 was booted again on the same board: the GIC timer
+runs from the early CPU clock (0.02 s off the host over 292 s), the
+other clocks come from the platform driver at the same rates, with no
+orphans or deferred devices, and the same drivers probe.
+v5 was booted on the same board too: each of the twelve peripheral
+clock and reset managers binds and gets a reset device of its own, which
+the new reset driver serves, at the same rates and with no orphans or
+deferred devices, and an I2C unbind and bind asserts and releases its
+reset bit.
+v7 was booted on the same board with the other SF19A2890 series: no
+orphans or deferred devices, and the GMAC, the switch, the USB
+controller with a device enumerated and the USB PHY probe and come out
+of reset through the shared regmap. None of the 18 muxdivs has
+MUXDIV_USE_NCO set. Gating usb_axim while the USB device re-enumerates
+stalls the CPUs and hangs the SoC, which is why it stays critical.
 
-Signed-off-by: Brian Masney <masneyb@kernel.org>
-[joseph: no longer set clk->dev, removed by commit fddc7c78e93f ("clk: Remove
- unused clk.dev")]
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+[1] https://github.com/981213/linux/commits/siflower-7.1
+[2] https://patch.msgid.link/20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev
+[3] https://lore.kernel.org/all/CAPY4CJ6wCWTVUdPeGuWGddjAQW_R9U7uXtpCcpUA6RHAQ+hkDw@mail.gmail.com/
+
 ---
- drivers/clk/clk.c | 27 +++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
+Changes in v7:
+- Drop v6's patch 1, MACH_SIFLOWER_MIPS, so that only the MIPS series
+  carries it (Thomas).
+- Patch 1 (new): Brian's "clk: Allow handing out a clk_hw before
+  registration is complete", tested on the board with this series and
+  carried as he posted it, except that it no longer sets clk->dev, which
+  clk-next has since removed.
+- Patch 3: put the clocks registered at probe in the provider data and
+  take them out again with WRITE_ONCE(), paired with patch 1's
+  READ_ONCE() (Brian).
+- Patch 3: say why the bus and DDR PHY clocks are critical, that a rate
+  request keeps a muxdiv's parent and only picks a divider, and why
+  set_parent leaves MUXDIV_USE_NCO alone: no muxdiv of the board uses
+  it, and the driver supports only the ratio divider (Brian).
+- Patch 3: drop CLK_SET_RATE_NO_REPARENT from the CPU clock, which had
+  no effect (Brian).
+- Patch 3: keep the muxdivs' own ops rather than
+  clk_hw_register_composite_pdata(). A composite clock is allocated and
+  registered in one call, so it cannot be put in the provider data
+  before it registers, which its orphans in the peripheral managers need
+  (Brian).
+- Patch 5: say why usb_axim is critical, measured on the board, and that
+  it can stop being critical once the dwc2 binding takes the clock
+  (Brian).
+- Patch 5: keep the mask of the block's gates and test it when the bus
+  output goes off, instead of clearing other bits at probe (Brian).
+- Patches 5 and 6: the clock driver creates an MMIO regmap, and the
+  reset driver gets it with dev_get_regmap() instead of the mapped
+  registers as platform data (Brian). Philipp's Reviewed-by on v6's
+  reset driver is not added, since the driver changed.
+- Link to v6: https://patch.msgid.link/20261125-sf19a2890-sysm-v6-0-181875c10682@telaak.dev
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 4f6396725057..76fdfb82175e 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -4245,6 +4245,8 @@ static void free_clk(struct clk *clk)
- 	kfree(clk);
- }
- 
-+static void __clk_release(struct kref *ref);
-+
- /**
-  * clk_hw_create_clk: Allocate and link a clk consumer to a clk_core given
-  * a clk_hw
-@@ -4256,6 +4258,10 @@ static void free_clk(struct clk *clk)
-  * This is the main function used to create a clk pointer for use by clk
-  * consumers. It connects a consumer to the clk_core and clk_hw structures
-  * used by the framework and clk provider respectively.
-+ *
-+ * A provider may hand out a clk_hw before it has finished registering it, so
-+ * that clocks registering at the same time can find it as their parent. Such
-+ * a clk_hw has no clk_core yet, and the consumer gets -EPROBE_DEFER.
-  */
- struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
- 			      const char *con_id, struct module *owner)
-@@ -4267,10 +4273,18 @@ struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
- 	if (IS_ERR_OR_NULL(hw))
- 		return ERR_CAST(hw);
- 
-+	clk_prepare_lock();
- 	core = hw->core;
-+	if (!core) {
-+		clk_prepare_unlock();
-+		return ERR_PTR(-EPROBE_DEFER);
-+	}
-+	kref_get(&core->ref);
-+	clk_prepare_unlock();
-+
- 	clk = alloc_clk(core, dev_id, con_id);
- 	if (IS_ERR(clk))
--		return clk;
-+		goto err_put_core;
- 
- 	/*
- 	 * Pin the provider module only when the consumer lives in a different
-@@ -4280,12 +4294,17 @@ struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
- 	clk->pinning = owner != core->owner;
- 	if (clk->pinning && !try_module_get(core->owner)) {
- 		free_clk(clk);
--		return ERR_PTR(-ENOENT);
-+		clk = ERR_PTR(-ENOENT);
-+		goto err_put_core;
- 	}
- 
--	kref_get(&core->ref);
- 	clk_core_link_consumer(core, clk);
- 
-+	return clk;
-+
-+err_put_core:
-+	kref_put(&core->ref, __clk_release);
-+
- 	return clk;
- }
- 
-@@ -5080,7 +5099,7 @@ of_clk_hw_onecell_get(struct of_phandle_args *clkspec, void *data)
- 		return ERR_PTR(-EINVAL);
- 	}
- 
--	return hw_data->hws[idx];
-+	return READ_ONCE(hw_data->hws[idx]);
- }
- EXPORT_SYMBOL_GPL(of_clk_hw_onecell_get);
- 
+Changes in v6:
+- Patch 1: move the kmalloc.h override to the MIPS series, as a patch of
+  its own, and say in the help what the kernel leaves out (Brian).
+- Patch 3: put each clock registered at probe in the provider data
+  before registering it, so that its orphans find it as it registers
+  (Brian, Sashiko).
+- Patches 3, 5 and 6: add blank lines before returns (Brian).
+- Patch 5: prefix the gate names with gate_, so that names like gpio and
+  wdt cannot collide with another provider's clocks (Brian).
+- Patch 5: order the declarations in probe longest first, put each gate
+  in the provider data before registering it, and suppress the bind
+  attributes, as patch 3 does (Brian).
+- Patches 5 and 6: allocate with devm_kzalloc_flex(), devm_kzalloc_objs()
+  and devm_kzalloc_obj() (Philipp).
+- Patch 6: move the comment on the reset masks that cover several bits
+  to the masks field (Philipp).
+- Patch 6: depend on OF, since the driver only matches by its parent's
+  OF node (Sashiko, kernel test robot).
+- Link to v5: https://patch.msgid.link/20261123-sf19a2890-sysm-v5-0-4ba44a0db17d@telaak.dev
 
--- 
-Git-155)
+Changes in v5:
+- Patches 2 to 5 were patches 1 to 4 in v4.
+- Patch 1 (new): add MACH_SIFLOWER_MIPS, patch 2 of the MIPS series
+  without its MAINTAINERS line, for an immutable branch between the clk
+  and MIPS trees (Brian, Sashiko).
+- Patches 3 and 5: make myself the author, with Chuanhong's
+  Co-developed-by and Signed-off-by and a Link to his commit, in place of
+  the lists of my changes (Brian).
+- Patch 3: hand out each clock registered at probe as soon as it is
+  registered, and leave the orphans to the clock framework (Brian,
+  Sashiko).
+- Patch 5: describe the driver at a higher level in the commit message
+  (Brian).
+- Patch 5: move the resets to a reset driver, patch 6, which binds to an
+  auxiliary device that the clock driver creates; drop Philipp's
+  Reviewed-by, since the reset code moved (Brian).
+- Link to v4: https://patch.msgid.link/20261122-sf19a2890-sysm-v4-0-bbfe1c495e2e@telaak.dev
+
+Changes in v4:
+- Patch 2: register only the CPU clock and the PLLs it may run from
+  early, from CLK_OF_DECLARE_DRIVER, and the other clocks from a
+  platform driver (Brian).
+- Patch 2: compute the PLL rate with div_u64() on the parent rate,
+  without first dividing it by refdiv (Brian).
+- Patch 2: map the mux values with a table and clk_mux_val_to_index()
+  and clk_mux_index_to_val(); a value outside the table now leaves the
+  clock an orphan instead of reading as the 40 MHz oscillator (Brian).
+- Patch 2: change only the source field when setting a mux parent,
+  keeping MUXDIV_USE_NCO (Brian).
+- Patch 2: drop CLK_SET_RATE_PARENT from the CPU clock, which had no
+  effect: the PLLs cannot change rate (Brian).
+- Patch 2: join lines that fit and add blank lines (Brian).
+- Link to v3: https://patch.msgid.link/20261116-sf19a2890-sysm-v3-0-b07bc7833a87@telaak.dev
+
+Changes in v3:
+- Patches 1 and 2: name the NPU clock CLK_MUXDIV_NPU_PE, without the _CLK
+  suffix that no other clock has (Brian).
+- Patch 3: add Conor's Ack.
+- Patch 4: take the spinlock with guard(spinlock_irqsave) (Philipp).
+- Patch 4: explain each multi-bit reset group in the commit message, not
+  just the GMAC's (Philipp).
+- Patch 4: add Philipp's Reviewed-by.
+- Link to v2: https://patch.msgid.link/20261111-sf19a2890-sysm-v2-0-d2fcb723e4f1@telaak.dev
+
+Changes in v2:
+- Write my notes on Chuanhong's patches as lists, with Co-developed-by.
+- Use GPL-2.0-only, not the deprecated GPL-2.0 identifier, in the clock
+  header's SPDX line.
+- Add a MAINTAINERS entry for the drivers, their bindings and the
+  headers, with an F: line per driver, since drivers/clk/siflower/ will
+  also hold the SF21 drivers.
+- Include <linux/device-id/of.h> instead of <linux/mod_devicetable.h>
+  (Uwe).
+- Word the error messages the same way, and use the current SPDX
+  identifiers in the new files.
+- Explain in the commit message why some resets cover more than one bit
+  (Philipp, Chuanhong).
+- Patch 1: add Conor's Ack.
+- Patch 2: with the PLL's fractional modulator on, scale the fraction by
+  the reference rate, not by the integer VCO rate; and reject a rate of 0
+  in the mux dividers instead of dividing by it.
+- Patch 3: add include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h,
+  naming the clocks and resets of each manager, instead of listing the
+  resets in the description; patch 4 indexes its tables by it (Conor).
+- Patch 4: no comma after the match table's sentinel (Uwe).
+- Link to v1: https://patch.msgid.link/20261104-sf19a2890-sysm-v1-0-a4fac07df823@telaak.dev
+
+---
+Brian Masney (1):
+      clk: Allow handing out a clk_hw before registration is complete
+
+Joseph Telaak (5):
+      dt-bindings: clock: Add Siflower SF19A2890 clock manager
+      clk: siflower: Add SF19A2890 clock manager driver
+      dt-bindings: clock: Add Siflower SF19A2890 peripheral clock/reset managers
+      clk: siflower: Add SF19A2890 peripheral clock driver
+      reset: Add Siflower SF19A2890 peripheral reset driver
+
+ .../bindings/clock/siflower,sf19a2890-clk.yaml     |  57 +++
+ .../clock/siflower,sf19a2890-periph-crm.yaml       | 166 +++++++
+ MAINTAINERS                                        |  12 +
+ drivers/clk/Kconfig                                |   1 +
+ drivers/clk/Makefile                               |   1 +
+ drivers/clk/clk.c                                  |  27 +-
+ drivers/clk/siflower/Kconfig                       |  24 +
+ drivers/clk/siflower/Makefile                      |   3 +
+ drivers/clk/siflower/clk-sf19a2890-periphcrm.c     | 321 +++++++++++++
+ drivers/clk/siflower/clk-sf19a2890.c               | 514 +++++++++++++++++++++
+ drivers/reset/Kconfig                              |  13 +
+ drivers/reset/Makefile                             |   1 +
+ drivers/reset/reset-sf19a2890-periphcrm.c          | 191 ++++++++
+ include/dt-bindings/clock/siflower,sf19a2890-clk.h |  27 ++
+ .../clock/siflower,sf19a2890-periph-crm.h          |  87 ++++
+ 15 files changed, 1441 insertions(+), 4 deletions(-)
+---
+base-commit: c3c3f8335c27dbba9bdd330ff30250380f67fac1
+change-id: 20261102-sf19a2890-sysm-ac1fbcb21dd5
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
 
 

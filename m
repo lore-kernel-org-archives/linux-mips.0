@@ -1,21 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796987958;
-	b=0NN4X06PNhXDq0tSyFNZhwXORZrWrZ8ahaHRP4aoG9jkI3dB3VpD1AzJiK/izsr/8ZHh
-	 LKyRZsN+njQ9ItIsXnG4vcglN/KojG1ZZ4fiaXf15kd2tGTvrap+5SHMCAfXIoqi/Zrhg
-	 kRu+oyF9MJX/kbdegqJvdvbTbf1Avdt8awbNns9KY8HYmaJh/kdnI5+Ve0Z70hd1pvs9F
-	 vJ/306Drkceaq+O5wXCped1tFcrg5QeoyKpWJ+kGdv5eGyoGYvHQDg7qT3ebAX6ZsxTT+
-	 UdHpcnSQiHyiJQJdUTZtrqsaPDZSmZU2Dzjs6JCKA9WioriVEwtscdrbtep20AG2S3A==
+	b=e27jrProd87tW0V9CmnukI8ooiqw2GrRGdVvvPZMb7rUTWNIZyKXjpDGbiFFXzCPWbn/
+	 FkV3yU6T5zSQ7EuPBI+lJllMI4eTu1E+ZXWrAUq5agE38ng7fJI1uf9INIFOHqijqsGGJ
+	 6tmR5V0yZoiIt0mxBQCLO1GNNvHasNwym2BMQmLbstYT6U/l8bom8pEtplKGK6aRzaPh4
+	 yMRCsIV0RES+7xOLGI2BSLblnpu/cyxcwpEHfMUJ7k9skhTuKd078OPUWSm4nbuF+3ESz
+	 YUuTSdyYd+VlSg3TciP28EHcvxlu2BNN294wyEW5Pytgu7gLuJ5vD0I6hGJwi9+5m1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796987958;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2Lmo6fQ4NKG1XbAV5fUdEwQkgXzkEM42y6ohIm1Ilrg=;
-	b=B+tmHWTtUNPeBcvD/NnFgJH37y8c/dh3abCfS8PWKLgEbJdYSZ0uUPe4yL3VLj7KpAu/
-	 j3D0ByU346J/PRoiCeSY6jojI3Mj0RRUxlXtBpoU9KVFCTBVK4rWJRqj/LzKo8ZxKo6Qd
-	 Nyk56wNBwxkptmnNhplFNHIQj9WgY4qhmLKXjbnmfwMtmaFn5UeEq0dQRWmdO1NaBv292
-	 BU8riWZVNZeOeODssk+MHs9fiBXlg/Bt+yOuUo60y6M5+LI6HPF2QB2QrUhVO8rsnLtM3
-	 btQkJARAsEXBO6Ooq7yQa0BWePYuBO5AphZvwcVGJ2EAHF8lejJFxx0G2mbFFcjju/A==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=68FuBteQ4lQVuFGNGkZjbaU5wzE6zd7wBOGhSgbHU9w=;
+	b=VNsXgIx8gYB5NFj5e4mp+5RoTKAjvq0cSR/1skNZZE/ED9cBW9Luc5Tagb0JMmhOKbgs
+	 w+zmvPmXsk4egp+Ta9ADNM3WmNUavtlWyGLdIZC+f8c2caDjEYc2qILlf7RSk2B+1XUzT
+	 eBYlF3W2SXTS0etDDXfMm6KqpmCxm+FMzFox521JuzAQ5pdGcrfQxCHNdqI/uED2OLW/K
+	 it76awF1jVG9a6yvKhu7vfmVYsPPt1+cwBs5lQ7nVO7nVrgWxYvlM9kKdRHJxsrnFZ9a6
+	 wXqXVKZPWO9qwJjJtA3S2owTteq5rPas52jhzE2hq7b+IdqDfbMBe1Sj53X61oVW4bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,30 +25,33 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E68D1606A698;
-	Fri, 11 Dec 2026 11:19:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E68D1606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC2C606A69F;
+	Fri, 11 Dec 2026 11:19:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CC2C606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id D3032100456; Fri, 11 Dec 2026 12:19:05 +0100 (CET)
+	id D6EB2100454; Fri, 11 Dec 2026 12:19:05 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 976ADC0E24; Fri, 11 Dec 2026 11:47:23 +0100 (CET)
-Date: Fri, 11 Dec 2026 11:47:23 +0100
+	id 21AC1C07CF; Fri, 11 Dec 2026 11:46:47 +0100 (CET)
+Date: Fri, 11 Dec 2026 11:46:47 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: joseph@telaak.dev
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+To: "H. Nikolaus Schaller" <hns@goldelico.com>
+Cc: Paul Cercueil <paul@crapouillou.net>,
 	Paul Burton <paulburton@kernel.org>,
+	=?utf-8?B?5ZGo55Cw5p2wLA==?= Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Takashi Iwai <tiwai@suse.de>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	David Heidelberg <david@ixit.cz>, Paul Boddie <paul@boddie.org.uk>,
+	" Maciej W . Rozycki " <macro@orcam.me.uk>,
 	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Chuanhong Guo <gch981213@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>, linux-mips@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH v3 0/5] MIPS: Add support for the Siflower SF19A2890
-Message-ID: <axvUuymNFq7C2FXH@alpha.franken.de>
-References: <20261126-sf19a2890-mips-v3-0-1f808d38ab37@telaak.dev>
+	Danilo Krummrich <dakr@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+	letux-kernel@openphoenux.org
+Subject: Re: [PATCH v3 0/8] MIPS: Ingenic: Add XBurst / XBurst II
+ infrastructure and improve overall Ingenic SoC support
+Message-ID: <axvUl8mtnPGQoc4n@alpha.franken.de>
+References: <cover.1795886445.git.hns@goldelico.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -57,112 +61,145 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261126-sf19a2890-mips-v3-0-1f808d38ab37@telaak.dev>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <cover.1795886445.git.hns@goldelico.com>
 
-On Thu, Nov 26, 2026 at 02:21:28PM -0500, Joseph Telaak via B4 Relay wrote:
-> This series adds basic support for the Siflower SF19A2890, a MIPS
-> interAptiv SoC (two cores, two VPEs each) for home routers, and for the
-> GL.iNet GL-SFT1200 ("Opal") travel router built on it. It boots to a
-> shell on the PL011 console with all four CPUs up.
+On Sat, Nov 28, 2026 at 06:20:37PM +0100, H. Nikolaus Schaller wrote:
+> PATCH V3 2026-11-28 18:20:45:
+> The series updates the Ingenic platform support to allow clean transitions
+> between bootloader-provided Device Trees and built-in fallbacks. It provides
+> the foundational Kconfig, PRID, and CPU-probe blocks required for newer 
+> Ingenic/Lumissil hardware generations (X1600, X2000, X2600) and adds JZ4730
+> for completeness.
 > 
-> Patches 1 and 3 are Chuanhong Guo's patch from January 2025 [1], rebased
-> and split in two: patch 1 adds MACH_SIFLOWER_MIPS, patch 3 the kmalloc.h
-> override. Jiaxun asked then why it does not use MIPS_GENERIC. It does:
-> MACH_SIFLOWER_MIPS selects MIPS_GENERIC and MACH_GENERIC_CORE and boots
-> through arch/mips/generic, the way MACH_REALTEK_RTL and MACH_INGENIC_SOC
-> do. What it avoids is MIPS_GENERIC_KERNEL, which selects
-> MIPS_L1_CACHE_SHIFT_7 and takes ARCH_DMA_MINALIGN 128 from
-> mach-generic/kmalloc.h, so that with DMA_NONCOHERENT no kmalloc cache
-> below 128 bytes exists. The interAptiv's L1 and L2 lines are 32 bytes
-> (the boot log reports both).
+> Changes since V2:
+> - Simplify BUILTIN_DTB help text.
+> - Keep the verified single Fixes trailer and stable Cc in patch 3.
+> - Set CPU_XBURST2 in the XBurst II CPU probe case.
+> - Drop the undefined MACH_X1500 and MACH_X2100 selections.
+> - Clarify the origin of X2000 Kconfig definitions without attributing
+>   unsupported co-development.
+> - Drop the platform load-address patch from v2; the addresses are not
+>   established as universal for the different bootloader setups.
 > 
-> On a GL-SFT1200 (128 MB) booted to an idle initramfs, 62 s after boot:
+> Testing of v3:
+> The updated series has been successfully merged into the Letux kernel
+> based on v7.4-rc4 and compile-tested.
+> Runtime testing on JZ4780 (CI20), X1600 (LX16) and X2000 (LX20)
+> showed no observed regressions.
+> The X2600 (LX26) boots into userspace but still exhibits stability
+> issues. These are being investigated separately and are outside the
+> intended scope of this series. Regression-free operation on X2600
+> has not yet been established.
+> Testing focused on a universal Ingenic kernel using a bootloader-provided
+> Device Tree, with the following configuration:
 > 
->                                        MemFree   Slab   kmalloc-128 objs
->   this series (MACH_SIFLOWER_MIPS)     107444    4832   1497
->   MIPS_GENERIC_KERNEL                  106442    5252   5538
->   MIPS_GENERIC_KERNEL, DMA_MINALIGN 32 107660    4732   1497
+>     CONFIG_MIPS_GENERIC=y
+>     CONFIG_MACH_GENERIC_CORE=y
+>     # CONFIG_MIPS_GENERIC_KERNEL is not set
+>     # CONFIG_BMIPS_GENERIC is not set
+>     CONFIG_MACH_INGENIC_GENERIC=y
+>     CONFIG_INGENIC_GENERIC_BOARD=y
+>     # CONFIG_BUILTIN_DTB is not set
+>     CONFIG_MIPS_NO_APPENDED_DTB=y
+>     # CONFIG_MIPS_ELF_APPENDED_DTB is not set
+>     # CONFIG_MIPS_RAW_APPENDED_DTB is not set
+>     # CONFIG_MIPS_CMDLINE_FROM_DTB is not set
+>     CONFIG_MIPS_CMDLINE_DTB_EXTEND=y
 > 
-> (kB, means of two boots.) So the whole difference, about 1 MB, comes
-> from the 128-byte kmalloc alignment; the larger L1_CACHE_SHIFT costs
-> nothing measurable. If the generic kernel sized its kmalloc alignment
-> from the probed cache lines at run time, as arm64 does, this board could
-> use MIPS_GENERIC_KERNEL, and I can send that change in place of a
-> platform of its own if you prefer.
+> Not all combinations of built-in DTB, appended DTB and generic kernel
+> configuration have been tested.
 > 
-> The SoC's clock controller has a driver of its own, sent to the clk
-> tree [2]. Its drivers depend on MACH_SIFLOWER_MIPS, so the clk series
-> carries patch 1 of this series as its own patch 1, unchanged, and
-> whichever of the MIPS and clk trees takes it first can put it on an
-> immutable branch for the other. Thomas, would you ack it there, or
-> take it and provide the branch?
+> Review acknowledgments:
+> - Paul Cercueil suggested making BUILTIN_DTB selectable and reviewed
+>   the Fixes trailers, DT bindings, Kconfig selections and attribution.
+> - Olivier Louvignes contributed more analysis of XBurst PRID values
+>   and raised the X1600 writecombine configuration question.
+> - Hunter Laux suggested checking Config1.C2 for MXU support and
+>   reported a separate X2600 eretnc issue which is not covered here
+>   because it is not directly related.
+> - The kernel test robot reported the build issue addressed by the
+>   CPU_XBURST2 type patch.
+> - The series was reviewed for consistency and commit messages/notes
+>   improved using ChatGPT.
 > 
-> Until that driver is merged, the dtsi describes the clock rates the
-> bootloader programs with fixed clocks; a later patch replaces them. The
-> pin controller, GPIO, USB PHY, DWC2 and GMAC drivers go to their own
-> trees.
+> PATCH V2 2026-11-12 09:10:31:
+> Changes to V1
+> - allow user selection of BUILTIN_DTB (suggested by Paul Cercueil <paul@crapouillou.net>)
+> - added the CPU_XBURTS2 type here to solve an issue reported by kernel test robot
+> - removed PRID_IMP_XBURST2_R2 and merged into single commit
+> - reviewed all PRID_IMP with data sheets and programming manuals
+> - added full x2600 and jz4730 definition for completeness
+> - added platform makefile and load address for X1600, X2000, X2600
 > 
-> Patch 2 adds a MAINTAINERS entry for the SoC. Its "N: sf19a2890" also
-> matches the SoC's drivers in other trees, which add entries of their
-> own.
+> PATCH V1 2026-10-25 20:20:55:
+> The series updates the Ingenic platform support to allow clean transitions
+> between bootloader-provided Device Trees and built-in fallbacks. It provides
+> the foundational Kconfig, PRID, and CPU-probe blocks required for newer 
+> Ingenic/Lumissil hardware generations (X1600, X2000, X2600).
 > 
-> Tested on a GL-SFT1200, booted from U-Boot over TFTP: the initramfs
-> shell on ttyAMA0; four CPUs, with CPUs 1-3 taken offline and back
-> online; the GIC timer within 0.06 s of a reference clock over 298 s; and
-> the UART divisors U-Boot programs (IBRD 0x43, FBRD 0x34), which confirm
-> the 125 MHz UART clock in the device tree.
+> The first patch corrects an inverted Kconfig condition regarding appended 
+> and built-in DTBs. This fix is necessary to allow configurations where 
+> the kernel relies entirely on a Device Tree provided dynamically by the 
+> bootloader instead of forcing a built-in fallback.
 > 
-> [1] https://lore.kernel.org/r/20250120015254.124447-1-gch981213@gmail.com
-> [2] https://lore.kernel.org/r/20261125-sf19a2890-sysm-v6-0-181875c10682@telaak.dev
+> The remaining patches implement CPU-probe initialization, correct PRID 
+> mappings (including vendor-kernel values for the Ingenic A1 SoC), 
+> platform load addresses, Kconfig updates, and generic board match updates.
 > 
-> ---
-> Changes in v3:
-> - Split Chuanhong's patch: MACH_SIFLOWER_MIPS first, as the clk series
->   carries it, and the kmalloc.h override in patch 3 (Brian, on the clk
->   series).
-> - Lengthen the MACH_SIFLOWER_MIPS help.
-> - Put the platform patch first and the bindings and MAINTAINERS entry
->   second; the kmalloc.h patch adds its F: line.
-> - Collect Conor's Acked-by on the bindings.
-> - Link to v2: https://patch.msgid.link/20261111-sf19a2890-mips-v2-0-36730fa4f5a6@telaak.dev
+> Structure of the series:
+> 1. MIPS: Ingenic: Fix inverted MIPS_NO_APPENDED_DTB logic in Kconfig
+> 2. MIPS: Ingenic: Add and update PRIDs for XBurst II R0 and R2
+> 3. MIPS: Ingenic: Expand Kconfig for X1600, X2000, and X2600 SoCs
+> 4. MIPS: Ingenic: Add cpu-probe setup for XBurst and XBurst II R2
+> 5. MIPS: generic: Add MACH_INGENIC type and compatible for X1600
+> 6. MIPS: Ingenic: Add Platform makefile for X1600 and X2000
 > 
-> Changes in v2:
-> - Write my note on Chuanhong's patch as a list.
-> - Drop drivers/gpio/gpio-siflower.c from the MAINTAINERS entry; the GPIO
->   series now adds an entry of its own (Conor).
-> - Use the current SPDX identifiers in the new files.
-> - Order the dtsi's nodes and properties as dt-check-style --mode=strict
->   expects, with a blank line before status.
-> - Link to v1: https://patch.msgid.link/20261104-sf19a2890-mips-v1-0-eae80820af68@telaak.dev
+> Testing:
+> The series has been compile-tested for generic Ingenic targets. PRID 
+> values for jz4780, x1600, X2000, X2600 were verified on real hardware 
+> (CI20, LX16, LX20 and LX26 boards respectively).
 > 
-> ---
-> Chuanhong Guo (2):
->       MIPS: Add support for Siflower MIPS SoCs
->       MIPS: siflower: Override the kmalloc alignment
+> Please review and consider for inclusion.
 > 
-> Joseph Telaak (3):
->       dt-bindings: mips: Add Siflower SF19A2890 based boards
->       MIPS: dts: Add Siflower SF19A2890 and GL.iNet GL-SFT1200
->       MIPS: configs: Add sf19a2890_defconfig
 > 
->  .../devicetree/bindings/mips/siflower.yaml         | 26 ++++++
->  MAINTAINERS                                        | 10 +++
->  arch/mips/Kconfig                                  | 33 ++++++++
->  arch/mips/boot/dts/Makefile                        |  1 +
->  arch/mips/boot/dts/siflower/Makefile               |  2 +
->  .../dts/siflower/sf19a2890-glinet-gl-sft1200.dts   | 27 ++++++
->  arch/mips/boot/dts/siflower/sf19a2890.dtsi         | 97 ++++++++++++++++++++++
->  arch/mips/configs/sf19a2890_defconfig              | 15 ++++
->  arch/mips/generic/Platform                         |  1 +
->  arch/mips/include/asm/mach-siflower/kmalloc.h      |  9 ++
->  10 files changed, 221 insertions(+)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261102-sf19a2890-mips-ab72d99af797
+> H. Nikolaus Schaller (7):
+>   MIPS: Kconfig: Allow user selection of BUILTIN_DTB with description
+>   MIPS: Ingenic: Configure CONFIG_BUILTIN_DTB=y for Ingenic based
+>     devices
+>   MIPS: Ingenic: Do not force BUILTIN_DTB in Kconfig
+>   MIPS: Ingenic: Update Ingenic XBurst implementation IDs
+>   MIPS: generic: Add MACH_INGENIC type and compatible for X1600 and
+>     X2600
+>   MIPS: Ingenic: Expand Kconfig for X1600, X2000, and X2600 SoCs
+>   MIPS: Ingenic: Expand Kconfig by MACH_JZ4730
+> 
+> 周琰杰 (Zhou Yanjie) (1):
+>   MIPS: Ingenic: Add a new CPU_XBURST2 type
+> 
+>  arch/mips/Kconfig                      | 16 ++++++++--
+>  arch/mips/configs/ci20_defconfig       |  1 +
+>  arch/mips/configs/cu1000-neo_defconfig |  1 +
+>  arch/mips/configs/cu1830-neo_defconfig |  1 +
+>  arch/mips/configs/qi_lb60_defconfig    |  1 +
+>  arch/mips/configs/rs90_defconfig       |  1 +
+>  arch/mips/generic/board-ingenic.c      |  8 ++++-
+>  arch/mips/include/asm/bootinfo.h       |  2 ++
+>  arch/mips/include/asm/cpu-type.h       |  1 +
+>  arch/mips/include/asm/cpu.h            | 13 ++++----
+>  arch/mips/ingenic/Kconfig              | 41 ++++++++++++++++++++++++++
+>  arch/mips/kernel/cpu-probe.c           |  9 +++++-
+>  arch/mips/kernel/idle.c                |  1 +
+>  arch/mips/mm/dma-noncoherent.c         |  1 +
+>  arch/mips/mm/tlbex.c                   |  1 +
+>  15 files changed, 88 insertions(+), 10 deletions(-)
 
-series applied to mips-next
+series applied to mips-next.
+
+There were merge conflicts because of the already applied SMP support.
+Please check the result of my merge resolution.
 
 Thomas.
 

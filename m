@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978921;
-	b=s/IAcqMx20jLeIQC22WUmU0g5jsfa/HSOni5CHQmDjMKZsjsBPKO3kaX31XEfBsc1ibS
-	 4ZmVLUXD52m0wtFBRdPrE148yQ1JVIwvhOqiUYu+Ul1oFh375Pte0do4IyIMhI76TK2Jw
-	 KcE8lRu4dlc+oC3ehKg3YWxTy38t/68p+LidlX8JrR+/hymkXhd+F6rnqDDVjVRgsMBsG
-	 Zh+JpyGZINlFyk/AvXZA4jYuN5D96oudtX8QG9l+Y4RUuFHmeoLe/r90FPyi+nePEFWsB
-	 vvtFrxxWz1CyjYQ/6K0ZhXEtgLFG3Hzt4smigikM2oZqUOXG60VZnoIqGFJo7uPz0hg==
+	t=1796978951;
+	b=e0x/JNIHp72gbZsu+vL2Wqhsu8tB4drTouJ6y0A5s/MP1N/Y+9TYlsVuWuU2WslUJkKI
+	 DBpGYQnkNnW4qBdE/ElVOOWSov1PbJcy7vM6hxl3YnpJGJrjntiWIvuFIww+XNnFlSbTT
+	 Kb1LTWLAa/PtYGbWxvuX2+luC+CygTgebMgbShNMZxQQ+Wc9/PJ1wr4uB3kBvFSqhYd/+
+	 fP2Nmp128z5i9lyRR2ps8Ma5vp7EK6Wrou8qhWXbee+lbrjtpsNxHDoqWv50NPFreK3rM
+	 Ad57DUPC5zS+bWsjiLkEmPdrlXI80mbwFjVeNx9fSLNK6o5Wa9/RSTQqDMyD+SFaLmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978921;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=1p3aYrJczZP2PsRGHVQ5UP2ltlv3dwspMzbn/Ii2y8c=;
-	b=r6ef1QBdbGSflMhV7TR/ozK1S+4PYZ/yrxE7iUYng1Kf+kOUEWOshrWU94UKiiogylQK
-	 9pkptXSymDj+jDfAEBIDkxEl9Ib//PNbVl0VBQpUUTc/L2kitcB8EUWNYz4ijLFUTdd6H
-	 yoX+cuPYXNzNiS6SJTL9YmWvwiQZpiGTy1GjAOFl8DJK8nzzbuIVdLdzmTW8yGA3wExFi
-	 hDxL9MKxJAdW239o0mOUHTvq/izGjzvBvfvG7dfAa8G+BvvBez/85YPZoCjaThg247DLA
-	 abGQaDc6aF26jF3WHj8oi1yNj5lakNzshOzFxr537Hv1mqXjgBvSnPak9ZoOwLTRPCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978951;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=Gj1bJd+b4siXFBWpSDg+iYYgPnqGIWZB61Hu7XfL7xk=;
+	b=v537rZLU9/Qnw7n4gA2wlkaV5+fKMul7kKtBxqUiLW3Vtb7K/3G5b/FKI9z+jNKlEf6T
+	 14QI5aZ+5BZJul+hmVMbT4dDkfsrnpe9E8W745hzMFnGNsAx+dU1Mt5kIhkPU4aXsJ3RY
+	 +4z/4a3DT5UfMAd64K9ULxePyhfTh6UDBEAhsHmMbwMaGRt5LMLykMlS118Gjq7ZEOzXv
+	 hu+5CllDhE7M3B9B38wkO3cmVfRSYIjE4P+0Wjd/1ACCgbtdiGNpp+ESBXLH7SyMwPgtl
+	 HNB/qKisAxxywxzNPN+o4WWQXV4q6MCNHC2goXxrT8/vli633LJzdhG3EOOQKWx9FUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b="j/3ZHBxx";
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=UOTOBq7O;
-	arc=none smtp.remote-ip=23.251.234.4
-Received: from e234-4.smtp-out.ap-northeast-1.amazonses.com (e234-4.smtp-out.ap-northeast-1.amazonses.com [23.251.234.4])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bGeZJrf1;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774D4606A681
-	for <linux-mips@vger.kernel.org>; Fri, 11 Dec 2026 08:48:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 774D4606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E3F606A6A0;
+	Fri, 11 Dec 2026 08:49:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23E3F606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=j/3ZHBxx;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=UOTOBq7O
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796978920;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=1p3aYrJczZP2PsRGHVQ5UP2ltlv3dwspMzbn/Ii2y8c=;
-	b=j/3ZHBxx0G4C7CrYJEU39PY/7dpuStvTNCMl+oUtkomlDRIK4I/6eR5uq5+PYJVL
-	hN1tlWjtac8Ap3TKQAmLMsOC7oSXa73CrjuZ/iLqAOhTLiwZ/pdt5Fo5J/o/jBwFx1O
-	a4AEGGSEteFSg1mUnOqa3E/4Tb4ypBhrQYSqbMOhvrX6r6tbSi/k6BTjYrhAZOymLyW
-	J2d/LCGKkls0z1U3r3bgIH80yMY47EU4LhebGqX+lPdqjC1g0kCylUgB3tOxyidGEVp
-	2gHuJ0uejf6NQFp9SIf/gs48MqFG4/bRhBuLcTnW0Id6m7CbChLPJ7tI0YziaTzzkjZ
-	nYP/ekvEgQ==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796978920;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=1p3aYrJczZP2PsRGHVQ5UP2ltlv3dwspMzbn/Ii2y8c=;
-	b=UOTOBq7O24aLAyCDYcy7HDP3h4LPUNZwJFsMhOydGee0jWazo7nPh+q3pN7hwjM1
-	OZchA9opV6DdjR2NJFpa/BjtIQ86mxyNLoaG/IVLNXN/P+lzyEv+d/60zV9I+Xk6qNm
-	EplGBfoqeIcYcaMxnH7ZxUaDw+0qNto6uIfcHBb0=
-From: Customer Care <care@chinamailservice.com>
-To: linux-mips@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8D=E2=80=8D?=
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bGeZJrf1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 97C524E41968;
+	Fri, 11 Dec 2026 08:49:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 490FE60495;
+	Fri, 11 Dec 2026 08:49:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5C83E11ED126D;
+	Fri, 11 Dec 2026 09:48:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796978937; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=Gj1bJd+b4siXFBWpSDg+iYYgPnqGIWZB61Hu7XfL7xk=;
+	b=bGeZJrf1r1xOlrpQxsfmcOX6nTX8f+ieih6pY+g2A5fqyUt8xJoN6uCEoy8CVLQe4kj8sQ
+	uj4zGVtBrPRgsl4MckDOWturVFdfelcNZaZ2nzu3DI3a3+8TF+UYvGjy5YVj3GXkn8KV9+
+	TrINXgSnMV3CK3Bo8g6vuEmMx7zklRgh2St/m7ysUdrAw8bZ4Uqv4sVZW1mdWLkbo8uOq8
+	vUSvG5ebEQpXTvmzmzhI2aR7gef9xwMKeIJmZFOkFKFGWFGKWGnqNmqYkBF2u7oTJWuWv0
+	GKdWsbysCiqbauFenK1rxBe4z64R7Coegw3o0Q0txhii9b6ybRXi9eNpK4OtIw==
+Message-ID: <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
+Date: Fri, 11 Dec 2026 09:48:23 +0100
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -65,24 +62,101 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform
+ devices
+To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+ Romain Gantois <romain.gantois@bootlin.com>,
+ Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com,
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>,
+ Yixun Lan <dlan@kernel.org>, Troy Mitchell
+ <troy.mitchell@linux.spacemit.com>, Emil Renner Berthing <kernel@esmil.dk>,
+ Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Drew Fustini <fustini@kernel.org>,
+ Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>,
+ Jia Wang <wangjia@ultrarisc.com>,
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Giuseppe Cavallaro <peppe.cavallaro@st.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ imx@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, sophgo@lists.linux.dev,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ stable@vger.kernel.org
+References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a2644a4b69-14f2be20-5778-4494-a820-e20faa41d3ed-000000@ap-northeast-1.amazonses.com>
-Date: Fri, 11 Dec 2026 08:48:40 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.11-23.251.234.4
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello,
+Hi Alexey,
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+On 12/10/26 09:42, Alexey Charkov wrote:
+> Close a running interface on shutdown, so that the DMA stops before
+> kexec hands its memory to the next kernel. Do it in a helper shared by
+> the platform glue drivers, as none of them but dwmac-sun8i has a
+> .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Leave the PCI glue drivers alone, as the PCI core clears bus
+> mastering ahead of kexec.
+> 
+> Don't rely on userspace taking the interface down first, as kexec-tools
+> does by default but not with --no-ifdown, nor an initramfs loader that
+> issues the kexec syscalls itself: on an RK3576 board with the link up
+> and LAN traffic flowing, the next kernel then fails to unpack its
+> initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
+> frames sent after the handover found in its memory.
+> 
+> Leave an interface armed for Wake-on-LAN alone on power-off, as closing
+> it detaches the PHY and asserts its reset, while a running DMA is
+> harmless once the power is cut.
+> 
+> Hook the helper up in every platform glue driver, and call it from the
+> dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
+> leaves the DMA running.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
+That's better, thanks.
 
-Kind regards,
-Customer Care
+However I think we should split that :
 
-https://us-east-2-account-notice-4daf.s3.us-east-2.amazonaws.com/account/su=
-spension.html
-=E2=80=8D=E2=80=8C
+ - Send to -net the new helper + rockchip using it, as it's the one
+   you've tested on.
+
+ - All the other glue conversions should go to net-next in a separate
+   patch (once this one is merged in net, then net merged into net-next).
+
+   We can't test on all these and having all of that in one
+   patch will make a potential revert break RK again.
+
+Maxime
+

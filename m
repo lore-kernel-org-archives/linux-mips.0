@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069786;
-	b=DU39sUklc+kZr4aCyzIczdW6hnOUb5VRzrNwo3cUlKMDJsFESCBRThrjg/0LvH6Jng9/
-	 5PSKKUncS6W5EZskyRVxAMhuA88MthlI2+SsyD0xLJbRsyomOvuG8SiS6LHoXp+fiZIHZ
-	 7u9vJTIa2AkxrNjOhRr1fSEDlHxCsymW9G7Pfg1y0i3mr+RSQAy7+UDAVp9pMPLXInyvE
-	 hVw1OwCGYgGO0SWQfqIIeVPcvXw62YK8RQsV6eMYDdGBCZtLFNB/LMhp/o/4ls+wCiIZt
-	 M8SzpLbwQgdUzKPbWaEt36saM2wqCQNAgFJTQ+tEvlbsIuYAdI/wq4LZlLfXRbh4n/w==
+	t=1797069791;
+	b=n1dueKiOCSL5HwHhEd/kzQlYWk81gMw7Kv5cmJSRg0pq+thUeDALqSW9/P7QzUi9ZRcw
+	 81cSMWFocFQN2SpW+sD0dU0JU4GtRV85pGvcClKVkajCDc3Fjc2xIFUi5wTzgCZEobOfq
+	 +j+EAVmbtSj+DSVPxSjXxKTmpQRmopzqTySe2OI63tR9eigIy0oc84bkE+NZQOOT2QMyX
+	 T5FecpmFdvQ3/WUMYwvTr+TZ7RlHSbckEyz7xJ4O+zhsdImRgrQwi9VlyMB2EB8ogLTCH
+	 lAjAqvm2QNdlOs6eqqLAw3YzLkznPMA9gNpOTeppg4QvABlP6S41C+ge2gIZTDRhnTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069791;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=a0B8kbbc7MMYFVKTKn9sI44LSbvptHjglgC4bd6Rdt0=;
-	b=N2q1rjm0CKqC2R+w5Tc6WQrTNlp9+B0Z1PTZqPnxGrR6BpzscoS/goGUZlw7fyAZdb9y
-	 i9e8AuSlsYigYKPSCCjK51Tv5vut7NxpDOvanKz21REma9bkXuVdNB5a6fC0F7LT/qXEd
-	 9lZB6HdGNrU2elU7gWMyRQ9jinN6MgnlJ6RR3tQOYAAc3hl+2rsyi2hF/dE8HVGJufFky
-	 AKX5bJx3oT/GX8DSlV/LJEsfOCwG+I3f/FB3hG3Qn90L1cmoB4GFmRTl1ZmNIUORuhWcO
-	 eeJbDIyGKqutGXfvcvzQBch4gn76ymAuESahR4AhaYCY47RYdNGepBiNi8Bb8UI3J6g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=nOruQeYrhX/4tbw8N880Ao6RoEEsoanGCAWoASCVwjg=;
+	b=hcU26NCQiz0U6scrYZSn3UxdfJxzObRJ6CvvVSn2Wextz0iCe0oyIkpqffOGJPpk8bnQ
+	 AQ1A+NeAeImRVCJ81ipcp6An8Ehr/b3Q05UTu7d/QvDHvbAoE4b3Bjr7k9V4vjz/5yy/M
+	 lsPp/4jwN7XgxJmaURJssWg5WepZia64O5UzcobJuvHdiZR9RTpkyn7VMzOj1OfLYKvmu
+	 E3AzNsPo3Eq5HsXkloun2iTE0m3rAkBMJnCvbAoRLGNEGvBYv4Jq2U6kvsi0NEUetv5XQ
+	 w1m+IdxvoF8jQ8BnlB/y5KHagQ4gDipl0cZoKi8XiBXzB4VRRgHhg5+4dE2PJV51Sww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PAfbM92u;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t86tdxVs;
+	arc=none smtp.remote-ip=74.125.82.194
+Received: from mail-dy1-f194.google.com (mail-dy1-f194.google.com [74.125.82.194])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C1D606A325
-	for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 10:03:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7C1D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC00606A32C
+	for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 10:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC00606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PAfbM92u
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-33e48934fa8so381872eec.0
-        for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 02:03:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t86tdxVs
+Received: by mail-dy1-f194.google.com with SMTP id 5a478bee46e88-386c336eab8so1468441eec.0
+        for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 02:03:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069785; x=1797674585; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a0B8kbbc7MMYFVKTKn9sI44LSbvptHjglgC4bd6Rdt0=;
-        b=PAfbM92uU2qOXUSpokPZnq61AH6S7vFHqlt2k1X7KhNrnw0eiN0XjO5uI38UXSgJTy
-         qBp02eMdqzc8VDNSQyACl2oeRauZybs6F3zBztAO9sLOTMJ2D1WpK0EMZiUoV6cZqfe1
-         qE0h1VXZX59+loxlK2ni6RH3mzDaGbD3joYFhXS8gh2heo16I8CcJzYc9lSAYLeus9qd
-         q09S1fddYR9E/zFbcV2awAakW6/+eLfmf9YYozgDIt+iaU8T60ppaiRRD/gq1XlzgPsM
-         otURUN6ULqFAs8A89OZAEXpL+UcrXTKrXl9ZHMo8uzn2LkxGqpXMOcgS/NtZ3Nhe9gl4
-         +/5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069785; x=1797674585;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797069790; x=1797674590; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a0B8kbbc7MMYFVKTKn9sI44LSbvptHjglgC4bd6Rdt0=;
-        b=Xyi5ittPiN8w1vIe2erSi9K8S5BGPjBhIm1TZgeRQmZSQB2+/hgJFDim9cxaxxRThA
-         kziyUJrZVSDMZPHDcJcPPfIUC2D9M8NWrjiBXU/b6IabVtehFr0rVXW+6K3p0MLI3sll
-         lBuGYOa4BlIvQZinrVmVtUeHMufP/rIc22v5/sJ/E0AWRnBKsrshaMq9q1y1cmxWpko1
-         RCohcRQbN8KNFZe+vUqlVGvikfQAHVDPNpYfVKr3zEJvJbF75K4h/K0yJAh1Lkk288MX
-         NYaIwQAE1ZRaF+OpTog5XQ0Kam80vo9/+7IWVOjYLoc0sAIb2fu30EnboXB4AoiICT9o
-         lAWQ==
-X-Forwarded-Encrypted: i=1; AL+hErH042sTicyES2WyloBDikbAPXBhR5O/McNKrZrhfpmy/8kpcMpkrIa9EdZizLi2nslhdiVUH3S/YTjy@vger.kernel.org
-X-Gm-Message-State: APuU4Z/LwJ8hlqrxYJwgbjatDfOFp5Dnp7BaA+VAy1WpYl4DzgmkksKn
-	9HJ12DG4PTtfviJmywYheKa1HWLzbXO18ecj8tc+fd2boQDuW2zQh2r+
-X-Gm-Gg: AZFdTZcSuCUfYx9ucXxVOt/BWWq8TfMF21NsMzF7V2WNXo3gbTk2SZEqgKo5ZqyiyxL
-	aGBy9k/GzUTheQoOKAWwOJLX8k1p4IPVFounHj8QpgE7LH0uJ6b7c1NvJPv7j0nq4B3dCkaZOVO
-	hmOYXFjtWevXbVsvJpxiqfwxo5MQyJkZTncaYffl8Bl4hYr/86hdzaRHDIhJ3OUx7/0PTwc1WBX
-	dyoJajg6j4OH4zOnhW9rczKdoBi+Lrslm8u13/0W07Xc7eM3jPqsi2NCbP+09CV9Jsdd4kLQaVr
-	mOwpIig9wp9/U4X6za8RviSVax7EYru5/pHBQ8dWwFWoy5xnmS5d85if+DmeyAHsedN3YFihBlz
-	AHwswYmnm8NL5S9BPdu7zkifRPpx267k9XhVTynJWz14pshksp9YpMY26drsE6kLuFeQmD/OAHA
-	bpkotpvidi4pI2cIksfZtzoqnV/t3Es6D6L/Q1xGd8K5pZ8AWdZOowGyM3mileuX8f0ThG8/UlK
-	6jGxgaUPkRN/bCmRCakjqbA99vy2+jOSmUL+rJqOIIawtAHu+JmyHE6cwk3VsFVgWibbw8jA+qq
-	bps+dqgx8aBtIikmYY+Fo/w+3rb9R3ChZDtiBDR11ZplkutaHlqQijjdJbMMGYxY/mZH1zCHag+
-	r9xYL+6bRLxNrUj951t0P8QSU8b7h8m7oUQsXf/EraYakJGzVkFQkQ7ISH/MRAkjwGRjRNLGkJ5
-	FXFR54VQOAcCuGcNUL8BM=
-X-Received: by 2002:a05:7022:7f0f:b0:185:fd0c:4585 with SMTP id a92af1059eb24-1b621bc9950mr918557c88.33.1797069784851;
-        Sat, 12 Dec 2026 02:03:04 -0800 (PST)
+        bh=nOruQeYrhX/4tbw8N880Ao6RoEEsoanGCAWoASCVwjg=;
+        b=t86tdxVsUDjf3rMxe4p5UISHW6DyDQ0mFv8x6CuNKAXoKK83Jp0g3lGFcSZwihb2kP
+         H9nZx3gqzkG5N6i3M1C/QVXvIFdxicU3zp2sLcavpuMYO5h5RXST4EHWTwgk/MW7SLov
+         hgldU+51ZHWU/4DZgG+wSgCgqyXkEWel7GAfKEPxdlzpMH9BxV413h+wuYQjwTLYxFt0
+         0t6OpdXBsOjjEBOfK5d84vc12PbqeZviU60SAyXzxaPsETiL3i9aj0tFLvlz44NMbWCn
+         KfxxqEGF0FOVcJnguLcPJQ4N1CeGQNZSFnZaDgFQcAfu+4dBlD0UIeAZLR+bKVQEw9zI
+         8D/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797069790; x=1797674590;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nOruQeYrhX/4tbw8N880Ao6RoEEsoanGCAWoASCVwjg=;
+        b=ySgOgomVe9aPHu14YCWvxwFpR03t4fkjOUkXjo2poDeygQTnfUfqY2b77S7Ue63dbm
+         E3FN03E+ao7oVUsLbBQU+g9u8AwERtYSFfEM2DMIkLNV4JztRQpNDGnAb50FhgJHydTQ
+         z979YauaIDfHrQCmwrAt8QE1TFkw6M2xq/kjuw2snRZlOApLuRDMlEWgLlv+BTxgUKE7
+         rBB9jj+jzPjwhjHOjR3OmBU88EZfcXjd40rkiTZ6mYPn6VqXsUWsJ+v1XmzD4OyV+BMd
+         Z1UCaf9uis+D2KN8JE441HI6R6wBi7BOpJfFX0pDwWD5nZsxfbLKeFa0PYhpDdsv7+YQ
+         pNeQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrPrHa6KnNcVk49y66qt5y2eitvvBrmbQJLpNvNd8hck7YtuiBSZpvilcmv6drLewgWTeYdJjizCd+@vger.kernel.org
+X-Gm-Message-State: APuU4Z9WJgvP5oM6tlrNbc9cPBTDVcgMJaHlQW+Dxutbx5kr2RzNSW0v
+	JI9tVtfovd0DcLgiriwofFkg+OYFt689i02yqeK7esUYR3HTRS5L4JqP
+X-Gm-Gg: AZFdTZd/FLoTXp/6N/jv1FdEt0j4Je8UkcIClz2bkwWsGvWVC+B4TlIrw+ELDurS7m/
+	Pb3CcTokXVp+ZMwqCS7Uvbn7lfIkIxRDQLYvvbIMJ67mds530iaeW13L2MJuCulGFU/Zpr6AHvd
+	TuHjd7KDyw0RZbKUJOgsoUo1nbIqghwFj9Fm23mwg8Razd1bPSHlIDGDyeoQnvnhxrgXm+CLNVb
+	UhILCeIsZwtx/hmqL11zLgJ8uk/0GBcvPxxQUDw5++Qce9ZiBwFnXoSD1dCdvNL2Zd285Q24Pbp
+	3aodCjPMigWCNYaaVW7+aW2+NWWfRE8CCKi7XULs4mn2R1AoAjNaFnqzoX97+POOuIaDunShErT
+	ZexjyucarncN+DGOy/kgkdJR/HQhcc3Qha+LRgiRAwq4M/rk+jfjFCTS7TZ2Plz1YHv/oiOlM8N
+	mwUMJ2gxjsim52iDUBSB/KOosrMmmaRA/J2h2dji8fZk8rIR/z4TXmDoGzqYOJRoKGfvnkGEnkR
+	r5fkb7gUEo445JEzs9wulJS+FNWxuVsHobPjKz3spsGPo/G6DzzfKJrf4udzyglRu9klQCHnMNZ
+	FwMqETRPTOpL3sZfn7O1FyTRg0oUnA2MkaLc1j2GFUUiFSpXwf0Jf8K7vKy9ERYyRklmgkKNG6H
+	8c5kh7yXiceb6LyDFb95rtYG+jDoOmaa/Y9SopenCr9wAsyOBkg+ZvLVjSrzVK3gMSHGaXOJYe9
+	NxAoLWqzy2B2/SW1HcMwg=
+X-Received: by 2002:a05:701b:42c9:10b0:1b6:161f:b010 with SMTP id a92af1059eb24-1b621130870mr1194710c88.12.1797069790241;
+        Sat, 12 Dec 2026 02:03:10 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.02
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:03:04 -0800 (PST)
+        Sat, 12 Dec 2026 02:03:09 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -128,10 +129,12 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
-Date: Sat, 12 Dec 2026 02:02:05 -0800
-Message-ID: <20261212100235.42454-1-enelsonmoore@gmail.com>
+Subject: [PATCH 01/30] ALSA: ad1889: remove gameport reference in to-do list
+Date: Sat, 12 Dec 2026 02:02:06 -0800
+Message-ID: <20261212100235.42454-2-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -150,154 +153,26 @@ heyday, and it is unlikely that many people are choosing to use it over
 a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
-Numerous sound drivers contain gameport support code, and the kernel
-also contains input drivers for many gameport joysticks. There are also
-a few standalone gameport drivers that are not coupled to a sound
-driver. This adds up to almost 10,000 lines of code that likely sees
-almost no use in the real world.
+As part of removing gameport support entirely from the kernel, remove
+it from the ad1889 sound driver's to-do list.
 
-Reduce future maintenance workload and eliminate this dead weight by
-removing all gameport drivers, documentation, and support code from the
-kernel.
+Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+---
+ sound/pci/ad1889.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-Ethan Nelson-Moore (30):
-  ALSA: ad1889: remove gameport reference in to-do list
-  ALSA: als300: remove gameport reference in to-do list
-  ALSA: als4000: remove gameport support
-  ALSA: au88x0: remove gameport support
-  ALSA: azt3328: remove gameport support
-  ALSA: cmi8328: remove gameport support
-  ALSA: cmipci: remove gameport support
-  ALSA: cs4281: remove gameport support
-  ALSA: cs46xx: remove gameport support
-  ALSA: emu10k1: remove gameport support
-  ALSA: ens1370: remove gameport support
-  ALSA: es1688: remove gameport support
-  ALSA: es18xx: remove gameport support
-  ALSA: es1938: remove gameport support
-  ALSA: es1968: remove gameport support
-  ALSA: galaxy: explain retained gameport-related code
-  ALSA: gus: remove gameport support
-  ALSA: intel8x0: remove gameport reference from documentation
-  ALSA: msnd-classic: remove gameport support
-  ALSA: riptide: remove gameport support
-  ALSA: sc6000: remove gameport support
-  ALSA: sonicvibes: remove gameport support
-  ALSA: sscape: remove gameport support
-  ALSA: trident: remove gameport support
-  ALSA: via82xx: remove gameport support
-  ALSA: ymfpci: remove gameport support
-  ALSA: remove gameport-related code from <sound/core.h>
-  Input: remove all drivers for gameport joysticks
-  Input: remove all standalone gameport drivers
-  Input: remove gameport framework
-
- .../admin-guide/kernel-parameters.txt         |   8 -
- Documentation/input/gameport-programming.rst  | 233 -----
- Documentation/input/input_kapi.rst            |   1 -
- Documentation/input/joydev/joystick.rst       | 291 +-----
- Documentation/sound/alsa-configuration.rst    |  48 +-
- Documentation/sound/cards/cmipci.rst          |   8 +-
- Documentation/sound/cards/index.rst           |   1 -
- Documentation/sound/cards/joystick.rst        |  91 --
- Documentation/sound/cards/multisound.sh       |  28 +-
- MAINTAINERS                                   |   1 -
- arch/mips/configs/mtx1_defconfig              |   5 -
- arch/powerpc/configs/ppc6xx_defconfig         |   4 -
- drivers/Makefile                              |   1 -
- drivers/input/Kconfig                         |   2 -
- drivers/input/gameport/Kconfig                |  67 --
- drivers/input/gameport/Makefile               |  12 -
- drivers/input/gameport/emu10k1-gp.c           | 108 ---
- drivers/input/gameport/fm801-gp.c             | 144 ---
- drivers/input/gameport/gameport.c             | 887 ------------------
- drivers/input/gameport/lightning.c            | 322 -------
- drivers/input/gameport/ns558.c                | 267 ------
- drivers/input/joystick/Kconfig                | 128 ---
- drivers/input/joystick/Makefile               |  12 -
- drivers/input/joystick/a3d.c                  | 396 --------
- drivers/input/joystick/adi.c                  | 548 -----------
- drivers/input/joystick/analog.c               | 705 --------------
- drivers/input/joystick/cobra.c                | 244 -----
- drivers/input/joystick/gf2k.c                 | 358 -------
- drivers/input/joystick/grip.c                 | 408 --------
- drivers/input/joystick/grip_mp.c              | 691 --------------
- drivers/input/joystick/guillemot.c            | 264 ------
- drivers/input/joystick/interact.c             | 294 ------
- drivers/input/joystick/joydump.c              | 142 ---
- drivers/input/joystick/sidewinder.c           | 810 ----------------
- drivers/input/joystick/tmdc.c                 | 420 ---------
- include/linux/gameport.h                      | 209 -----
- include/sound/core.h                          |   7 -
- include/sound/gus.h                           |   1 -
- .../tests/unsigned_lesser_than_zero.cocci     |   2 +-
- sound/isa/cmi8328.c                           |  48 +-
- sound/isa/es1688/es1688_lib.c                 |   8 +-
- sound/isa/es18xx.c                            |   3 +-
- sound/isa/galaxy/galaxy.c                     |   6 +
- sound/isa/gus/gus_main.c                      |  50 -
- sound/isa/gus/gus_reset.c                     |  10 +-
- sound/isa/gus/gusclassic.c                    |   6 -
- sound/isa/gus/gusextreme.c                    |   6 -
- sound/isa/gus/gusmax.c                        |   5 -
- sound/isa/gus/interwave.c                     |   5 -
- sound/isa/msnd/msnd_pinnacle.c                |  16 -
- sound/isa/sc6000.c                            |  10 +-
- sound/isa/sscape.c                            |  10 +-
- sound/pci/Kconfig                             |   4 +-
- sound/pci/ad1889.c                            |   1 -
- sound/pci/als300.c                            |   1 -
- sound/pci/als4000.c                           |  93 +-
- sound/pci/au88x0/au8810.c                     |   1 -
- sound/pci/au88x0/au8820.c                     |   1 -
- sound/pci/au88x0/au8830.c                     |   1 -
- sound/pci/au88x0/au88x0.c                     |   3 -
- sound/pci/au88x0/au88x0.h                     |   5 -
- sound/pci/au88x0/au88x0_game.c                | 121 ---
- sound/pci/azt3328.c                           | 277 +-----
- sound/pci/cmipci.c                            |  84 +-
- sound/pci/cs4281.c                            | 114 ---
- sound/pci/cs46xx/cs46xx.c                     |   2 -
- sound/pci/cs46xx/cs46xx.h                     |   3 -
- sound/pci/cs46xx/cs46xx_lib.c                 | 106 ---
- sound/pci/emu10k1/emu10k1_main.c              |  14 +-
- sound/pci/ens1370.c                           | 133 ---
- sound/pci/es1938.c                            |  52 +-
- sound/pci/es1968.c                            |  68 --
- sound/pci/riptide/riptide.c                   | 136 +--
- sound/pci/sonicvibes.c                        |  58 --
- sound/pci/trident/trident.c                   |   2 -
- sound/pci/trident/trident.h                   |   3 -
- sound/pci/trident/trident_main.c              | 103 --
- sound/pci/via82xx.c                           |  76 --
- sound/pci/ymfpci/ymfpci.c                     | 104 --
- sound/pci/ymfpci/ymfpci.h                     |  13 -
- sound/pci/ymfpci/ymfpci_main.c                |   2 -
- 81 files changed, 56 insertions(+), 9876 deletions(-)
- delete mode 100644 Documentation/input/gameport-programming.rst
- delete mode 100644 Documentation/sound/cards/joystick.rst
- delete mode 100644 drivers/input/gameport/Kconfig
- delete mode 100644 drivers/input/gameport/Makefile
- delete mode 100644 drivers/input/gameport/emu10k1-gp.c
- delete mode 100644 drivers/input/gameport/fm801-gp.c
- delete mode 100644 drivers/input/gameport/gameport.c
- delete mode 100644 drivers/input/gameport/lightning.c
- delete mode 100644 drivers/input/gameport/ns558.c
- delete mode 100644 drivers/input/joystick/a3d.c
- delete mode 100644 drivers/input/joystick/adi.c
- delete mode 100644 drivers/input/joystick/analog.c
- delete mode 100644 drivers/input/joystick/cobra.c
- delete mode 100644 drivers/input/joystick/gf2k.c
- delete mode 100644 drivers/input/joystick/grip.c
- delete mode 100644 drivers/input/joystick/grip_mp.c
- delete mode 100644 drivers/input/joystick/guillemot.c
- delete mode 100644 drivers/input/joystick/interact.c
- delete mode 100644 drivers/input/joystick/joydump.c
- delete mode 100644 drivers/input/joystick/sidewinder.c
- delete mode 100644 drivers/input/joystick/tmdc.c
- delete mode 100644 include/linux/gameport.h
- delete mode 100644 sound/pci/au88x0/au88x0_game.c
-
+diff --git a/sound/pci/ad1889.c b/sound/pci/ad1889.c
+index 42a8fa3f4fdc..6a68eca01f3f 100644
+--- a/sound/pci/ad1889.c
++++ b/sound/pci/ad1889.c
+@@ -16,7 +16,6 @@
+  *	Better AC97 support (VSR...)?
+  *	PM support
+  *	MIDI support
+- *	Game Port support
+  *	SG DMA support (this will need *a lot* of work)
+  */
+ 
 -- 
 2.43.0
 

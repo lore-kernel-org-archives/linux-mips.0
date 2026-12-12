@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069920;
-	b=qXcXmbL9Wf5tu5mbKy3qqq9Td/cont7VnrfE2X6hmwBo4ebduPSiaf5eoR/1TFvDStlm
-	 WDW7kkBK6lhDacjnTu4IPoDzg0jA4XxTuVKl2oISKvUDVhfCDOtyFFXLvzaoWkHjcFp0r
-	 JkED6UhQnUKlqAAqinhMFnd/Q9SeZ0g63DBR3SF6y2Guf8hyJJnu0gYUZhclmfGMbuuko
-	 Pz9abRyodczfRKQQS0YEjtd5Th/QhehmWbNjnJjJ35ltYxecEueumfYLz5K3R/HGzU16Y
-	 2ZZqx+i7S1rPKglXJyElgSSFPiF9BnaxemhJj1I0jJo+5Phr3GR/JB+OMxwL1wODXcA==
+	t=1797069924;
+	b=3TI7z9ARWxzovSdUiJHKEjuAx51pdcvySFCzOhsp6OWrXMz3pCBw/Qe9F2XUCzcUdIqm
+	 QNmLUT27VSzF4swyEYRLeEC/jGP9y9eaWo8WqAGm/NVqNjSV9eTrndOpc9kuC3vZRDGeQ
+	 jsccsX0j+2FD0D28UU0JXEdB+FkA7v1D0tlYG0PC4+Aw+IX0etsp6I4xlcy5j9UoMQVkc
+	 HIJDm7/TGTRvXWaml1Kxw1lIbb4bGPDQLKxS6lm8rPkvOqViAVtmWlW1Dxibq2z+U82g8
+	 u6e01GEkUSmkb5ja1QSmPqXh+/Qsw/eiUXv9pQOEi5GY8dhdRFyqsw1voBKm3exj4/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iQSifGJ/jgQc+yQ7H1Mx9i/pfxUmSSMils5HtgLuUF8=;
-	b=Mz7uf66aBRzygAc8oTaHyWDSfv2LPyZJVG32X9Z6vMrTgnLDYys07UM5IMnD+JjOw3d3
-	 jnBNTY0laA9Sv3my3HG2/9qA6oFcMZuZ+py4qNHNyhdpu1hpt8Fz2tRWzXj61k4dhn/XM
-	 /KFq8maySVzHCH4wX7Nc5g+nMWI3u0udG5gUfI1JEsvqLGbM26t1b2hGjgUllwUuhglTF
-	 6T3CzUwqR7iPb07VGb64gtnBv0MLjroJFGjE+abgqb48jiidhWoB05GnCztZyIt/9lix4
-	 MFFVgb/bQBtU6TvDnbjG+8EmJ12PvG2Cn/vED0UDxnkgTXcVNRcyi2uciagEc0YcToA==
+	bh=DWXeHY9PVsm8XZ7gkopSdZ/qraCYJ5LAtaHBgk6759w=;
+	b=cE58T5FkRR4RZHV4Lcu4hUtZPNjiOoUYMUY/Qwq1cpix/QrVZYeHggVT7VSSUGqfhG80
+	 Pqr90UzA61MfAhwnaQN+czG6YdvpN4JpavrXxv+uLRSAW/0dGylURKX1CuFADG902RQpU
+	 zZfRgokW55I4kYstlvUjwh4xNCetWSD+qc7zqNOSukCw+ooIQC1clhPZ4USN4schVUnlR
+	 LNo6myanE/4OJN+Ut5WEd2tAtX3QZsnQvDbtklKnhEMNG58ZTwBCiffhOTA6b5ypDU6R4
+	 lGy0ER2o2FWH1V+jhwPaEn9/e6WhJX92RW+0krMAmDQrjbKNXcn3ycUUfM2Akh0zsiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z5MvV++A;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nc3IToer;
+	arc=none smtp.remote-ip=74.125.229.6
+Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED3C606A325
-	for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 10:05:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED3C606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD79C606A327
+	for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 10:05:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD79C606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z5MvV++A
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-382afece6d8so578213eec.1
-        for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 02:05:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nc3IToer
+Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-35adc681e1aso2123082eec.0
+        for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 02:05:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069919; x=1797674719; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069923; x=1797674723; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iQSifGJ/jgQc+yQ7H1Mx9i/pfxUmSSMils5HtgLuUF8=;
-        b=z5MvV++AWk51cg3jRWCDytOzfzT0mjjihLiUhn0IYe8MubEfBw2RYd8skINfyN4yaY
-         pV36yK3bb2+zHf8lKCIqEPwCMEVPP0J6XdMOdBV02FmMFEJcoQ7ymqoxv0F7WZYidnZI
-         in2i2va7DToUE+Tf3vaY1unHUJo996nLLCi6iyE2oEHyjdVslAeGq8mNjoTeK/S5p5y2
-         uWdHf1N6YhzzvAKqqYS3A4KXzTVTekSyhgkcQEjHqnkqovFsBr8f3jPgOBPIfvgjMk4X
-         xUHDF3b2fft+xyUl3wv7zIDs7H+1hDe2wGvawCED/M0UUBvxrHTORKG6aAn3XtH5F4bN
-         rZng==
+        bh=DWXeHY9PVsm8XZ7gkopSdZ/qraCYJ5LAtaHBgk6759w=;
+        b=nc3IToerN6eGeQtmtgMnAmv6v1IhjEQUGeFTFNJT3yhqKfC1ANu/g9Vfcr2hxlDCRd
+         Qc5FBoDrbfHgjMvVT2QGAax17G5BDDSH6h4/26n5UhATVwDkRKPEds+N8OtgkLP/C14T
+         iOSKiYxrM4O4rt6+8rWEzywG0LmuN0GdTnmmcc0xSl+cWGo0DkGRyC6+L1QKMdA9SHoI
+         7nAdjyPpu6iDd4GMeQq/A/llkbf03CHaeiiUD187l5HCSOt2YhspJY0zN+UGZWvNNhnw
+         jnnfCuk0LVDTZ4b9+FzRJN7mqdJ0phRj7GTUO4FusflsibYlTT7dmDFfNUlD6zlOjIVt
+         6Rjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069919; x=1797674719;
+        d=1e100.net; s=20260707; t=1797069923; x=1797674723;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iQSifGJ/jgQc+yQ7H1Mx9i/pfxUmSSMils5HtgLuUF8=;
-        b=aor071BuZ6qVAA7tO01gdqZp5Nm8FxoqAmxP+gAXkjNXuopie6Yzhuv14KAXzDjmny
-         nduIkZxlrD09MWM3RLeyvuTwQRg+HhDt9uaNv6/e0cOc6MTPZ021+Mq1lKDJy4V4Q9V2
-         vnkAHgXDAUWQFAPzdbHOlSUofRozyjJkACfnPNOW1sGQMoJ1jVREoZDrRzwzmx3ksuzE
-         UkeZAiqzz+OvS6tHTFhQ0d4+Il58bDXjLQag0917BzTMQ7f0L1/8326vxkoUIxVVSx3l
-         VfUlqy4l/nQX1zCsJfVGKFEckHgV3VPpVpnZIpd8N5qG/IUA68D82NzA1h8XXDtBttrT
-         y7Xg==
-X-Forwarded-Encrypted: i=1; AL+hErG5ngI8vhtomSrimemfwr5ua7wYAvkit5rsD4n0tHzV4nvWbTnx34pp4BMSJKntCHXJmbnBgRkbaCJv@vger.kernel.org
-X-Gm-Message-State: APuU4Z90ZPN9YnBDdLXMcK8iAy47z59R6wWULMvY09uNW3jzpottVUBM
-	kTiVCdxco/94t9yP6nRrwFyEYTbBgXZqKByCReW06QJa3heKr3KyWdRd
-X-Gm-Gg: AZFdTZcsEr7S40phc+0cBm9zy8tkwGzw5U5nagVWH9sf2MJ7f71Cq5s47OM0lSsRglo
-	Fvvt/WcR5hh2nerOdAqDfrb08mBe2zqhOTKsewILbrp1MBWgx9fByfTdZGRFj1Polj9DO1xtbcw
-	2C43VFlzgXzM60+rffB8qO+Mj7kQ3Tbd4Jl0lZvAFV57IOh38aXxc3jIWN0eBH6w86FqbKoz9zD
-	vxC2GqHeQPnuwt/6X7jkUyWcd7XkYQJ4gYaDC6ST4Mvjs7iE4QtuAZ9i2+IW7+6b4yd5ldYQsMc
-	c3VDs5zeZHoG2C+oD8CDVUtpOf0CxmJ5n25Sc1pYlQ853JPE657IKdC0m6+7G49piJI+kFM83dn
-	HrIYchXwGBm6PXxYX1PCEZbYBzmOnaYXOfRz/AD+aByTRATZI74XkcL0FFIMCFk8b1mAAuFH81R
-	Nw9F3ijPDlUsQDV8bq+G/VquKsPT7HzgAdsV2o1s2vgB1pqB59J1mlHTlxOF8sgMiOGJD8W2LmY
-	u7iQ6phCA6dsH1IRPIQtYBmvfGAiGc+QxdXbzw9deuz6hIFA7qu+5q9bBbhUO6mJOerGMWzFsAR
-	/ThfRxUFygN6oG4VmJZXuKv242g0Aqw8hD9QIcXQ+nKXCXxI75nglKn9NgcW1PS40pQkTI8e5K3
-	xvkDF96vKzxeROxKk0Rgx5CTUeHU/FE95YZcnQT7YSJTwxVWlck+fxSWSUy+sZTZQdQwohX4CIl
-	Pm8hjiM+uycSIEAST3Eb0=
-X-Received: by 2002:a05:7022:b15e:10b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b621b86ebcmr917565c88.17.1797069919154;
-        Sat, 12 Dec 2026 02:05:19 -0800 (PST)
+        bh=DWXeHY9PVsm8XZ7gkopSdZ/qraCYJ5LAtaHBgk6759w=;
+        b=PR3Qwk7huk1MrEx1nVJz5CVofjMYedDpLU8gsrhmV0DqEVaSuIX1yX/Fcaw44l4WIT
+         sjYYvNhP1jm52C3B4cWEvYDNx/Hx75WORx3cBzrAgVXYXdpnWvsKSK//9RhibStCTucv
+         9YDkEE7QtvQKCftruoMNtBOnWJPSJ8Ultd3MYQWF1mmRYuw4NzXIsMxLwW4oZ/Xz12cW
+         2SRD9t4IPT0uTAtQ8s/fMLaxU9/3R1j38mZtEzQ5kPWHa7muOGpJtbroMEptQHQuwAL+
+         gOK92DEG0zUIH72yvL1t8sWfiZ+Gj8UuZH5x1he7F7PHU4H0jP6jLUNIRofNRFOsZ1Rz
+         eOQQ==
+X-Forwarded-Encrypted: i=1; AL+hErHp3JZPyvfXU5v4BSPZGkBWS1FxExxM9oAXsys/alSLxLMRSj97WafQFi//LvUiOAfI+BjVkJZHrxn7@vger.kernel.org
+X-Gm-Message-State: AB4q+uGV7LGMqBGhnVXox967Bn9qRn4yJrTqOtiZ3QqCCjY9d2bJ0aFJ
+	jHV1OopbCiNNuXb3UEpGkd7kwqs8OVsLIENgDvjwhRBMRkMAbEnSGfJJ
+X-Gm-Gg: AZFdTZdq5OFIZVcd3sVL+BX8VTPf/O5qHnP3Ag0Pl+2VCkn4Sv5LikkPJ2uPCeFbHAy
+	XsoGbQQakMAWATibGXCEOfIFWwsZQb32rf/uL+UTgmddNgKtQAoCLQu1ILSIdQ+PRwtiyppbqQ8
+	VtPuPVVoXPSFwBOgiApGrIgDHwuzUcI3uiGvA4UReD4NpTDylVktIBTZGvdfkcCYKa9Lx2FbSwr
+	W45SOzBLZRHlRg66g2U9xp0mSr4zToClpbirf+uqBkCunPAn6Gs9nv6p0A3yvb185gShSrYWTdk
+	Up1wmi+6Xa3g92hzCvMBK2/7sSJg+W88b933CnL+rWNBEsa6FhWXMxwlvA0YI/2CWq/yVtmZgpB
+	2EHti++nW+HCRMznrAp4HEBeqBA/3MoPQV2PlO8uF65Sath+1yVvpwb5sSdYA74vlEJljVcBxZD
+	9aCHT6HSYmcmPHO/UTd9gIKdGUUz9xK27TDPmjQY85yZJjU+jtPLHgGcN18NUGa0++SMa+0FWg5
+	oOyuPdWPD/qYQ9aZ5mCAPpdCQ5Zen9QjtKOppcnTEDrwsF1+mxi5K0Kr8uLohmzuZvSmZPzl6pL
+	FtsBCmJvGjbp5FJOh0oA6OlkctHlEZ1TemTWTPtSUkm8S4S0xeWUCFG4fAMYZaHq6q8BXjO42h9
+	+HvCGi9IlhGgi7K+eJmVh633gACjUIKEndzkHdjha5gF4ralUtSLTaOKxJ6DYz8ryg23j415vMe
+	YQi9RFmVu0t4Y4gT839O4=
+X-Received: by 2002:a05:7301:578b:b0:387:48ee:d9e with SMTP id 5a478bee46e88-389fc912a83mr453459eec.6.1797069922859;
+        Sat, 12 Dec 2026 02:05:22 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.05.15
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.05.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:05:17 -0800 (PST)
+        Sat, 12 Dec 2026 02:05:22 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 14/30] ALSA: es1938: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:19 -0800
-Message-ID: <20261212100235.42454-15-enelsonmoore@gmail.com>
+Subject: [PATCH 15/30] ALSA: es1968: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:20 -0800
+Message-ID: <20261212100235.42454-16-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,62 +154,101 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the es1938 sound driver.
+it from the es1968 sound driver.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- sound/pci/es1938.c | 52 ++--------------------------------------------
- 1 file changed, 2 insertions(+), 50 deletions(-)
+ Documentation/sound/alsa-configuration.rst |  2 -
+ sound/pci/es1968.c                         | 68 ----------------------
+ 2 files changed, 70 deletions(-)
 
-diff --git a/sound/pci/es1938.c b/sound/pci/es1938.c
-index a612368fd0b1..ec6af45102f5 100644
---- a/sound/pci/es1938.c
-+++ b/sound/pci/es1938.c
-@@ -36,7 +36,6 @@
- #include <linux/interrupt.h>
+diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
+index 2fde210284db..b651f3c7318f 100644
+--- a/Documentation/sound/alsa-configuration.rst
++++ b/Documentation/sound/alsa-configuration.rst
+@@ -876,8 +876,6 @@ use_pm
+     support the power-management (0 = off, 1 = on, 2 = auto (default))
+ enable_mpu
+     enable MPU401 (0 = off, 1 = on, 2 = auto (default))
+-joystick
+-    enable joystick (default off)       
+ 
+ This module supports multiple cards and autoprobe.
+ 
+diff --git a/sound/pci/es1968.c b/sound/pci/es1968.c
+index b0abbea2a992..bb0a842d8e18 100644
+--- a/sound/pci/es1968.c
++++ b/sound/pci/es1968.c
+@@ -87,7 +87,6 @@
  #include <linux/pci.h>
+ #include <linux/dma-mapping.h>
  #include <linux/slab.h>
 -#include <linux/gameport.h>
  #include <linux/module.h>
- #include <linux/delay.h>
- #include <linux/dma-mapping.h>
-@@ -53,10 +52,6 @@ MODULE_AUTHOR("Jaromir Koutek <miri@punknet.cz>");
- MODULE_DESCRIPTION("ESS Solo-1");
+ #include <linux/mutex.h>
+ #include <linux/input.h>
+@@ -108,10 +107,6 @@
+ MODULE_DESCRIPTION("ESS Maestro");
  MODULE_LICENSE("GPL");
  
 -#if IS_REACHABLE(CONFIG_GAMEPORT)
 -#define SUPPORT_JOYSTICK 1
 -#endif
 -
- static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;	/* Index 0-MAX */
+ static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;	/* Index 1-MAX */
  static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;	/* ID for this card */
  static bool enable[SNDRV_CARDS] = SNDRV_DEFAULT_ENABLE_PNP;	/* Enable this card */
-@@ -181,7 +176,6 @@ struct es1938 {
- 	unsigned long sb_port;
- 	unsigned long vc_port;
- 	unsigned long mpu_port;
--	unsigned long game_port;
- 	unsigned long ddma_port;
+@@ -121,9 +116,6 @@ static int pcm_substreams_c[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 1 };
+ static int clock[SNDRV_CARDS];
+ static int use_pm[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 2};
+ static int enable_mpu[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 2};
+-#ifdef SUPPORT_JOYSTICK
+-static bool joystick[SNDRV_CARDS];
+-#endif
+ static int radio_nr[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = -1};
  
- 	unsigned char irqmask;
-@@ -213,9 +207,6 @@ struct es1938 {
- 	spinlock_t mixer_lock;
-         struct snd_info_entry *proc_entry;
+ module_param_array(index, int, NULL, 0444);
+@@ -144,10 +136,6 @@ module_param_array(use_pm, int, NULL, 0444);
+ MODULE_PARM_DESC(use_pm, "Toggle power-management.  (0 = off, 1 = on, 2 = auto)");
+ module_param_array(enable_mpu, int, NULL, 0444);
+ MODULE_PARM_DESC(enable_mpu, "Enable MPU401.  (0 = off, 1 = on, 2 = auto)");
+-#ifdef SUPPORT_JOYSTICK
+-module_param_array(joystick, bool, NULL, 0444);
+-MODULE_PARM_DESC(joystick, "Enable joystick.");
+-#endif
+ module_param_array(radio_nr, int, NULL, 0444);
+ MODULE_PARM_DESC(radio_nr, "Radio device numbers");
+ 
+@@ -526,10 +514,6 @@ struct es1968 {
+ 
+ 	u16 apu_map[NR_APUS][NR_APU_REGS];
  
 -#ifdef SUPPORT_JOYSTICK
 -	struct gameport *gameport;
 -#endif
- 	unsigned char saved_regs[SAVED_REG_SIZE];
- };
+-
+ #ifdef CONFIG_SND_ES1968_INPUT
+ 	struct input_dev *input_dev;
+ 	char phys[64];			/* physical device path */
+@@ -2382,54 +2366,6 @@ static int es1968_resume(struct device *dev)
  
-@@ -1452,40 +1443,6 @@ static int es1938_resume(struct device *dev)
- 
- static DEFINE_SIMPLE_DEV_PM_OPS(es1938_pm, es1938_suspend, es1938_resume);
+ static DEFINE_SIMPLE_DEV_PM_OPS(es1968_pm, es1968_suspend, es1968_resume);
  
 -#ifdef SUPPORT_JOYSTICK
--static int snd_es1938_create_gameport(struct es1938 *chip)
+-#define JOYSTICK_ADDR	0x200
+-static int snd_es1968_create_gameport(struct es1968 *chip, int dev)
 -{
 -	struct gameport *gp;
+-	struct resource *r;
+-	u16 val;
+-
+-	if (!joystick[dev])
+-		return -ENODEV;
+-
+-	r = devm_request_region(&chip->pci->dev, JOYSTICK_ADDR, 8,
+-				"ES1968 gameport");
+-	if (!r)
+-		return -EBUSY;
 -
 -	chip->gameport = gp = gameport_allocate_port();
 -	if (!gp) {
@@ -218,17 +257,20 @@ index a612368fd0b1..ec6af45102f5 100644
 -		return -ENOMEM;
 -	}
 -
--	gameport_set_name(gp, "ES1938");
+-	pci_read_config_word(chip->pci, ESM_LEGACY_AUDIO_CONTROL, &val);
+-	pci_write_config_word(chip->pci, ESM_LEGACY_AUDIO_CONTROL, val | 0x04);
+-
+-	gameport_set_name(gp, "ES1968 Gameport");
 -	gameport_set_phys(gp, "pci%s/gameport0", pci_name(chip->pci));
 -	gameport_set_dev_parent(gp, &chip->pci->dev);
--	gp->io = chip->game_port;
+-	gp->io = JOYSTICK_ADDR;
 -
 -	gameport_register_port(gp);
 -
 -	return 0;
 -}
 -
--static void snd_es1938_free_gameport(struct es1938 *chip)
+-static void snd_es1968_free_gameport(struct es1968 *chip)
 -{
 -	if (chip->gameport) {
 -		gameport_unregister_port(chip->gameport);
@@ -236,50 +278,31 @@ index a612368fd0b1..ec6af45102f5 100644
 -	}
 -}
 -#else
--static inline int snd_es1938_create_gameport(struct es1938 *chip) { return -ENOSYS; }
--static inline void snd_es1938_free_gameport(struct es1938 *chip) { }
--#endif /* SUPPORT_JOYSTICK */
+-static inline int snd_es1968_create_gameport(struct es1968 *chip, int dev) { return -ENOSYS; }
+-static inline void snd_es1968_free_gameport(struct es1968 *chip) { }
+-#endif
 -
- static void snd_es1938_free(struct snd_card *card)
+ #ifdef CONFIG_SND_ES1968_INPUT
+ static int snd_es1968_input_register(struct es1968 *chip)
  {
- 	struct es1938 *chip = card->private_data;
-@@ -1495,8 +1452,6 @@ static void snd_es1938_free(struct snd_card *card)
- 	if (chip->rmidi)
- 		snd_es1938_mixer_bits(chip, ESSSB_IREG_MPU401CONTROL, 0x40, 0);
- 
--	snd_es1938_free_gameport(chip);
+@@ -2556,8 +2492,6 @@ static void snd_es1968_free(struct snd_card *card)
+ 	snd_tea575x_exit(&chip->tea);
+ 	v4l2_device_unregister(&chip->v4l2_dev);
+ #endif
 -
- 	if (chip->irq >= 0)
- 		free_irq(chip->irq, chip);
+-	snd_es1968_free_gameport(chip);
  }
-@@ -1530,7 +1485,6 @@ static int snd_es1938_create(struct snd_card *card,
- 	chip->sb_port = pci_resource_start(pci, 1);
- 	chip->vc_port = pci_resource_start(pci, 2);
- 	chip->mpu_port = pci_resource_start(pci, 3);
--	chip->game_port = pci_resource_start(pci, 4);
- 	/* still use non-managed irq handler as it's re-acquired at PM resume */
- 	if (request_irq(pci->irq, snd_es1938_interrupt, IRQF_SHARED,
- 			KBUILD_MODNAME, chip)) {
-@@ -1541,8 +1495,8 @@ static int snd_es1938_create(struct snd_card *card,
- 	card->sync_irq = chip->irq;
- 	card->private_free = snd_es1938_free;
- 	dev_dbg(card->dev,
--		"create: io: 0x%lx, sb: 0x%lx, vc: 0x%lx, mpu: 0x%lx, game: 0x%lx\n",
--		   chip->io_port, chip->sb_port, chip->vc_port, chip->mpu_port, chip->game_port);
-+		"create: io: 0x%lx, sb: 0x%lx, vc: 0x%lx, mpu: 0x%lx\n",
-+		   chip->io_port, chip->sb_port, chip->vc_port, chip->mpu_port);
  
- 	chip->ddma_port = chip->vc_port + 0x00;		/* fix from Thomas Sailer */
- 
-@@ -1752,8 +1706,6 @@ static int snd_es1938_probe(struct pci_dev *pci,
- 		snd_es1938_mixer_bits(chip, ESSSB_IREG_MPU401CONTROL, 0x40, 0x40);
+ struct ess_device_list {
+@@ -2773,8 +2707,6 @@ static int snd_es1968_probe(struct pci_dev *pci,
+ 			dev_warn(card->dev, "skipping MPU-401 MIDI support..\n");
  	}
  
--	snd_es1938_create_gameport(chip);
+-	snd_es1968_create_gameport(chip, dev);
 -
- 	err = snd_card_register(card);
- 	if (err < 0)
- 		return err;
+ #ifdef CONFIG_SND_ES1968_INPUT
+ 	err = snd_es1968_input_register(chip);
+ 	if (err)
 -- 
 2.43.0
 

@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.67
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069851;
-	b=P+itTv94pk8GZdELdmnWCewkMbStvbYe+TBLXLH7JPyw5+cUqT3rZdVweU6ry3Yao/fH
-	 3TMLTEigodoFpcMbEe75Tx4kikAUpjGurPUiRtzu7Ny1NfDtBKYslgggnJe9C6/1rMgTu
-	 n/AZKkIEILE7xbDlPAzhMhSj77a0+34MwH78I+WOWWUAgxoQRh1gojF8Vt4LkcZrhIDtT
-	 /u2smrRiaJyYTj1P979a8IyR8KA8J8LUh0wgPGzaBVKhS9f2RqyqjSHZkM6+5qO5THdio
-	 Xos4DNmYRGJ+m/NwxtiMIkGgnxVaB1rp23DRw8jru0uuNfs5xx3Hj/X1aqearQ5sUag==
+	t=1797069856;
+	b=MpnPY//85y8d4NEpLuBDMnAr9d21FLiCyrJEZs/b3HtdJXODk0a5F9qZj9Dl3+gpDH2L
+	 nCCCg02qM6IgVBRt/TVl16VOv5cvU50vqxAfaYtJ6s3DTODXEXLl7XMnctztY1SEnBer2
+	 CkS5if2oHHuW1lfMocuccBvrL/cEx45T+XdyVUUZKjrJE1k0jEqTxvhkq1kz70elM6Pev
+	 W+afGnWnwhlOWwi8BRh3PYxi8mslhPJCOLIfkMtFYKcRLBLN69qIy71LRg/4PatzG7qFb
+	 EtPfrQzZ8ktpwkY8MSw8GQPQVWYzTZlf+gx5yanZv4kv3efwmUmX5xDBSUZfkIZtwCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069856;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K1I07ZALWd1laQc63WNBKZx+U0S8ofRov9h4h6dwHvY=;
-	b=sBa8JqghcmZ+RGotuVe0d+fBXh0tofdr7lw6iwmgqU6jbrqDNN8gaes4Ygc1lGA+Vq63
-	 WB7+XG99XZkKxn/4f+F1S8g6nhBibqRcKgFAu14/8mdduK48kmv9R+Sv9waY/jXL1sWMr
-	 EzDSj3xZw/EONMbzhn3o4mff+Q6OM9R9Vv/40VtMPyEm1ix91lhhPnau4G1rBPr9dQFVw
-	 jeRkko2GpgYwdtc6uvZ0HLyTeEXzprzjcZsi3sDJ18SJSmqmXcn8G6bvHVJOi2jTv20xb
-	 pz3OyZj76h7Q7mcwTe9WBhTnVzL2lW8UN+lL3qvaEwTrLIE/IAN2++rPKKWvGSJcu5g==
+	bh=qIbCgKg9ZUMkVbunY6YQZLrp3znsIGU9sVgHTbX9IFk=;
+	b=0/0yLZ0pi1gm/X3//Rzm4olICCbiq8eWMD/9vj89pzq2h+ESh4DwYiXV1dJH1yPP/R8I
+	 AuPvoYy3l3KIxIRxe0xSVE989AU30z9/8OH0rpJLxldjvHRona79xv1qitj6KpQC3ZPT7
+	 +UlvKDC18qucuqruk/dHh5WkzwhWAS7VMLIHr+gcfKnMhN04ue4AxC8XRu13My0oR+iBU
+	 2PlZNoR5S8zrW4H+pDNEUuHAUnFSjkfClWTHx7K3LumTW84OEkDuyxyGSepcSvreMORTS
+	 BfSWCVLYTDXg0hGhIabuzjAhwt50vdVyNuYdFRk/MFDtgkGHbtLy0kxS7XDnUmFqx6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yK9WyHoM;
-	arc=none smtp.remote-ip=74.125.82.67
-Received: from mail-dl1-f67.google.com (mail-dl1-f67.google.com [74.125.82.67])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lP48QaUX;
+	arc=none smtp.remote-ip=74.125.229.135
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA55606A68C
-	for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 10:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA55606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A11F606A339
+	for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 10:04:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A11F606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yK9WyHoM
-Received: by mail-dl1-f67.google.com with SMTP id a92af1059eb24-1aefd1bf74aso1079896c88.1
-        for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 02:04:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lP48QaUX
+Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-139b659a45eso346424c88.1
+        for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 02:04:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069849; x=1797674649; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069855; x=1797674655; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=K1I07ZALWd1laQc63WNBKZx+U0S8ofRov9h4h6dwHvY=;
-        b=yK9WyHoMUe9cLbA+hGpt8mHMF4HQ4IUOjhIUejoUwxEoWArKIwm9ugrOK00P0p0S9S
-         OHwgmviFT8M4EHxkXnlZxUvxwQQhw7OPLU5L1GwHTZn+VsVEJfcYKdqbCQZPEU7SP8jf
-         Dw7HIr8J0SmwOmS7uGNCrceXbZ7KyZWF+dcwMXsvD4GysXZBGLbPWBdqpJ8uwE9SjDpp
-         uAKTobyujUusm98RxWO0MSUoS0fYUWKkMHOLgKr64CfxsYGMd7bp26CxchDsaaifsBOL
-         1APqtGfetlo5Q6yu9P6Wdh6fRjNm07/JAldPlWZGxgtyC6I302tmIUl+foamaDhTy4gE
-         ZYzg==
+        bh=qIbCgKg9ZUMkVbunY6YQZLrp3znsIGU9sVgHTbX9IFk=;
+        b=lP48QaUXAS3eYL8pBWAn/wrPMBgqALv/mNz+1Q95nVHScVIkpg6JJcGIKocUDPRcEN
+         +jhAoeWHT998n0tBbACuxddQMGlxOSYsW0FVsu96FVhl6qQdYwBWPhk5fML8g4l5reCb
+         efEhMq0IJ+n29mL4YFRHIElo8khf573TypuAVL57SkvRSwldOC4tS6OJyV1rtCpnuHJJ
+         dWmy6J5Yl3Ism09KTTwnAzmgtzyPrDm3HM0DyTZw7acfE9ORdhTIXSHEWyldj8w6S0/M
+         mTSsCxQCjKBvCwga0ZsytkrM60DqP2LqnFGQXqwHdvD4lsDkuid9MbkiGNObccING17j
+         kPNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069849; x=1797674649;
+        d=1e100.net; s=20260707; t=1797069855; x=1797674655;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K1I07ZALWd1laQc63WNBKZx+U0S8ofRov9h4h6dwHvY=;
-        b=fxdz4gJa8y4pJVuOjW9PAss+9+j0e53XKkL0lfvbiDJhC19jVnBbOezrMi7Fg982mx
-         +EemYyXjOayTnu9Et0ovrcD2np2L95OCZf6JG0JyAN78RM9qQTiO8AjaaL+9Pwe8Aa4W
-         zXzVLV4tunpg0rA6RQa4yZN90DOm8kuByBbWGWRLDh4K/K+nmVgyKuGzI+5OUDOmdMTo
-         0YwmiVh9vffT9Q4lxuj8Sx58+6NhzTd4R6Ms9fxEkMx/1VGDikthMz0C8t3/w9NOyf9U
-         OT6Sm5qyUYwHw10zOOi2z6h8yvR6ULfL0TxDjjoGPrEkQFWbyZkZOLJBDgkIO+Nt4zVq
-         dSPA==
-X-Forwarded-Encrypted: i=1; AL+hErE6FKbJLC9Y9n/1KxVhg0KwGfkOR/+oLQp2Di14AAsPjjBY+8wxgQU6nakKHibQ5L+c2GpftonQtFDT@vger.kernel.org
-X-Gm-Message-State: APuU4Z/w0EuWflCN8hGc1GQUfpjVoJ8lLXJzWd1Ty4OhtpZWUyOPhz4c
-	b/ARMZ8boUrJ2LNn/nMXb86yaxchjryXLR1ysp4k16o7uEq6FteLX29r
-X-Gm-Gg: AZFdTZcOd06sl1bOdHawjAJjP4yjGiHTw9hKlvQHDHT4+4v+N3IuyRf5ZznEgfu65YP
-	JNnXHqWLaI6FbliLA8MazGvep8n+kppYQa1qrIeKshdJenjcheIgBfVKPNFguCHRaX3ECCfVNVO
-	t5BwxkW52o715Z/z3x0JJusj6sKEkXdbMVMLyUGBjbG+lmYxqlZk+wHdJTVZWiqaPJ08oALIXsw
-	RUuyZmhWISkdKtPFGsk5k5fyDM/vHupFZN5XYmt32wWD6YXRhfERUbqFMcEh/yomX6KfG0w3eRf
-	A3x7jx6td/ii/9mtUUyGpsMKTmbJQ81h0UpxYFSP36juWZeoN+EEd98U7BSDnpgNkLnyH6yuIKz
-	X0oLOy5qnZS/0AQr9NNrvifZuoAxAZ/CjJXEWHrFcyCiW8di40jWq1hSb01BhR2kBNP+e3chnpg
-	DOID/my1wLagLo166/xONgcKGfifq96CDOcsCsd1rS5x+bEgMOR0/sWqvd1jObgSymKy6NZ6Ayc
-	NVQT5DyNKP/vKUEaZ5+9DgbVD8odkBBHCSvBBB1nP/hZfDDa3DSdAd2WhwLWkhKNeG+PR/RvJft
-	k9DderQjBjkEmOewaKE+s4hi14H0vLOmKvpf76dEa5o3EYw1PWifRtQq4An8uhP1NlzD+Tn+Ksx
-	oeACcuFvwBcdzTaHJgIgfal+UTT5I24B6jTXa85OL5PrHWjzJb5VWAP7wpW0vgx9HX/LzETL930
-	702SyHmWpWh0LygGBhkRc=
-X-Received: by 2002:a05:701b:4651:20b0:1ae:d447:6c84 with SMTP id a92af1059eb24-1b62145804fmr1061777c88.19.1797069848959;
-        Sat, 12 Dec 2026 02:04:08 -0800 (PST)
+        bh=qIbCgKg9ZUMkVbunY6YQZLrp3znsIGU9sVgHTbX9IFk=;
+        b=Mm7DBTj0A4bYH1SdF7npw3Z7tUfaF4E50KEuJ0A+07rfg2RrXP1Y4PWXkHWZYX2aay
+         bD62rm+bkK5g2v2gCIWN3e//ZKpzKqDSm0t511qEJ6/sBuCxg9AR2pwl1uDYfCXFIwJm
+         Qt3vXNLvu0jrX/tihu4nfTEOpEAMQiMYDNMnN4Jjh7wlOVY0vgq1aHUZHk+fAjQGD3/d
+         HcrgXLOU4h5b6hrb4WLo+QKAznZhkFpSa1QGnCAl5+UvrOCe13Eld30vwBRVtpUn8SPh
+         LLFN2Z4rNT611rz/fJgZ0IvsC18kBulf3v05eI7saDVu3p7sQxnLjyddWFcihXeDm3Ni
+         AJOA==
+X-Forwarded-Encrypted: i=1; AL+hErGDPNwGw2Cybhra2hifwao/+NPJTSlPUCEi8C3pImaj3zB3tT1e1733tPwEI8ax3Da7PJ0RQqhN/aRc@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jODfFi9Lew4WYkuOp37hIdnAZDRJnPSFa29ZmvowwcsTPSRaO
+	ofAiDW+Px+X5qqtgOcCfrZHAbWG2ep+/aETR6xLPIA0yWEFonlItyGWM
+X-Gm-Gg: AZFdTZcjqu+5frvgjx8PMW7TcC2waq0zWalEYr5ZhFvMvBv0p+ENLOqK9FkhL/eGixc
+	kyHXcBzbw9hOhYNMK5IJTezh8nqGCuPpGPgfK6VvJP3LmJP5L5krRHe3eyHPB1fcaXfipCjC+/A
+	3RlJX5FPWe1DdliSBQOkOEwFVd140h3DraxLPYBlniDzEvqrgpLBHQAS6r5NfDxmCvwDXB7bv0o
+	vtTamw5An9Jq/ToeFTZvRdGzXVc1UUjuwAt+i1yAxE220QIGSxIiD9/MTUEeUgmRQmT3GKV/t/F
+	Dpv2IF6IixgFXdbNXGHDn5N6QxBOla9QLiaOnU0jqkKcmdUUaqA62H+1hlrUnl4Xu9mWEZbKOEE
+	Iwq6bkEx2HZOznXaqjEfsnNDgcveXTTQ3epurowL9REiAgg4+9fhWc6dXWZ0XralXZxQIPLvbaW
+	Rm/DeaW6FM4wRh3O0hHP6lBongWWqDns8HOx53Rg7ykNkRwyPnWDihzMz/xdLdw57DsNbpCYzSp
+	JxuEVK/X/o4NyD6DAxp4gm9aJIhWjb3957tSJHBuLC+ZT4hccO2yGUqtmX+QIpsGZpXFIjEKl9+
+	NhbYmHvOXM1gZ/nCm08ACv89Df87ZFvcjCqCCX2REIe/Et0HS7g39kKZmIAU9J2uRhPpwS6N502
+	etEgF9En/RhNwHojByt5o/eMf/2XRcljaMY64+SZa3b9Xrrz+nSLpLVYBDwCq8Y1xp5LS9CQ0L3
+	P5GGt90BmP0TgPf7LT4eM=
+X-Received: by 2002:a05:701a:cc46:20b0:168:3243:c937 with SMTP id a92af1059eb24-1b621b2a0bdmr883119c88.16.1797069854949;
+        Sat, 12 Dec 2026 02:04:14 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.04.07
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.04.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:04:08 -0800 (PST)
+        Sat, 12 Dec 2026 02:04:14 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 09/30] ALSA: cs46xx: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:14 -0800
-Message-ID: <20261212100235.42454-10-enelsonmoore@gmail.com>
+Subject: [PATCH 10/30] ALSA: emu10k1: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:15 -0800
+Message-ID: <20261212100235.42454-11-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,179 +154,217 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the cs46xx sound driver.
+it from the emu10k1 sound driver.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- sound/pci/cs46xx/cs46xx.c     |   2 -
- sound/pci/cs46xx/cs46xx.h     |   3 -
- sound/pci/cs46xx/cs46xx_lib.c | 106 ----------------------------------
- 3 files changed, 111 deletions(-)
+ arch/mips/configs/mtx1_defconfig      |   1 -
+ arch/powerpc/configs/ppc6xx_defconfig |   1 -
+ drivers/input/gameport/Kconfig        |  10 ---
+ drivers/input/gameport/Makefile       |   1 -
+ drivers/input/gameport/emu10k1-gp.c   | 108 --------------------------
+ sound/pci/emu10k1/emu10k1_main.c      |  14 +---
+ 6 files changed, 4 insertions(+), 131 deletions(-)
+ delete mode 100644 drivers/input/gameport/emu10k1-gp.c
 
-diff --git a/sound/pci/cs46xx/cs46xx.c b/sound/pci/cs46xx/cs46xx.c
-index a4a0b36290d9..c22becac4c18 100644
---- a/sound/pci/cs46xx/cs46xx.c
-+++ b/sound/pci/cs46xx/cs46xx.c
-@@ -105,8 +105,6 @@ static int snd_card_cs46xx_probe(struct pci_dev *pci,
- 	if (err < 0)
- 		return err;
+diff --git a/arch/mips/configs/mtx1_defconfig b/arch/mips/configs/mtx1_defconfig
+index 095176c3dbee..4866786baf91 100644
+--- a/arch/mips/configs/mtx1_defconfig
++++ b/arch/mips/configs/mtx1_defconfig
+@@ -321,7 +321,6 @@ CONFIG_SERIO_RAW=m
+ CONFIG_GAMEPORT=m
+ CONFIG_GAMEPORT_NS558=m
+ CONFIG_GAMEPORT_L4=m
+-CONFIG_GAMEPORT_EMU10K1=m
+ CONFIG_GAMEPORT_FM801=m
+ CONFIG_VT_HW_CONSOLE_BINDING=y
+ CONFIG_SERIAL_8250=m
+diff --git a/arch/powerpc/configs/ppc6xx_defconfig b/arch/powerpc/configs/ppc6xx_defconfig
+index 8aab229fb909..a5997562cee1 100644
+--- a/arch/powerpc/configs/ppc6xx_defconfig
++++ b/arch/powerpc/configs/ppc6xx_defconfig
+@@ -543,7 +543,6 @@ CONFIG_INPUT_UINPUT=m
+ CONFIG_SERIO_RAW=m
+ CONFIG_GAMEPORT_NS558=m
+ CONFIG_GAMEPORT_L4=m
+-CONFIG_GAMEPORT_EMU10K1=m
+ CONFIG_GAMEPORT_FM801=m
+ # CONFIG_LEGACY_PTYS is not set
+ CONFIG_SERIAL_NONSTANDARD=y
+diff --git a/drivers/input/gameport/Kconfig b/drivers/input/gameport/Kconfig
+index fe73b26e647a..009a168485f4 100644
+--- a/drivers/input/gameport/Kconfig
++++ b/drivers/input/gameport/Kconfig
+@@ -43,16 +43,6 @@ config GAMEPORT_L4
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called lightning.
  
--	snd_cs46xx_gameport(chip);
+-config GAMEPORT_EMU10K1
+-	tristate "SB Live and Audigy gameport support"
+-	depends on PCI
+-	help
+-	  Say Y here if you have a SoundBlaster Live! or SoundBlaster
+-	  Audigy card and want to use its gameport.
 -
- 	strscpy(card->driver, "CS46xx");
- 	strscpy(card->shortname, "Sound Fusion CS46xx");
- 	sprintf(card->longname, "%s at 0x%lx/0x%lx, irq %i",
-diff --git a/sound/pci/cs46xx/cs46xx.h b/sound/pci/cs46xx/cs46xx.h
-index c4f0a0b94270..fafce27e1205 100644
---- a/sound/pci/cs46xx/cs46xx.h
-+++ b/sound/pci/cs46xx/cs46xx.h
-@@ -1690,8 +1690,6 @@ struct snd_cs46xx {
- 	int accept_valid;	/* accept mmap valid (for OSS) */
- 	int in_suspend;
- 
--	struct gameport *gameport;
+-	  To compile this driver as a module, choose M here: the
+-	  module will be called emu10k1-gp.
 -
- #ifdef CONFIG_SND_CS46XX_NEW_DSP
- 	struct mutex spos_mutex;
+ config GAMEPORT_FM801
+ 	tristate "ForteMedia FM801 gameport support"
+ 	depends on PCI && HAS_IOPORT
+diff --git a/drivers/input/gameport/Makefile b/drivers/input/gameport/Makefile
+index 73ad8fe4db79..475f59c79e08 100644
+--- a/drivers/input/gameport/Makefile
++++ b/drivers/input/gameport/Makefile
+@@ -6,7 +6,6 @@
+ # Each configuration option enables a list of files.
  
-@@ -1727,6 +1725,5 @@ int snd_cs46xx_pcm_center_lfe(struct snd_cs46xx *chip, int device);
- int snd_cs46xx_mixer(struct snd_cs46xx *chip, int spdif_device);
- int snd_cs46xx_midi(struct snd_cs46xx *chip, int device);
- int snd_cs46xx_start_dsp(struct snd_cs46xx *chip);
--int snd_cs46xx_gameport(struct snd_cs46xx *chip);
- 
- #endif /* __SOUND_CS46XX_H */
-diff --git a/sound/pci/cs46xx/cs46xx_lib.c b/sound/pci/cs46xx/cs46xx_lib.c
-index 8f7e1716f2ea..1800050fde2d 100644
---- a/sound/pci/cs46xx/cs46xx_lib.c
-+++ b/sound/pci/cs46xx/cs46xx_lib.c
-@@ -37,7 +37,6 @@
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/slab.h>
--#include <linux/gameport.h>
- #include <linux/mutex.h>
- #include <linux/export.h>
- #include <linux/module.h>
-@@ -2631,109 +2630,6 @@ int snd_cs46xx_midi(struct snd_cs46xx *chip, int device)
- 	return 0;
- }
- 
--
+ obj-$(CONFIG_GAMEPORT)		+= gameport.o
+-obj-$(CONFIG_GAMEPORT_EMU10K1)	+= emu10k1-gp.o
+ obj-$(CONFIG_GAMEPORT_FM801)	+= fm801-gp.o
+ obj-$(CONFIG_GAMEPORT_L4)	+= lightning.o
+ obj-$(CONFIG_GAMEPORT_NS558)	+= ns558.o
+diff --git a/drivers/input/gameport/emu10k1-gp.c b/drivers/input/gameport/emu10k1-gp.c
+deleted file mode 100644
+index ee97621df59d..000000000000
+--- a/drivers/input/gameport/emu10k1-gp.c
++++ /dev/null
+@@ -1,108 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
 -/*
-- * gameport interface
+- *  Copyright (c) 2001 Vojtech Pavlik
 - */
 -
--#if IS_REACHABLE(CONFIG_GAMEPORT)
+-/*
+- * EMU10k1 - SB Live / Audigy - gameport driver for Linux
+- */
 -
--static void snd_cs46xx_gameport_trigger(struct gameport *gameport)
+-#include <asm/io.h>
+-
+-#include <linux/module.h>
+-#include <linux/ioport.h>
+-#include <linux/gameport.h>
+-#include <linux/slab.h>
+-#include <linux/pci.h>
+-
+-MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
+-MODULE_DESCRIPTION("EMU10k1 gameport driver");
+-MODULE_LICENSE("GPL");
+-
+-struct emu {
+-	struct pci_dev *dev;
+-	struct gameport *gameport;
+-	int io;
+-	int size;
+-};
+-
+-static const struct pci_device_id emu_tbl[] = {
+-
+-	{ 0x1102, 0x7002, PCI_ANY_ID, PCI_ANY_ID }, /* SB Live gameport */
+-	{ 0x1102, 0x7003, PCI_ANY_ID, PCI_ANY_ID }, /* Audigy gameport */
+-	{ 0x1102, 0x7004, PCI_ANY_ID, PCI_ANY_ID }, /* Dell SB Live */
+-	{ 0x1102, 0x7005, PCI_ANY_ID, PCI_ANY_ID }, /* Audigy LS gameport */
+-	{ 0, }
+-};
+-
+-MODULE_DEVICE_TABLE(pci, emu_tbl);
+-
+-static int emu_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
 -{
--	struct snd_cs46xx *chip = gameport_get_port_data(gameport);
+-	struct emu *emu;
+-	struct gameport *port;
+-	int error;
 -
--	if (snd_BUG_ON(!chip))
--		return;
--	snd_cs46xx_pokeBA0(chip, BA0_JSPT, 0xFF);  //outb(gameport->io, 0xFF);
--}
--
--static unsigned char snd_cs46xx_gameport_read(struct gameport *gameport)
--{
--	struct snd_cs46xx *chip = gameport_get_port_data(gameport);
--
--	if (snd_BUG_ON(!chip))
--		return 0;
--	return snd_cs46xx_peekBA0(chip, BA0_JSPT); //inb(gameport->io);
--}
--
--static int snd_cs46xx_gameport_cooked_read(struct gameport *gameport, int *axes, int *buttons)
--{
--	struct snd_cs46xx *chip = gameport_get_port_data(gameport);
--	unsigned js1, js2, jst;
--
--	if (snd_BUG_ON(!chip))
--		return 0;
--
--	js1 = snd_cs46xx_peekBA0(chip, BA0_JSC1);
--	js2 = snd_cs46xx_peekBA0(chip, BA0_JSC2);
--	jst = snd_cs46xx_peekBA0(chip, BA0_JSPT);
--	
--	*buttons = (~jst >> 4) & 0x0F; 
--	
--	axes[0] = ((js1 & JSC1_Y1V_MASK) >> JSC1_Y1V_SHIFT) & 0xFFFF;
--	axes[1] = ((js1 & JSC1_X1V_MASK) >> JSC1_X1V_SHIFT) & 0xFFFF;
--	axes[2] = ((js2 & JSC2_Y2V_MASK) >> JSC2_Y2V_SHIFT) & 0xFFFF;
--	axes[3] = ((js2 & JSC2_X2V_MASK) >> JSC2_X2V_SHIFT) & 0xFFFF;
--
--	for(jst=0;jst<4;++jst)
--		if(axes[jst]==0xFFFF) axes[jst] = -1;
--	return 0;
--}
--
--static int snd_cs46xx_gameport_open(struct gameport *gameport, int mode)
--{
--	switch (mode) {
--	case GAMEPORT_MODE_COOKED:
--		return 0;
--	case GAMEPORT_MODE_RAW:
--		return 0;
--	default:
--		return -1;
--	}
--	return 0;
--}
--
--int snd_cs46xx_gameport(struct snd_cs46xx *chip)
--{
--	struct gameport *gp;
--
--	chip->gameport = gp = gameport_allocate_port();
--	if (!gp) {
--		dev_err(chip->card->dev,
--			"cannot allocate memory for gameport\n");
--		return -ENOMEM;
+-	emu = kzalloc_obj(*emu);
+-	port = gameport_allocate_port();
+-	if (!emu || !port) {
+-		printk(KERN_ERR "emu10k1-gp: Memory allocation failed\n");
+-		error = -ENOMEM;
+-		goto err_out_free;
 -	}
 -
--	gameport_set_name(gp, "CS46xx Gameport");
--	gameport_set_phys(gp, "pci%s/gameport0", pci_name(chip->pci));
--	gameport_set_dev_parent(gp, &chip->pci->dev);
--	gameport_set_port_data(gp, chip);
+-	error = pci_enable_device(pdev);
+-	if (error)
+-		goto err_out_free;
 -
--	gp->open = snd_cs46xx_gameport_open;
--	gp->read = snd_cs46xx_gameport_read;
--	gp->trigger = snd_cs46xx_gameport_trigger;
--	gp->cooked_read = snd_cs46xx_gameport_cooked_read;
+-	emu->io = pci_resource_start(pdev, 0);
+-	emu->size = pci_resource_len(pdev, 0);
 -
--	snd_cs46xx_pokeBA0(chip, BA0_JSIO, 0xFF); // ?
--	snd_cs46xx_pokeBA0(chip, BA0_JSCTL, JSCTL_SP_MEDIUM_SLOW);
+-	emu->dev = pdev;
+-	emu->gameport = port;
 -
--	gameport_register_port(gp);
+-	gameport_set_name(port, "EMU10K1");
+-	gameport_set_phys(port, "pci%s/gameport0", pci_name(pdev));
+-	port->dev.parent = &pdev->dev;
+-	port->io = emu->io;
+-
+-	if (!request_region(emu->io, emu->size, "emu10k1-gp")) {
+-		printk(KERN_ERR "emu10k1-gp: unable to grab region 0x%x-0x%x\n",
+-			emu->io, emu->io + emu->size - 1);
+-		error = -EBUSY;
+-		goto err_out_disable_dev;
+-	}
+-
+-	pci_set_drvdata(pdev, emu);
+-
+-	gameport_register_port(port);
 -
 -	return 0;
+-
+- err_out_disable_dev:
+-	pci_disable_device(pdev);
+- err_out_free:
+-	gameport_free_port(port);
+-	kfree(emu);
+-	return error;
 -}
 -
--static inline void snd_cs46xx_remove_gameport(struct snd_cs46xx *chip)
+-static void emu_remove(struct pci_dev *pdev)
 -{
--	if (chip->gameport) {
--		gameport_unregister_port(chip->gameport);
--		chip->gameport = NULL;
--	}
--}
--#else
--int snd_cs46xx_gameport(struct snd_cs46xx *chip) { return -ENOSYS; }
--static inline void snd_cs46xx_remove_gameport(struct snd_cs46xx *chip) { }
--#endif /* CONFIG_GAMEPORT */
+-	struct emu *emu = pci_get_drvdata(pdev);
 -
- #ifdef CONFIG_SND_PROC_FS
- /*
-  *  proc interface
-@@ -2848,8 +2744,6 @@ static void snd_cs46xx_free(struct snd_card *card)
- 	if (chip->active_ctrl)
- 		chip->active_ctrl(chip, 1);
+-	gameport_unregister_port(emu->gameport);
+-	release_region(emu->io, emu->size);
+-	kfree(emu);
+-
+-	pci_disable_device(pdev);
+-}
+-
+-static struct pci_driver emu_driver = {
+-        .name =         "Emu10k1_gameport",
+-        .id_table =     emu_tbl,
+-        .probe =        emu_probe,
+-	.remove =	emu_remove,
+-};
+-
+-module_pci_driver(emu_driver);
+diff --git a/sound/pci/emu10k1/emu10k1_main.c b/sound/pci/emu10k1/emu10k1_main.c
+index b2fe2d164ba8..5c05ec16ffb1 100644
+--- a/sound/pci/emu10k1/emu10k1_main.c
++++ b/sound/pci/emu10k1/emu10k1_main.c
+@@ -284,18 +284,12 @@ static int snd_emu10k1_init(struct snd_emu10k1 *emu, int enable_ir)
+ 			outl(HCFG_AUDIOENABLE |
+ 			     HCFG_AC3ENABLE_CDSPDIF |
+ 			     HCFG_AC3ENABLE_GPSPDIF |
+-			     HCFG_AUTOMUTE | HCFG_JOYENABLE, emu->port + HCFG);
++			     HCFG_AUTOMUTE, emu->port + HCFG);
+ 		else
+-			outl(HCFG_AUTOMUTE | HCFG_JOYENABLE, emu->port + HCFG);
+-	/* FIXME: Remove all these emu->model and replace it with a card recognition parameter,
+-	 * e.g. card_capabilities->joystick */
+-	} else if (emu->model == 0x20 ||
+-	    emu->model == 0xc400 ||
+-	    (emu->model == 0x21 && emu->revision < 6))
++			outl(HCFG_AUTOMUTE, emu->port + HCFG);
++	} else {
+ 		outl(HCFG_LOCKTANKCACHE_MASK | HCFG_AUTOMUTE, emu->port + HCFG);
+-	else
+-		/* With on-chip joystick */
+-		outl(HCFG_LOCKTANKCACHE_MASK | HCFG_AUTOMUTE | HCFG_JOYENABLE, emu->port + HCFG);
++	}
  
--	snd_cs46xx_remove_gameport(chip);
--
- 	if (chip->amplifier_ctrl)
- 		chip->amplifier_ctrl(chip, -chip->amplifier); /* force to off */
- 	
+ 	if (enable_ir) {	/* enable IR for SB Live */
+ 		if (emu->card_capabilities->emu_model) {
 -- 
 2.43.0
 

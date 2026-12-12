@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797082131;
-	b=kFIeklo/xGPKl5g1UVYOdfJg0HefMbv/+uuN9o9YWqYRUXMB0UkvZnMzfdzNkyMHWIF7
-	 pxwoSmnLtE1kg/ZSS8JJM/v5Rdita04P5hwxKGpEBrvrNIfi4l0QKzw5hJgHMMlVEkSJd
-	 NpZGagMKGdu5XktXF9y9ujYkeTGFtA99RV3+0WozuC9a4QPKVPOHqyZERmnuHloxAh8Rm
-	 T5816kCDNBLnY4+J5AmXei6KahUxl71vCpepmuD/U2b4kylJukqTWGgVVUKnkHQntHA7t
-	 igMa0rCY5dKTh6ENlqN+AL+M5UlUUhDXWXeSCd6e6/ZdyCTC3dlntb2qwhGFiHZD1GA==
+	t=1797085043;
+	b=M2vmW/S2bQASRSUBqQMqJCV53idqnL4ZZCPmRF+KFyCmqZ2BRIl8RjwekIfT//Cel767
+	 mNwDgKrWjm0dO3Cu7b1uwZdlLjbQfaSbFfKTyaSDxFfW01J+uCgaMcpB3dsqHAeyJf/tQ
+	 6d9qRnrO3tKiYL8FbR3/I8SmeHTnv2SI5LNUubm2PvSsZ21kRq2I2sYm/XXBJcwaw8wdr
+	 m33IpTT23dcxgsARJixwhq3pUBeC6wvWkkvi1sTAlvAgOnqbp31obq9Rfmv6YQG01nm5N
+	 z/cTBhPr5+EyJQwcN4y4qMhuvThwftiMSzzNpQG1YRPfillFOg4pUQ0WNEUgJZpmL4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082131;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=bT4vfMGgIvjUdlWKWy5ql9EZI4ilsZGOMfuC1Noy+yY=;
-	b=4zsCbifUhrpw7y+EMRn1Pt2saaFwfB0f49tGqx8dIK06Mgm9QT0ckxtL/GCzlemFwM+c
-	 iAXjMAky52/8ESSbBza4+n8Zjw9ewxa9xgnaHiFExJ6W+NUTwItc6YnXN1KD1sGrvVgJ/
-	 jsVMxpNUy3IwxIIk70as46NzVNH7n5rgarQOm5HqKn8tiJ8sSfN8DRMvGwiiJAOQCZE9P
-	 Cmrcsp7SfYH5+BizhsQiWhtB3vIpd67fP5iBlVCcVjrtidAGbp4H8bdg3P5eXd56wgjon
-	 TAbB5ieVCRdTWGOVo2pZ6+IJjD3tKG6rnPGvMS4WigjKJK96nOxE3mBvrv27juowPCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085043;
+	h=DMARC-Filter:Received:Received:Received:Date:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Pre-Result:X-Rspamd-Action:X-Spam-Score:X-Spam-Flag:
+	 X-Spamd-Result:X-Spam-Level:X-Rspamd-Queue-Id:X-Rspamd-Server:
+	 X-Rspamd-Pre-Result;
+	bh=W+CfdDazqe8KvUaSF+pcfmnNxqD0GFX/8YQCBPP1fDg=;
+	b=M7LHbl7J9a/DiGtEBw4yJcM7TWGJLByq0QGJBR9sg1CF0UYhzh2rc7WL5qGvWXuP6m+E
+	 a4yds0gU7eWMvgqIhavui5GCsl9XoL/KsaV01kmAzRqxokIsnxxrIRDyhTVmGi0Pt2JF7
+	 ePIduVUnqudbDDWlJCVUDKUKavkc/3DFrLUl9UNMGQOS41WmjT9h609NXkRLPzPluKM+E
+	 vP1IDMll909QKFlttA3rSGOHDQK3spMtlbpXLZ48tSAd0cMNXRWZu5fY14UnutdgTja+k
+	 B6vKPLD1sjgvEe2E/xz1xCBZgWZUtKzj0EyOTVsiYjoJ0ragdr/mPY84kdrVPj2LcXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpvTkHWz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B875606A31A
-	for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 13:28:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpvTkHWz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 944181F00936;
-	Sat, 12 Dec 2026 13:28:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797082130;
-	bh=bT4vfMGgIvjUdlWKWy5ql9EZI4ilsZGOMfuC1Noy+yY=;
-	h=From:To:Cc:Subject:Date;
-	b=VpvTkHWzJiiwoyVGYJ0/BfDNpWO1KI4k1591eMQ+RJbegOMs65lIVhXrs8cXuTLwo
-	 79uVWX8q668IKXPW8FEKcTfuyq7BP9UuWaax3kXhRpBGegGg6PZ977kzQ3gvDqwXea
-	 GPmmD6B/lkWsEN1XE0jUTzmppVuw6gcyckK8n5AM424ajRBzQrGAsk65tpDHgtUQ6O
-	 pzIGPLYX4HmuuBSKikV8uYhb8q8jHYlUEDYBn0lUwNPQKHvbHxjYb9SaQSTlSNkjZB
-	 EOV7pzVk0yYUSmaUyJIQifzX3KY+e5rHfF0OoNqFWvGvFdR41CdBgqnsIAmv3kVWLH
-	 26/fs2KOhLF7Q==
-From: Thorsten Blum <blum@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>
-Cc: Thorsten Blum <blum@kernel.org>,
-	linux-mips@vger.kernel.org
-Subject: [PATCH] MIPS: r4k-bugs64: Mark read-only panic strings as __initconst
-Date: Sat, 12 Dec 2026 14:28:29 +0100
-Message-ID: <20261212132831.288410-2-blum@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60371606A31A;
+	Sat, 12 Dec 2026 14:17:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60371606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 39BBA1F793;
+	Sat, 12 Dec 2026 14:17:07 +0000 (UTC)
+Authentication-Results: smtp-out2.suse.de;
+	none
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CA5D9134B1;
+	Sat, 12 Dec 2026 14:17:05 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id NQ0uJmFXHWulRQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:17:05 +0000
+Date: Sat, 12 Dec 2026 15:17:05 +0100
+Message-ID: <87fqw2wplq.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,	Randy Dunlap
+ <rdunlap@infradead.org>,	Michael Ellerman <mpe@ellerman.id.au>,	Nicholas
+ Piggin <npiggin@gmail.com>,	"Christophe Leroy (CS GROUP)"
+ <chleroy@kernel.org>,	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,	Jonathan Corbet <corbet@lwn.net>,
+	Jakub Kicinski <kuba@kernel.org>,	Andrew Lunn <andrew@lunn.ch>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,	Vladimir Oltean
+ <vladimir.oltean@nxp.com>,	Luiz Augusto von Dentz
+ <luiz.von.dentz@intel.com>,	Simon Horman <horms@kernel.org>,	Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>,	=?ISO-8859-1?Q?=22Uwe_Kleine-?=
+ =?ISO-8859-1?Q?K=F6nig_=28The_Capable_Hub=29=22?=
+ <u.kleine-koenig@baylibre.com>,	Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>,	Pengpeng Hou <pengpeng@iscas.ac.cn>,	Takashi
+ Iwai <tiwai@suse.de>,	Len Bao <len.bao@gmx.us>,	Ruoyu Wang
+ <ruoyuw560@gmail.com>,	=?ISO-8859-1?Q?C=E1ssio?= Gabriel
+ <cassiogabrielcontato@gmail.com>,	Jude Gyimah <jude.gyimah87@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,	Arnd Bergmann <arnd@arndb.de>,
+	Hemanth Selam <hemanth.selam@gmail.com>,	Zhao Dongdong
+ <zhaodongdong@kylinos.cn>,	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,	Runyu Xiao
+ <runyu.xiao@seu.edu.cn>,	linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org,	linux-sound@vger.kernel.org,
+	linux-mips@vger.kernel.org,	linuxppc-dev@lists.ozlabs.org,	cocci@inria.fr,
+	linux-parisc@vger.kernel.org,	Jaroslav Kysela <perex@perex.cz>,	Takashi
+ Iwai <tiwai@suse.com>,	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,	Julia Lawall
+ <Julia.Lawall@inria.fr>,	Nicolas Palix <nicolas.palix@imag.fr>,	Paolo Abeni
+ <pabeni@redhat.com>,	Vinod Koul <vkoul@kernel.org>,	Linus Walleij
+ <linusw@kernel.org>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -57,38 +96,64 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1086; i=blum@kernel.org; h=from:subject; bh=h09JTt36nT9EvJyfKFMw9il3BYB7wo/Ounr3ltn1PL0=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNmy3v855Ka9KzrFfKxG9NOL1G0C0S6OR5UTP9SYNh77Y npJvTejo5SFQYyLQVZMkeXBrB8zfEtrKjeZROyEmcPKBDKEgYtTACYSm8LwP+2b48btcy4URRq9 UvLneHx12qkPJycnaC1MWPNxfj9fijsjw4LnWkpTTqVVZsjOla6c8Ke4R6vukd/qLWElhTNUjrN M4gMA
-X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
+X-Rspamd-Action: no action
+X-Spam-Score: -4.00
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-4.00 / 50.00];
+	REPLY(-4.00)[];
+	TAGGED_RCPT(0.00)[]
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 39BBA1F793
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
 
-Declare the read-only panic strings as const and mark them as
-__initconst since they are only used during initialization.
+On Sat, 12 Dec 2026 11:02:05 +0100,
+Ethan Nelson-Moore wrote:
+> 
+> The gameport is an ISA-era analog controller/joystick port which last
+> appeared on sound cards in the early 2000s. Its analog nature causes
+> issues with accuracy and calibration which were bothersome even in its
+> heyday, and it is unlikely that many people are choosing to use it over
+> a modern controller. Furthermore, gameport to USB adapters are
+> available which do not require specialized drivers.
+> 
+> Numerous sound drivers contain gameport support code, and the kernel
+> also contains input drivers for many gameport joysticks. There are also
+> a few standalone gameport drivers that are not coupled to a sound
+> driver. This adds up to almost 10,000 lines of code that likely sees
+> almost no use in the real world.
+> 
+> Reduce future maintenance workload and eliminate this dead weight by
+> removing all gameport drivers, documentation, and support code from the
+> kernel.
 
-Signed-off-by: Thorsten Blum <blum@kernel.org>
----
- arch/mips/kernel/r4k-bugs64.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I'm not much against such a removal, but the motivation here sounds a
+bit doubtful.
 
-diff --git a/arch/mips/kernel/r4k-bugs64.c b/arch/mips/kernel/r4k-bugs64.c
-index 83970ac7e901..e43095169391 100644
---- a/arch/mips/kernel/r4k-bugs64.c
-+++ b/arch/mips/kernel/r4k-bugs64.c
-@@ -16,13 +16,13 @@
- #include <asm/setup.h>
- #include <asm/traps.h>
- 
--static char bug64hit[] __initdata =
-+static const char bug64hit[] __initconst =
- 	"reliable operation impossible!\n%s";
--static char nowar[] __initdata =
-+static const char nowar[] __initconst =
- 	"Please report to <linux-mips@vger.kernel.org>.";
--static char r4kwar[] __initdata =
-+static const char r4kwar[] __initconst =
- 	"Enable CPU_R4000_WORKAROUNDS to rectify.";
--static char daddiwar[] __initdata =
-+static const char daddiwar[] __initconst =
- 	"Enable CPU_DADDI_WORKAROUNDS to rectify.";
- 
- static __always_inline __init
+Haven those stuff been ever so maintenance burden?
+I didn't know, at least for the sound drivers side, they were trivial
+and haven't been touched over years.
+
+Then, the only reason to drop is that those hardware are obsolete?
+But a bunch of PCI drivers are included in this series, and many of
+them are still known to be actively used by users.  That can't be
+justified blindly as obsolete.
+
+Again, I'm not against removal, but I'd like to know whether the
+action can be seen as significant benefit without regression.
+
+Last but not least, it's really late in the game for 7.5.  Such a
+change would be better done earlier.
+
+
+
+thanks,
+
+Takashi

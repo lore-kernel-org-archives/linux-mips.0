@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069969;
-	b=ze+MhqFHK4pc5x4Rv71VOu1NF4zczz5/NY0CPSwtjc/fV7M8f5wpwvWGgJqNpmftxDbh
-	 W3dqcgXS9D2gvGmnLAwbSU4r6LRU3Smb4vO64lsiHonSXngAnwWWgXY/oKUIUy0E9QN+K
-	 wF0AYql5YMkpKTIYioWnUB9EC3TBPDHTOioYgf3sq44d6xb5dgOj0eVd1sdkppA06o3Y3
-	 igkmCJcQ1PxZvauCUtkE3qlQD5zH9SRrlIBiO4gzTWcQS96SbUAzExFL80UoqA4OwcPfy
-	 m490edOR77Ciu9gOgkee4YgkehHajDONe04TiRwcKvQz4T4O/ARcR0nNUBdtJ8hA7dA==
+	t=1797069977;
+	b=rFpMwSnJG+LGDd4DLSh4J38KyGw0oTpAjJyKVPAociVi4pyLI3JRqoFf9xXKn2+xrnJP
+	 ipRW7DoDlpl1tiBXqqB1pb5AhdsLKnYp+czFOdLCX4olt5/EOkXVmO0oU23Dqw6Hn/2eo
+	 oCqG5GBTYbPrl9FFPJuaVxuSSfjjhzv3clAdAMAYY6Z52mzoGE+gR0MlaelrAulZsjI4G
+	 ZtkJsdrrfPNqNWFoxIXKUtJqVO9VmhO+N/f0iqqnPzGf8m5jmaj/UK2506ZMpcdjPpegt
+	 X9+t5Sb9K1cAG4stgr8FBTgnq6w658Zg7v+8ZJkX0IkGUWv0n9TNT2gesnMPvlW/rVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069977;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0Q1Qbse84knp1i4nOxmvuJU3vaYePugO9ZKK/OSaZcU=;
-	b=QYfGM/ieOixyQGM2uqyez5/ZUdumSqh0ai+4EeJ2vpbtcE5NDKM5IdwGMgGzEZ+CgpGY
-	 RK4IaDOwM5kW2CVtNgkhtpNj2Vl9o0nHmFixun8A+S26BLHBqZKc9ssll3CBFqA2pPZWj
-	 i+et5Fw4wkVWVfvo8fc5hFJth4G0fzBicNMBgypleizejUya2VH9Sgrf7XxwCGyOQ3HCX
-	 nZx6mJDtPPeLckHccIYlxAaRA+4NKTdbYghWaHqUoGXYQAzoDQE1+EBZQtJXXIH3UmbAW
-	 Xdr1KyYrR4GHxjC3BvKpUUwjmGRz1DbEBbTjppYuXeGeWKVE6kk5Iabp9RLqoME3wKA==
+	bh=57nSjYI/pYf6Byr0tNPGt9V1sDFMq13I/WwUPb7bgXQ=;
+	b=3gyGwJGjTM25B3X8FXwro22FJj0aU/oXVOwHpihFjxWx91KFGxmg9JQsmg/Q7Ye1ph7+
+	 p0hpWBNtoTD/Z+pfgv5uCNBtlk2zRjrfO24OLF7YJ2HEqK310hE7V4I/yvznAYlZj35cy
+	 sfkjQvrXdGrwh94EJ768jJYitGPIz8q+CMB1Sdn0dlM9qv+cbsHzH4P+bBqQG2yqfNZuh
+	 sGV1m1w5P3PjUUD07Umrt7YP8pHR0ker67HhbRup54/Gf3M0+Hq6EpR8RrfuowaNFRuUI
+	 uCUwPtN7lPuJ3FV/BanjT079jakHOum7dRyLPycUSKGpNgWSLewHakkvN5bgQIjzQ3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fF+FE+0o;
-	arc=none smtp.remote-ip=74.125.229.4
-Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vz2Yr8UG;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8026A606A325
-	for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 10:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8026A606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69671606A331
+	for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 10:06:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69671606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fF+FE+0o
-Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so481826eec.0
-        for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 02:06:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vz2Yr8UG
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-382afece6d8so578682eec.1
+        for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 02:06:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069969; x=1797674769; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069977; x=1797674777; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0Q1Qbse84knp1i4nOxmvuJU3vaYePugO9ZKK/OSaZcU=;
-        b=fF+FE+0oqKkpVbW8VgjIJckU/HWYsfPb+e/EPQ2hG2mkkkBz+GjQ01DuPID8SCkgTo
-         2nwnnhad6GLWgwHh8qbmKc9WItZN+JszToo6l+B1P/5WmfXgSW2G5YXS0CXqSv1CVTHf
-         aIzMGZmPF/wuoDC0nzqvnUvb1iLB2BJsLg2A3ZRwn1veOi0MsNaUzhfNbCueorEE5Djo
-         VgB9TgnjJwffxmIyMLciZriyJIKAGrNzBBJbJVQXyfKnOxfhscfw1QprLvQsy1jH6wGN
-         9DZsW7tysd0lgcywIWFVoJ8uYhqLcyCrN0FSwiypvfUet1f2qH6sO0IamENhjMUhmKaW
-         1yOg==
+        bh=57nSjYI/pYf6Byr0tNPGt9V1sDFMq13I/WwUPb7bgXQ=;
+        b=Vz2Yr8UG4bh8TLplDfBxjmvdcxSOaB/6OFp+Bh6B52J4BMWrjkvxWDuKmLomH/ky3f
+         OrD0rccOMq7GRMrqB+7ywdqpmuoDU1DCxYDU3QbNPdMn7TSe0ghJxAj3Q6SSrznZAGWi
+         ExSuDA18MINlZU38lhBfo2FnD/GOJZjh64Fgh1rFNWmvkXWpPAPaxDkmogGSsTZRCmNd
+         JUNs9O9DZMzS4DBpR3Z7uLUoSxgjpRp7FVL/ILYmuAZggl3lOh/UZT9jgfDJrPVbxFUa
+         FPKXv2akDGTCbe+jbqCJ15PUwvIH2y+imPTYXDvCDAhZcDl7j39yhDfSqLmPy2UK133Z
+         wfFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069969; x=1797674769;
+        d=1e100.net; s=20260707; t=1797069977; x=1797674777;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Q1Qbse84knp1i4nOxmvuJU3vaYePugO9ZKK/OSaZcU=;
-        b=Ph9XZh0JcTydzQKlpt14hJ+535BQQNvDoh6FTOd2GV9FwyL/8AJERSsFinSQQJ3Jsr
-         Eco92nLsGGnExH5522NmTWrsGlnDIKg7qIWsn6H4Vsy8OTX9Z8cQVdd2QrrLgUbE/iyf
-         QrPKw93RkpySjLOzvsQ+p3kYxUjTRtSs3SWZHi+CDoX/yn/Fg7MlXsDBsOdOJbFb3iKV
-         gv/BiL9I53AoHAAGIl8uXAqlRdjU7gyhoD8zc8lrRRzVCoM+iU08Tecpu2Il3dsWZyzC
-         VC0dHPVCFru2s6mbjGhbcfmJ6nCb5yD3q0YtqaLY5OHGgL1fZTjwaQX9rhbV/Wj11HG0
-         7XIA==
-X-Forwarded-Encrypted: i=1; AL+hErE5d61leMXCBT3Lw50PoqWcHlnldghWknlw9wwAKBLbuYdrJ3MZJd3aafjPc/2W9N92M6+S00My4Hbd@vger.kernel.org
-X-Gm-Message-State: APuU4Z9a/IBUkhj/7CctOY4xCBTUGdha3CkjwTUAu8bxg+SoAmeCZHu9
-	6DMmaJNtEIwu6q7QMQqkBS/NyVEiA5N4kMQS32XdzeF9Vw2vQ+zLN/bC
-X-Gm-Gg: AZFdTZekMauLIbdzQbGumr1oMazZs2HvBkpmwF0z+cr+qsuiPYnCKfdvmEVBVCQNFqM
-	Q2IYslNUdPYtvEh/8fwjQ2yckKv2kM77bAKXikN7C2/dzLdpeF+cKDFmngrg02xcaZkjPnusk0k
-	+Lz9/FF5VxSeSNjgtlE+POSL6IbBbJ27jY59+1dEHxJJNT4+DTW93yPnn6g9E5OKEUuxzIsd2aD
-	glDG2rsyj8ksTTJjl36hqshWgdZOS67yYsX7M4qf9F5OE1Nt0bNabYtYH17cWiwO2zw/L3y2Szo
-	y9i7NgvusX41HKOv9mBsaCT85cgskLBdrY+IFjCGF5Tgw3/8Tjf88o+dk9HUT7J/SDjsQKvzZqu
-	5SNXUtU3iaUANU8dk1ILu+iu3asKABF0rCfvzI8t0cKHcTJVgFfskUlqH/MOpK0JJHf2dfM9t70
-	qhQbf1hMu8BZdKz/iLGu/JlrBKCGcRqisJ7XHTuinOwAoB0RomP//u0L0Vn2sjOM+BfwtgUkKnF
-	vkgn14JvJeVoTsfHHNEQqi/YFEO1eAzw+PC3SL/gDtyKdl7OzfZsLnuKMNRMnrmd0OcA6qEOnIx
-	HD06g/E3oLtahLpULFgrDDC1jPC08gYSwzNZLMXD5iePMY9bXYU08ILh4HEg85f+n4pIba+UyPS
-	RLq92ag2MnB+D3VYXtsEEtk87ACz5SENXIexrcgiKJujNGut2l9HVs4ipGnlKAHWZ+KoIjzS8xO
-	cRgPr338ceqePXQUBtXqo=
-X-Received: by 2002:a05:7301:6787:b0:386:b823:d6c0 with SMTP id 5a478bee46e88-389fc806b71mr473867eec.4.1797069968640;
-        Sat, 12 Dec 2026 02:06:08 -0800 (PST)
+        bh=57nSjYI/pYf6Byr0tNPGt9V1sDFMq13I/WwUPb7bgXQ=;
+        b=wZWopm0uky/yASmW1eB2dMpmrlTQc9RLaF5wAg3n+7y124U204tPz2sm/sNoHZgsIv
+         lT256c4E8aeLe+Dm+E+LSz3ELPC1Fyqp1//ej0LgRnKaos7DiPNQfiqZs1wZ94mFPtcK
+         EGtgiT0mL3RNSrLnFOorltO3OhD1DWyBiw1mD6SBPcvF3vgYHSvAYoeSb2DkOSUZfvDL
+         r45slveAz8DAW8JXshClOyk0/2orIRuZzIh7E9vFCFKRbvI8tZiHlebccGxgsHec9ic6
+         FRosWuNqRkbNPigySDJ8UIK4PfPa4j2QdVrzLXXSNFkzwiEILjw0N1XOhTt7i0/KnfJg
+         FUMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZVFMHiw1nwzHjHxBJALh8HFnMENcDAvzYjD9ocks5T/jRFuE2wgUDBywPPNlec7WtBveCKzPJOn6l@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gSDDYtz7j0rkPRBKBsnZLfS4znobj3taTEzQ5RH2GyYGGLViI
+	UODbfy6q/4VP42zUAw3mVeQt0R/kv2MozUmRikSIlxtf17Azg6/k8w2p
+X-Gm-Gg: AZFdTZfVUA+J86CS7qTdi+cTNfK4nsOvpnydiVLb6CP+4tU31ISohWdavjZ3Hojpyr6
+	JIm0wyO45KHjc499jcJvi55CdcTs3WEuAtcZnmmKwyIRh21QPh3VXRnEF3emF1RDafcVWOk8ykj
+	+XrSc4K7el2EzleMH/E4BCDIuH4reRTKQUKzC88q1MG2PGmJEw03py72GeAHzgcGnEcr9rqWZif
+	DWlR57/oqhSU3hBbi1SdekcaQsviELKo5Y5LF+BlFP3WLl6leB1jJNTuDeIJuYGdUMqScTFQ95i
+	ktYfE4cl4GxT5yEYOyd0eBWTMmGYKlAwvHK/6HlKMdfjWqx1i2DgueCEx1dgH/x5W3SamXqe9jn
+	jJg+sLre/NwqlVCyyT/+pvT6d3dGYfCcx6OqCRWkTRW26GSo4TWqgm1qE6+3MaagTjTQ0tfho4C
+	ESHVi7oOAycJjr5QMknOgAaQx3vSfLZym4lINrE+g2nP/ANuZNRq1/cnJcpxsPwm5toDE2eoHQ+
+	6FH0n90s0vxxmj0jqapkSyTAHp6LqHFxHPkZPLQqSX2OHTNgOCPmQYaYpl8D/A+hPbDnuv80vVs
+	lm3RZLnSHuyrN83v3wZ5MOqMnbR9OOdJg3ekXE/oy9nPpQIAYpfNLQw2GW65E5feirIjNysH6Fl
+	54fSlCOPFMLkFk+HDU+40RiZ3pfZkoRGXig26pYv+a9rw4mfZr4nFQjIsDwBsY0Hn15N/G+jVVJ
+	Ls3BOJ8hos9ESazYvLva8l
+X-Received: by 2002:a05:701a:cc62:20b0:1b5:3819:f8f with SMTP id a92af1059eb24-1b621bdc3damr880395c88.36.1797069976574;
+        Sat, 12 Dec 2026 02:06:16 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.06.06
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.06.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:06:08 -0800 (PST)
+        Sat, 12 Dec 2026 02:06:16 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 20/30] ALSA: riptide: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:25 -0800
-Message-ID: <20261212100235.42454-21-enelsonmoore@gmail.com>
+Subject: [PATCH 21/30] ALSA: sc6000: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:26 -0800
+Message-ID: <20261212100235.42454-22-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,248 +154,76 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the riptide sound driver.
+it from the sc6000 sound driver.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- Documentation/sound/alsa-configuration.rst |   2 -
- sound/pci/riptide/riptide.c                | 136 +--------------------
- 2 files changed, 2 insertions(+), 136 deletions(-)
+ Documentation/sound/alsa-configuration.rst |  2 --
+ sound/isa/sc6000.c                         | 10 +++-------
+ 2 files changed, 3 insertions(+), 9 deletions(-)
 
 diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index 44f98d1abd72..9290b8c451fc 100644
+index 9290b8c451fc..a18f496a782f 100644
 --- a/Documentation/sound/alsa-configuration.rst
 +++ b/Documentation/sound/alsa-configuration.rst
-@@ -1874,8 +1874,6 @@ Module snd-riptide
+@@ -1998,8 +1998,6 @@ mpu_irq
+     MPU-401 IRQ # (5,7,9,10) ,0 - no MPU-401 irq
+ dma
+     DMA # (1,3,0)
+-joystick
+-    Enable gameport - 0 = disable (default), 1 = enable
  
- Module for Conexant Riptide chip
+ This module supports multiple cards.
  
--joystick_port
--    Joystick port # (default: 0x200)
- mpu_port
-     MPU401 port # (default: 0x330)
- opl3_port
-diff --git a/sound/pci/riptide/riptide.c b/sound/pci/riptide/riptide.c
-index 0d9110558ce4..eaebb7e52ea7 100644
---- a/sound/pci/riptide/riptide.c
-+++ b/sound/pci/riptide/riptide.c
-@@ -81,7 +81,6 @@
- #include <linux/pci.h>
- #include <linux/slab.h>
- #include <linux/wait.h>
--#include <linux/gameport.h>
- #include <linux/device.h>
- #include <linux/firmware.h>
- #include <linux/kernel.h>
-@@ -97,10 +96,6 @@
- #include <sound/opl3.h>
- #include <sound/initval.h>
+diff --git a/sound/isa/sc6000.c b/sound/isa/sc6000.c
+index f75533fe03a4..7075ac2aad41 100644
+--- a/sound/isa/sc6000.c
++++ b/sound/isa/sc6000.c
+@@ -40,7 +40,6 @@ static long mpu_port[SNDRV_CARDS] = SNDRV_DEFAULT_PORT;
+ 						/* 0x300, 0x310, 0x320, 0x330 */
+ static int mpu_irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;	/* 5, 7, 9, 10, 0 */
+ static int dma[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;	/* 0, 1, 3 */
+-static bool joystick[SNDRV_CARDS] = { [0 ... (SNDRV_CARDS-1)] = false };
  
--#if IS_REACHABLE(CONFIG_GAMEPORT)
--#define SUPPORT_JOYSTICK 1
--#endif
--
- MODULE_AUTHOR("Peter Gruber <nokos@gmx.net>");
- MODULE_DESCRIPTION("riptide");
- MODULE_LICENSE("GPL");
-@@ -110,9 +105,6 @@ static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;
- static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;
- static bool enable[SNDRV_CARDS] = SNDRV_DEFAULT_ENABLE;
- 
--#ifdef SUPPORT_JOYSTICK
--static int joystick_port[SNDRV_CARDS] = { [0 ... (SNDRV_CARDS - 1)] = 0x200 };
--#endif
- static int mpu_port[SNDRV_CARDS] = { [0 ... (SNDRV_CARDS - 1)] = 0x330 };
- static int opl3_port[SNDRV_CARDS] = { [0 ... (SNDRV_CARDS - 1)] = 0x388 };
- 
-@@ -122,10 +114,6 @@ module_param_array(id, charp, NULL, 0444);
- MODULE_PARM_DESC(id, "ID string for Riptide soundcard.");
- module_param_array(enable, bool, NULL, 0444);
- MODULE_PARM_DESC(enable, "Enable Riptide soundcard.");
--#ifdef SUPPORT_JOYSTICK
--module_param_hw_array(joystick_port, int, ioport, NULL, 0444);
--MODULE_PARM_DESC(joystick_port, "Joystick port # for Riptide soundcard.");
--#endif
- module_param_hw_array(mpu_port, int, ioport, NULL, 0444);
- MODULE_PARM_DESC(mpu_port, "MPU401 port # for Riptide driver.");
- module_param_hw_array(opl3_port, int, ioport, NULL, 0444);
-@@ -436,9 +424,6 @@ struct snd_riptide {
- 	unsigned long port;
- 	unsigned short mpuaddr;
- 	unsigned short opladdr;
--#ifdef SUPPORT_JOYSTICK
--	unsigned short gameaddr;
--#endif
- 	struct resource *res_port;
- 
- 	unsigned short device_id;
-@@ -500,16 +485,6 @@ static const struct pci_device_id snd_riptide_ids[] = {
- 	{0,},
- };
- 
--#ifdef SUPPORT_JOYSTICK
--static const struct pci_device_id snd_riptide_joystick_ids[] = {
--	{ PCI_DEVICE(0x127a, 0x4312) },
--	{ PCI_DEVICE(0x127a, 0x4322) },
--	{ PCI_DEVICE(0x127a, 0x4332) },
--	{ PCI_DEVICE(0x127a, 0x4342) },
--	{0,},
--};
--#endif
--
- MODULE_DEVICE_TABLE(pci, snd_riptide_ids);
+ module_param_array(index, int, NULL, 0444);
+ MODULE_PARM_DESC(index, "Index value for sc-6000 based soundcard.");
+@@ -60,8 +59,6 @@ module_param_hw_array(mpu_irq, int, irq, NULL, 0444);
+ MODULE_PARM_DESC(mpu_irq, "MPU-401 IRQ # for sc-6000 driver.");
+ module_param_hw_array(dma, int, dma, NULL, 0444);
+ MODULE_PARM_DESC(dma, "DMA # for sc-6000 driver.");
+-module_param_array(joystick, bool, NULL, 0444);
+-MODULE_PARM_DESC(joystick, "Enable gameport.");
  
  /*
-@@ -1963,62 +1938,6 @@ static int snd_riptide_mixer(struct snd_riptide *chip)
- 	return err;
- }
+  * Commands of SC6000's DSP (SBPRO+special).
+@@ -365,7 +362,7 @@ static int sc6000_init_mss(struct device *devptr,
  
--#ifdef SUPPORT_JOYSTICK
--
--static int
--snd_riptide_joystick_probe(struct pci_dev *pci, const struct pci_device_id *id)
--{
--	static int dev;
--	struct gameport *gameport;
--	int ret;
--
--	if (dev >= SNDRV_CARDS)
--		return -ENODEV;
--
--	if (!enable[dev]) {
--		ret = -ENOENT;
--		goto inc_dev;
--	}
--
--	if (!joystick_port[dev]) {
--		ret = 0;
--		goto inc_dev;
--	}
--
--	gameport = gameport_allocate_port();
--	if (!gameport) {
--		ret = -ENOMEM;
--		goto inc_dev;
--	}
--	if (!request_region(joystick_port[dev], 8, "Riptide gameport")) {
--		dev_err(&pci->dev,
--			"Riptide: cannot grab gameport 0x%x\n",
--			joystick_port[dev]);
--		gameport_free_port(gameport);
--		ret = -EBUSY;
--		goto inc_dev;
--	}
--
--	gameport->io = joystick_port[dev];
--	gameport_register_port(gameport);
--	pci_set_drvdata(pci, gameport);
--
--	ret = 0;
--inc_dev:
--	dev++;
--	return ret;
--}
--
--static void snd_riptide_joystick_remove(struct pci_dev *pci)
--{
--	struct gameport *gameport = pci_get_drvdata(pci);
--	if (gameport) {
--		release_region(gameport->io, 8);
--		gameport_unregister_port(gameport);
--	}
--}
--#endif
--
- static int
- snd_card_riptide_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)
+ static void sc6000_hw_cfg_encode(struct device *devptr, u8 *cfg,
+ 				 long xport, long xmpu,
+-				 long xmss_port, int joystick)
++				 long xmss_port)
  {
-@@ -2053,10 +1972,6 @@ snd_card_riptide_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)
- 	val = LEGACY_ENABLE_ALL;
- 	if (opl3_port[dev])
- 		val |= LEGACY_ENABLE_FM;
--#ifdef SUPPORT_JOYSTICK
--	if (joystick_port[dev])
--		val |= LEGACY_ENABLE_GAMEPORT;
--#endif
- 	if (mpu_port[dev])
- 		val |= LEGACY_ENABLE_MPU_INT | LEGACY_ENABLE_MPU;
- 	val |= (chip->irq << 4) & 0xf0;
-@@ -2091,27 +2006,13 @@ snd_card_riptide_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)
- 					 "Riptide: Can't Allocate OPL3-HWDEP\n");
- 		}
- 	}
--#ifdef SUPPORT_JOYSTICK
--	if (joystick_port[dev]) {
--		val = joystick_port[dev];
--		pci_write_config_word(chip->pci, PCI_EXT_Game_Base, val);
--		chip->gameaddr = val;
--	}
--#endif
- 
- 	strscpy(card->driver, "RIPTIDE");
- 	strscpy(card->shortname, "Riptide");
--#ifdef SUPPORT_JOYSTICK
--	scnprintf(card->longname, sizeof(card->longname),
--		  "%s at 0x%lx, irq %i mpu 0x%x opl3 0x%x gameport 0x%x",
--		  card->shortname, chip->port, chip->irq, chip->mpuaddr,
--		  chip->opladdr, chip->gameaddr);
--#else
- 	scnprintf(card->longname, sizeof(card->longname),
- 		  "%s at 0x%lx, irq %i mpu 0x%x opl3 0x%x",
- 		  card->shortname, chip->port, chip->irq, chip->mpuaddr,
- 		  chip->opladdr);
--#endif
- 	snd_riptide_proc_init(chip);
- 	err = snd_card_register(card);
- 	if (err < 0)
-@@ -2122,7 +2023,7 @@ snd_card_riptide_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)
- 	return 0;
+ 	cfg[0] = 0;
+ 	cfg[1] = 0;
+@@ -378,8 +375,7 @@ static void sc6000_hw_cfg_encode(struct device *devptr, u8 *cfg,
+ 	if (xmss_port == 0xe80)
+ 		cfg[0] |= 0x10;
+ 	cfg[0] |= 0x40;		/* always set */
+-	if (!joystick)
+-		cfg[0] |= 0x02;
++	cfg[0] |= 0x02;		/* disable gameport */
+ 	cfg[1] |= 0x80;		/* enable WSS system */
+ 	cfg[1] &= ~0x40;	/* disable IDE */
+ 	dev_dbg(devptr, "hw cfg %x, %x\n", cfg[0], cfg[1]);
+@@ -394,7 +390,7 @@ static void sc6000_prepare_board(struct device *devptr,
+ 	sc6000->config = sc6000->mss_config |
+ 			 sc6000_mpu_irq_to_softcfg(mpu_irq[dev]);
+ 	sc6000_hw_cfg_encode(devptr, sc6000->hw_cfg, port[dev], mpu_port[dev],
+-			     mss_port[dev], joystick[dev]);
++			     mss_port[dev]);
  }
  
--static struct pci_driver driver = {
-+static struct pci_driver riptide_driver = {
- 	.name = KBUILD_MODNAME,
- 	.id_table = snd_riptide_ids,
- 	.probe = snd_card_riptide_probe,
-@@ -2131,37 +2032,4 @@ static struct pci_driver driver = {
- 	},
- };
- 
--#ifdef SUPPORT_JOYSTICK
--static struct pci_driver joystick_driver = {
--	.name = KBUILD_MODNAME "-joystick",
--	.id_table = snd_riptide_joystick_ids,
--	.probe = snd_riptide_joystick_probe,
--	.remove = snd_riptide_joystick_remove,
--};
--#endif
--
--static int __init alsa_card_riptide_init(void)
--{
--	int err;
--	err = pci_register_driver(&driver);
--	if (err < 0)
--		return err;
--#if defined(SUPPORT_JOYSTICK)
--	err = pci_register_driver(&joystick_driver);
--	/* On failure unregister formerly registered audio driver */
--	if (err < 0)
--		pci_unregister_driver(&driver);
--#endif
--	return err;
--}
--
--static void __exit alsa_card_riptide_exit(void)
--{
--	pci_unregister_driver(&driver);
--#if defined(SUPPORT_JOYSTICK)
--	pci_unregister_driver(&joystick_driver);
--#endif
--}
--
--module_init(alsa_card_riptide_init);
--module_exit(alsa_card_riptide_exit);
-+module_pci_driver(riptide_driver);
+ static void sc6000_detect_old_dsp(struct device *devptr,
 -- 
 2.43.0
 

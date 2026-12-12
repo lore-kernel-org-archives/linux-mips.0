@@ -1,90 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797062301;
-	b=0R1hBSaDl747CmOGs8S8lFhctfv3wLqSSzcfxmmHFLib9JAwiwPZ2jiBXP9J0E/VahGg
-	 X30FVo+qui2HskDS9EWfzHhbRco9apWe1A7yqFiOVgTDI9Qa4/99PeUaCmXVhPMCjJYcP
-	 7ynnIiHYSlZpgLInSR/Wcz++507BsdNvwrhNhpg0wRyjMuemJ9gspN6IqRX626vxL4AE7
-	 OYtwHvglHOsU3xGD6QCjSepWU9spYIwU2jaj04r3tE2meLK0+4b/1kl2ykQXTuuGqFTG7
-	 dQ8P/dYHszVrjpa2ZJHqJTxe4kIIG0KWz3LQXS8UzfGsg/fxUAFcmd/cGui2kCbtmFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062301;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=p5FjLjXEJUepQXCMjQje+D4LYTtQmzYWxr0en7g/wYQ=;
-	b=sxfP4r/eRurM0Gf8dbqEsXS4XcS0qTFWeP2Tq+JFCtKQ+uD8MBzeNkvRRej7o9QihQ48
-	 QfF4vSp4Rb7Gmho7b5HpOZfdB+jYLEjIQ47WD3FWlBANjkmhDXsGOmwsdFXQ1loHGSCnD
-	 XDzXQd0qe61OvAtEvXc4IJMvzeB9Vb3SjMReHsINks8IrIv1QCTCf/4mLZComyroTfIla
-	 Dh6a9VAUtozt6mKrPITpy9W3d1pV1gOLrSuD8ALsm/Q5e0vEcwJTvA6wJz+5lxN6fviMT
-	 T5RyXtmtwnVMY1vShqe8oODrOdtq7E87uq+RoJ76ei8ctCVj6PdbRJPjiCWHoohB9rA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=TAQDaGGl;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=P4HlYXUw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.54
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797069786;
+	b=DU39sUklc+kZr4aCyzIczdW6hnOUb5VRzrNwo3cUlKMDJsFESCBRThrjg/0LvH6Jng9/
+	 5PSKKUncS6W5EZskyRVxAMhuA88MthlI2+SsyD0xLJbRsyomOvuG8SiS6LHoXp+fiZIHZ
+	 7u9vJTIa2AkxrNjOhRr1fSEDlHxCsymW9G7Pfg1y0i3mr+RSQAy7+UDAVp9pMPLXInyvE
+	 hVw1OwCGYgGO0SWQfqIIeVPcvXw62YK8RQsV6eMYDdGBCZtLFNB/LMhp/o/4ls+wCiIZt
+	 M8SzpLbwQgdUzKPbWaEt36saM2wqCQNAgFJTQ+tEvlbsIuYAdI/wq4LZlLfXRbh4n/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069786;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=a0B8kbbc7MMYFVKTKn9sI44LSbvptHjglgC4bd6Rdt0=;
+	b=N2q1rjm0CKqC2R+w5Tc6WQrTNlp9+B0Z1PTZqPnxGrR6BpzscoS/goGUZlw7fyAZdb9y
+	 i9e8AuSlsYigYKPSCCjK51Tv5vut7NxpDOvanKz21REma9bkXuVdNB5a6fC0F7LT/qXEd
+	 9lZB6HdGNrU2elU7gWMyRQ9jinN6MgnlJ6RR3tQOYAAc3hl+2rsyi2hF/dE8HVGJufFky
+	 AKX5bJx3oT/GX8DSlV/LJEsfOCwG+I3f/FB3hG3Qn90L1cmoB4GFmRTl1ZmNIUORuhWcO
+	 eeJbDIyGKqutGXfvcvzQBch4gn76ymAuESahR4AhaYCY47RYdNGepBiNi8Bb8UI3J6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PAfbM92u;
+	arc=none smtp.remote-ip=74.125.229.6
+Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB1F606A31A;
-	Sat, 12 Dec 2026 07:58:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB1F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C1D606A325
+	for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 10:03:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7C1D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=TAQDaGGl;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=P4HlYXUw
-ARC-Seal: i=1; a=rsa-sha256; t=1797062294; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=fu85M1UWTBuxZ9quxncdfHMwmyy37OF1gY2sM+xs51lQf8pLu+r79gQ9j23/0ggctj
-    B69tKJFrgYwD/LJyrCYXEMHmuxSRWzo7n68Owh1K326v7MYWret4fr2qf6SZszlXi1bG
-    mCnwDmMhW0kny5yfwvAH+At7YqRihAyUDREKhc2EsG/bkOIOHW228W8s3jySzS9XA5Mz
-    ZQHqdgoaRp2akVfSAr0zStfs6gzkbkieKSBiS+9ARlI/P+SFWLewuw6K1LzlScdfT1I/
-    zG0Wg0OWE9VoqsW1ZVfEjluMvdiDKAYLZAWiKn5Lj314tuIsN5TMkWPamJDPNIsMtnWG
-    aJsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797062294;
-    s=strato-dkim-0002; d=strato.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=p5FjLjXEJUepQXCMjQje+D4LYTtQmzYWxr0en7g/wYQ=;
-    b=Ouf+5c607nvfPobk2RFYr0ekoDhHdmSfYvTCVMUhox0IhT1FI5iMZQlXkudKs29Yln
-    uoh69dqCc+hmn3Np4gItfK67fraVabZbEsfiQzx8L1LJoCTxPSN0zyM4KsABleau5lip
-    reOrnOZo3UEY+oRyPIXCUEGPCcCUPE2lDhDV/L007ijrqsioGdncqmIsrU3FRAEsi9iS
-    NsD4pWkE8UHuqEZ3AV7RSXs9JP+/Ih4BI2Hn5npP3UzW7Wi2azTwsh6339vWJH3iiOZ0
-    gs2USyNCzmrdmXPxD5+uYHIledJaLzH3O21itvzosH5EqyaQRgtQo55EdtVXa/xZzlz3
-    MF7g==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797062294;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=p5FjLjXEJUepQXCMjQje+D4LYTtQmzYWxr0en7g/wYQ=;
-    b=TAQDaGGlk/aAbnjS5Xej1NEIqXdsM7ocicAD4bHBjRkAXm8IfyLip62POBAlFRNiE8
-    SIcvabmfhUE3ue3Ia9OSOvSDb68B5opM8twn1k0vLiXdozMsv4cwi27fcME2ldFh4xK6
-    LmO+XHOqyvmebdz+YR1LWA8EKgco1+DApm1/y+WU0xycBIgxFJJnvElL1I1+gyAwEjFm
-    GbtacZVo8olWsJNwWPSbdQetQDtJcFPu0OIfxZdq7K//puDeAobpClN1NIbB4gZd5Yt2
-    zmuQVRy5BdHK+eameWPItaUqCQq1xSFR3G4GAWdxg5BYiuu4/Gvc0G4euXMm84kfl5iT
-    1CwA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797062294;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=p5FjLjXEJUepQXCMjQje+D4LYTtQmzYWxr0en7g/wYQ=;
-    b=P4HlYXUwvoJDNayr2mSl8ZfhD5Pua8eKFox03yPpzCJoyKPDvVw0ZlkPkFRTJGFTkU
-    /r/hkipUQJWNYOB2xtDw==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrS3JoOnMiNykOZDeLgQISPUC8P3feKMfo/VX94"
-Received: from smtpclient.apple
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22BC7wCKMe
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
-	(Client did not present a certificate);
-    Sat, 12 Dec 2026 08:58:12 +0100 (CET)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PAfbM92u
+Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-33e48934fa8so381872eec.0
+        for <linux-mips@vger.kernel.org>; Sat, 12 Dec 2026 02:03:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797069785; x=1797674585; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=a0B8kbbc7MMYFVKTKn9sI44LSbvptHjglgC4bd6Rdt0=;
+        b=PAfbM92uU2qOXUSpokPZnq61AH6S7vFHqlt2k1X7KhNrnw0eiN0XjO5uI38UXSgJTy
+         qBp02eMdqzc8VDNSQyACl2oeRauZybs6F3zBztAO9sLOTMJ2D1WpK0EMZiUoV6cZqfe1
+         qE0h1VXZX59+loxlK2ni6RH3mzDaGbD3joYFhXS8gh2heo16I8CcJzYc9lSAYLeus9qd
+         q09S1fddYR9E/zFbcV2awAakW6/+eLfmf9YYozgDIt+iaU8T60ppaiRRD/gq1XlzgPsM
+         otURUN6ULqFAs8A89OZAEXpL+UcrXTKrXl9ZHMo8uzn2LkxGqpXMOcgS/NtZ3Nhe9gl4
+         +/5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797069785; x=1797674585;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a0B8kbbc7MMYFVKTKn9sI44LSbvptHjglgC4bd6Rdt0=;
+        b=Xyi5ittPiN8w1vIe2erSi9K8S5BGPjBhIm1TZgeRQmZSQB2+/hgJFDim9cxaxxRThA
+         kziyUJrZVSDMZPHDcJcPPfIUC2D9M8NWrjiBXU/b6IabVtehFr0rVXW+6K3p0MLI3sll
+         lBuGYOa4BlIvQZinrVmVtUeHMufP/rIc22v5/sJ/E0AWRnBKsrshaMq9q1y1cmxWpko1
+         RCohcRQbN8KNFZe+vUqlVGvikfQAHVDPNpYfVKr3zEJvJbF75K4h/K0yJAh1Lkk288MX
+         NYaIwQAE1ZRaF+OpTog5XQ0Kam80vo9/+7IWVOjYLoc0sAIb2fu30EnboXB4AoiICT9o
+         lAWQ==
+X-Forwarded-Encrypted: i=1; AL+hErH042sTicyES2WyloBDikbAPXBhR5O/McNKrZrhfpmy/8kpcMpkrIa9EdZizLi2nslhdiVUH3S/YTjy@vger.kernel.org
+X-Gm-Message-State: APuU4Z/LwJ8hlqrxYJwgbjatDfOFp5Dnp7BaA+VAy1WpYl4DzgmkksKn
+	9HJ12DG4PTtfviJmywYheKa1HWLzbXO18ecj8tc+fd2boQDuW2zQh2r+
+X-Gm-Gg: AZFdTZcSuCUfYx9ucXxVOt/BWWq8TfMF21NsMzF7V2WNXo3gbTk2SZEqgKo5ZqyiyxL
+	aGBy9k/GzUTheQoOKAWwOJLX8k1p4IPVFounHj8QpgE7LH0uJ6b7c1NvJPv7j0nq4B3dCkaZOVO
+	hmOYXFjtWevXbVsvJpxiqfwxo5MQyJkZTncaYffl8Bl4hYr/86hdzaRHDIhJ3OUx7/0PTwc1WBX
+	dyoJajg6j4OH4zOnhW9rczKdoBi+Lrslm8u13/0W07Xc7eM3jPqsi2NCbP+09CV9Jsdd4kLQaVr
+	mOwpIig9wp9/U4X6za8RviSVax7EYru5/pHBQ8dWwFWoy5xnmS5d85if+DmeyAHsedN3YFihBlz
+	AHwswYmnm8NL5S9BPdu7zkifRPpx267k9XhVTynJWz14pshksp9YpMY26drsE6kLuFeQmD/OAHA
+	bpkotpvidi4pI2cIksfZtzoqnV/t3Es6D6L/Q1xGd8K5pZ8AWdZOowGyM3mileuX8f0ThG8/UlK
+	6jGxgaUPkRN/bCmRCakjqbA99vy2+jOSmUL+rJqOIIawtAHu+JmyHE6cwk3VsFVgWibbw8jA+qq
+	bps+dqgx8aBtIikmYY+Fo/w+3rb9R3ChZDtiBDR11ZplkutaHlqQijjdJbMMGYxY/mZH1zCHag+
+	r9xYL+6bRLxNrUj951t0P8QSU8b7h8m7oUQsXf/EraYakJGzVkFQkQ7ISH/MRAkjwGRjRNLGkJ5
+	FXFR54VQOAcCuGcNUL8BM=
+X-Received: by 2002:a05:7022:7f0f:b0:185:fd0c:4585 with SMTP id a92af1059eb24-1b621bc9950mr918557c88.33.1797069784851;
+        Sat, 12 Dec 2026 02:03:04 -0800 (PST)
+Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 02:03:04 -0800 (PST)
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+To: Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Simon Horman <horms@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Takashi Iwai <tiwai@suse.de>,
+	Len Bao <len.bao@gmx.us>,
+	Ruoyu Wang <ruoyuw560@gmail.com>,
+	=?UTF-8?q?C=C3=A1ssio=20Gabriel?= <cassiogabrielcontato@gmail.com>,
+	Jude Gyimah <jude.gyimah87@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Zhao Dongdong <zhaodongdong@kylinos.cn>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	cocci@inria.fr,
+	linux-parisc@vger.kernel.org
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Julia Lawall <Julia.Lawall@inria.fr>,
+	Nicolas Palix <nicolas.palix@imag.fr>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Subject: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
+Date: Sat, 12 Dec 2026 02:02:05 -0800
+Message-ID: <20261212100235.42454-1-enelsonmoore@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -93,93 +140,164 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
-Subject: Re: [PATCH v3 0/8] MIPS: Ingenic: Add XBurst / XBurst II
- infrastructure and improve overall Ingenic SoC support
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-In-Reply-To: <axwAcAotHqFFakZF@alpha.franken.de>
-Date: Sat, 12 Dec 2026 08:57:41 +0100
-Cc: Paul Cercueil <paul@crapouillou.net>,
- Paul Burton <paulburton@kernel.org>,
- =?utf-8?B?IuWRqOeQsOadsCwgUGVuZ3BlbmcgSG91Ig==?= <pengpeng@iscas.ac.cn>,
- Takashi Iwai <tiwai@suse.de>,
- Janusz Krzysztofik <jmkrzyszt@gmail.com>,
- David Heidelberg <david@ixit.cz>,
- Paul Boddie <paul@boddie.org.uk>,
- "Maciej W . Rozycki" <macro@orcam.me.uk>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Danilo Krummrich <dakr@kernel.org>,
- Vinod Koul <vkoul@kernel.org>,
- linux-mips@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- letux-kernel@openphoenux.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <F4EB8EF2-1458-441F-B606-04EA150EF93F@goldelico.com>
-References: <cover.1795886445.git.hns@goldelico.com>
- <axvUl8mtnPGQoc4n@alpha.franken.de>
- <6FBA3C25-7070-4DE9-A2C2-2C0D035F20F2@goldelico.com>
- <axvlx0_i8xO7j9MV@alpha.franken.de>
- <37F076F6-14B9-4E45-A47C-F857125CE80D@goldelico.com>
- <axwAcAotHqFFakZF@alpha.franken.de>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Hunter Laux <hunterlaux@gmail.com>
-X-Mailer: Apple Mail (2.3826.700.81.1.11)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Thomas,
+The gameport is an ISA-era analog controller/joystick port which last
+appeared on sound cards in the early 2000s. Its analog nature causes
+issues with accuracy and calibration which were bothersome even in its
+heyday, and it is unlikely that many people are choosing to use it over
+a modern controller. Furthermore, gameport to USB adapters are
+available which do not require specialized drivers.
 
-> Am 11.12.2026 um 14:53 schrieb Thomas Bogendoerfer =
-<tsbogend@alpha.franken.de>:
->=20
-> On Fri, Dec 11, 2026 at 01:43:58PM +0100, H. Nikolaus Schaller wrote:
->>=20
->>=20
->>> Am 11.12.2026 um 13:00 schrieb Thomas Bogendoerfer =
-<tsbogend@alpha.franken.de>:
->>>=20
->>> On Fri, Dec 11, 2026 at 12:38:54PM +0100, H. Nikolaus Schaller =
-wrote:
->>>> [...]=20
->>>> I have reviewed the conflict resolutions against the submitted v3
->>>> series, in particular the CI20 defconfig, the XBurst CPU wait
->>>> handling and the JZ4780 Kconfig changes (we may revisit if we
->>>> add support and have tested SMP for x2000 and x2600).
->>>>=20
->>>> The resolutions look correct to me and preserve both the previously
->>>> applied SMP support and the intended platform changes.
->>>=20
->>> perfect :-)
->>>=20
->>>> Thanks for taking care of this.
->>>=20
->>> there are still a few ingenic patches pending, can you qualify, =
-which
->>> are now obsolete and which are still needed ?
->>=20
->> Is it possible to get a list what you consider pending on your side?
+Numerous sound drivers contain gameport support code, and the kernel
+also contains input drivers for many gameport joysticks. There are also
+a few standalone gameport drivers that are not coupled to a sound
+driver. This adds up to almost 10,000 lines of code that likely sees
+almost no use in the real world.
 
-Neither patch is made obsolete by the infrastructure series.
+Reduce future maintenance workload and eliminate this dead weight by
+removing all gameport drivers, documentation, and support code from the
+kernel.
 
-> =
-https://lore.kernel.org/r/20261110-mips-xburst-icache-vi-v1-1-efba689606dd=
-@gmail.com
+Ethan Nelson-Moore (30):
+  ALSA: ad1889: remove gameport reference in to-do list
+  ALSA: als300: remove gameport reference in to-do list
+  ALSA: als4000: remove gameport support
+  ALSA: au88x0: remove gameport support
+  ALSA: azt3328: remove gameport support
+  ALSA: cmi8328: remove gameport support
+  ALSA: cmipci: remove gameport support
+  ALSA: cs4281: remove gameport support
+  ALSA: cs46xx: remove gameport support
+  ALSA: emu10k1: remove gameport support
+  ALSA: ens1370: remove gameport support
+  ALSA: es1688: remove gameport support
+  ALSA: es18xx: remove gameport support
+  ALSA: es1938: remove gameport support
+  ALSA: es1968: remove gameport support
+  ALSA: galaxy: explain retained gameport-related code
+  ALSA: gus: remove gameport support
+  ALSA: intel8x0: remove gameport reference from documentation
+  ALSA: msnd-classic: remove gameport support
+  ALSA: riptide: remove gameport support
+  ALSA: sc6000: remove gameport support
+  ALSA: sonicvibes: remove gameport support
+  ALSA: sscape: remove gameport support
+  ALSA: trident: remove gameport support
+  ALSA: via82xx: remove gameport support
+  ALSA: ymfpci: remove gameport support
+  ALSA: remove gameport-related code from <sound/core.h>
+  Input: remove all drivers for gameport joysticks
+  Input: remove all standalone gameport drivers
+  Input: remove gameport framework
 
-For the I-cache patch, Hunter announced a v2 taking into account Zhou =
-Yanjie's
-original 2021 patch and the review comments. I think we should wait for =
-that.
+ .../admin-guide/kernel-parameters.txt         |   8 -
+ Documentation/input/gameport-programming.rst  | 233 -----
+ Documentation/input/input_kapi.rst            |   1 -
+ Documentation/input/joydev/joystick.rst       | 291 +-----
+ Documentation/sound/alsa-configuration.rst    |  48 +-
+ Documentation/sound/cards/cmipci.rst          |   8 +-
+ Documentation/sound/cards/index.rst           |   1 -
+ Documentation/sound/cards/joystick.rst        |  91 --
+ Documentation/sound/cards/multisound.sh       |  28 +-
+ MAINTAINERS                                   |   1 -
+ arch/mips/configs/mtx1_defconfig              |   5 -
+ arch/powerpc/configs/ppc6xx_defconfig         |   4 -
+ drivers/Makefile                              |   1 -
+ drivers/input/Kconfig                         |   2 -
+ drivers/input/gameport/Kconfig                |  67 --
+ drivers/input/gameport/Makefile               |  12 -
+ drivers/input/gameport/emu10k1-gp.c           | 108 ---
+ drivers/input/gameport/fm801-gp.c             | 144 ---
+ drivers/input/gameport/gameport.c             | 887 ------------------
+ drivers/input/gameport/lightning.c            | 322 -------
+ drivers/input/gameport/ns558.c                | 267 ------
+ drivers/input/joystick/Kconfig                | 128 ---
+ drivers/input/joystick/Makefile               |  12 -
+ drivers/input/joystick/a3d.c                  | 396 --------
+ drivers/input/joystick/adi.c                  | 548 -----------
+ drivers/input/joystick/analog.c               | 705 --------------
+ drivers/input/joystick/cobra.c                | 244 -----
+ drivers/input/joystick/gf2k.c                 | 358 -------
+ drivers/input/joystick/grip.c                 | 408 --------
+ drivers/input/joystick/grip_mp.c              | 691 --------------
+ drivers/input/joystick/guillemot.c            | 264 ------
+ drivers/input/joystick/interact.c             | 294 ------
+ drivers/input/joystick/joydump.c              | 142 ---
+ drivers/input/joystick/sidewinder.c           | 810 ----------------
+ drivers/input/joystick/tmdc.c                 | 420 ---------
+ include/linux/gameport.h                      | 209 -----
+ include/sound/core.h                          |   7 -
+ include/sound/gus.h                           |   1 -
+ .../tests/unsigned_lesser_than_zero.cocci     |   2 +-
+ sound/isa/cmi8328.c                           |  48 +-
+ sound/isa/es1688/es1688_lib.c                 |   8 +-
+ sound/isa/es18xx.c                            |   3 +-
+ sound/isa/galaxy/galaxy.c                     |   6 +
+ sound/isa/gus/gus_main.c                      |  50 -
+ sound/isa/gus/gus_reset.c                     |  10 +-
+ sound/isa/gus/gusclassic.c                    |   6 -
+ sound/isa/gus/gusextreme.c                    |   6 -
+ sound/isa/gus/gusmax.c                        |   5 -
+ sound/isa/gus/interwave.c                     |   5 -
+ sound/isa/msnd/msnd_pinnacle.c                |  16 -
+ sound/isa/sc6000.c                            |  10 +-
+ sound/isa/sscape.c                            |  10 +-
+ sound/pci/Kconfig                             |   4 +-
+ sound/pci/ad1889.c                            |   1 -
+ sound/pci/als300.c                            |   1 -
+ sound/pci/als4000.c                           |  93 +-
+ sound/pci/au88x0/au8810.c                     |   1 -
+ sound/pci/au88x0/au8820.c                     |   1 -
+ sound/pci/au88x0/au8830.c                     |   1 -
+ sound/pci/au88x0/au88x0.c                     |   3 -
+ sound/pci/au88x0/au88x0.h                     |   5 -
+ sound/pci/au88x0/au88x0_game.c                | 121 ---
+ sound/pci/azt3328.c                           | 277 +-----
+ sound/pci/cmipci.c                            |  84 +-
+ sound/pci/cs4281.c                            | 114 ---
+ sound/pci/cs46xx/cs46xx.c                     |   2 -
+ sound/pci/cs46xx/cs46xx.h                     |   3 -
+ sound/pci/cs46xx/cs46xx_lib.c                 | 106 ---
+ sound/pci/emu10k1/emu10k1_main.c              |  14 +-
+ sound/pci/ens1370.c                           | 133 ---
+ sound/pci/es1938.c                            |  52 +-
+ sound/pci/es1968.c                            |  68 --
+ sound/pci/riptide/riptide.c                   | 136 +--
+ sound/pci/sonicvibes.c                        |  58 --
+ sound/pci/trident/trident.c                   |   2 -
+ sound/pci/trident/trident.h                   |   3 -
+ sound/pci/trident/trident_main.c              | 103 --
+ sound/pci/via82xx.c                           |  76 --
+ sound/pci/ymfpci/ymfpci.c                     | 104 --
+ sound/pci/ymfpci/ymfpci.h                     |  13 -
+ sound/pci/ymfpci/ymfpci_main.c                |   2 -
+ 81 files changed, 56 insertions(+), 9876 deletions(-)
+ delete mode 100644 Documentation/input/gameport-programming.rst
+ delete mode 100644 Documentation/sound/cards/joystick.rst
+ delete mode 100644 drivers/input/gameport/Kconfig
+ delete mode 100644 drivers/input/gameport/Makefile
+ delete mode 100644 drivers/input/gameport/emu10k1-gp.c
+ delete mode 100644 drivers/input/gameport/fm801-gp.c
+ delete mode 100644 drivers/input/gameport/gameport.c
+ delete mode 100644 drivers/input/gameport/lightning.c
+ delete mode 100644 drivers/input/gameport/ns558.c
+ delete mode 100644 drivers/input/joystick/a3d.c
+ delete mode 100644 drivers/input/joystick/adi.c
+ delete mode 100644 drivers/input/joystick/analog.c
+ delete mode 100644 drivers/input/joystick/cobra.c
+ delete mode 100644 drivers/input/joystick/gf2k.c
+ delete mode 100644 drivers/input/joystick/grip.c
+ delete mode 100644 drivers/input/joystick/grip_mp.c
+ delete mode 100644 drivers/input/joystick/guillemot.c
+ delete mode 100644 drivers/input/joystick/interact.c
+ delete mode 100644 drivers/input/joystick/joydump.c
+ delete mode 100644 drivers/input/joystick/sidewinder.c
+ delete mode 100644 drivers/input/joystick/tmdc.c
+ delete mode 100644 include/linux/gameport.h
+ delete mode 100644 sound/pci/au88x0/au88x0_game.c
 
-> =
-https://lore.kernel.org/r/20261111-mips-ingenic-l2-war-v1-1-0d9dec232a7a@g=
-mail.com
-
-The L2 cache workaround addresses a separate issue and is still =
-relevant. However,
-it needs to be adapted to the newly introduced CPU_XBURST2 type, =
-otherwise its
-runtime CPU check will no longer match.
-
-So I would suggest Hunter for updated versions of both patches.
-
-BR,
-Nikolaus
+-- 
+2.43.0
 

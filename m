@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184206;
-	b=olB6xgvIs6jqzB1kvJVdF9L5i7n/h7WsfTTyb5coYiRUdnc+e32GGTgomonkcxUTlfu/
-	 f1atUVzR/gdikHoy34zssvOXtEmFX20Q8gK98bkJqtOTQ6+F2FtsQ6XKpyWLx4SMxNcc5
-	 t1tbYZe3VJQzc42dFLuWItK5a+qX6BxA5Y68NERykYIPBY8IiKiEercPEb5hlUUnZsgH9
-	 cuQ/xr2NrrAucjgw0ek+D/eQNvGPd/83dz29fcaAzphIFJuE3zcrpo1TKi4XUqZqA2tAL
-	 wnlz9LXPpKEi7wdiI2P8d9xKZPuVxa6IlV9iCyUQNJX6kYXCmHEMBKdx7KkUyBjnPsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184206;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LwEDPpxKIVCbt+6e8x9Ifoo2SOvGHSMko+8QokA1GHo=;
-	b=Pnizsj+UOczJz8LDkbRQX0Z9C42lJPtcQ710TyQx6F4M9pdvAIxuX2XzT3hqpvBhB0l4
-	 6f6fKGGsTSdS8vIJ2hyahan7aN++mYNgy/qcFcm8GPFABHAAYx66VHIQxE3FuqkDdSr9+
-	 z42FUGLRE5eAefLplH/KPHv4jdW6hXQeWNLcIBcgqMOWMKD8wbz46VJm34LsbnaWTqMSv
-	 hrqr5HeeG9WSN35MPeYM5/DUP+TT8QFqHZjJxgaX1ZtDA7K8aZ9SFqRy9O89miCsRwikf
-	 M7UMxCBTaugoGKlyiUgDvMTch9/vFe9obnlYhUbcJ3ibeniTsk6T8Z9xJCDwa3Lml3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKqsnluM;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797200483;
+	b=rlrs1MVd2Ndci7VME5b26yTWIFoLgK+6kNtowzTETJMm1Zn8opxquVAAsMt+E9KHIKV+
+	 Ybz2O/WrY2Ppgi+KOc+3V8vtUSKOrgxretBquXe30KIat687kuvxpaUxbx81Qy0a35rtg
+	 LPIN8rn+M7ogchoiyTau0flNPntApmOsJ88B6iFTUOrFrO9EqPk2IZ/zQbBU+djOUGodG
+	 lsOmdntvusWzhhUhuDeGd8ld61IgKhz2uPQ87cdEy0QxF5U5o/nw1MgJ2wyuqHOwf8Xdo
+	 Nt85kihekdZa5If5Wu8E/V96NN4bugyXeE37eimia8VN5aonjVsDARZttjNVC+Bq1Ng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200483;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
+	b=XXm36mYdd6m9b+aSW8gm0+aAU6CjLAFqJ+fUdUuwW6j9b/T43TC9VpVAIffqCPRSOjSt
+	 d4sxooKcKeS7PzsLZyiIa6i4iumz/HnstwwUnLzYDs6aUt1If4LPX5U0QAEdkoTMw7rhA
+	 5lS3IwghQFjY8BqbMNuLbw8Fg0KekupO6H3BvcYfXRD3Pp8hsMuWLUH5gbkZcHW1nh7Xv
+	 yOY3HhfiGeIA6jzGKaNDSXTML8gkm1wzjmsU2nB5vD3c3aS6zlWsZEKqdqgDarscAUl0n
+	 J59FzE7LE1r2k2tcSQNUzUD9dOmOheiKVdh0l69ecINQnAqiWekDWaMU61nWo5/QIvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFetzM9g;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B7E606A327
-	for <linux-mips@vger.kernel.org>; Sun, 13 Dec 2026 17:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C72606A31D;
+	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKqsnluM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C14A1F01562
-	for <linux-mips@vger.kernel.org>; Sun, 13 Dec 2026 17:50:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFetzM9g
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797200483;
+	b=yR55wAqM0vALDkG0mA2Euvc/w97Q3rcDTzfiXPym8LTl6bNWCOLUjXCd9spFyg3piqHo
+	 rFnLw/hmyFVj02BhU93buXJclHONTd4c2hcNyohY7SXf21bDMIw6AX+7iveMPP/LmVxvz
+	 WF/jHqZVuu2PDwTaa89JECYetqBd1Sakp8SZWID/btMvnFvI2QgHlgwU6BqiAChxAJYdh
+	 9JnBU1/0v5O8686v4C/ElVJDDl93Lh4mfi+xbXVmAaiD8C4iqbyGyjPAQkQ+e3w3EvGq+
+	 0b1IPSbbu0vPfi+3QDBbEjYHs88rL7I5aVK8ObMTRfzcxFv7Knof7ryOcRf/Jf3miyg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797200483;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
+	b=PQRBG/LoPZHk0YaqhaqUOVYv3ZmI+qw5P8+1tg25OpqtZOHOiy13WnbW9sExEavBXoJY
+	 b8SztCvHReX9dsQVqSPaUMq+2CcA2VLnCEf/ZoWClrwkFLIrlRT/k8D3oq2SO3P1eiyC8
+	 Mn54ieRxVnaMNvmSx5xEmuuUedrBoN9QMKOSecSqlzAfuMW9qnW1psY+rubAhUGHDwnP5
+	 8nPJGWF34gsLarmNhPE7pNNoDCUjROKnO8OHCr+8ZC29LjEzIdZ0PAIvU+oNUM83Wtxqp
+	 ZfUGms6c5gvCOwUGPTBh/mpwAzGfZoGk2n7Y+AV+X/f5QxyKb06XO61hsplqABGKEbg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D13A11F01562;
+	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797184206;
-	bh=LwEDPpxKIVCbt+6e8x9Ifoo2SOvGHSMko+8QokA1GHo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=bKqsnluMsGtmaaozT3Od1iygDYcMUiyuHeiIRSe5J1xfXUtDjDTLZBAhppYBBDhQi
-	 ENN2s1p2ohS3+Cx9/ZibcVAc4OaYd43dSdAo5gs4GgejWZAqiFOJz80E3O/NkKZNOr
-	 rTJqUes4ujubFppIZbPTCjLl/btPl/CFFnw/4TZOIt6Tc9JNjEPFcGgiJ2/cHo83Fp
-	 0HrSw4B8BenH5qYyAS/FZbA8lfJsHwslUp3+J2vSRYmupNu1k5tDSuc13yyvv7SCF+
-	 TfSIE0btSujzzr/IMbINxedy1yzP4XIR5VgzOqqNj8aA4suvekT0hhiVh7zd441Z/X
-	 hzSzBiE4PC+PA==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso26817781fa.3
-        for <linux-mips@vger.kernel.org>; Sun, 13 Dec 2026 09:50:06 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG36h6S52Wm+Uecr8romQyA4Wan9lRSe8uIimgKKBks90JJ+oFgdOPmwnaX8lnA/LS9u2bbpfSwW6Y5@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJrTAs5PNHwHoNGW2udrF8sDrGFsvtIc4eT546YSU2nBhV5w64
-	gnSR/5RjIqkqzP/Pu+k9EIeS/DsDVqSio2jvc8TdcLtf1PVb2Ebn3Fy9JYvwlMH3E6mwScVedTe
-	JcpiJW2QWHbhhRr9DnZIma9Ru2iuiGKo=
-X-Received: by 2002:a05:6512:3988:b0:5c4:fead:5f44 with SMTP id
- 2adb3069b0e04-5c51897d2a9mr803417e87.57.1797184204701; Sun, 13 Dec 2026
- 09:50:04 -0800 (PST)
+	s=k20260515; t=1797200483;
+	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DFetzM9gDu3iDgWTjz3sxCvZ4JTgycS2ANKQoDmTMWo4nmhKu9EOme26cXTKAjEIv
+	 IoUIj1JDMHH0VQA6/3G8kiaFjbxnjdbM07ZLh4fHnYOmzXRD2Hhyf6fAUktYvWMaHy
+	 FMQbRW9FgmY2t1IINhjcU2cgMv49mW3NyO0Nq8mqpvysteifPyu/fOZC1LFE0ovW3N
+	 l5LLnGLjbH3hl51qGxMV6dclrW0B7BojWDbYjVNZsfNTl05SsuhACZbfwFkinDbzdY
+	 yEvv15D8aiOfihODICjB47ZGiALFo62Ttqt+xXBS04N+siRJvfwjnORiPxgrOXI04d
+	 4rcCU3VISFYzA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 608B553716;
+	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Sun, 13 Dec 2026 17:21:18 -0500
+Subject: [PATCH v8 1/7] clk: Allow handing out a clk_hw before registration
+ is complete
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -59,62 +83,150 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
-In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 13 Dec 2026 18:49:52 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
-X-Gm-Features: Aa3M54pBdl9smWHiW3OlXOWjpjz4J6j3sfxL48ZyrOAjWYafW2owQfghjacFUYU
-Message-ID: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
-Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Andrew Lunn <andrew@lunn.ch>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>, Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
-	Simon Horman <horms@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Pengpeng Hou <pengpeng@iscas.ac.cn>, 
-	Takashi Iwai <tiwai@suse.de>, Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>, 
-	=?UTF-8?Q?C=C3=A1ssio_Gabriel?= <cassiogabrielcontato@gmail.com>, 
-	Jude Gyimah <jude.gyimah87@gmail.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	"Borislav Petkov (AMD)" <bp@alien8.de>, Arnd Bergmann <arnd@arndb.de>, Hemanth Selam <hemanth.selam@gmail.com>, 
-	Zhao Dongdong <zhaodongdong@kylinos.cn>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>, 
-	linux-doc@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-sound@vger.kernel.org, linux-mips@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, cocci@inria.fr, linux-parisc@vger.kernel.org, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Julia Lawall <Julia.Lawall@inria.fr>, Nicolas Palix <nicolas.palix@imag.fr>, 
-	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-sf19a2890-sysm-v8-1-7a111a28557f@telaak.dev>
+References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
+In-Reply-To: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Chuanhong Guo <gch981213@gmail.com>, Yao Zi <me@ziyao.cc>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>, Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=4022;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=p60D3AUsJqegaiz+kRV/fdeRLpfyQMvhjy3+OpiN3xA=;
+ b=A+Aezi45HDpj8VKNjg0Qe82wsK4EqjsZCPZn7s2Bg7kheVlMvJcKOSf56gHe8DTtEBQlYTiYd
+ BwOjGWbPeN1C78f4q6B/np5XkKR/CeeLBG4XmyonlQgDo6cTbSJ1kN7
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
 
-On Sat, Dec 12, 2026 at 11:03=E2=80=AFAM Ethan Nelson-Moore
-<enelsonmoore@gmail.com> wrote:
+From: Brian Masney <masneyb@kernel.org>
 
-> The gameport is an ISA-era analog controller/joystick port which last
-> appeared on sound cards in the early 2000s. Its analog nature causes
-> issues with accuracy and calibration which were bothersome even in its
-> heyday, and it is unlikely that many people are choosing to use it over
-> a modern controller. Furthermore, gameport to USB adapters are
-> available which do not require specialized drivers.
+A clk provider can register one or more clocks early using
+CLK_OF_DECLARE_DRIVER() for clocks needed before the driver model is up,
+add its OF provider there, and register the remaining clocks later from a
+regular platform driver. Assigning those clk_hws into the already
+registered provider's table (e.g. clk_hw_onecell_data) before or after
+registering the clocks causes separate issues:
 
-I have one of those USB adapters that I used with a Wingman Extreme
-joystick for MAME.
+  - If the clk_hw is assigned before the clock is registered, a consumer
+    can look it up before __clk_core_init() has set hw->core.
+    clk_hw_create_clk() reads hw->core without a lock and dereferences
+    core->owner, so the consumer oopses on a NULL pointer. If
+    __clk_core_init() then fails, the core can be freed while a consumer
+    is using it.
 
-It *still* requires very tiresome calibration every time I use it...
+  - If the clk_hw is assigned after the clock is registered, the orphans
+    waiting on it are not reparented until the next time that a new clk
+    is registered.
 
-So the above seems to give the impression that a USB adapter
-solves some problems related to "analog" joysticks, they don't
-really, the only problem they solve is to make it a HID USB
-device class problem.
+Address the first issue by having clk_hw_create_clk() read hw->core
+under the clk prepare lock, where it is either NULL or fully
+initialized. If it's NULL, return -EPROBE_DEFER. Also move the
+kref_get() inside the prepare lock so that the clk_core is not freed
+prematurely.
 
-But that is indeed nicer than trying to use a gameport.
+Since such a provider writes to its table without holding of_clk_mutex,
+add a READ_ONCE() to of_clk_hw_onecell_get() that providers can pair
+with a WRITE_ONCE().
 
-Yours,
-Linus Walleij
+Providers that fill their table before adding their provider are not
+affected.
+
+Signed-off-by: Brian Masney <masneyb@kernel.org>
+[joseph: no longer set clk->dev, removed by commit fddc7c78e93f ("clk: Remove
+ unused clk.dev")]
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+ drivers/clk/clk.c | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 4f6396725057..76fdfb82175e 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -4245,6 +4245,8 @@ static void free_clk(struct clk *clk)
+ 	kfree(clk);
+ }
+ 
++static void __clk_release(struct kref *ref);
++
+ /**
+  * clk_hw_create_clk: Allocate and link a clk consumer to a clk_core given
+  * a clk_hw
+@@ -4256,6 +4258,10 @@ static void free_clk(struct clk *clk)
+  * This is the main function used to create a clk pointer for use by clk
+  * consumers. It connects a consumer to the clk_core and clk_hw structures
+  * used by the framework and clk provider respectively.
++ *
++ * A provider may hand out a clk_hw before it has finished registering it, so
++ * that clocks registering at the same time can find it as their parent. Such
++ * a clk_hw has no clk_core yet, and the consumer gets -EPROBE_DEFER.
+  */
+ struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
+ 			      const char *con_id, struct module *owner)
+@@ -4267,10 +4273,18 @@ struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
+ 	if (IS_ERR_OR_NULL(hw))
+ 		return ERR_CAST(hw);
+ 
++	clk_prepare_lock();
+ 	core = hw->core;
++	if (!core) {
++		clk_prepare_unlock();
++		return ERR_PTR(-EPROBE_DEFER);
++	}
++	kref_get(&core->ref);
++	clk_prepare_unlock();
++
+ 	clk = alloc_clk(core, dev_id, con_id);
+ 	if (IS_ERR(clk))
+-		return clk;
++		goto err_put_core;
+ 
+ 	/*
+ 	 * Pin the provider module only when the consumer lives in a different
+@@ -4280,12 +4294,17 @@ struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
+ 	clk->pinning = owner != core->owner;
+ 	if (clk->pinning && !try_module_get(core->owner)) {
+ 		free_clk(clk);
+-		return ERR_PTR(-ENOENT);
++		clk = ERR_PTR(-ENOENT);
++		goto err_put_core;
+ 	}
+ 
+-	kref_get(&core->ref);
+ 	clk_core_link_consumer(core, clk);
+ 
++	return clk;
++
++err_put_core:
++	kref_put(&core->ref, __clk_release);
++
+ 	return clk;
+ }
+ 
+@@ -5080,7 +5099,7 @@ of_clk_hw_onecell_get(struct of_phandle_args *clkspec, void *data)
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
+-	return hw_data->hws[idx];
++	return READ_ONCE(hw_data->hws[idx]);
+ }
+ EXPORT_SYMBOL_GPL(of_clk_hw_onecell_get);
+ 
+
+-- 
+Git-155)
+
+

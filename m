@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797200486;
-	b=bRhZznlP+kimLomM6d67LWzrZ1GTHUcQIoiVNRItnVqFpBmI40hd1n46zHiY7jNv9sJy
-	 yfuifjKniNNRu9Ns7PR40KDuvDVHnLeLUVfiZqXmmob8Llolxzjv3kvSlrQ7geYb1/CcJ
-	 XUKcy/JECXQxQAbF/VNmItgvQ3XMmtcVH1wrZGivwzbL4W2g33kEw3YU10n8WG+KYHbE7
-	 zqmqYnm4kfa04yMbLQHPut5hRflIvH4zYsMiEl4kTqmP1f65PBxTpx8kcgESipB30HT4E
-	 rUi9ulpxXxlc/sUGlSV0XHjg6ZuNo+Wq5aA3q758t2JlnZyF2EgtiOmILTmyjgXq+UA==
+	t=1797200487;
+	b=NU3qIuZZPBvXr1Q52RhNBwf8V6r9TTePfUTPJcG43FvCmghSsbAn9j3vWOf/iIBZVzHt
+	 iC0vDmWMObKo15ZIWMNpnLADMSewEEQTd+BFbKfVyR02bLQKhuG3myUoYxikDrKTDtrB7
+	 a+w5pHw67DR12ZsWk+UTRHkbLin7mwL89upNONFY8umjN2UuXrUASFCS+ck/xiwBMYDUt
+	 gaPeSK5oinjH85HUmr1FY0o6uXkmKbT/APZ416kEL5JlX2Qv11u2XCn9v6Iiod28tab9M
+	 vWc2ygKB+AN4BmKvvSTewxTJHy+Cnd6KmOE53dYjZb5SsOV7k1ZvESzDbLLVSeJQC7g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200487;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9d6ge48w25xj9jYHrZJEwLnjT8RPa2UlYA7o4j4Mm5c=;
-	b=m0AofbpXtcKgzH+60/TsiyP61neKNBs7JUyEuQbYWhiBORY0R1j0LYQM+hkRUdAAaW6R
-	 /gwXCPw199jD0ASzKvdriEwkdPI/xnm1GhGQb2URhNMtQQcBPaCYYzBPG4ZTtx20emeQU
-	 kDNoFGuybtwlUOYLA/8iwrxtDGN/KLq+WH9Njm85SGjZ3qbEy5jZfoidKFh2Buc4k5uQU
-	 clA/XAcOAjq6Sp7We/Qo+uxJqAikJwvVevKlwropXHXqXEXb8mO3kEQ1FTDvk/MY84kW5
-	 Blw/mcHHUhSbEP1bX2IJmHqlnuWNLhms+IpS/SqjFaTRpxoEqiK1sqUXeyrXPrqxViA==
+	bh=ZY6/onLDzvgBq865r+ozO7oDltfu+8fnBo0SYtmIgsg=;
+	b=ODemBx/9AGobIJaL5eJJ6BZ8wRoEnE1ueP5BYR3YXmhSQ+hlcIY02pcKsMKyCqqfB49A
+	 mX6tnzJNeL9XHe3Zx8qaaaUPJM4Mafz1yXItc21yDLY/QerXp1J4Be8O6f4sXjx9Fgi8U
+	 JHVlgQq2jMP/LiZi7HR6KQB3NFl/edMAwHyagu/DhQ13t4fruZusTQTQiSyQds7qnW8+R
+	 KqyrQL9Lrn8vDDYbooj5isesvZwRIIy5STxEPpDpakXRCFYy6d/STunKSXpsp/k+lVBt2
+	 UCXTth4+rzLktFfhzznR+44HlBL46Of5YVODDi7+M15L/K62Ra4Zv0ZBtNaFQvALrxg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cF17En8q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNNAzmHU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86371606A6B2;
-	Sun, 13 Dec 2026 22:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D61360A260B;
+	Sun, 13 Dec 2026 22:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cF17En8q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNNAzmHU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797200486;
-	b=D8mU++YsxkhssC0KkBEUhOKgZxf7bNphANyLCovLtLdx5Dpo6iwK0POCk2d9XFigUomE
-	 bTqeXooPDBkeagGpQbP/aRhefcILZ9ofOUnPyU/PKeStqT+/XkMpSd5LmM7JCqgsq6j5e
-	 sHqYshK9iiE3liojA4bMkJEqGnUnTZUO3WdqYIDcOKhYe2HKpnH5VPsw0zGsm+hBZGL63
-	 FyYqf6HgBtJR3kG/cPVzbI9IyOCwKNDdzJKKZV/VnG0c7HuMoYJShCYvrtPQ+4ApNlnb7
-	 YfF8JU4f/JPV7SII1/XE1nVAb18EneQbrdWUrr1IHvsbQQjxyO59z4w23E2ecuz+HIQ==
+	b=SUVy7GiBYgko1YAqaYeQQMCC9wlGuPjUCHJZNZvpW9LmZhgzu7LY0l370FbOcVme/o/x
+	 Inf47wTAXcpoRok6yC3+szo+FnQURan9GnPDxvfphyef1TZXI74Ak25MiMmgBiloVJRim
+	 Kdz2gzSHKqw22CxQnNCEISoAWJMZHIas99dJlaL3jI+P1xNQaMsv4W6AoFhWP6KZ5rQI8
+	 i97qTp4o3biFompwS0fmBxe7++ukw1+cv4pouA7XSEDtt87hNipHAV07agFpaKo7efB2h
+	 ksY6Sl6IFg3i9BOFiMbuNbIMCOvViSM8PDFq05cPKIeluPtKMbX7V4GSBgNU3CdsJLg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797200486;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9d6ge48w25xj9jYHrZJEwLnjT8RPa2UlYA7o4j4Mm5c=;
-	b=IhPIHa/ulijslhuIIYkpQs2VwPNZ6P+LCu7QDQSlX4t1d/gsHC7D36FUYDYTEHQ2ry+g
-	 joykcGRLFgBGk7Nzl05aEAy2sBy4T6zHVl2ZoJjs0GIh8+2BCHLTPvGrJCytUlgmld2pR
-	 pTOgLr5iNDCeGswnlsVae0jqBf4Gbk3q9h8pfYtqjFH4PkLAOlITIE9BMcxbmPeYV+cqe
-	 wE0CgRWdROQSLeMLEYPO6gzGCtBEzQzYt0c7YfzPUx9Fx9VjEcrGUBhtyQHGWuS0WXKb6
-	 kVpuirVDby81oKAOQTnbX8+0MYQJWfqwZ4gCo+zXhXhQPzQH9sWet5pmzfMHRq2bGgQ==
+	bh=ZY6/onLDzvgBq865r+ozO7oDltfu+8fnBo0SYtmIgsg=;
+	b=QoHdWnzAGqYry1ygBjavukyHm8jZbXu0ejMC5VRm15+njAHolOXcRTi6X3Os+XsVJDwk
+	 EwD4Ifr3DKgksvsZC9p8RVJQ2sokHADHAWcjTrhLDPij9BhTz/8NoRS8yaOPXNnGLMzQ3
+	 3pQM/7f3HFoieO3DTysXDcu48NU9CvXM7A+UAWQggbP2sIBzmPUetRRHTQTzkQtguAkdC
+	 EadkYT2022BJhUgqRsP7mSXiFO6hTMRBOn0G1a19fklJ/55jvbZC9bfHfn0+fJF3hgZux
+	 w/ndeASRadE3v8ZmVFSM3DrV7zVFPJdUCajv5dDWOSKBYjsMjhR72zBh5/ltYBKPN6Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EB4F91F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 19F751F01568;
 	Sun, 13 Dec 2026 22:21:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797200486;
-	bh=9d6ge48w25xj9jYHrZJEwLnjT8RPa2UlYA7o4j4Mm5c=;
+	bh=ZY6/onLDzvgBq865r+ozO7oDltfu+8fnBo0SYtmIgsg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cF17En8qTAcKZr8qhK0XAZBWcW9Z93BGLPi6yJguTizxE3TZf3QpG2YaAIrtERWQf
-	 TNksXWWRklAtLQLLSUbiBmrOfXU36vScy1FtZRuSH7fjnm9ukjHairFBwd1hwONdqc
-	 gHBhRGnrofasloM2LUzBH1+n0xwndlxJEfCqeyNIjiarpPsfcJ5IInfV2PNItIUBVO
-	 o7JRTYRNnMTcKXKkmS9w+u1IK3HTc8vJuaicCrwkNoZZpjf5NgVL7ueat5j3uz6L+8
-	 NiL5XFRyvyDVJL62x8zZTUgaNZLyvM1ozEE4+8O9fuDB3T5hJpGB1jhDIYywodcQPE
-	 z3UMunYl8gwUA==
+	b=RNNAzmHUIsLhMRRaDIehomM0s+/t6sAmxRzdJ+uR5cZf4ffvMFgtXV0Wiy8jGuSOA
+	 C8X497iQcAwMNjQNYlZwD/Xt+XbmC+LycW0mHzt5cULyN0B/gZQBbU1vpueBZcA9Gv
+	 vl/ThwwjSavX6vKBF8ZFHbJzAolweoSAM8PmYUVYpHufgrNB7gJTscvll/dj1415fT
+	 KCsSj1giKxXgcmyaXd8rLPcy/SRA5xFne+FnvstIFfq++LrTfa4Kc4kxurMrv1uQ9D
+	 ktQAScJ2xC6yNojthNgeleSf0adaJymBqXbLfJ4hVLcCsxF3ewhvMBtkixet6AXyAB
+	 hEJ31hriYxBUA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9DBA753733;
+	by lkml.kernel.org (Postfix) with ESMTP id 370AB5372B;
 	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
 From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Date: Sun, 13 Dec 2026 17:21:24 -0500
-Subject: [PATCH v8 7/7] reset: Add Siflower SF19A2890 peripheral reset
- driver
+Date: Sun, 13 Dec 2026 17:21:22 -0500
+Subject: [PATCH v8 5/7] dt-bindings: clock: Add Siflower SF19A2890
+ peripheral clock/reset managers
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-sf19a2890-sysm-v8-7-7a111a28557f@telaak.dev>
+Message-Id: <20261213-sf19a2890-sysm-v8-5-7a111a28557f@telaak.dev>
 References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 In-Reply-To: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -96,13 +96,14 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
  linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Conor Dooley <conor.dooley@microchip.com>, 
  Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=9639;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=8716;
  i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=wZOMt1tohUxt418f+jJI11Y5uelwGcLOynDdqTYbqEY=;
- b=qRtk5O2Yb1k8tqmbtqkTqNnRNcBK6l+Ht0jL35XrVqTAfvNgIibXz6xhn9v2OVlsoOAqSOf4Y
- u/2S7MCf4jtC8SiE2dVu9IMcdk6n/MzNqlCd69ub/FvIywhRq16exRv
+ bh=HpDJNPzqRzT/mihtjP/L0oWLvfhesbBHQvsew+JfNsE=;
+ b=VgZoPrqvAfTrQkWUaaR/kLG5sAl+czeJLaaez2KYcDSkR9me/RMm35HwJfePIPrpiw/UHgv4Q
+ WfyQOuOPsUcC2EYuVYgU5cHD00YABm/OrLe+sM9iNmNy0XhFoPtnEpY
 X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
  pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
 X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
@@ -113,265 +114,304 @@ Content-Transfer-Encoding: 7bit
 
 From: Joseph Telaak <joseph@telaak.dev>
 
-Add a driver for the resets of the Siflower SF19A2890 peripheral clock
-and reset managers. It binds to the auxiliary device that their clock
-driver creates and uses the registers that driver has mapped. Where an
-IP has a reset line for each of its clock domains, as the PL011 UARTs
-and the PL022 SPI controller do, one reset drives all of them, since
-they have to be asserted together.
+Each peripheral block of the Siflower SF19A2890 has a clock and reset
+manager of its own, with a reset register, a clock gate register and a
+bus output enable. The blocks differ in which gate and reset bits they
+use, so each has its own compatible, and clock N of a manager is its
+input clock N, gated. The header names the clocks and resets of each
+manager, since their meaning depends on the manager.
 
-Based on the reset part of the driver in Chuanhong Guo's SF19A2890
-branch.
+Based on Chuanhong Guo's binding, which described every block with one
+compatible and its bit layout in properties.
 
-Link: https://github.com/981213/linux/commit/37c81bebaf54
-Co-developed-by: Chuanhong Guo <gch981213@gmail.com>
-Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- MAINTAINERS                               |   1 +
- drivers/reset/Kconfig                     |  13 +++
- drivers/reset/Makefile                    |   1 +
- drivers/reset/reset-sf19a2890-periphcrm.c | 184 ++++++++++++++++++++++++++++++
- 4 files changed, 199 insertions(+)
+ .../clock/siflower,sf19a2890-periph-crm.yaml       | 166 +++++++++++++++++++++
+ MAINTAINERS                                        |   2 +
+ .../clock/siflower,sf19a2890-periph-crm.h          |  87 +++++++++++
+ 3 files changed, 255 insertions(+)
 
+diff --git a/Documentation/devicetree/bindings/clock/siflower,sf19a2890-periph-crm.yaml b/Documentation/devicetree/bindings/clock/siflower,sf19a2890-periph-crm.yaml
+new file mode 100644
+index 000000000000..f464cfffb2a2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/siflower,sf19a2890-periph-crm.yaml
+@@ -0,0 +1,166 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/siflower,sf19a2890-periph-crm.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Siflower SF19A2890 peripheral clock and reset manager
++
++maintainers:
++  - Joseph Telaak <joseph@telaak.dev>
++
++description: |
++  Each peripheral, or group of peripherals, of the Siflower SF19A2890 has
++  a clock and reset manager of its own: a reset register, a clock gate
++  register, and a bus output enable that the peripherals need as well as
++  their clocks to answer bus requests.
++
++  Clock N of the manager is input clock N, gated. The clocks and resets of
++  each manager are defined in
++  include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h.
++
++properties:
++  compatible:
++    enum:
++      - siflower,sf19a2890-gmac-crm
++      - siflower,sf19a2890-gpio-crm
++      - siflower,sf19a2890-i2c-crm
++      - siflower,sf19a2890-pwm-crm
++      - siflower,sf19a2890-rf-crm
++      - siflower,sf19a2890-spi-crm
++      - siflower,sf19a2890-timer-crm
++      - siflower,sf19a2890-uart-crm
++      - siflower,sf19a2890-usb-crm
++      - siflower,sf19a2890-wdt-crm
++      - siflower,sf19a2890-wlan24-crm
++      - siflower,sf19a2890-wlan5-crm
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    minItems: 1
++    maxItems: 6
++
++  "#clock-cells":
++    const: 1
++
++  "#reset-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - "#clock-cells"
++  - "#reset-cells"
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: siflower,sf19a2890-gmac-crm
++    then:
++      properties:
++        clocks:
++          items:
++            - description: GMAC bus clock
++            - description: GMAC register clock
++            - description: RGMII transmit reference clock
++            - description: Timestamp unit clock
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - siflower,sf19a2890-wlan24-crm
++              - siflower,sf19a2890-wlan5-crm
++    then:
++      properties:
++        clocks:
++          items:
++            - description: AXI slave clock
++            - description: AXI master clock
++            - description: Radio platform clock
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: siflower,sf19a2890-rf-crm
++    then:
++      properties:
++        clocks:
++          items:
++            - description: Test clock
++            - description: AXI slave clock
++            - description: Boot clock
++            - description: Low-power clock
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: siflower,sf19a2890-usb-crm
++    then:
++      properties:
++        clocks:
++          items:
++            - description: USB controller clock
++            - description: AXI master clock
++            - description: USB PHY reference clock
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: siflower,sf19a2890-spi-crm
++    then:
++      properties:
++        clocks:
++          items:
++            - description: APB clock
++            - description: SSP clock
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: siflower,sf19a2890-uart-crm
++    then:
++      properties:
++        clocks:
++          items:
++            - description: UART0 APB clock
++            - description: UART1 APB clock
++            - description: UART2 APB clock
++            - description: UART0 clock
++            - description: UART1 clock
++            - description: UART2 clock
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - siflower,sf19a2890-gpio-crm
++              - siflower,sf19a2890-i2c-crm
++              - siflower,sf19a2890-pwm-crm
++              - siflower,sf19a2890-timer-crm
++              - siflower,sf19a2890-wdt-crm
++    then:
++      properties:
++        clocks:
++          maxItems: 1
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/siflower,sf19a2890-clk.h>
++
++    clock-controller@19e24c00 {
++        compatible = "siflower,sf19a2890-uart-crm";
++        reg = <0x19e24c00 0x10>;
++        clocks = <&clk CLK_MUXDIV_PBUS>, <&clk CLK_MUXDIV_PBUS>,
++                 <&clk CLK_MUXDIV_PBUS>, <&clk CLK_MUXDIV_UART>,
++                 <&clk CLK_MUXDIV_UART>, <&clk CLK_MUXDIV_UART>;
++        #clock-cells = <1>;
++        #reset-cells = <1>;
++    };
 diff --git a/MAINTAINERS b/MAINTAINERS
-index b48723db1451..0b8ec8b87fdb 100644
+index 822b7026363f..47cfc9316ae0 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -25826,6 +25826,7 @@ F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
- F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-periph-crm.yaml
- F:	drivers/clk/siflower/clk-sf19a2890-periphcrm.c
+@@ -25823,8 +25823,10 @@ M:	Joseph Telaak <joseph@telaak.dev>
+ L:	linux-clk@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
++F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-periph-crm.yaml
  F:	drivers/clk/siflower/clk-sf19a2890.c
-+F:	drivers/reset/reset-sf19a2890-periphcrm.c
  F:	include/dt-bindings/clock/siflower,sf19a2890-clk.h
- F:	include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h
++F:	include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h
  
-diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-index eda9c698a95f..672fa4a934b8 100644
---- a/drivers/reset/Kconfig
-+++ b/drivers/reset/Kconfig
-@@ -295,6 +295,19 @@ config RESET_SCMI
- 	  This driver uses SCMI Message Protocol to interact with the
- 	  firmware controlling all the reset signals.
- 
-+config RESET_SF19A2890_PERIPHCRM
-+	tristate "Siflower SF19A2890 peripheral reset controller"
-+	depends on MACH_SIFLOWER_MIPS || COMPILE_TEST
-+	depends on OF
-+	select AUXILIARY_BUS
-+	select REGMAP
-+	default CLK_SF19A2890_PERIPHCRM
-+	help
-+	  Supports the resets of the peripheral clock and reset managers of
-+	  the Siflower SF19A2890, one manager for each peripheral block.
-+	  The driver binds to the auxiliary device that their clock driver
-+	  creates, so it needs CLK_SF19A2890_PERIPHCRM to do anything.
-+
- config RESET_SIMPLE
- 	bool "Simple Reset Controller Driver" if COMPILE_TEST || EXPERT
- 	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
-diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
-index 489fafd6bbe3..d4b707505c3d 100644
---- a/drivers/reset/Makefile
-+++ b/drivers/reset/Makefile
-@@ -39,6 +39,7 @@ obj-$(CONFIG_RESET_RASPBERRYPI) += reset-raspberrypi.o
- obj-$(CONFIG_RESET_RZG2L_USBPHY_CTRL) += reset-rzg2l-usbphy-ctrl.o
- obj-$(CONFIG_RESET_RZV2H_USB2PHY) += reset-rzv2h-usb2phy.o
- obj-$(CONFIG_RESET_SCMI) += reset-scmi.o
-+obj-$(CONFIG_RESET_SF19A2890_PERIPHCRM) += reset-sf19a2890-periphcrm.o
- obj-$(CONFIG_RESET_SIMPLE) += reset-simple.o
- obj-$(CONFIG_RESET_SKY1) += reset-sky1.o
- obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
-diff --git a/drivers/reset/reset-sf19a2890-periphcrm.c b/drivers/reset/reset-sf19a2890-periphcrm.c
+ SILEAD TOUCHSCREEN DRIVER
+ M:	Hans de Goede <hansg@kernel.org>
+diff --git a/include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h b/include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h
 new file mode 100644
-index 000000000000..cbaae1b6c164
+index 000000000000..1cf54761fe72
 --- /dev/null
-+++ b/drivers/reset/reset-sf19a2890-periphcrm.c
-@@ -0,0 +1,184 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Siflower SF19A2890 peripheral reset driver
-+ *
-+ * The peripheral clock and reset managers keep their resets in the first
-+ * register of the block. Their clock driver creates an auxiliary device for
-+ * them, and this driver uses the clock driver's regmap.
-+ */
++++ b/include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h
+@@ -0,0 +1,87 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++#ifndef __DT_BINDINGS_CLOCK_SIFLOWER_SF19A2890_PERIPH_CRM_H
++#define __DT_BINDINGS_CLOCK_SIFLOWER_SF19A2890_PERIPH_CRM_H
 +
-+#include <linux/auxiliary_bus.h>
-+#include <linux/bits.h>
-+#include <linux/device.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/regmap.h>
-+#include <linux/reset-controller.h>
++/* siflower,sf19a2890-gmac-crm */
++#define CLK_GMAC_BUS		0
++#define CLK_GMAC_REG		1
++#define CLK_GMAC_TX_REF		2
++#define CLK_GMAC_TSU		3
 +
-+#include <dt-bindings/clock/siflower,sf19a2890-periph-crm.h>
++#define RST_GMAC		0
 +
-+#define REG_RESET	0x0
++/* siflower,sf19a2890-gpio-crm */
++#define CLK_GPIO		0
 +
-+struct sf19a2890_periphrst_data {
-+	/*
-+	 * A reset mask that covers several bits drives the reset lines of all
-+	 * the clock domains of one IP, which have to be asserted together.
-+	 */
-+	const u32 *masks;
-+	unsigned int num_resets;
-+};
++#define RST_GPIO		0
 +
-+struct sf19a2890_periphrst {
-+	struct reset_controller_dev rcdev;
-+	struct regmap *regmap;
-+	const u32 *masks;
-+};
++/* siflower,sf19a2890-i2c-crm */
++#define CLK_I2C			0
 +
-+static inline struct sf19a2890_periphrst *
-+rcdev_to_periphrst(struct reset_controller_dev *rcdev)
-+{
-+	return container_of(rcdev, struct sf19a2890_periphrst, rcdev);
-+}
++#define RST_I2C			0
 +
-+static int sf19a2890_periphrst_update(struct reset_controller_dev *rcdev,
-+				      unsigned long id, bool assert)
-+{
-+	struct sf19a2890_periphrst *rst = rcdev_to_periphrst(rcdev);
++/* siflower,sf19a2890-pwm-crm */
++#define CLK_PWM			0
 +
-+	return regmap_assign_bits(rst->regmap, REG_RESET, rst->masks[id], assert);
-+}
++#define RST_PWM			0
 +
-+static int sf19a2890_periphrst_assert(struct reset_controller_dev *rcdev,
-+				      unsigned long id)
-+{
-+	return sf19a2890_periphrst_update(rcdev, id, true);
-+}
++/* siflower,sf19a2890-rf-crm */
++#define CLK_RF_TEST		0
++#define CLK_RF_AXIS		1
++#define CLK_RF_BOOT		2
++#define CLK_RF_LP		3
 +
-+static int sf19a2890_periphrst_deassert(struct reset_controller_dev *rcdev,
-+					unsigned long id)
-+{
-+	return sf19a2890_periphrst_update(rcdev, id, false);
-+}
++#define RST_RF			0
 +
-+static int sf19a2890_periphrst_status(struct reset_controller_dev *rcdev,
-+				      unsigned long id)
-+{
-+	struct sf19a2890_periphrst *rst = rcdev_to_periphrst(rcdev);
++/* siflower,sf19a2890-spi-crm */
++#define CLK_SPI_APB		0
++#define CLK_SPI_SSP		1
 +
-+	/* The bits of a reset are always set and cleared together */
-+	return regmap_test_bits(rst->regmap, REG_RESET, rst->masks[id]);
-+}
++#define RST_SPI			0
 +
-+static const struct reset_control_ops sf19a2890_periphrst_ops = {
-+	.assert = sf19a2890_periphrst_assert,
-+	.deassert = sf19a2890_periphrst_deassert,
-+	.status = sf19a2890_periphrst_status,
-+};
++/* siflower,sf19a2890-timer-crm */
++#define CLK_TIMER		0
 +
-+#define RST_DATA(_name)							\
-+	static const struct sf19a2890_periphrst_data sf19a2890_##_name##_rst = { \
-+		.masks = sf19a2890_##_name##_masks,			\
-+		.num_resets = ARRAY_SIZE(sf19a2890_##_name##_masks),	\
-+	}
++#define RST_TIMER		0
 +
-+static const u32 sf19a2890_single_masks[] = { BIT(0) };
++/* siflower,sf19a2890-uart-crm */
++#define CLK_UART0_APB		0
++#define CLK_UART1_APB		1
++#define CLK_UART2_APB		2
++#define CLK_UART0		3
++#define CLK_UART1		4
++#define CLK_UART2		5
 +
-+RST_DATA(single);
++#define RST_UART0		0
++#define RST_UART1		1
++#define RST_UART2		2
 +
-+/* The two sides of an asynchronous AXI bridge */
-+static const u32 sf19a2890_gmac_masks[] = { [RST_GMAC] = GENMASK(1, 0) };
++/* siflower,sf19a2890-usb-crm */
++#define CLK_USB			0
++#define CLK_USB_AXIM		1
++#define CLK_USB_PHY_REF		2
 +
-+RST_DATA(gmac);
++#define RST_USB			0
++#define RST_USB_PHY_POR		1
++#define RST_USB_PHY		2
 +
-+/* The AXI slave, AXI master and platform domains */
-+static const u32 sf19a2890_wlan_masks[] = { GENMASK(2, 0) };
++/* siflower,sf19a2890-wdt-crm */
++#define CLK_WDT			0
 +
-+RST_DATA(wlan);
++#define RST_WDT			0
 +
-+/* The DWC2 controller's clock domains, then the PHY's */
-+static const u32 sf19a2890_usb_masks[] = {
-+	[RST_USB] = GENMASK(2, 0),
-+	[RST_USB_PHY_POR] = BIT(3),
-+	[RST_USB_PHY] = BIT(4),
-+};
++/* siflower,sf19a2890-wlan24-crm */
++#define CLK_WLAN24_AXIS		0
++#define CLK_WLAN24_AXIM		1
++#define CLK_WLAN24_PLF		2
 +
-+RST_DATA(usb);
++#define RST_WLAN24		0
 +
-+/* The PL022's PRESETn and nSSPRST */
-+static const u32 sf19a2890_spi_masks[] = { [RST_SPI] = GENMASK(5, 4) };
++/* siflower,sf19a2890-wlan5-crm */
++#define CLK_WLAN5_AXIS		0
++#define CLK_WLAN5_AXIM		1
++#define CLK_WLAN5_PLF		2
 +
-+RST_DATA(spi);
++#define RST_WLAN5		0
 +
-+/* Each PL011's PRESETn and nUARTRST */
-+static const u32 sf19a2890_uart_masks[] = {
-+	[RST_UART0] = BIT(0) | BIT(4),
-+	[RST_UART1] = BIT(1) | BIT(5),
-+	[RST_UART2] = BIT(2) | BIT(6),
-+};
-+
-+RST_DATA(uart);
-+
-+static const struct of_device_id sf19a2890_periphrst_ids[] = {
-+	{ .compatible = "siflower,sf19a2890-gmac-crm", .data = &sf19a2890_gmac_rst },
-+	{ .compatible = "siflower,sf19a2890-gpio-crm", .data = &sf19a2890_single_rst },
-+	{ .compatible = "siflower,sf19a2890-i2c-crm", .data = &sf19a2890_single_rst },
-+	{ .compatible = "siflower,sf19a2890-pwm-crm", .data = &sf19a2890_single_rst },
-+	{ .compatible = "siflower,sf19a2890-rf-crm", .data = &sf19a2890_wlan_rst },
-+	{ .compatible = "siflower,sf19a2890-spi-crm", .data = &sf19a2890_spi_rst },
-+	{ .compatible = "siflower,sf19a2890-timer-crm", .data = &sf19a2890_single_rst },
-+	{ .compatible = "siflower,sf19a2890-uart-crm", .data = &sf19a2890_uart_rst },
-+	{ .compatible = "siflower,sf19a2890-usb-crm", .data = &sf19a2890_usb_rst },
-+	{ .compatible = "siflower,sf19a2890-wdt-crm", .data = &sf19a2890_single_rst },
-+	{ .compatible = "siflower,sf19a2890-wlan24-crm", .data = &sf19a2890_wlan_rst },
-+	{ .compatible = "siflower,sf19a2890-wlan5-crm", .data = &sf19a2890_wlan_rst },
-+	{ /* sentinel */ }
-+};
-+
-+static int sf19a2890_periphrst_probe(struct auxiliary_device *adev,
-+				     const struct auxiliary_device_id *id)
-+{
-+	const struct sf19a2890_periphrst_data *data;
-+	const struct of_device_id *match;
-+	struct sf19a2890_periphrst *rst;
-+	struct device *dev = &adev->dev;
-+
-+	/* The OF node is the parent's, so device_get_match_data() cannot be used */
-+	match = of_match_node(sf19a2890_periphrst_ids, dev->of_node);
-+	if (!match)
-+		return -ENODEV;
-+	data = match->data;
-+
-+	rst = devm_kzalloc_obj(dev, *rst);
-+	if (!rst)
-+		return -ENOMEM;
-+
-+	rst->regmap = dev_get_regmap(dev->parent, NULL);
-+	if (!rst->regmap)
-+		return -ENODEV;
-+
-+	rst->masks = data->masks;
-+	rst->rcdev.owner = THIS_MODULE;
-+	rst->rcdev.nr_resets = data->num_resets;
-+	rst->rcdev.ops = &sf19a2890_periphrst_ops;
-+	rst->rcdev.of_node = dev->of_node;
-+	rst->rcdev.dev = dev;
-+
-+	return devm_reset_controller_register(dev, &rst->rcdev);
-+}
-+
-+static const struct auxiliary_device_id sf19a2890_periphrst_aux_ids[] = {
-+	{ .name = "clk_sf19a2890_periphcrm.reset" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(auxiliary, sf19a2890_periphrst_aux_ids);
-+
-+static struct auxiliary_driver sf19a2890_periphrst_driver = {
-+	.probe = sf19a2890_periphrst_probe,
-+	.id_table = sf19a2890_periphrst_aux_ids,
-+};
-+module_auxiliary_driver(sf19a2890_periphrst_driver);
-+
-+MODULE_AUTHOR("Chuanhong Guo <gch981213@gmail.com>");
-+MODULE_AUTHOR("Joseph Telaak <joseph@telaak.dev>");
-+MODULE_DESCRIPTION("Siflower SF19A2890 peripheral reset driver");
-+MODULE_LICENSE("GPL");
++#endif /* __DT_BINDINGS_CLOCK_SIFLOWER_SF19A2890_PERIPH_CRM_H */
 
 -- 
 Git-155)

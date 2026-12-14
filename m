@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.252.153.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265677;
-	b=D3Zc9iwlKGLtOnPGUi4NFwL25UEOBsDgWZwz1i/m5hVWcc9rpoYAI0tswfLgZ9i8dymX
-	 oLS+8tDjJpYcobfpT1rDS9lJ7Xo9Rs/O+FSDEUi5yoy9ObeYN6+W8JhGp6Ux9CSG0LsD4
-	 YgcTINFO5gLsgpXGXFmbHJxgV5W31NTzUqV7ozRVVllUgJM9RzD4pNn9hxiQGhwMTYvAc
-	 iOrGTgqjKSJQ0fenIBUw9CkFRq/qzTrE7Aml1tLdKkRxXB2AVeZpy4QNFBe5ibQLkMOyz
-	 huq5uUCxy8fJN2GXOl0PWXykcjhgtcCb322N4LJJ/mvDQ9ppDA4cndfKzjUrdih52dA==
+	t=1797265681;
+	b=SjZii1QqafFkexlH2NAJbc2LNHWlCXt0dVAp2ELeBLl6cE0ZmtY2RpC7mCsTt7Ls/KL8
+	 Xk9Y9TJa8PTkeXghFptG5vqvZpsawXyWS0l/ISSy93mCBFZRqacuPRQvgU/UlTz/0a9lY
+	 S2NrYPM/8qRLyCmVcizzSkgDgfaCbSo0Hqtex2Ugx/WwLmBpSXcXL/9YF2/Y4hI7+CImM
+	 RFa8Mks2rnpOfrzjNbDyw737jKLadkaaEoEq+3YfWd6D1pM42cS/WlRkjA8ZWY1yi4UKI
+	 +Mbm94Dk5SbqswyatPIY0G8UBdWAKleFWueCUJRx31oAJWjYwU5CsiAW/rA5GwHsAvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265681;
 	h=DMARC-Filter:DKIM-Signature:Received:X-Riseup-User-ID:Received:From:
 	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XWNWRKp+T6GCT4wHDy1HBrtXVZVFAf4jjda9XpyoRQs=;
-	b=C8Tbg2Z8MUqxBo6XAveQa/YBabRDJfn93mfuxNLYL9TdoUgLdPoxWI+fSpm/sKUADEhY
-	 45HznFwu64qS6WtyKrVr7amJmFuJHmLPJiOXsBGtuSpIxJad/5LYihp1r0TrSh3IakHys
-	 zTgoV6XEuSBjY2DOJKL/taJzIGUxPBMwzFv9iTPdX0kHiJ9YWj9p72KnRcIQ8MclJxh+O
-	 sFTZ84lybg5NOv8J7f1G3X/DJzqdWTvYqg9FRDrpajdeTpK5YOAHmyK5vwxmHmlm897iz
-	 kne2sR7axFNuTEOhfZkwp1egCKywyZOxI6hlUEwsd6ayGmH1Sd917TKp9ODcygos8Iw==
+	bh=VvLcWgXcq87810kaLRCf4DKBwyqeiBwmT2yvPe3mVtw=;
+	b=cOM6ARxIiS3WklYSi3shsw7rx8kmm8mFBnZIzeU5qN0ntuxdrYdzPBCvNIgU+e57TSsf
+	 cA1emzyZAMjT0no4HFvYkhwDeT7klKP1wq1ykyq86LzVnkWKm9R0vTQHq6li6vI40gAOm
+	 BTB+Mjg721jNeBgp9No8qDadjpGs9gpWRDXfeTsJB9sFcASahO0H48lqLlolZnmPMZ+nm
+	 yw+TNi916bptfmap5YxS+sjdU8xKyYeDgzkNz3QRsw7fLQBuOPsyUuQ/i5tSgnDFSFtRA
+	 PUnIKSpeitWtdMIM8XDixhaU8Yf69IxWm6JW2/KX517XqJDOnjYwM2rS7f2YcJewHYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riseup.net;
 	spf=pass smtp.mailfrom=riseup.net;
-	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=OHhWxCrr;
-	arc=none smtp.remote-ip=198.252.153.129
-Received: from mx1.riseup.net (mx1.riseup.net [198.252.153.129])
+	dkim=pass header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=qJTc2Sum;
+	arc=none smtp.remote-ip=198.252.153.6
+Received: from mx0.riseup.net (mx0.riseup.net [198.252.153.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12FC8606A31D
-	for <linux-mips@vger.kernel.org>; Mon, 14 Dec 2026 16:27:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12FC8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF10606A32E
+	for <linux-mips@vger.kernel.org>; Mon, 14 Dec 2026 16:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAF10606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riseup.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riseup.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=OHhWxCrr
+	dkim=pass (1024-bit key) header.d=riseup.net header.i=@riseup.net header.a=rsa-sha256 header.s=squak header.b=qJTc2Sum
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=riseup.net; s=squak;
-	t=1797265676; bh=XWNWRKp+T6GCT4wHDy1HBrtXVZVFAf4jjda9XpyoRQs=;
+	t=1797265680; bh=VvLcWgXcq87810kaLRCf4DKBwyqeiBwmT2yvPe3mVtw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=OHhWxCrrZ133YKiMrSumwBLoSTv8rNorO5TJBQTslZEvDjaQ91bw9sZvUecg1Ee3+
-	 V2v9VX2laX+HYFHEsdfBx+gnL6gnsqc7JwEwSKgaug7Rx4isKZVi+JlaNPFD/MkFUs
-	 geHpEdATEztlUlF8HOCkOuHlSszFPAXDWxYZI2hs=
+	b=qJTc2SumvVGTdQlcfgULvqMlklMy50wohjSqBdvyZbmtjUn/Xp5Vo9+opHguwIjpW
+	 cyvTH1NCytVScFyvpxtokH6yHo0Sp9TvrCU21ymFPKFZMYiLMen/niJkO/Rm466UHv
+	 nB6NbaL3QeuRA0uB30PVpsoffB7QI33xsEYEYFds=
 Received: from fews04-sea.riseup.net (fews04-sea-pn.riseup.net [10.0.1.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1.riseup.net (Postfix) with ESMTPS id 4jp5FS3XxdzDq9d;
-	Mon, 14 Dec 2026 16:27:56 +0000 (UTC)
-X-Riseup-User-ID: 024EEE933D0B2A1198FAAAEE1E951E36A9ABC2649B09ADCC65D7A79BE4E6963A
+	by mx0.riseup.net (Postfix) with ESMTPS id 4jp5FX3f8Hz9sL8;
+	Mon, 14 Dec 2026 16:28:00 +0000 (UTC)
+X-Riseup-User-ID: 3E573117309A6B08242107C0C9E7E344FAECE8F57E0BA3CD9DF563D7458020B1
 Received: from [127.0.0.1] (localhost [127.0.0.1])
-	 by fews04-sea.riseup.net (Postfix) with ESMTPSA id 4jp5FP4SZmz5vh7;
-	Mon, 14 Dec 2026 16:27:53 +0000 (UTC)
+	 by fews04-sea.riseup.net (Postfix) with ESMTPSA id 4jp5FT27msz5vh7;
+	Mon, 14 Dec 2026 16:27:57 +0000 (UTC)
 From: Rany Hany <rany_hany@riseup.net>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	linux-mips@vger.kernel.org
 Cc: John Crispin <john@phrozen.org>,
 	Sergio Paracuellos <sergio.paracuellos@gmail.com>,
 	Rany Hany <rany_hany@riseup.net>
-Subject: [PATCH v2 1/3] MIPS: Stop secondary CPUs before platform restart/halt/poweroff
-Date: Mon, 14 Dec 2026 18:26:46 +0200
-Message-ID: <20261214162648.19704-2-rany_hany@riseup.net>
+Subject: [PATCH v2 2/3] MIPS: SMP: Wait for secondary CPUs to stop in smp_send_stop()
+Date: Mon, 14 Dec 2026 18:26:47 +0200
+Message-ID: <20261214162648.19704-3-rany_hany@riseup.net>
 In-Reply-To: <20261214162648.19704-1-rany_hany@riseup.net>
 References: <20261214162648.19704-1-rany_hany@riseup.net>
 X-Mailing-List: linux-mips@vger.kernel.org
@@ -71,69 +71,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smp_send_stop() was placed after the platform restart, halt, and
-power-off callbacks. These callbacks never return, so smp_send_stop()
-was dead code and secondary CPUs were never stopped before the system
-reset. Move smp_send_stop() before the callbacks.
+smp_send_stop() returns immediately without waiting.
+
+Wait up to one second for secondary CPUs to mark themselves offline
+before returning, similar to what ARM and ARM64 already do.
 
 Signed-off-by: Rany Hany <rany_hany@riseup.net>
 ---
- arch/mips/kernel/reset.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ arch/mips/kernel/smp.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/mips/kernel/reset.c b/arch/mips/kernel/reset.c
-index e7ce07b3e..12c54d1b7 100644
---- a/arch/mips/kernel/reset.c
-+++ b/arch/mips/kernel/reset.c
-@@ -87,13 +87,14 @@ static void machine_hang(void)
+diff --git a/arch/mips/kernel/smp.c b/arch/mips/kernel/smp.c
+index c66219d15..68d331d96 100644
+--- a/arch/mips/kernel/smp.c
++++ b/arch/mips/kernel/smp.c
+@@ -435,7 +435,17 @@ static void stop_this_cpu(void *dummy)
  
- void machine_restart(char *command)
+ void smp_send_stop(void)
  {
--	if (_machine_restart)
--		_machine_restart(command);
--
- #ifdef CONFIG_SMP
- 	preempt_disable();
- 	smp_send_stop();
- #endif
++	unsigned long timeout;
 +
-+	if (_machine_restart)
-+		_machine_restart(command);
+ 	smp_call_function(stop_this_cpu, NULL, 0);
 +
- 	do_kernel_restart(command);
- 	mdelay(1000);
- 	pr_emerg("Reboot failed -- System halted\n");
-@@ -102,23 +103,25 @@ void machine_restart(char *command)
- 
- void machine_halt(void)
- {
--	if (_machine_halt)
--		_machine_halt();
--
- #ifdef CONFIG_SMP
- 	preempt_disable();
- 	smp_send_stop();
- #endif
++	/* Wait up to 1s for other CPUs to stop */
++	timeout = USEC_PER_SEC;
++	while (num_online_cpus() > 1 && timeout--)
++		udelay(1);
 +
-+	if (_machine_halt)
-+		_machine_halt();
-+
- 	machine_hang();
++	if (num_online_cpus() > 1)
++		pr_warn("SMP: failed to stop secondary CPUs\n");
  }
  
- void machine_power_off(void)
- {
--	do_kernel_power_off();
--
- #ifdef CONFIG_SMP
- 	preempt_disable();
- 	smp_send_stop();
- #endif
-+
-+	do_kernel_power_off();
-+
- 	machine_hang();
- }
+ void __init smp_cpus_done(unsigned int max_cpus)
 -- 
 2.56.1
 

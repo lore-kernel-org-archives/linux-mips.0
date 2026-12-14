@@ -1,112 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246571;
-	b=ePP9DS0BniJ1+o6gsCQE0ua+wSkfF3NYFlg9N+/5/0QuSZ/Va5l/j5S+FZnvAvwf3rla
-	 y2wHB53WlLXskUsPxsnNHeJ/oHBIJndftTo5WZqHcnzOCUtw/cJbiOX/k8bWpjBhT8LkH
-	 lZ7Z2/2JlvH5CBE8lPPs9WBuuHUUUk1dQH7VlVETajvBEwMGJf2L5J1j075wX8vjH4mrW
-	 CNVO5ZEkV1/JLT1nNLmNvCCD7/7m/a6D8Au2TFSXbpg7fAkSvYguT6TFEExo7BWPOWddv
-	 chRAPxofNK5TBPt4agw8nMCy4y18oMppC5Biu+mBDZLwjp7leRCA14dEmNRy4hdCChA==
+	t=1797248175;
+	b=Phxjl98x/sV7RYI/nF19IzNgNDUEl+OM+2OHJnepaXbex/zJs0KdhQmBorQi076qLqlk
+	 63L69+SbOjkgucWqrt5d/CnFBnNwuTAyUqN7NJu7rwmZx+1jgZmtcCfz+fLmQq/BKQ6Oi
+	 We4AqYO41p3RLXSmkY0fus8kO6RNkSo629zIV6CdPVmOF3+8ZKUFwze9pliPIBgdsjTVK
+	 50K6WdKaSUhH88wOssf+pmtgVnKWZdcUmefmSdoCoEaPOEqLV7DbidNFheFydvCPyPtmK
+	 pobtJ82dbKRSNNeddCW4ENQJVa4vifPWNCbGWM9biLK4D1LctspfWCdOdRydCClaXxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246571;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=i9X2d62EBu3pn/dwXPjO9sJRilN8s03VSmmGdGOC3u4=;
-	b=ZDpNDa4/EkfSgEtKqnTmpjzRbUdIo66FhHdCC9hQFpOwRxA6ppaJK+m9PiDs9C/LJGBe
-	 3Iz60mN2nvmNFvT3mx2BxYGFGI5sLBRmnXPY7GssBRnCcYRwX9k6NPW4yT565HCxzu3+V
-	 D7wj3+Lr9ExSBvJfzTkkoCkUTFp38AYiivtO3AV8DoRYUWmnxbQA7C1X2TYJHms0Tev/0
-	 MD3FjX5IhibdZPHTdlZT4wOZwRZGW96vbXkfPzsnLhR2maWH+blFzsm7R3ilT2NMZDPH7
-	 j/98AHexzOzH8yF1U84tNcxQ9TNibunPH+YhXDh76zSIVROugkGTTDIIVVX+VAX4Zig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248175;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JO7+qHwnwDw2P5MSOPwBG1k2Qrc8LUJB5yVGqMGJXc0=;
+	b=gck9aNtKSzKyq55mmGgNUsH/XmsucOvifbKYsVqeThHZHeKG406wGaRnXgbRoK7oiaCa
+	 oe3kfWwjj/w9EFuspEI2LSHZ1kzwxoVi8j3I4uSRdmAIdnMBtf4tEbDTbQ26bGKldA4pk
+	 VfIZX4pFicmvVt03o8KHwlLQ365rBPUSPxORhT8OoLH/3L21H07dULoKUx0f5fk0Uc2YL
+	 TAZu3U7X18bYZOiblcrNS7msEtbfYA4rhLk3N4c0T6/PMEgQ+cF+JkEsnqFB1F3rGWRhN
+	 mYvZ6KXdyd9CuZZCpO8DUnEN5eVKiCM6Ot3TDcWRq+SrNIRPFYqNXqVhk9OyJs+YmaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O9FPc2bV;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmaE1CaQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECF2606A6B6;
-	Mon, 14 Dec 2026 11:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BECF2606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD05D606A68C;
+	Mon, 14 Dec 2026 11:36:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O9FPc2bV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797246571; x=1828782571;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=i9X2d62EBu3pn/dwXPjO9sJRilN8s03VSmmGdGOC3u4=;
-  b=O9FPc2bVQ8pZ5Bg6tkkPP3SKJ5OnYuDxyMsQuN12iYf9Grii7MTVyICi
-   TYo0wsfinwMyrfkwepBSbzg+UXZzZjXdaHkFJqsiWAw7ZfT+4hBep8W4E
-   2ayvD38mDY08B2JEpJWmepFzo7AdekZCmm381h4nyP+WEH8xTIX5Kf3Ch
-   vWm5o38ZwvmgmpjnQLVJoOKNygSRo82jxhUibQ8R5YJrn2QL5orfPymXD
-   sCQEdLeGYpCx6Em1xC/Gn3yphcfAvnWJxL8+xRXR4oHMn5GgNObZm6Bib
-   GvdSzdNwgEO0/adg9NCt8ITx/NfY5mJIfsIqcykNfMOCzTi8NruzgOqaa
-   A==;
-X-CSE-ConnectionGUID: ajmpJmFNSXSYPz3dSLrimA==
-X-CSE-MsgGUID: KAFnZGzIRAG54wwUmOOrQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6282609"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6282609"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:29 -0800
-X-CSE-ConnectionGUID: IezxYk9wSvmrZwoAS63rAw==
-X-CSE-MsgGUID: qzhyNcHaQiapFZJsDfMcKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18332901"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:20 -0800
-Date: Mon, 14 Dec 2026 13:09:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>,
-	Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>,
-	=?iso-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Zhao Dongdong <zhaodongdong@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org,
-	linux-input@vger.kernel.org, linux-sound@vger.kernel.org,
-	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	cocci@inria.fr, linux-parisc@vger.kernel.org,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Julia Lawall <Julia.Lawall@inria.fr>,
-	Nicolas Palix <nicolas.palix@imag.fr>,
-	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>
-Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
- framework
-Message-ID: <ax_OXWKbQ1Shu9C6@ashevche-desk.local>
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
- <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmaE1CaQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032531F00936;
+	Mon, 14 Dec 2026 11:36:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248175;
+	bh=JO7+qHwnwDw2P5MSOPwBG1k2Qrc8LUJB5yVGqMGJXc0=;
+	h=From:To:Cc:Subject:Date;
+	b=TmaE1CaQZAL3NVV9IDCH2NvLnCYZBvH3FJgByC8xktWMtX4j1c1t1v3A4cEdyx1Xk
+	 NaoeuuNPxFQNWzISg3Kf+B3XERUhe96bdM5iqS9OGudoUDatjLyX+roQBx+LV1o1TA
+	 m8qW2y0n/opIRE+bL8hEKil54FR7K1vairXJs4lkxhysQJrHw7yxVYXS7nHolGDg3O
+	 HKiVVb8xzK04GRdUxaERVV/io9Z1lcIBiWC40mIQeR4tJhUUMCT7WIwBeKa+4RfBw8
+	 3o4nEbHbQKXAkfQfltfub36svV2F/fw2BlTwd0BuFdlw1GgD2pqr40iXnyTfrOIWPQ
+	 GzfWEiz0AAX6Q==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: dwc3: dwc3-octeon: fix port power GPIO output select field
+Date: Mon, 14 Dec 2026 12:36:10 +0100
+Message-ID: <20261214113611.15066-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -116,43 +58,86 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 13, 2026 at 06:49:52PM +0100, Linus Walleij wrote:
-> On Sat, Dec 12, 2026 at 11:03 AM Ethan Nelson-Moore
-> <enelsonmoore@gmail.com> wrote:
-> 
-> > The gameport is an ISA-era analog controller/joystick port which last
-> > appeared on sound cards in the early 2000s. Its analog nature causes
-> > issues with accuracy and calibration which were bothersome even in its
-> > heyday, and it is unlikely that many people are choosing to use it over
-> > a modern controller. Furthermore, gameport to USB adapters are
-> > available which do not require specialized drivers.
-> 
-> I have one of those USB adapters that I used with a Wingman Extreme
-> joystick for MAME.
-> 
-> It *still* requires very tiresome calibration every time I use it...
-> 
-> So the above seems to give the impression that a USB adapter
-> solves some problems related to "analog" joysticks, they don't
-> really, the only problem they solve is to make it a HID USB
-> device class problem.
-> 
-> But that is indeed nicer than trying to use a gameport.
+The port power GPIO is routed to the USB port power signal by
+GPIO_BIT_CFG[OUTPUT_SEL], bits 20:16. The cvmx_gpio_bit_cfgx union
+places output_sel at bits 21:17, so the driver programs the wrong
+field. On a CN70xx board the GPIO stays low, VBUS never turns on and
+no device is ever detected on the port.
 
-FWIW, I have under my table my nice Intel HX Pentium-I Dual CPU machine which
-has among others floppy drive and game port :-) And yes, I just was lucky to
-buy 256Mb of RAM before the AI rush started, so I'm able to boot a new kernels
-on it.
+Program the field through an explicit mask instead.
 
+Fixes: 93e502b3c2d4 ("MIPS: OCTEON: Platform support for OCTEON III USB controller")
+Cc: stable@vger.kernel.org
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+ drivers/usb/dwc3/dwc3-octeon.c | 37 ++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/usb/dwc3/dwc3-octeon.c b/drivers/usb/dwc3/dwc3-octeon.c
+index 0c221429f94e..6d5aa0c38818 100644
+--- a/drivers/usb/dwc3/dwc3-octeon.c
++++ b/drivers/usb/dwc3/dwc3-octeon.c
+@@ -187,6 +187,14 @@
+ #define USBDRD_UCTL_ECC				0xf0
+ #define USBDRD_UCTL_SPARE1			0xf8
+ 
++/*
++ * GPIO Bit Configuration Registers
++ */
++/* Output select */
++# define GPIO_BIT_CFG_OUTPUT_SEL		GENMASK_ULL(20, 16)
++/* Output enable */
++# define GPIO_BIT_CFG_TX_OE			BIT_ULL(0)
++
+ struct dwc3_octeon {
+ 	struct device *dev;
+ 	void __iomem *base;
+@@ -208,25 +216,28 @@ static inline void dwc3_octeon_writeq(void __iomem *base, uint64_t val)
+ 
+ static void dwc3_octeon_config_gpio(int index, int gpio)
+ {
+-	union cvmx_gpio_bit_cfgx gpio_bit;
++	u64 gpio_bit;
+ 
+ 	if ((OCTEON_IS_MODEL(OCTEON_CN73XX) ||
+ 	    OCTEON_IS_MODEL(OCTEON_CNF75XX))
+ 	    && gpio <= 31) {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x15);
+-		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x15);
++		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit);
+ 	} else if (gpio <= 15) {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x19);
+-		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x19);
++		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit);
+ 	} else {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_XBIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x19);
+-		cvmx_write_csr(CVMX_GPIO_XBIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_XBIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x19);
++		cvmx_write_csr(CVMX_GPIO_XBIT_CFGX(gpio), gpio_bit);
+ 	}
+ }
+ #else
+
+base-commit: 31c91301ab1b102861bc7e7ee422d88fa246b483
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.47.3
 

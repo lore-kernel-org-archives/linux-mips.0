@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248455;
-	b=cnwdqNtVuS47PW51qRuGpuZAQUcEiR2qfFPTNdZXFkE8V62QrVymFZGaQo5REC2Ip2FH
-	 vP5rjCpZH9vwVs8awLqdoEtpSDaUIgBsd8rtph4ciaTS4FIqofSt0k06Emodx2Ltv3IDG
-	 /7SJdImKr7hUA84nZxwx4+tc/v/me6LP0Sqo/RUHhAXbdf7znF+CcZA/PDJt4ycrcydG1
-	 qoUduM4FInvuIlMMykBE+rR2eeZMqlYib8nI1lJAmsH9y3Dj8SOxDfyrf7aw06tPnBeNR
-	 P5Gs929kMbPR6H7BjRnz4hCr9nQmJgoTFEL7gxrhGywqf3ggKhfY+ag96IRnI7Iy6wg==
+	t=1797254997;
+	b=aQ8bmpOTLBMfKJ6NMBolbC3dkzjEhXs3NxJ2PMqsxQSi2Y6uOFsRhnWwS/SUAVT6xY/j
+	 RZ/96ItpvI3ZjvIiY1VblPAdlJcLHDnZesl4+z5YCpHpb440S9jVTpymT3U8DyA8YXzQc
+	 9BTKD39T/mmJAi6xlpR1WlZ/E3m+o9MQjH8bBJpFht1yfQQnP+X7EHNqKdY1ipYHpo/86
+	 HYUGcQR0xY3B7mKfj7T6T0O8OV8CpM4WlmjxiIdvFyX3Qm64M8qvR2goMRaDyI/BE/ymJ
+	 pqWvPcupgvNP3s4XYUt4DDAGS+yZIxXmlieLZ8AfBFn/EcBnYoVQc5LOcigFkmukN2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254997;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yon2Z1/qSTE0SYecrb4NkyLrB9mc9h0pGxdpr5g6Z7Y=;
-	b=kA3hGmXcaU0PDqDkvWc66Pq5x3YbSvSJUhzQ0SN8TAhVSKHkW5yaGdT7nIBouqgN4Wct
-	 5uSu5qeODIEXi1Pp2g2K26ik8FBGWYgdd2ROvlnGCUjUlFlViARJDSxlf5NKV+C4MXp4s
-	 JvH3GMbWDPTFFQgkTR5aRDBelrK1XJTnPyNSZ950MEO3cDmzPHjWEkKszHfvLlrhTG/7+
-	 M66AXQnbwY4LDx4pFtD1sSeoncFU2aJDUUVESDFrjkRPUolK2KTOHjdT+siCPdE5WReWK
-	 9Y6xE3oSJBu02QaBgWIzqAwXlONs2YVvJUmwjF15xycxVLSX0ocQe5ddHmPZOr/ih+w==
+	bh=xwy9wCCLl9osSP0Tdh9c6jItwA0v6TleNFda+BmEFjw=;
+	b=bRPA4518p//uxo0CBBlx6X+I0J0GOP7BkjvJilTIHj7hFcRNlKmmy/ch2tqQ9mJbse5i
+	 EV43q8pfx1/gWFztscQEUzQEjbi0goo3CAPVy9fV7qHxSj7EhjUZjaaz3Fa0eDr25Gfxe
+	 7j4uRbZhc+wodnlVG9rf28kzdTaXHek3TUQWwZ5DNf1Gk8Te7v4McL0Up2VcNLhd3aeFX
+	 q0wZ/Haw45zM0ZWYjvc+wADBJwhhnfrWHD+VqLLFmwC5g32CREDViM2kKBVMX83I0JpMb
+	 CK9VdOfUWexNhzzv8D0qCgtz+kZHRaM921reOKlWd4a8XgMcWuzedCYtoBxM4f5n6xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pn2PhfVO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V324yd0G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D73E6606A31D;
-	Mon, 14 Dec 2026 11:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51890606A327;
+	Mon, 14 Dec 2026 13:29:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pn2PhfVO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06BD1F00936;
-	Mon, 14 Dec 2026 11:40:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V324yd0G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A334F1F01567;
+	Mon, 14 Dec 2026 13:29:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248455;
-	bh=yon2Z1/qSTE0SYecrb4NkyLrB9mc9h0pGxdpr5g6Z7Y=;
+	s=k20260515; t=1797254997;
+	bh=xwy9wCCLl9osSP0Tdh9c6jItwA0v6TleNFda+BmEFjw=;
 	h=From:To:Cc:Subject:Date;
-	b=Pn2PhfVO1VNcaNZcW+SNmdtJ2geb+gAzH6zARG8n8yerNT8Kzd4OZ/dL4CFAX6IET
-	 CNycA3tPE9H1QxWEE1DELmbsPqbnAvGPETNMgOgrYq0+JfusK/yPvdztTWnMtO+Sb3
-	 Jmi5pclLGunRHq74io92ZGEjwsYulfFC6ZwgcDfGdBCSJo/6+9qWZb/kKQoRxMwz/1
-	 E+l+z5k92VAUQZegFk13WPdr0JxCY6BORbAuIsf3GWdQkwG8VQOUtk4UZ/T999epvg
-	 4n3DokD+Lhiwc742R3xuC2RCd6CY5p96TQD8v13rS0lX3f+v+eiB3yMq7oMPQQZPUs
-	 8xbf83InlZ7KA==
+	b=V324yd0GNQjZdh3fkISqV2l4kfolrQlM17E8dUt8ibeaYGaluvno4q4F50wXoM4bD
+	 vu0LBlic1u1GWUvq4KQ8uwIuv2ao3PyxZn9uYvrvJWYo5Lcd22ZBtLZmTzKG6btDQY
+	 OI9bchJHLwbfF3aAB3kHjg2huTaJ4xjVM6DcdyXrZ3757Pj/MvTOJA7GGK6jhmvd5v
+	 sDpzI1cEWd4f5Oy3RWyWCq8lv3hIGeJHuxeoboraXFIriFpBj6EvCnrRRaYaY0a766
+	 yEGhh1pJKBokjoeAABq+ke7tRZzo0l5b1vd1OdnGUV950t2dRMYogRx+2dcke4+PBl
+	 0DLys9enhMGJw==
 From: Imre Kaloz <kaloz@kernel.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	linux-gpio@vger.kernel.org
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-crypto@vger.kernel.org,
 	linux-mips@vger.kernel.org
-Subject: [PATCH] gpio: octeon: Expose lines 20-23 on CN30XX, CN31XX and CN50XX
-Date: Mon, 14 Dec 2026 12:40:51 +0100
-Message-ID: <20261214114051.3127-1-kaloz@kernel.org>
+Subject: [PATCH 0/4] lib/crypto: mips: Fix Octeon SHA on little-endian kernels
+Date: Mon, 14 Dec 2026 14:29:48 +0100
+Message-ID: <20261214132952.11288-1-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
@@ -60,34 +61,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These chips have 24 GPIO lines: TX_SET, TX_CLR and RX_DAT are 24 bits
-wide and lines 16-23 are configured through GPIO_XBIT_CFG, which
-bit_cfg_reg() already addresses. Register all 24 on them.
+Commit dd2a4edb26e1 ("lib/crypto: mips: Disable Octeon SHA code on
+little-endian kernels") disabled the Octeon SHA-1, SHA-256 and SHA-512
+code on little-endian kernels, as it could not be tested there. This
+series fixes the three byte-order bugs that commit describes and
+enables the code again.
 
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- drivers/gpio/gpio-octeon.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Patch 1 removes a duplicate copy of the SHA macros in
+<asm/octeon/crypto.h>. Patches 2 and 3 fix the SHA-1/SHA-256 and the
+SHA-512 conversions, and patch 4 reverts dd2a4edb26e1.
 
-diff --git a/drivers/gpio/gpio-octeon.c b/drivers/gpio/gpio-octeon.c
-index bfa1eaee5836..f8fede47d943 100644
---- a/drivers/gpio/gpio-octeon.c
-+++ b/drivers/gpio/gpio-octeon.c
-@@ -104,7 +104,11 @@ static int octeon_gpio_probe(struct platform_device *pdev)
- 	chip->owner = THIS_MODULE;
- 	chip->base = -1;
- 	chip->can_sleep = false;
--	chip->ngpio = 20;
-+	if (OCTEON_IS_MODEL(OCTEON_CN30XX) || OCTEON_IS_MODEL(OCTEON_CN31XX) ||
-+	    OCTEON_IS_MODEL(OCTEON_CN50XX))
-+		chip->ngpio = 24;
-+	else
-+		chip->ngpio = 20;
- 	chip->direction_input = octeon_gpio_dir_in;
- 	chip->get = octeon_gpio_get;
- 	chip->direction_output = octeon_gpio_dir_out;
+Tested on a CN7020 (Cisco vEdge 100): the lib/crypto SHA KUnit suites
+pass with the Octeon code on both big-endian and little-endian kernels,
+and fail on little-endian without the fixes.
 
-base-commit: 7da9712c2b3ccf28eb0775bb21370fd9cee6d243
+Imre Kaloz (4):
+  lib/crypto: mips: Remove duplicate Octeon SHA macro definitions
+  lib/crypto: mips: Fix Octeon SHA-1 and SHA-256 on little-endian
+    kernels
+  lib/crypto: mips: Fix Octeon SHA-512 on little-endian kernels
+  lib/crypto: mips: Re-enable Octeon SHA code on little-endian kernels
+
+ arch/mips/include/asm/octeon/crypto.h | 103 +++++---------------------
+ lib/crypto/Kconfig                    |   6 +-
+ 2 files changed, 23 insertions(+), 86 deletions(-)
+
+
+base-commit: 048d80634195597b6cb42f79a20bfe2c02853252
 -- 
 2.47.3
 

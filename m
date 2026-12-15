@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341031;
-	b=bCamZSNW+FPnISIXdbi0m5EjtiN6E7v4K+xXRJupZ/Qp9GANgAH0FN84oL7dVcd/li5g
-	 mExPHSgaOjDmjb1o+B/6Xm0NhCV2uA2F7s3viygnEaEBPt/lXTWlIemijEVv8dmkiZssq
-	 CqnWfRmTnOD39uhTOZv18Gcz2ZOS6+hkbi5d0Jhrl1ej+d5EGxbRk7lFpQtxJapxcUVOG
-	 VG/4UVf5PVoaMAexcV1Yw3RrV0aXmYIyBS/fz/bO1mIYb0rZlN7qZiLSPcEaq5ZAgTSGg
-	 l3/GOTa6p1iFIB/ZUiCbfGb49PMZaMxHLAetBIlrGgnSyhuF75U0l1W01jmt0t7GPWA==
+	t=1797342429;
+	b=Q9gxE7E1Rj6V/73VOFo5ZmRkg1qHAwl2IFFLBrkayER6H/7Scm5XVv6YMeoNKXmmEoSi
+	 nOebmsO0iO5g0Wep9A9ZMsPI6dMe8aCYXZ3TEpURF8z8oplTNxU3AVj5XXsuIur8eu8RZ
+	 gARyWdptNvmpojLwuD5rFJOeIWFgM9bvVyFtuSulQM8gS05qzNJPLcPKVNjxYe8KvYiuF
+	 svU7o7WjO977bBLMtqJazA1dYCo3G0ydvCwIFzmZMEcTYZ4jCzPCh5CaQ51ifzCR6h3k/
+	 Rj/7cJLFkUDjs+mvOlSTfW1n4Qq8gHHXJTVm4C71+GUgG8PHGwmqzr9PQfu3B2JuB4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341031;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=j0zue2EzwG85+WXQqMjXRf8T/04mJxPbEymvfWC2vGc=;
-	b=fnqV43eoIkYMppRgTif0oHr4Vn3Th2gXxWGs47BOBXrFZ9BsC8zf94FS31YuQxpb1yMc
-	 er1rsYE/VFc6MKs5fsFwdEiddB07vCkTH/gk9totpHfp82mTp3OTXf5ZSzgTKDbToSWBY
-	 LSqY3+mkvFtJ8eNEn6448TqmZTHDtJ7CUDfYDONJS6uwajFHHAW9aoNhTf2hkjN4McMQq
-	 2PwUiv3bx2uxPAjdWPuSp20nGlcdcEzSb2lzyCAWfT+GieLwgpViLCnrhR3vQv4ltaxnd
-	 hpgx7RFlxRbYJU7z4otsROzMNlosLe0aq7sStduoNYIAt6OZ+tbuvUCjXwHA68fSqMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342429;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=BomARGDrlmQT2zoFkSmFvDXJEU8WCm8C9eiDNXKz/pE=;
+	b=vYxqT4UXq+fZqHMDPmyMvCwDHhtDMsyMqBR7RU4L/TnE4D4Pzjgntjsi/3jCThCD/MBj
+	 VOA3e5P4mH9Uk+kYbFci4XV9c4/5015+sJy3US4YmOQKO8qGYioy/Q1z1MQp6PlDD5KEN
+	 z5LBDIvLHZe4hYKdswKC2ei75an6K+Z1Y4IFCIhr/6+aoaX5gtfLApeibetvxVYNmc3+c
+	 yyRxLYgkElfyOCAwZPJK7IT5hsxxbjbDQ+jm54AdQhrtBruWQLQKghubxYxNmGPpzfa+K
+	 qgwi3OK0J+iBUcZbREefr/nvONZRTR9Wikt0NVVN6VjLuQm+6fRbywzZWJm1pgp5kpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cn9wHDiX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hn32VENW;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B01606A31D
-	for <linux-mips@vger.kernel.org>; Tue, 15 Dec 2026 13:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D97C606A31D;
+	Tue, 15 Dec 2026 13:47:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D97C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cn9wHDiX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEEBD1F00936;
-	Tue, 15 Dec 2026 13:23:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341031;
-	bh=j0zue2EzwG85+WXQqMjXRf8T/04mJxPbEymvfWC2vGc=;
-	h=From:To:Cc:Subject:Date;
-	b=cn9wHDiXpS/g7sdZL7F0IoBqR7079VCt3ZfewmHuLCAPhzK4mXZ/Jt5GzuE2RzzMT
-	 so6o/n8/yC7KHfqB9VkyOPm494xVqmXwh/LwRj8AbvXDex99Rks/LGmF+LqGiuTnG1
-	 BnhYQqB6A3jaPqK/HGq7H492PEicAjQPbvh+SCtHmuXgfK2CcaBXUdqXxnzVcDagZR
-	 ItyjAIo9x4CZ4IFmxwENyIeqF4ARxR41ehq/sXdJZ62vZC/aDGbFJKpSOBUyGXpq7B
-	 y1Q0PYhiY9HpwhFSeP/DowBVBh45Ox5O3uwtiroHkEd0zLW/wNTp/oGZy/MTzIXLg9
-	 Tv7g/T7DU6ovQ==
-From: Thorsten Blum <blum@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Jonas Jelonek <jelonek.jonas@gmail.com>,
-	Imre Kaloz <kaloz@kernel.org>,
-	Paul Cercueil <paul@crapouillou.net>
-Cc: Thorsten Blum <blum@kernel.org>,
-	linux-mips@vger.kernel.org
-Subject: [PATCH] MIPS: smp: Stop sibling search early in calculate_cpu_foreign_map()
-Date: Tue, 15 Dec 2026 14:23:32 +0100
-Message-ID: <20261215132333.90813-2-blum@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hn32VENW
+Received: from omf07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1D0BC406E2;
+	Tue, 15 Dec 2026 13:47:06 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf07.hostedemail.com (Postfix) with ESMTPA id 182612002C;
+	Tue, 15 Dec 2026 13:46:44 +0000 (UTC)
+Date: Tue, 15 Dec 2026 08:46:34 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
+ mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org,
+ ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, x86@kernel.org, Juergen Gross <jgross@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ bpf@vger.kernel.org, "Paul E. McKenney" <paulmck@kernel.org>, Frederic
+ Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, Tejun Heo
+ <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon
+ <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, linux-arm-kernel@lists.infradead.org, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, Huacai Chen <chenhuacai@kernel.org>, WANG
+ Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, Russell King
+ <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>,
+ Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz
+ <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, Arnd Bergmann
+ <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org,
+ Michal Simek <monstr@monstr.eu>, "James E.J. Bottomley"
+ <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>,
+ linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, Chris Zankel
+ <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, David Hildenbrand
+ <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, Anup
+ Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+Message-ID: <20261215084634.72e03a5d@gandalf.local.home>
+In-Reply-To: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
+References: <20261208212023.2149318-1-song@kernel.org>
+	<CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+	<CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+	<20261214152708.56270e66@gandalf.local.home>
+	<CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -61,45 +92,25 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1034; i=blum@kernel.org; h=from:subject; bh=C4sGp0aq992fyNaedNPeQgIQN360XdjFGxi5ESx56z0=; b=owGbwMvMwCUWt7pQ4caZUj3G02pJDNmK9qGCHTfKXGwnnzgg+Pzxx2mLeV6eOSC0tVmZ96D6a 7uWu6oHO0pZGMS4GGTFFFkezPoxw7e0pnKTScROmDmsTCBDGLg4BWAiTocZGW5M1Dtj+CGg3qBh qZI866dZyT2WU+vLReK+Vb3qYFnBu5uR4fsCVSnZW83lNod6t8dHLs66M11G9si+fc1OF7/reS9 eyQkA
-X-Developer-Key: i=blum@kernel.org; a=openpgp; fpr=1D60735E8AEF3BE473B69D84733678FD8DFEEAD4
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: 182612002C
+X-Stat-Signature: hr4z4ggww7iwm1gk7abgkbs9f53djetg
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+dD8LtTf6w544TSj60CmBDMBOPis8nvI0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=BomARGDrlmQT2zoFkSmFvDXJEU8WCm8C9eiDNXKz/pE=; b=hn32VENWBm/pzGoCbuY6PL9OOcH4fgMwqWkEd619wNSUEVg3020PCykOekICiaRRGxjhCKr6a9JhmzzcEVA7RxJNzTPoj/RjSivA5ZrxLwFvGBKfahpsSRYVWXtLuVKXS7jE652qsrNLSMGzaxGDzAkLv65tkYXkb4jzU1BmywY=
+X-HE-Tag: 1797342403-460724
+X-HE-Meta: U2FsdGVkX19lPUTV0hT2Hap/LXNavZ+oFeCjHrNW9XratZTy9luN24Cziywxt+CgE3gRijOmwhy6WwO9pDbhTm+k6FrBEiF7d22E+ihqUbuNKZ7+rogjUoJI+Du21hXUbsWHJkK8vu6uVNKIUxqxH60kW5va7sGVZzI4fHKQD+LTPV8qgS/PF4oKuj3qGG4pw2SRw1UxaAG2nKiUXHoQjgbNHKD1CpOaDETjkydbwo4i7an+uIw2Y1BY1wMvPUzhl1cJUfiRBvsHRIVkkRA82NQGz/jW0Z0IaZpArPhy/wRrle4ZMcqv9bKfDohcc0mzx2RuHRLRrH4JtZJho9uzEPOPuYOIOOssrr2tBrMX8IcwngCw13WPDQ==
 
-Stop searching for a sibling CPU after the first match and use bool for
-core_present.
+On Mon, 14 Dec 2026 16:51:24 -0800
+Song Liu <song@kernel.org> wrote:
 
-No functional change.
+> Some patches (17, 19, etc.) in this set apply s/inline/__always_inline/ for the
+> tracing subsystem. Shall we apply them to 7.5?
 
-Signed-off-by: Thorsten Blum <blum@kernel.org>
----
- arch/mips/kernel/smp.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+I'll take pick them up.
 
-diff --git a/arch/mips/kernel/smp.c b/arch/mips/kernel/smp.c
-index 0f28b4a62e72..d6c57a6bfc88 100644
---- a/arch/mips/kernel/smp.c
-+++ b/arch/mips/kernel/smp.c
-@@ -139,16 +139,19 @@ static inline void set_cpu_core_map(int cpu)
-  */
- void calculate_cpu_foreign_map(void)
- {
--	int i, k, core_present;
-+	int i, k;
-+	bool core_present;
- 	cpumask_t temp_foreign_map;
- 
- 	/* Re-calculate the mask */
- 	cpumask_clear(&temp_foreign_map);
- 	for_each_online_cpu(i) {
--		core_present = 0;
-+		core_present = false;
- 		for_each_cpu(k, &temp_foreign_map)
--			if (cpus_are_siblings(i, k))
--				core_present = 1;
-+			if (cpus_are_siblings(i, k)) {
-+				core_present = true;
-+				break;
-+			}
- 		if (!core_present)
- 			cpumask_set_cpu(i, &temp_foreign_map);
- 	}
+Thanks,
+
+-- Steve

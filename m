@@ -1,128 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331444;
-	b=qE3HhAonAm/XvBaWF9jHN9kOPrXS5tLc2rRfgFuekg7dp4HfhZQY2CKUaMA8EIYcCjeL
-	 lTlG9NnoApkPEBqIvS7B6+kClEEyHt1Xj8AMeKc6Ss6JMoapSyZzhXndtoFrs6z3YmTAK
-	 7jMJnu1LDGpSUd4bzcN3V5hoM5yHcBhfew5m93rZrl2GgcU9sf0thWQPLl9jO9dMaFD3s
-	 ouF4AyVFbAwMtlAsnej6gmeMb/Sz6Ynl6t70VCmw/oaE+MKHF9iz+cztsOVNftHftTS4h
-	 VPCqD0K7QzipCOPSXuVyH5N37dp27HXLgyV/9joFLRjVa9SzyN01yyawnjZaBcRbMgw==
+	t=1797331633;
+	b=d4EpdxqcmUVj8gz232R3A9rrN2tJsd87dtZRx+hJ3lbnj4vrRDA2vsp9E77uWgaY/DRf
+	 fKeM9vMQV5jfO5FS8EHYobRSS03KeJP3wFU1kYF4Ja5HnoywOK6zT8abMhEBsaI2moaNl
+	 75x0iGRtfv8MSWqe1+FszeWi/KeiSgfiRHgA4I4aV0XBMoqcgk0QcmkmzaJsgzb+dAD/A
+	 nnoezPtHo6htR1iGMro7KN0uC3wqGunl1FkYTdqbHS4jZ/1Az2Is8M/vmCZ3rluk1Hh/P
+	 Kk5fo+GNDLnPWqP8zo2p65pbIEdFdDIv5qu5jR2Jm8a/0m12M1zn2phMiHroJcZKA7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331444;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=M+oe9aN4f/DOZgcyENj9Blc5mmv14Ggp/dNploSwhco=;
-	b=2gI0Y+qA+ZwhL+TAeG70ghpQVT8m5XnOoGyWHYGro7KVT5sVQBZq5Ty5sKj1a+kxgvGO
-	 SMqbDcGZ9wYZCZZM34zmQ/Kl11fuyHPoeqCjpVARkIVdxrcj6dGxU3w8jvmMnLG7Qvh25
-	 qb0ufXRStuDzv+DcyB5PFzXY92oINvxdgNwyKcwtza9VTwL8rOQcuf1kITPNf5wkHlcUv
-	 E0Ya0IlW7Sfi6F4QaZVYf3/3I/g3jWiy95AhptXJ1kDgnunUk84tILFm4ccnl84IU5HB8
-	 +D3hnnD2rAj1Txike74ol0DQqZOhcq0VTfYMRIlMh5ifmIkg1xgZnyqZbEylztU4gEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331633;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
+	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=5BNdcRub+dlM0I04/EE4Mcfw1W//n+ZMg+R6TTc1L6A=;
+	b=eS/3AwnddqJxa3MWsedJN0+lzINam+SOVwFQngXpsb0CNB1yQemkEcLLIUN8fAY7JPO/
+	 unRx5AlMHgpK7f9NgK62AMLpu4ZbFSHSc2LIKIeXrGRcYet59nLEYxw44cq/o80kl2oCo
+	 EVB7RMBkO9r2tw5IDk5yXry3XBxWcd702n459DFPXTburo5Z5t5fVC7Cb4vshkuZUZ09e
+	 TsYjGASWelMdfMo3dnyimc3Iw43jR3iidvjk150VwPtOfTI6ycSM5I9KCR8O0i3iu/3bY
+	 VDXW3ldctvhDUCFC7RWpCaMtSsO3NjP6X79N/Op+4gPJ6vCdAixAHvEL9Tru0EzV7HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csail.mit.edu;
-	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=UBBkU4ju;
-	arc=none smtp.remote-ip=128.30.2.78
-Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cIGsQplT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CSlFtI1Y;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D4B606A68F;
-	Tue, 15 Dec 2026 10:44:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0D4B606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C774E606A322
+	for <linux-mips@vger.kernel.org>; Tue, 15 Dec 2026 10:47:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C774E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=UBBkU4ju
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Id:List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=M+oe9aN4f/DOZgcyENj9Blc5mmv14Ggp/dNploSwhco=; t=1797331443;
-	x=1798195443; b=UBBkU4juXEsplplhPqvWeFg8PRFnqIyU7wtG3oLqsamKPf7D7VlRYpNPaeBvW
-	SvjI0/6w1pAmf7LkRvpZCBFFI/5v2/6nwEM6HVYqa08ehrfZv22IVudfJxpQ2LC9c7pESlNlqzhn/
-	oDQyKxh6g2EyOxtaxNCNP/IUuEjtQtF0Uo18+d+6d+vyPHvcD2PrLPMKce0NPcalchlCtaQCXDuXF
-	8mxF66KupRS4hz9ROL1nlWcGYDAFdo4Bj4yiquuaMzU+8Vxg/N/Q73IckkodTJq3B+dG1/G8h+HoH
-	842koUY6C68ENiphV9FoaTlRNGrx0Xf6AUCvbySXtbd5hBCDsg==;
-Received: from [167.220.238.95] (helo=csail.mit.edu)
-	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xdPzk-009B4m-9W;
-	Tue, 15 Dec 2026 05:42:56 -0500
-Date: Tue, 15 Dec 2026 16:12:33 +0530
-From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-To: Anup Patel <anup@brainfault.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Saeed Nowshadi <saeed.nowshadi@amd.com>,
-	Tanmay Shah <tanmay.shah@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Anup Patel <apatel@ventanamicro.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Caleb James DeLisle <cjd@cjdns.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Sander Vanheule <sander@svanheule.net>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Atish Patra <atishp@rivosinc.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
-	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Jens Wiklander <jenswi@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Zqiang <qiang.zhang@windriver.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Palmer Dabbelt <palmer@rivosinc.com>,
-	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH v2 09/15] irqchip/riscv-aplic, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <ayEZmfiNgTo7Fw7Z@csail.mit.edu>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-9-c358f263e6de@csail.mit.edu>
- <CAAhSdy3gnV=k0Q62r7cN-r32pkyZHujt-wMXyXH5pHkCnsFh+A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cIGsQplT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CSlFtI1Y
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF98ElE2170529
+	for <linux-mips@vger.kernel.org>; Tue, 15 Dec 2026 10:47:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	5BNdcRub+dlM0I04/EE4Mcfw1W//n+ZMg+R6TTc1L6A=; b=cIGsQplTfJiQ9gzB
+	FSLIrbV3eb8RnevED2qyHIyxtisZ4lOvfjLCzx6kRGOpsefvmiA0PgaZbRHxOGuG
+	Kqm92W7bRtqDawcX0EPf8t+82xQxTkMtkVmTrAYw5GR07p7s+68pz7p0kWPGR24c
+	56LH8MNMDmEg0g9v1uB4BK440aHAVUQ6H8fcz1vjD0qbK/MtYVwSz6Zo/Wj4JpXw
+	oarGCNZ35HBpdxTMRt0KBktmOogEVdubRnjyRI1bLrCfYJQ0seuWZh1H03OE22kQ
+	MR9uFdLS2VV//Hw8gynNGzv9IumZqE4Xbv7/zzH67vQpe5PfD7jpGNSepkARgLJ2
+	mpReqQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjvja9wyh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-mips@vger.kernel.org>; Tue, 15 Dec 2026 10:47:12 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55db3f05536so9276921cf.3
+        for <linux-mips@vger.kernel.org>; Tue, 15 Dec 2026 02:47:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797331631; x=1797936431; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5BNdcRub+dlM0I04/EE4Mcfw1W//n+ZMg+R6TTc1L6A=;
+        b=CSlFtI1YgoQ8X3DXyeCALdHLQfUJMSfT65fNyBsHMOpv9fT/XJHKT0yPolLPO1TgO0
+         +2u/4NP1P94+vxJYyVTr+5wiiNKjeOupWtRGjBP+6fFKTX1QOXlEvSybI0SqcPCa69Yn
+         QNy1vypPh5J/iD7vwD8d6YeflD7dFFdzq71cxSOGqThJ1WOqkdSt2f21ihjmJZG9ZMZC
+         Tcqa41z2WCWxeYeqVDPU6oX+ymrE1vImthOUcIL7Btfm+twsuZzatino6GdvisM5WuDP
+         bLC6QnlBQQcVOUcEES9tWlDfj6/FPdgodrLBwIg4uDlvsQzoS5OaVz6CU+ErimMYcw33
+         SqFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797331631; x=1797936431;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5BNdcRub+dlM0I04/EE4Mcfw1W//n+ZMg+R6TTc1L6A=;
+        b=qKJ2kOxcfcDlQkXDyoIjLZPy1ol80gXi6QD0JZwkE7kpXt73rpxgKa7SpuYVk504yG
+         Kih/HwyEy2lruTFwLHzcyGtsVAkZ2uw+4DkHpD0keNqvJat3qhZ3U/8+28q5xpyg8ag6
+         EL6OuBh1Ylg33v/z1O/bpf5sVpO3Sb7xY0LW7Thx/+fgnnKUqLBEm9pW324C16PBF8OU
+         Ut0hw+4ZksYg8SyVDnsXhrfZLwB447yUdJj26s6WC6VR7fbuP4CdJ9xY1CkIqwDO8CdT
+         Tg3rQiqaS9pNz0o1OVKsxeX7t1HJ2i6OXlrfuiqLgvM9jEOB4/OTCk1S75zMwV0inFxy
+         lBXw==
+X-Forwarded-Encrypted: i=1; AL+hErFtS3FX7BF7XeEFskAA/IkGC8eEAG6O8J+IZrB4bT6zY1yTOzVYBdwwAOgOpFsIiBRjIgG2+e+kmEDr@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6VDAHDH50ka3g+IXHWi+4XSl+C4ocGMxrM4q2Lvgm59QMxcdz
+	KVUBC1oVBnTUYObTdmyfAgmisCd7nhJZ6gGyOt00pwNbWvTBd93py98lUyVeEPL9GkS3LjydGyB
+	K5eixE7aK9CNF4IWu1DVCAihXkqGeGEaD9AGStZvIm7bpDSL10VRLjfhaH2+Gqpsb
+X-Gm-Gg: AZFdTZdJjPoVxIsrH2XmUyRjbMayl/09FRLn9kijoyTt0c5lTFG9vbGH17tZFIQ7KnT
+	G5qtn4u1agvqJAv7FHORSc7y+JZEzFx9l/gMUp/12FOOmIRBJ5M8gORxtrKTeX0oyNIemGDM9rP
+	OkWaceS8kog5jvxzUwIqQz9t5TS7Lyey/sucewz38u02753gCt5QU1Nsc6NC1ihkT9P60iNz5tj
+	qeJjfWBXFyidCx9cW1HvI+kq99zQQ1kBvdUK7NGmnnhYlsquViDudNlV6YRbsh9OmT2bOU6xvmU
+	xIAcni+KTxrj4mvebGq4dtlnmW2tXWLzrocvE6WDGRyiItX9LUu+ZsZ8bV1qJhKlFZYFGtPLBvV
+	22DHLTIvuFN/GuANNSV1IIpdqB+kI8bYIW6SfDwfKGXVLkczFd7KQCylNt/D1HMjtPxIfNAbGrv
+	ChPNDzFqB9heBvAUi2MA==
+X-Received: by 2002:a05:622b:206:20b0:560:36bf:21a1 with SMTP id d75a77b69052e-56036bf3b1dmr3251401cf.60.1797331630871;
+        Tue, 15 Dec 2026 02:47:10 -0800 (PST)
+X-Received: by 2002:a05:622b:206:20b0:560:36bf:21a1 with SMTP id d75a77b69052e-56036bf3b1dmr3251231cf.60.1797331630282;
+        Tue, 15 Dec 2026 02:47:10 -0800 (PST)
+Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f5815sm2694098f8f.24.2026.12.15.02.47.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 02:47:09 -0800 (PST)
+Message-ID: <ffc1bfb6-be53-4e16-b27a-2e58a6879773@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 11:47:08 +0100
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -132,128 +114,61 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] lib/crypto: mips: Fix Octeon SHA on little-endian
+ kernels
+Content-Language: en-US
+To: Imre Kaloz <kaloz@kernel.org>, Eric Biggers <ebiggers@kernel.org>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>, Ard Biesheuvel <ardb@kernel.org>,
+        Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+        linux-crypto@vger.kernel.org, linux-mips@vger.kernel.org
+References: <20261214132952.11288-1-kaloz@kernel.org>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+In-Reply-To: <20261214132952.11288-1-kaloz@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAAhSdy3gnV=k0Q62r7cN-r32pkyZHujt-wMXyXH5pHkCnsFh+A@mail.gmail.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MiBTYWx0ZWRfXxWpjbeHBBIZP
+ 5SSk1tJ/zbMFOOkZDxaApga9SZETFlZGMXinK1BC3OWbjkA7cyRx+Isu+BgYXzqIUjgQ0jTNB6b
+ qmDNwpnjPIUYDYipoKf1TfTR3v/CbUg=
+X-Authority-Analysis: v=2.4 cv=ba/+w+PB c=1 sm=1 tr=0 ts=6b211ab0 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=1tSEMpTH9XP_W59IOagA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: llApWJ2qKbD1unKKWHKumhNGvmP4M6QU
+X-Proofpoint-GUID: llApWJ2qKbD1unKKWHKumhNGvmP4M6QU
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MiBTYWx0ZWRfX+LQlrqG+xLaf
+ fk3KnQWViJcoXEYgA5AtvlO7brOuEvY5r9iBPsuC+43mS+f6s6tnTFT84Ws7fZQai0jbwC+w3E7
+ zMVXOpQpWl2xGXv9MwbZB0vJXVVSPg4+vqtD0vLFX5nLgarYn0Qm+OkI4Y5KtP6GIcI9RRgqsrN
+ tAcUubFhZlOjiv3oJ7+JvVQOS4YZsRhDoiFjWCSUbDf/n2I0AXZvIM/yiHbX4Ehc6myK0oegBTK
+ L6N86YZd/x7iIgVzc55mzigIDPGgbKizYjHUuBDopRQ6U6EJmz7rtkDyWK3sGlw6MnpefqPO8Rs
+ 3ldbaAqS2rSWCHof3rcijnn2QBRwW14YLDGdQStMUc2fTQ8x2nRD8uK2qxlzL9BYB/ylMpijghU
+ QwIHvpbGmWl/fPqAxhJQTbO1MrTegSPB3Sp3S8irMHeLG2yiMbVcVDka2EdgCNe5Q4GmnE9yVmR
+ oDokDlRbWVkSbZB/7zw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0 malwarescore=0
+ priorityscore=1501 suspectscore=0 bulkscore=0 spamscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150042
 
-Hi Anup,
+On 14/12/26 14:29, Imre Kaloz wrote:
+> Commit dd2a4edb26e1 ("lib/crypto: mips: Disable Octeon SHA code on
+> little-endian kernels") disabled the Octeon SHA-1, SHA-256 and SHA-512
+> code on little-endian kernels, as it could not be tested there. This
+> series fixes the three byte-order bugs that commit describes and
+> enables the code again.
 
-On Wed, Dec 09, 2026 at 05:34:19PM +0530, Anup Patel wrote:
-> On Tue, Dec 8, 2026 at 2:02 PM Srivatsa S. Bhat (Microsoft)
-> <srivatsa@csail.mit.edu> wrote:
-> >
-> > The APLIC direct-mode driver registers its CPU hotplug callbacks at
-> > CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
-> > This is misleading because the 'starting' suffix denotes the earlier,
-> > interrupts-disabled STARTING section, and not the ONLINE section.
-> >
-> > Rename it to "irqchip/riscv/aplic:online", following the naming
-> > convention documented in Documentation/core-api/cpu_hotplug.rst.
-> >
-> > Also, rename the registered CPU hotplug startup and teardown callbacks
-> > to match the states that they are associated with.
-> >
-> > No functional change intended, except for the update to the name string,
-> > which gets reflected in sysfs output and instrumentation.
-> >
-> > Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-> > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> 
-> LGTM.
-> 
-> Reviewed-by: Anup Patel <anup@brainfault.org>
-> 
 
-Thank you for the review! But Sashiko flagged a different issue (and truncated
-the CC list for some reason, which is why it didn't reach you and several others
-CC'ed in this patch).
+> Imre Kaloz (4):
+>    lib/crypto: mips: Remove duplicate Octeon SHA macro definitions
+>    lib/crypto: mips: Fix Octeon SHA-1 and SHA-256 on little-endian
+>      kernels
+>    lib/crypto: mips: Fix Octeon SHA-512 on little-endian kernels
+>    lib/crypto: mips: Re-enable Octeon SHA code on little-endian kernels
 
-The AI review pointed out that there is a real underlying ordering bug here that
-needs to be addressed, and one way to do that is to allocate a static STARTING
-hotplug state similar to how it is done in irq-sifive-plic.c
-(CPUHP_AP_IRQ_SIFIVE_PLIC_STARTING)
-
-Sashiko's review feedback is reproduced below for context:
-https://lore.kernel.org/all/sashiko-outbox-256005@kernel.org/
-
-====
-
-[Severity: High]
-Should this move the APLIC direct-mode hotplug registration to a static
-starting state instead of keeping CPUHP_AP_ONLINE_DYN?
-
-On CPU offline, CPUHP_AP_ONLINE_DYN teardown masks RV_IRQ_EXT via
-disable_percpu_irq() while the outgoing CPU is still online and targeted by
-wired APLIC interrupts.  External IRQs are not migrated off that CPU until
-CPUHP_TEARDOWN_CPU -> __cpu_disable() -> irq_migrate_all_off_this_cpu().
-
-Across all intervening online teardown states, wired APLIC interrupts routed
-to the outgoing CPU cannot be delivered, risking I/O stalls or CPU hotplug
-deadlocks.
-
-Symmetrically, on CPU online, smp_callin() marks the CPU online and
-CPUHP_AP_IRQ_AFFINITY_ONLINE restores managed affinities before
-CPUHP_AP_ONLINE_DYN unmasks RV_IRQ_EXT, allowing interrupts to be routed to
-a CPU that cannot yet receive them.
-
-Keeping CPUHP_AP_ONLINE_DYN also consumes a slot from the finite dynamic
-state pool.  Like irq-sifive-plic.c (CPUHP_AP_IRQ_SIFIVE_PLIC_STARTING),
-adding a static CPUHP_AP_IRQ_RISCV_APLIC_STARTING state would fix the
-hotplug ordering.
-
-====
-
-At a high-level this feedback makes sense to me, but I don't know enough about
-riscv/irq internals to critically evaluate the alleged bug and fix. Can you
-please take a look and suggest how to proceed?
-
-Thank you very much!
-
-Regards,
-Srivatsa
-
-> 
-> > ---
-> >  drivers/irqchip/irq-riscv-aplic-direct.c | 10 +++++-----
-> >  1 file changed, 5 insertions(+), 5 deletions(-)
-> >
-> > diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/irq-riscv-aplic-direct.c
-> > index bfd11a884316..2b58db452824 100644
-> > --- a/drivers/irqchip/irq-riscv-aplic-direct.c
-> > +++ b/drivers/irqchip/irq-riscv-aplic-direct.c
-> > @@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *priv)
-> >                 aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), true);
-> >  }
-> >
-> > -static int aplic_direct_dying_cpu(unsigned int cpu)
-> > +static int aplic_direct_cpu_offline(unsigned int cpu)
-> >  {
-> >         if (aplic_direct_parent_irq)
-> >                 disable_percpu_irq(aplic_direct_parent_irq);
-> > @@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
-> >         return 0;
-> >  }
-> >
-> > -static int aplic_direct_starting_cpu(unsigned int cpu)
-> > +static int aplic_direct_cpu_online(unsigned int cpu)
-> >  {
-> >         if (aplic_direct_parent_irq) {
-> >                 enable_percpu_irq(aplic_direct_parent_irq,
-> > @@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iomem *regs)
-> >                          * interrupt on all CPUs
-> >                          */
-> >                         cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> > -                                         "irqchip/riscv/aplic:starting",
-> > -                                         aplic_direct_starting_cpu,
-> > -                                         aplic_direct_dying_cpu);
-> > +                                         "irqchip/riscv/aplic:online",
-> > +                                         aplic_direct_cpu_online,
-> > +                                         aplic_direct_cpu_offline);
-> >                 }
-> >         }
-> >
-> >
-> > --
-> > 2.43.0
-> >
+Series:
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>

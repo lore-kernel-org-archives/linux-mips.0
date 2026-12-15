@@ -1,73 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281365;
-	b=n1Yo7HF6IxWSBcavt1DY+iXTtfHIlkvIQGf+NibqCK7yOhmmhVbT/Im+futYOZHmXB8+
-	 +YHJpaJg9IRiMxZuhxURK5av+VcV1vne4RqV0zt7ubZdbqKuH8lJ6hM6iCuzNtLlQ8R2o
-	 DU3ovrCKmj4xmSD8TnKjNezI6g402DjH0NK9txRmjvZJH9sVtIQij7JH2FC/+SrgBzVlu
-	 jDacPShy82742r2HEw4RyYdNcwmk2AvMBDqH6T6QWBPEfc3JiR0DfoseI7IA6DzQ1r9fg
-	 4tLyjxCVeqPjBTZqzzjXASQuHfePsoFr9XvOuay2m4FOhuEbKPS1wy28NYRKAslKqTA==
+	t=1797295259;
+	b=Y1u0xn+l7lsYrOj9q5ys8gb4geA1jrTcNO0emuQ4+4Gxb/ROWRdA1VZ0N5Oe0xiFnl3D
+	 pAGRKStAIp9DT3wS3you5R8USyG0uYsfOjzq9WZLqW/R1F6d29OwVwPViEas6Iy3yA0Vo
+	 S+/dkNTbVF9F555dg0ks8l1SjSKuUW1QVWBS4o4vGIZWzHnQmRJ6CDYdLlCBodFhVrJwH
+	 vwY6kZcRhvTB9Yev9zwFB3+AVCYxyqv6GDkCwSmf9HfiZoM4WzsGm56dl7EdxR1OsNZd8
+	 7N2BqjrmK3rxqDybwioLui334VkDNSJQTGnZr6TFshrc6oLvUiXguUtRFtNJVAhiDrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281365;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=pcnwu1w4didiD1HSRDelILx/bCKMylMJk27k4zpzmJk=;
-	b=dk04MsAqXUcPsPCaZLXVanfP8IfyWzFchqymCpbhnJYN1trGbfh3w7WNKOU16pqxNQ0k
-	 oRX8GTLrVIPRXo9iYi6oEWEq/I1h62p6UDzxigvB57CHLwO8dqEZBemaJHZU+fr0ME3sk
-	 knIK93i/bdKlsuIkMM6yeuT8prnmIP6sevboPHDE0/PB6VBypT/gUXHtKdkk5FVXYY1uT
-	 fj2OJUBMcKbLa07MWr54tvRhU/NLKNN9Ds449XCS9myOiF+QlnFN+nm4WyJbtx9uUH2wW
-	 llhrTPjIygZPfBlgOxxKEliBcU44HovXhSZl3ZVCQAoTC8+2pHJQpRDD7kO/XCxZIVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295259;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	b=b27D38LW9EyWdXoZQbaXkStAnD8PH+/pPc4YcU/s6ETDzr6UV6D1n0AKpqR+/HQxf+EN
+	 oVF664Mp49gOeRncaofBytclfEtuaAjHMkZIvIGUTGWgNjA1zj2CA/UZkQHRTTSwUH0jG
+	 VEKpSTzsVAxt/W0axlJhuR3+q9KbT6nEl1XTfabYv1tsuW4cNcXj8l40NwA9LwiuFlEJb
+	 tA6Lyo66DOicJBI88RsQxPYZNgpo3ATSc967A/BzH4CLyi/dS2Jlh2cHF+n9YhZDJNfnH
+	 oQYWe8yJls8cWNZm9mRBiIRV+4Mh7E92XonDH+HGbTZPnJKaP11CQFF/O+OjIYPSSvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jV4Auh9F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2730606A33B
-	for <linux-mips@vger.kernel.org>; Mon, 14 Dec 2026 20:49:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C50A606A681
+	for <linux-mips@vger.kernel.org>; Tue, 15 Dec 2026 00:40:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jV4Auh9F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4411F01565
-	for <linux-mips@vger.kernel.org>; Mon, 14 Dec 2026 20:49:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC3291F0180E
+	for <linux-mips@vger.kernel.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797281365;
-	bh=pcnwu1w4didiD1HSRDelILx/bCKMylMJk27k4zpzmJk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=jV4Auh9Fr4aUULEuYuCFvXI6n5FGAtNQhHuxqMiuhG7abb23QETcm4U6Y47JG4p9N
-	 TDx7DQQ1td69fMUJscT3625F3OFooAx8aC7oy0BeFyDiAHrAOizdrT1Nb318a8Oded
-	 Ni4DWUjUbS1C5J3Z4uFDLj6d2VAgBuSqKR3GAHOmJtqZc8Sw2f3/wV4ruv57Apw5ZB
-	 z99UK5QziE+S3KFhBdDGUh7tKpNs0XtqNssjyhasEq4B0JTklrDxjJ8yLkZGMtIOqR
-	 CiUnCyZ2l+L7JwfdlAhW3LZwHgRwZlnqKp3moymi5PxZeuyp5ulJXGg8lm0YzMgU1F
-	 lvPgdoVotH6Pw==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8D5AB198003A;
-	Mon, 14 Dec 2026 15:49:23 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Mon, 14 Dec 2026 15:49:23 -0500
-X-ME-Sender: <xms:UVYga__g4ysIZ9pnZCskATZl16dwD2gTTAPV3YKKqcls628k6foUTQ>
-    <xme:UVYga2i6ztRLI4ydJ8qRQOcIijMZ7yj121yFZE_wRP-qs_YrxGCkcGigPeWVnEwDC
-    QFSxkbJrfOSP57Fs3LcGwsKwUZfL8LUP41dtwuauZEah7SJSEfwhGA>
-X-ME-Proxy-Cause: dmFkZTGQuzRVqY7FNy4CDv6P8NGAbocyK88YAHwuC5wmhaDtwrtAMkBpe5XMws9Z3vZc2L
-    eOYligasH7oeFhMAbUakHyoEXcEIezbx5bxNtd0VpZ6UKbb910Gyeiik8aPFqwI8h5SdZ4
-    1dVi/ZdRuJU8Lzv8bfTCXNfZLw1vYZ78qQu0jhzkHeRM3kfOKF69JFU6jkO6GZQYRhVdiD
-    Ic5Bg0pFXs4ScyDYIMYZbI/t0a5udyC+tyeYHLIepCTQH3ENWP9WSAVBYowZTx37xZCD0i
-    Vvsnwgtd3aR6cUqPHz/+VA3Uyi34vIRwuAqolb8TVKnJYa0INxRDzuLu1lh5fkfenBz9k8
-    cLIJMnVEUbRO/IXRZhnP619QMvrfaspJf+fVPwITcFgWDdp7vGipuP3mFocSoKf36ILMMi
-    RUlYQzjnnpve0CNUVACylHioI22eSpaBGBuvP53UD8jNbROz0kgfTNwofRyRDK5EfP++mz
-    fjEXTLInRty/Ttenfl8k787P+luMKjAbpIuktibMkn6uP2HQ5cgj2VJ8coqim/x2nMBwdV
-    PTOXjlv3f7zqp4Pxsgbmy0ARMIZLSb6C6l9N54arKHE/9gSga6s/liQmMDYNNT1nJStW3U
-    Zmy0TQQJHL0nTWtWjI9t4sg+IBFmAsF8OqRZ7gtPTn2xZqi/d/8PaxJG2u1w
-X-ME-Proxy: <xmx:U1Yga9ikyzOAqY_q0rr7ONNlyjOBgd_R8jZf38RykFXA22YXH9yewQ>
-    <xmx:U1Yga0REvUmnugxFkjzzvzpnm_t2tcxendb5ij78hYtjJ0n82I320g>
-    <xmx:U1Yga_UE30Kx3JGHwfGRBdCr0spoaRhmK4Vyr4Y6nnW4bmST41EY1w>
-    <xmx:U1Yga4So9G2fQRH9eaRna6oLPQSHnnWVheZAgWopQ1EUMIlg0DuM0g>
-    <xmx:U1Yga5ks97mHF9UyKQLDEDnSDbFaNXa8MbZtK1X3JurM8ccQkTdcIKRJ>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id DB61C2F8005A; Mon, 14 Dec 2026 15:49:21 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797295258;
+	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mMcGMzR2JI9051xJoaW5MnXBVidqN3EiuNmWkKok7aIxJYDMNg9ygGqLInH+09zH8
+	 Jw8JkrCuoB8s7edX4z3RlZBKWRkJ65z0UrMQVlKSVbmfy/F5kd8F9CODCsd0v3xeF8
+	 Fv3Cc3x0l3sH3lskrS49VnxYfsDUi08UeYB91b0557OECzFCxk5O1irD7WZSM3dU8E
+	 vL7vfWbuBBbh1zcZ+Xw/Je4YwUnMPl7iXil6mgZGeowCbzXzwwHdBKoBmeSkaohuIR
+	 y64sTsTx4s5GDbkuSH2k5L6gT+GoOhdeXVVOAIU1kWKCRMkPcVqnEEArvqS8h1K7J6
+	 2XD8pH77Zkf1Q==
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94965745d92so19826485a.2
+        for <linux-mips@vger.kernel.org>; Mon, 14 Dec 2026 16:40:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGn90jU1xUNAWxv4mg/1hh6+32P5hjXiOtMnfBw5TU4Un9HMzM5R58wIwvBouZOMTlQXG1dtmZsYsZe@vger.kernel.org
+X-Gm-Message-State: APuU4Z+rbusrNun/1EWZ57Gne/TS3NvTSB1/4a2vFzpud8wKktZChWLL
+	6MYc4TRW3L7bSmQto2MBMt1vHRW9xRihE9C7RGJsumTDFDfTaiFZ3UkU0jhvOXFPe+rA573TG+z
+	vCZockDJOsDL5XMc9Occ0kEAuZbDvZVE=
+X-Received: by 2002:a05:620a:44d4:b0:949:bcc0:d05c with SMTP id
+ af79cd13be357-94caea9f512mr105055085a.51.1797295257144; Mon, 14 Dec 2026
+ 16:40:57 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -77,70 +59,81 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 21:49:01 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: "Eric Biggers" <ebiggers@kernel.org>
-Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
- "Ard Biesheuvel" <ardb@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- linux-crypto@vger.kernel.org, linux-mips@vger.kernel.org
-Message-Id: <2f5ad45d-16eb-4b9a-aa13-7e8acfe7a2df@app.fastmail.com>
-In-Reply-To: <20261214191220.GA39885@google.com>
-References: <20261214132952.11288-1-kaloz@kernel.org>
- <20261214191220.GA39885@google.com>
-Subject: Re: [PATCH 0/4] lib/crypto: mips: Fix Octeon SHA on little-endian kernels
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+ <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
+In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
+From: Song Liu <song@kernel.org>
+Date: Mon, 14 Dec 2026 16:40:45 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
+X-Gm-Features: Aa3M54rbNiZCEQQQaUMllq_CYC6ksXeJZkoH3G58Izpif5TFpS3kc3YktOCgX3I
+Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
+	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
+	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
+	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
+	Michal Simek <monstr@monstr.eu>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
+	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
+	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Eric,
-
-On Mon, Dec 14, 2026, at 20:12, Eric Biggers wrote:
-> On Mon, Dec 14, 2026 at 02:29:48PM +0100, Imre Kaloz wrote:
->> Commit dd2a4edb26e1 ("lib/crypto: mips: Disable Octeon SHA code on
->> little-endian kernels") disabled the Octeon SHA-1, SHA-256 and SHA-512
->> code on little-endian kernels, as it could not be tested there. This
->> series fixes the three byte-order bugs that commit describes and
->> enables the code again.
+On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
+g> wrote:
 >
-> This still isn't testable in QEMU, though.  And since the little-endian
-> support never worked before, it's a new feature and the following from
-> Documentation/crypto/libcrypto.rst applies:
+> On Mon, 14 Dec 2026 10:48:15 -0800
+> Song Liu <song@kernel.org> wrote:
 >
->     Since correctness is essential in cryptographic code, new
->     architecture-optimized code is accepted only if it can be tested in
->     QEMU.
+> > On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrot=
+e:
+> > >
+> > > Hi Masami,
+> > >
+> > > Could you please review this version?
+> > >
+> > > Hi Steven,
+> > >
+> > > How should we proceed from here? We are already at 7.4-rc6. Shall
+> > > we add this to linux-next soon?
+> >
+> > Hi Steven and Masami,
+> >
+> > Could you please share your thoughts on the plan for this work? If we
+> > decide to delay the set, maybe we should land some of these
+> > s/inline/__always_inline/ changes soon?
 >
-> The only reason the code with big-endian support is still there is that
-> it was a pre-existing feature and it was plausible that it worked.
-> Anything new requires QEMU support to make it easy to test.
+> I would rather have each of the subsystem maintainers pull in their own
+> changes. I could take the ftrace ones now too.
 >
-> (And this is one of the few stragglers left; even the sparc and s390
-> optimized code is now testable in QEMU.)
->
-> I can apply patch 1 since it's an obvious cleanup.
+> If they do not and they have no objection, I could get this ready for aft=
+er
+> the merge window and make a release shortly after -rc1 or -rc2 comes out.
+> Then we can give the maintainers the rest of the release cycle to complai=
+n
+> about it.
 
-Thanks for the quick look, and yes, please take patch 1.
-
-On QEMU: Kirill Korinsky has a series on qemu-devel that adds an
-Octeon III machine (EBB7304, CN73xx) with a model of the crypto
-coprocessor:
-
-https://lore.kernel.org/r/20261113214926.98536-1-kirill@korins.ky
-
-With it and the U-Boot binary from his tests, a cavium_octeon_defconfig
-kernel boots and runs the lib/crypto KUnit suites. The only kernel
-change needed is a small MIPS fix for the legacy PCI MSI setup on CIU3
-parts, which I'm sending to linux-mips. The Octeon SHA-1, SHA-256 and
-SHA-512 code passes there, as does the AES and GHASH code I'm about to
-post.
-
-The catch for this series is that the machine is big-endian only for
-now, so the little-endian side still can't be tested in QEMU. I'll talk
-to Kirill about adding it. Until then I'm fine with leaving 2-4 out.
-Patches 2 and 3 don't change the big-endian object code, so I can
-resend them together with 4 once a little-endian Octeon kernel boots
-in QEMU.
-
+Sounds good. Let's try to land some changes via subsystem trees.
 
 Thanks,
-Imre
+Song

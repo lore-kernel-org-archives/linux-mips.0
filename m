@@ -1,69 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335751;
-	b=oY1Hf2Q7nHfV3Cx8wdWOMt6n5B5dq36Bq5QwdXa4sFSPaug7ESpqZLxrtPvVThrwmcCh
-	 YcmvCGvw4kCFPjF4rSj5RPFU7QGjkuyL3NTAvbVl0AjWzXKx0yyBx9P8n+VmaanNbV/4h
-	 sMpYSq7g9keX4kwL9btwl9mPP8ahc0c6jusUPQ+uQBy4P2br8+wcEiyINJXsKyzITXNih
-	 zbYxAyaImjQS5mfI2mz6QVXjgyfXUfwxqaBO6sGgoGE7HyYLjnhsMTCW89tYrLaG36yU7
-	 biYnl50GNJ0bJ32hw0BroFBzjnu15sZKofuQNMbJ8DFLb980cxDrElklJUw8GfF6llw==
+	t=1797338287;
+	b=xblSVwXgSMcpIwyfp5B3OjIX0z68p/0yF/fpwDTCUFQMB9S1+bBLuj8ZhilMWoxM9txJ
+	 gY9evcbFe/fHpt2GBSzeYsh1KHZE1BvKsZTzMls9b2gyW7SsPM+NtYUStYUV/RJJ+I7Zs
+	 AR9wuQPJcSPGTv9mkapU+xu/6ibDyahRHRb0DKx86t3j7uCpagVuZjmpEvYxAu1oyxgS/
+	 qAORcTECLW3rF6F/tFhW4/KOck59Tf4ei2Q5xu+Qt29zzEcPSEXTiqIW5tm02QLmWkBKp
+	 Q+EKzpL6IUMPglQj0RNZMs9ePCo47vos1by3Z5/hOdC+fZmFF1g+kPJ7OuUwscmezOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335751;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O6thULM7R5/BNeEPfrRHXrko1JKZ2fHfJPlMLx8SJi0=;
-	b=pn54K7hcviqRLVoRLn/duKm3aL2YcXaP80DofXp79u2TvjILf3gpxvlyg0RixTrbE3fC
-	 m1TnlpQ5lT1X2RwqJMY02aw3ZEo1/4VaMTJdDvzH3b71wUAl4c/ZUhztzU4vrxpOlyJrT
-	 2f8EE36jVxjqN9YFfWo6MTyWWMpF6AdO4xhXq/41CDSu8rOeSImBO/Z/GTmWtibeTKJNl
-	 EdF/25qDKN9ODzJpAvcUEu1bKMpjoIUy0PWdbv/AGhfqM83jR0fAEUIa+L8PQi6Fs/SjO
-	 gIXJ1ewIQnFnHPJQp0J6M5+mQUwVl8plbt7EF7gY1LDfLctv+gM1nN3NbGo/mS/9oYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338287;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=rnDYjkTbf22P2T+bwnqwzWWGr7VcqJEncnSw23Rh9As=;
+	b=lFdNXBnUzYMBiMWfP1GWPETCB0glsBDNwMD+W0TUHVpEnem6QaCQngjRGEFjgN4xIrq5
+	 CCXkK0GSFAS26mQCEh6Qh4QXjdhd+u7eV1SUUT795Be2LyVKKbq0oIqIwct47PX7xJJqs
+	 2IRGioRqf/pc7Hx6AKlf5RSTZplVRo3ob/OylHcCwHx4CLadf+TQTZJxUEccOHTrSKYaF
+	 WzlTvOzC0qGc4vFjOm0NYAoK2zTh3itKVyF+p0GRvPwYUUDLRK0LYLH3qwDiMWst1idWn
+	 UundisnfhNNm0aiRG/wTxD8N7FQrMsp3yXLJ1oIfyR8VjCcpztlOJwG9poW8/RjWVuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MDck/n6G";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjmwVl3y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 980CA606A31F;
-	Tue, 15 Dec 2026 11:55:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F08606A326;
+	Tue, 15 Dec 2026 12:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDck/n6G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633441F00936;
-	Tue, 15 Dec 2026 11:55:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjmwVl3y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F5D1F01565;
+	Tue, 15 Dec 2026 12:38:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797335751;
-	bh=O6thULM7R5/BNeEPfrRHXrko1JKZ2fHfJPlMLx8SJi0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MDck/n6GfebdN4dqCZ3yl8cCw6vw6W6KxUtZcL4fgq4zDz0YiDELS0I7pgYNWMkSN
-	 d4nABdrTxga7cZ15dA+RRK+T1sPSpUb0oWOWvs7+TSADbp5g5t5zVfYD5gDxPxv7oN
-	 zERG7JMzz+nkjTg02bVURxCs48Yv+JwdioN79nX73SUx6U7qDOxnRB2o0x6z88GqfN
-	 Sj7LOT/Epr3HqYtPTrg/EyAHjkCquTMyUpFEZ2YPjq7/Ms5WBJhXT86vdfUvTVVFS3
-	 l7olXMqzhSIzgYKEZ+mmgdL4rIE9FcP1o3tJuUEmJscgGVnR0s56t+/75TyzbgOFqa
-	 Zv8YSWlYUnwmw==
-Date: Tue, 15 Dec 2026 17:25:47 +0530
+	s=k20260515; t=1797338286;
+	bh=rnDYjkTbf22P2T+bwnqwzWWGr7VcqJEncnSw23Rh9As=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=mjmwVl3y6E0LUfvHDcKejLXv3sh298XK6N3bWeunY+F2F11Bi9YMUuAJ10o+HAoWV
+	 Y5/dlrgrM4UIC+Aj9E1znTJ9HPSA1sIkral8RiYniieG+ZA+IHRSsoRTLGr3qk/sgz
+	 u6SArDWrvjXhuwKJzxL1GEaXhhox0fldO32Fl9EHRWxhHnbZCUEPehZ+UMEjQ/hvZO
+	 lvHbw88au09zggC/1hGPs1l2EQQFwhM+693TSdNgP9mpUjbvEmARSxaEEydmMpWOiN
+	 o3wBx25jdrZwplocxfnCU5/DjazcBDbM/JBMoRt7zn4Ib7ICB5Ebr6zQ78Vi4qm0wv
+	 NgheSFQX4eiGw==
 From: Vinod Koul <vkoul@kernel.org>
-To: Brian Masney <bmasney@redhat.com>
-Cc: Ludovic Desroches <ludovic.desroches@microchip.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Paul Cercueil <paul@crapouillou.net>,
-	Viresh Kumar <vireshk@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Andreas =?iso-8859-1?Q?F=E4rber?= <afaerber@suse.de>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Linus Walleij <linusw@kernel.org>, Zhang Wei <zw@zh-kernel.org>,
-	linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org,
-	imx@lists.linux.dev, linux-actions@lists.infradead.org,
-	linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH 0/3] dmaengine: convert to subsys_platform_driver() and
- subsys_platform_driver_probe()
-Message-ID: <ayEqw3xkFixGpFXH@parshuram>
-References: <20261106-dmaengine-subsys-v1-0-780eeddbf3ef@redhat.com>
+To: Ludovic Desroches <ludovic.desroches@microchip.com>, 
+ Frank Li <Frank.Li@kernel.org>, Paul Cercueil <paul@crapouillou.net>, 
+ Viresh Kumar <vireshk@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Paul Walmsley <pjw@kernel.org>, Samuel Holland <samuel.holland@sifive.com>, 
+ "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ imx@lists.linux.dev, linux-riscv@lists.infradead.org
+In-Reply-To: <20261104113302.1634102-1-peng.fan@oss.nxp.com>
+References: <20261104113302.1634102-1-peng.fan@oss.nxp.com>
+Subject: Re: [PATCH] dmaengine: Convert to subsys_platform_driver()
+Message-Id: <179733828188.276377.10301679191704348061.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:08:01 +0530
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -73,17 +64,26 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261106-dmaengine-subsys-v1-0-780eeddbf3ef@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.3
 
-Hey Brian,
 
-On 06-11-26, 19:06, Brian Masney wrote:
-> Reduce boilerplate code in these drivers and convert them over to use
-> the macros subsys_platform_driver() and subsys_platform_driver_probe().
+On Wed, 04 Nov 2026 19:33:02 +0800, Peng Fan (OSS) wrote:
+> Replace the open-coded subsys_initcall()/module_exit() platform driver
+> registration with subsys_platform_driver().
+> 
+> No functional change.
+> 
+> 
 
-The fails to apply on current code, can you please rebase
+Applied, thanks!
 
+[1/1] dmaengine: Convert to subsys_platform_driver()
+      commit: 921c0c7b4f0d46d8e51975c1163310703abe5379
+
+Best regards,
 -- 
 ~Vinod
+
+

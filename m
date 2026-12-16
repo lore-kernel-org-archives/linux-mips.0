@@ -1,91 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383574;
-	b=dwzDKdkpGkzoBTzph/1yerFQCqyWXAFIifcsQPQstZKybF+gJ3lTP8V+xOIWH7MJM6VL
-	 oCjaXz55lJXrF5jw37u5gzAscPeGmjK9MvmUicQ67RgV+0CuN36hj7lqXwNjPHku5TXsb
-	 ojCrPM8zNQ2x1tnSkn4GeUF6no/4iRnWw0Luru1uBYw7AW7BchLDJ9PfhBmZa9RzLhZjG
-	 6/hkyZp3V76e9Ce30y1zSfpxD1VgP8X6H6UNdc7efmvTIouuZ2BcLtUKdrft+ZSndjg/T
-	 ZBFpJfwtPnJPjOMMlhfko6g5Qnx500kmK58V8wRmiA9ju/8uq82I20Z6ziAwJ+D++bw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383574;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797395545;
+	b=KJPzUrNTLz82pNdrrNCa6zT6RnCXPlBGM6yW6/FhULV7nfjoflfZGqhJe4cYabop34+0
+	 Lg+T9TmDC8H7uyYTWq/f9nvtmkF8yBf7rTG7WT9dGgwyz8sW4CE46PLF/zviPmhYcl/iH
+	 8t7dqqfe3gBqcnQesF4EsEdCZdi6eSUUYBmAv8JMMiAiviFhYPOYVKGSYuz0OEDdu6cvb
+	 QGu1ygvkZtBSLaAYhEpGMR5uZZggmv1Q+gh1yvt8GpWenDsN1UQP+o3b+LLhyOz1e3aGW
+	 6Nldf7Mg+sUC+G2TeH6Am+Arae3aImwuXlDl6hksNyed6kMKt5dkrxXm7bMS5gNFcmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395545;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=bP3RvIvRVqPbjfRo4fm4w0mMNkweimeaDlk09qgXbNE=;
-	b=iUZCjzg8gOq3XEUmIOtrKEXJQ592tgL1tuFHiygaZNktEKR2/L7pddnLhahTNHsE2RhI
-	 R0nvzzyLOFlple0G/1ZPomZ9vXw9fKcl/ZqlDDzG34APX6ZxAeNg1l8iNHjJNisuDiG+Z
-	 0reNZtPxpL0tm5byMkdyDxZvVtfDDR3rRbvE6bsaO5X9lIqMa6JAIcFsrSnVvoDy1J+HZ
-	 rO/+XrCteTJQ0Y840efRSpiN0RKOhai3bKGBaSWZZhICvHGX7XLUQFxgadSYPqdI1wTnd
-	 5PsMQXsPxWOjDhUv7087ihz8KLZlH9ZNvwby6TmD20PVjnGouY0aqMVrJVemTY87qDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CgWv6Sj9dku5c0wYlmhwtpHHnKBODOFyw5o/ztrqyzk=;
+	b=mzn75dkAmye2b2c9QNGFV5/N0uYWgpqIYx9JBba+mN0p9ShaqzAKsVICMCs4F/j7LwP7
+	 5kNYa2QdFr0GRUGADvw0349X7f2YWNiyWwqdKcWcVD7434ZT0Ah8ZBhDrHBe3RzZJcdYR
+	 0xoKHsoRLaeQRRk8hnh50LpLrprcbRCrvEyXn/FBce1+1ZHHAdMcB6gNiC1WNe3pPuc4/
+	 qLYykH2orvIZwXPUdYNXAbr5uBLO/3G+pshQHYzwKOwLmdpsmELQQRfsKHmr7Zt9Hxtl4
+	 DScVtGy0Lpa2+6/N/VaSR39ugMZnXrJPLQ7VGCm8yvoJVK8+1RPW7X3rzkCjLEv6+Ug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UAKUfAFm;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mi3rXQKJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FFD606A332
-	for <linux-mips@vger.kernel.org>; Wed, 16 Dec 2026 01:12:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02FFD606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE374606A322
+	for <linux-mips@vger.kernel.org>; Wed, 16 Dec 2026 04:32:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE374606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UAKUfAFm
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-4b28d7c729fso905336b6e.0
-        for <linux-mips@vger.kernel.org>; Tue, 15 Dec 2026 17:12:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mi3rXQKJ
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-930c0f9c1b1so167443185a.1
+        for <linux-mips@vger.kernel.org>; Tue, 15 Dec 2026 20:32:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797395544; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bAhMgh+drajb9kca0ScAXUuvNzb/swnCX50Mrjycaam3S9yzUh5MSNctcQeYkSfaG2
+         gpkVjtCWJeQHKS/nZsGXuvyCLytEmqJxq8sCNz5ibbpC4KhOunQrjHqJPgg6Si5GYiO5
+         JYQYBjo15Kq6i/YafD0RJUDW+IkV+nown9J5pniaImOlIheaFOKSqiWMR0IR55LZ7n27
+         yi29siF5zMWAMPq7yyV4X1lB1s1IGVXGwz1q+sk5E5rN11lgluR64D6UwnrfCv5/YeUq
+         CWnC71mzFjpkMWrGpqPUWl4F9+qYPGWPvcF6fToDTNaxYsgQG54O+90xdwWgZ+Gv0ogS
+         rbDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CgWv6Sj9dku5c0wYlmhwtpHHnKBODOFyw5o/ztrqyzk=;
+        fh=wFJ28o0GTT4l77IjL6UkFdOUcfOxgzMdlpA/wXfGilc=;
+        b=nVQjv40Q17Bf0LnDjpdRy/nim+Ni8yaP7hxS2GrZGnVsU6VKgf+0n2I98ysEQHAXUC
+         WfWJOd7TZdX+Jz08hScw6eh4EEgCff2YNjizVQ7SmJPRJyKWjgAros8t8TZScVLa7zlc
+         0K8ErS46dwmDGC6JDfitLfWCg/YslBkrytujQwqivYExRCNtfWzvzh+pxNwPMeh3nd5l
+         ucRa3fjrkAMg6VYiZ1k11J6/9K6jSsNvViJuDC9h/s+tw2M5gIAGQi0ofIbo8K7cfLR5
+         LcjhnD0eH/uToZ/9FEqgysfWLN7uZUwtBMpnX3dKbR6lVVRdrV7lUvRiLeEX4CbQ1PMO
+         5ybQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797383573; x=1797988373; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bP3RvIvRVqPbjfRo4fm4w0mMNkweimeaDlk09qgXbNE=;
-        b=UAKUfAFmCK1jHYr1BanSAfW0l9XsZ9YXgvl8bjWBV9CQir4xBqSkdeJFJHPzC9KMKn
-         jhQWK3vwXubbe9yQOszivCCydloQeGaqZAFqTuGmeRjOIY49Z1IImaHYAZDa9UwUABE2
-         /rlkUVxDkpeIn0GHI/49JYQM8gnjW+cFZH83+uQD0A8BcRvkS0kEZpI4Bfy1jE/NPnEB
-         Vda+FO+gPP3DP6P8TiH2V1m3AY6cf1Lc5C/ZyuI2TLnGZnlETyaf+0X132pzQI5leoFM
-         djiavBMxH/zyfbqtI7aOEu25t2DDF/T5pA2dhsiU+7r63cpe8YaswKTwi3tSlEqpV2np
-         yNLg==
+        d=gmail.com; s=20260707; t=1797395544; x=1798000344; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CgWv6Sj9dku5c0wYlmhwtpHHnKBODOFyw5o/ztrqyzk=;
+        b=mi3rXQKJlQP9QrVlPrg/xVBYdI+uQrNp+I94SGmn9N96ef+C02KAY5UxvzPtvnXB/o
+         gxUgp3hY1rK4oUHEuj3D8aPOKZ/FqqhFP7TFj/5557zVGFbQGxSswhbFTMqLsEmF7YWn
+         I4rgdrka0jrZNuSHXZGBTAmnXEE46dZgg3jSyQMJfNPJ1BNbt0a1pM7KmJO6DNV22P6b
+         GdRZ6szhbtv5mt06cTxCrhWVU85SqHQ/esMUJFqg/jC/9XUUFdiyNLKc3/n7uEk48cAV
+         vaVYBICXOsi82xMAlbBuHfJ7ESofcr5vtHWTLV+4ahwwhjiWRLkJnNWjWAI2YFQXerq7
+         RyZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797383573; x=1797988373;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797395544; x=1798000344;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bP3RvIvRVqPbjfRo4fm4w0mMNkweimeaDlk09qgXbNE=;
-        b=e85bkzkHlNdML+RTS2WHSxPvwyk6TRrFug/yzacFZ0QyuK1VXY2vO1pda2Wo7vwK3a
-         te4eYdNB5ELjRlByWfU5ssZyPF089EN/CL3IuLJocLqgBLE1xvtDpw5UEI/Z9WBblxhz
-         59d5DbG7BAzlyn4aofQGJBU9VZ3zlzqkJKdgAXH5HXn2lMXH80ygPH83N2V6MQifwbLg
-         IRutCYp0xpeJTmFv08yOBqNy5agSybHhjllch5Idroco1LN4uuqx6Bk21AiAzq4ODRaj
-         MfzYc9d6MQYOA2Hhao2WMmFk1+ykq+KfisR+3cIuWzvwxhuTwqssT8BYysKR/oah5a8J
-         u2UQ==
-X-Forwarded-Encrypted: i=1; AL+hErFRO18rAy0NHLcMlc6VNgblRFYD2rTc39Kj3o058h02xPU6JB9o2dfhOZjyTZp2ILzm0UIxkd4XCN7S@vger.kernel.org
-X-Gm-Message-State: AB4q+uHS4Juvi06r9eWKBqhxtCZYKliamKQrjAuGmPZGzOLecf/HTFtI
-	NPUkp944PJ067YYZg7S/oluWB/ttnnmSUmLcJIh9+BiwBMt5s2qYbZl/ryq1/O4v+7s=
-X-Gm-Gg: AZFdTZez9Q0o000puUKhPt9ncZQYQ0HZlQdIm7LGrV8m90JPlLGhyGNgYPvrAY3pXYV
-	LiYG/rmi/Ej5Zcs+A2RPLX5t8rmKIzTnsNr4OVwO8qTvXi2wGwAci8qiMvK9IR+YtazD5O1CGjh
-	msU3aFh4rzkoZIcJbw1ks/yZ47rLs++/GZ1Ip3eriHfylNco0EjvXT1jXwkRuhGOgVMMN3yO0qh
-	+q5H3qBu8JUIKDatYZibhPS09xktX/BX7pPEmkOtGAzcbFBflitAaIeBShsEoe+ZUY9oTYgZj4b
-	n6hGCajBOebwpIjiHZTOOaOkdpN1fa7K/p40pOrw5p1qjxFgieq6YkSsOn02bXW4zkNDPR8hEJt
-	H4ks6M94BYpKIjzxmhYO5eOTzsXBBSYmj4x40nfAiMAnHzLJCIg+KPVIas3nc65QTIBKw5D8iej
-	tccN12sijNlPSKl6POpX6HiGCd/v1CxMIVwQj6k8PMLwemIy//rQe6vE52kwCcx6oI1zkpZGAVJ
-	gd8adQTA/rsa4dNrM3nGr/mX2OLT+ExcPaZMGOYL8L742Z6UeCjnLbVPlD0oZDfLzhKp7pJZhQB
-	6nWuwVC++zP8Cvss8UsMVR2kP1t0BQVKAsUvBHbCCRu0/6FVGKm+evmWBGQdAYEM4JBbOPNL3OU
-	WUuC3L5gmnW0ztgNqMxLTWYtc1IenQJTNiydEWGw9AYm5LxV8q6yfEPgKwN058vnpzqjIaAq0A0
-	gQw3vRwOOcRo3wBZrSDijbMR97W96hBO+6zLiYNu2EzbxFo/knfSSs6k7bMi5jMMgOfeuAtS1iF
-	9g=
-X-Received: by 2002:a05:6808:2389:b0:573:1dfa:f0cf with SMTP id 5614622812f47-582426e0bbfmr602980b6e.51.1797383572962;
-        Tue, 15 Dec 2026 17:12:52 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b5d06f1esm3074160fac.2.2026.12.15.17.12.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:12:51 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 18:12:25 -0700
-Subject: [PATCH v4 14/20] drm/ingenic: Unlock the pixel clock mutex only
- after preparation
+        bh=CgWv6Sj9dku5c0wYlmhwtpHHnKBODOFyw5o/ztrqyzk=;
+        b=Ie0mMM+AiK7LfzqvxUMfYp9pN+cY7QB2VdLi1H6mrnofh42w+LsRioWvN+o1CbP0ds
+         7XYmyJizJsGwKzrLogPFGIOcw7t+w3k6K722p9RsSslroWUGBPu41uS25bG7/dcCs8WK
+         quntKO58Pgos5aCt367nH1MErvf6K3Wwxgn4tvSuYizzR381bCscJ+p7lViLWRVpgXVT
+         Jn7zJhHM0dcQYM7BTXEh98fX0kVArwwkewc7AJ9LZ5WKbIsgAO1qD9hzpi87rrKRaQUV
+         xlrKlLjm7sjjAqWfaumhX4NtlBwvH5VOB3sgi0utNWq+0sxznKC632M4iWpeE6NhpF9W
+         rN+w==
+X-Forwarded-Encrypted: i=1; AL+hErEB/WeCObJIQlFYlHPJjJpPmTF+VInNNA88gFkXTSfuuv60hUdYAi1JUhorNWdyTcoz4aG3ZjDxytop@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1osuwhMW5nCFkpMacVWhO64fLf2KIlQ7z4sU70MScFtUyoYtE
+	seAA8jIGJGLI+ct26jnAaIvJGKskmIcoZwN/a0OAuD6h26q1XglkHp9xcQY8OUbYbPoKcdVeerA
+	4u1FkzKhiWkyp92/x4sCRjJuVRrhKD3o=
+X-Gm-Gg: AZFdTZc//zFPODQH+h9qx1/yRbxlt3zST2ugNFf4jlgbwbvohhRh487VjecheZ4+kCC
+	BlAEASKa+tJ96QMus93btxUMTpNgXWtZDu2TLRH+bdKfST1+IsdWaflemw9+jrn3Z7XUVrW+cM2
+	7BY9rud5Q6ly2BVPbECGjZ9kxGJIF2hQ30h+IqYZ4AoZIHiDIA89GP4xa6qKb/N/GCZDFZE0cLL
+	RlolkStQtf0e+sva4JlT6MrXE0NxCOvCsQ7MocidaBBjASZ/Dz/Y07G+wngaLyRLs1MZ42jqDWd
+	vNxzbQLE0xov95pvZYCwQz31GC21IrqCFmU4x99odhCjGfVtk20f5GV9g91ZJ1T8I9MGzha2WmJ
+	PxnUZnI1NknEhwEaK4jcT4rPi4/8K1jTPqtJyHt0R5Oyuoql87ksjdO2tF84yMpr3WfnAXpgdLO
+	BWNM04m3vY1HElh2VV4WjVzWsTDDD/Uuj9mkeWemCj+nYGbV31dhLiiGfZPFd6/Sl/zzhGCzVlh
+	YaV
+X-Received: by 2002:a05:620a:4555:b0:93f:309a:ba5 with SMTP id
+ af79cd13be357-94d4924aae6mr293779585a.47.1797395543612; Tue, 15 Dec 2026
+ 20:32:23 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -95,81 +106,66 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-clk-parent-abort-v1-v4-14-fbef37de800e@gmail.com>
-References: <20261215-submit-clk-parent-abort-v1-v4-0-fbef37de800e@gmail.com>
-In-Reply-To: <20261215-submit-clk-parent-abort-v1-v4-0-fbef37de800e@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Paul Cercueil <paul@crapouillou.net>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- linux-mips@vger.kernel.org, dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.17-dev
+References: <20261215230446.22864-1-deller@kernel.org> <20261215230446.22864-2-deller@kernel.org>
+In-Reply-To: <20261215230446.22864-2-deller@kernel.org>
+From: Max Filippov <jcmvbkbc@gmail.com>
+Date: Tue, 15 Dec 2026 20:32:12 -0800
+X-Gm-Features: Aa3M54opUf-hyIXmyc4DR-HJ4kkNgukHaa3crb2MZy25ESURkyH8qGZxXGTV4_8
+Message-ID: <CAMo8BfJ7AO9JYe3uG+D1tSebuq5TSd7jCytH39fkSzvvROOoKA@mail.gmail.com>
+Subject: Re: [PATCH 1/6] uapi: Fix struct msqid64_ds for big-endian architectures
+To: Helge Deller <deller@kernel.org>
+Cc: linux-kernel@vger.kernel.org, deller@gmx.de, Arnd Bergmann <arnd@arndb.de>, 
+	TAKANO Mitsuhiro <takano32@gmail.com>, Andreas Schwab <schwab@linux-m68k.org>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, linux-mips@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-parisc@vger.kernel.org, 
+	sparclinux@vger.kernel.org, Chris Zankel <chris@zankel.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-If an earlier notifier vetoes a change to the pixel clock's parent,
-the Ingenic notifier can receive ABORT without receiving PRE. It then
-unlocks clk_mutex even though it never acquired it, possibly while
-an atomic commit holds it.
+On Tue, Dec 15, 2026 at 3:04=E2=80=AFPM Helge Deller <deller@kernel.org> wr=
+ote:
+>
+> From: Helge Deller <deller@gmx.de>
+>
+> The comment for the msqid64_ds states that:
+> "On big-endian systems, the lower half [the 64-bit time entries] is
+> in the wrong place."
+>
+> This is wrong and does not reflect the reality.
+> Every big endian architecture in the tree has an own copy of this struct =
+and
+> stores the 64-bit value at the correct place, which is that the higher ha=
+lf is
+> stored first at the lower address.
+>
+> Drop this wrong statement.
+> In addition, add the implementation for 32-bit big-endian targets, so tha=
+t
+> upcoming patches can drop the architecture-specific headers and switch to=
+ this
+> generic header instead.
+>
+> Note that this patch does not affect 64-bit architectures since they cont=
+inue
+> to use the 64-bit "long" entries.
+>
+> Signed-off-by: Helge Deller <deller@gmx.de>
+> Cc: Arnd Bergmann <arnd@arndb.de>
+> Cc: TAKANO Mitsuhiro <takano32@gmail.com>
+> Cc: Andreas Schwab <schwab@linux-m68k.org>
+> Cc: Geert Uytterhoeven <geert@linux-m68k.org>
+> Cc: linux-mips@vger.kernel.org
+> Cc: linuxppc-dev@lists.ozlabs.org
+> Cc: linux-parisc@vger.kernel.org
+> Cc: sparclinux@vger.kernel.org
+> Cc: Chris Zankel <chris@zankel.net>
+> Cc: Max Filippov <jcmvbkbc@gmail.com>
+> ---
+>  include/uapi/asm-generic/msgbuf.h | 15 ++++++++++-----
+>  1 file changed, 10 insertions(+), 5 deletions(-)
 
-Reserve the change before locking the mutex and waiting for vblank.
-Reject nested preparations and unlock only on a matching POST or
-ABORT.
+Reviewed-by: Max Filippov <jcmvbkbc@gmail.com>
 
-Fixes: 33700f6f7d9f ("drm/ingenic: Reset pixclock rate when parent clock rate changes")
-Cc: Paul Cercueil <paul@crapouillou.net>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: linux-mips@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/gpu/drm/ingenic/ingenic-drm-drv.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-index 625ec76cf04d..9eec6ad61d4c 100644
---- a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-+++ b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-@@ -116,6 +116,7 @@ struct ingenic_drm {
- 	struct mutex clk_mutex;
- 	bool update_clk_rate;
- 	struct notifier_block clock_nb;
-+	struct clk_notifier_guard clk_guard;
- 
- 	struct drm_private_obj private_obj;
- };
-@@ -218,13 +219,20 @@ static int ingenic_drm_update_pixclk(struct notifier_block *nb,
- 
- 	switch (action) {
- 	case PRE_RATE_CHANGE:
-+		if (!clk_notifier_prepare(&priv->clk_guard, data))
-+			return NOTIFY_BAD;
-+
- 		mutex_lock(&priv->clk_mutex);
- 		priv->update_clk_rate = true;
- 		drm_crtc_wait_one_vblank(&priv->crtc);
- 		return NOTIFY_OK;
--	default:
--		mutex_unlock(&priv->clk_mutex);
-+	case POST_RATE_CHANGE:
-+	case ABORT_RATE_CHANGE:
-+		if (clk_notifier_complete(&priv->clk_guard, data))
-+			mutex_unlock(&priv->clk_mutex);
- 		return NOTIFY_OK;
-+	default:
-+		return NOTIFY_DONE;
- 	}
- }
- 
-
--- 
-2.53.0
-
+--=20
+Thanks.
+-- Max

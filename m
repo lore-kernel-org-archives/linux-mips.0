@@ -1,81 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506746;
-	b=J6TLMrTpDTjnPD7uDNONoFim0pM0u807d9LUESFgl/cRXVBGkPCpG5lGGSSuBv94lb2C
-	 rzFOoWd8zVMzXnbD0mgqFH7FHwOsEcjQkMeeqHS/sX9+hFw9X/Ek1cVcR4qP8VC7pHKTd
-	 2chgI9Nj1GMBh3/vFV/0ZixhxulvYut7vhFDj13V3uQeFUBb58tEc7Rr3iEVv5rZSJJft
-	 bFcDX43IU/pQFibHrPGvTbdF0YTFJ4Nbc2331CzhBimCVNsVhN3fb6KZRPMdnnuS0m7XJ
-	 5CdGJviVJCDjPm31LWgxN52EcRdDpOWi/6IlfKH9+8HAv6I4kB0AswD3cIca60M6o3Q==
+	t=1797513138;
+	b=ZAni+2K6WXCAc1CjIJJZE3GTt0ptIp4URYAqhmp4qOl4r6gYehicuD0SyYCdo5eHeceR
+	 JFMUTyy7v4hv6yg4fGSmArAOgmzPDdyuQas55PJVEWcdXicsr/7r1quo+wuyVGJqlhYzX
+	 HOF1T6/0zKHIjJ+h2B4InwPmDbMp+PJvkhJLDCc3Z4Ht9mejiIM1eK/wN/AffV15ykY0i
+	 doMJF6HIx53iVE4b02Tmp8827lDS4VlpeoQ43+7zs830HVPxsXXyla4ZF1L5EF1g5DtYM
+	 LAyaIVl8aHACfAuNfoYlYQnMeAaJWJz/cvHO/5lI2eKEpB6RHu9xjf7k73Nn+mEpjjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506746;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=xWo6JkRR8+ua3dnaTCj/1B+Yy0T5kL0IoXnAGRMDWYE=;
-	b=nFR0EfGz2fr8fJi8I96cG7Oz3mWvWIBMK/qPp/mHPg2oujewU+zPyL4pumgobV/WYChn
-	 c6Pvv9cUrcHKWizjeEWWKkx8iDzyS/7ZtKvNzDn9M/QQxtTyd3vglHcXrAROlmdQqv7JS
-	 dil8Y8Rs+F/POwpC8bTvBgklS+uXhr9X+NR6ieDquFHOP6k1ioHqVCFE33MQCPpwH66tU
-	 l6yKSleEz3he3pmP/TUOJ3OZr3x4DPPnGp31hSLLL0nRb9sy71IzgLXrgU7AYjutsg5vF
-	 NF5QVts1zzfnri7jyxJ1f0qNTslAIf42KSbuTH8MecFaX7AubyxEcOnRUBCx6dN5Lvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513138;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=NiNUua1gJDGf3xCw92bIloia5/NpnOthHUgywLgDKT8=;
+	b=nYg0VYPJPNKy9nAN82z0228TV2DbdtoxiYy31ZeHUC2Z88/UPZvURuW1Y1X8RpmhFRhi
+	 /bybIY9M5utsR3Sb+Z/y2FAuE52QYhUhda02DB30KcmnJ88gckDwdxGtqEjH75SrxHGef
+	 trLDm18ojiqzk554ZG4vWBa2ynAhUG6j2ChnIvKXE3WfJF+mcfOFtyzpnR1GIc8W+vFZ5
+	 ELg5zdCzsPrro19PhM+qQ4ufluM082Zm1QAdQUD67SgZGkoDlyAHj+YhY3Jv3S1S/dYmY
+	 h7VfHwuhntsZRrIPJNpc5bN3m7cwODQp8EROyeblw6O2u1QWDvRrJVtNIEJ70T5lI+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d39+NjLr;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3m7TJT+;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C46606A329;
-	Thu, 17 Dec 2026 11:25:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C46606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E822E606A329
+	for <linux-mips@vger.kernel.org>; Thu, 17 Dec 2026 13:12:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E822E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d39+NjLr
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id A5D11C072A0;
-	Thu, 17 Dec 2026 11:26:00 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 21EEE604ED;
-	Thu, 17 Dec 2026 11:25:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 86EBC103C0B34;
-	Thu, 17 Dec 2026 12:25:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797506737; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=xWo6JkRR8+ua3dnaTCj/1B+Yy0T5kL0IoXnAGRMDWYE=;
-	b=d39+NjLr6CSxMjRjVdX2BEQUdXSu91+/7sDH42wvoB8rKYROCF9C4SVK9PJOMG0pFbNEL+
-	h5i4eQorE9ujjAdP32YEve+Tz0Z8zmzaB25HdFikheYGnAfakOU588834sAyGUrWtacnDG
-	UBRzPJ+NuIo7pMQYWugXvXZpQNXOD4Zrdfjg2AoRCigtTYi2lKyjZMUgVZ5KE0RiDT/p9L
-	xEdV36Ess124EKzsSeklbm3G2kxcQCa3rQrE5i/MQ8MGk3TxvOCLRyGifCHdw/deNMVDyS
-	ybNj80NXZTPVTBKGWtkXZ3enxYjzwcGH8iv1fL8aC6mcRzqfxOR+EH7GZxC/Dw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- linux-arm-kernel@lists.infradead.org, Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Abhishek Sahu <absahu@codeaurora.org>, 
- Andy Gross <agross@codeaurora.org>, Archit Taneja <architt@codeaurora.org>, 
- Artem Bityutskiy <artem.bityutskiy@linux.intel.com>, 
- Bastian Hecht <hechtb@googlemail.com>, 
- Boris Brezillon <bbrezillon@kernel.org>, 
- Brian Norris <computersforpeace@gmail.com>, Gabor Juhos <j4g8y7@gmail.com>, 
- Guennadi Liakhovetski <g.liakhovetski@gmx.de>, 
- Harvey Hunt <harveyhuntnexus@gmail.com>, 
- Hui-Ping Chen <hpchen0nvt@gmail.com>, Linus Walleij <linusw@kernel.org>, 
- linux-arm-msm@vger.kernel.org, linux-mips@vger.kernel.org, 
- linux-mtd@lists.infradead.org, Manivannan Sadhasivam <mani@kernel.org>, 
- Md Sadre Alam <quic_mdalam@quicinc.com>, 
- Paul Cercueil <paul@crapouillou.net>, Richard Weinberger <richard@nod.at>, 
- Stephen Boyd <sboyd@codeaurora.org>, 
- Thomas Petazzoni <thomas.petazzoni@free-electrons.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Vipin Kumar <vipin.kumar@st.com>
-In-Reply-To: <20261210120417.2190495-1-lee@kernel.org>
-References: <20261210120417.2190495-1-lee@kernel.org>
-Subject: Re: [PATCH v2 00/10] mtd: nand: Fix Critical and High issues
- reported by Sashiko
-Message-Id: <179750673033.120437.2727359542153670614.b4-ty@bootlin.com>
-Date: Thu, 17 Dec 2026 12:25:30 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3m7TJT+
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4e8cea62795so385137f8f.0
+        for <linux-mips@vger.kernel.org>; Thu, 17 Dec 2026 05:12:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797513136; x=1798117936; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NiNUua1gJDGf3xCw92bIloia5/NpnOthHUgywLgDKT8=;
+        b=g3m7TJT+c88UTZ0q7FVPoxQTg53Bwg+wkPkofPpwMpXY0IYk0ZqgI8aYipRYJ2f2hN
+         Vp3nmv5II0LGri48HzHKofXDw0T6WHfqEvESSMsI5nrAy/zLxlQX6jMeZ2NJO6xIWR5d
+         l5RJYGO8HB39CHKIP98ID9BWgL0KdO6mBbwmOAhIyLeUF2bVgyWbFU4uWIwI+ubflVy8
+         VxBie9Ib0cKcFSZ93gimP/EQbiDXJIazuNt6oBa++mQe3bx1t6vSIXFCsIWD9lA7qF5k
+         aiy7kCvzS6IF+6wzPjZFXv3Gf10Z3aqiHrKddP3iN8Y49CqmcpYzsU/Da1PW8CF4t9Kh
+         bvVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797513136; x=1798117936;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NiNUua1gJDGf3xCw92bIloia5/NpnOthHUgywLgDKT8=;
+        b=yvJJSSSNAB0g00BXy0UhAQWyOeILcNdlFLOIO2ATRQUKGoXxvBtPPAjn37eyZMSJoJ
+         AivwFAKgscPGBxXbmwQ923WPLWz0juyYo/mtZzNDV3VP7cYR3qKaxCLlhiFYTwCTdYb0
+         5gqoSzj6U2I27IYipqwnmKm1tD2gx74UrYlBJnjOue7lFpF6mk7G0IW6jN+gEw5bUzQx
+         +poETRCc5ZDIi8jlIb59jR19baiApk1Og1P2le8Oi232VTIqCcI7+OvwJ60qcy8PHcz8
+         w3Hm3/dmw9tW1lULwQGSgKe8ydcUIDPupyvgoolAk5x+jD33YcV+fluPrYMB1RZcSZjo
+         XInA==
+X-Forwarded-Encrypted: i=1; AL+hErFtbZljOMSw3KxGO9LsrlJvCObYWnsXog0H1XpaeFNpLkLp0X2UpQHuQLVqzfPYK5wCHU7VPP+hVs+h@vger.kernel.org
+X-Gm-Message-State: AB4q+uHY7N1BVk7tXwIzn3B0toK0JpyIZn+LnFUhqHRZn9oIYTIvE457
+	xCe3TyRmyf6aGrajk2X3WcEyU2HFnt5vKq7VXTjEB/vrzvv5MI1KvxpS
+X-Gm-Gg: AZFdTZdkX5WOV5zc5/vIuHeoFAV04iWUo51kvsV0Ed+5+8wtTmi+tQoq1OHl4jUWQm6
+	99KJsOimbwMfaQVpfRVDWQDM6/iRSv1+94m78z062FABPx527PrVl00v4Ad86RKIPD+b+pYuR09
+	Wg0Pb9KpwtTIjG5Sv707JzTGfFx4LC8Ahom24t5IAtGoJh6ocfabWgXcg+jKgnGvxc3aOp3JZ/Y
+	4cq1zQkkP+CXtqNDTn83toisMhEFeM1b52aiy3w7OWFYYa+0NIuSEGIp5du073FpPJos6WAuEhs
+	nsniJNs6wp/E9seQJzNXd4pEZEtxbik8CMdmMYdT1usSQ87ItR5Gy8N0/tnIlWWpH1+t2m1kg/M
+	T5YyoNTWUoxnBa4lcw4F8JTe9TSWu2FydiQzm8uGd650IUj5ISbyMfhacGzivJhduCNFcrNH8X/
+	nAFzwtHVEydWnV7ZL0I5EUEju9/B6MEuwabWYI2h/XyBkX6DxXlFDKPfNjeaHo13ruz7HLpe/RS
+	TF0e0/Fn8YfRYKiWj+28mfGaZc2zxk6N0C4VCtufJY2gDFBVMsZZdT/DOOP++zqF7D7bsseYskB
+	MR2YTVB7FqcnS4Q1jYKYQqySCAZshrtiI7Fs3TSIPK/z30O2LbLL5OzOrLGnr83mXHUurUzdOV8
+	AoQOJWWxL0+I=
+X-Received: by 2002:a05:6000:2489:b0:4e3:7b17:2463 with SMTP id ffacd0b85a97d-4eb83caac3emr7030726f8f.6.1797513135945;
+        Thu, 17 Dec 2026 05:12:15 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7cesm12576981f8f.24.2026.12.17.05.12.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 05:12:15 -0800 (PST)
+Date: Thu, 17 Dec 2026 13:12:10 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Helge Deller <deller@kernel.org>
+Cc: sparclinux@vger.kernel.org, Geert Uytterhoeven <geert@linux-m68k.org>,
+ Chris Zankel <chris@zankel.net>, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>, Max Filippov
+ <jcmvbkbc@gmail.com>, linux-parisc@vger.kernel.org, Andreas Schwab
+ <schwab@linux-m68k.org>, TAKANO Mitsuhiro <takano32@gmail.com>,
+ linux-mips@vger.kernel.org, deller@gmx.de
+Subject: Re: [PATCH v2 1/6] uapi: Fix struct msqid64_ds for big-endian
+ architectures
+Message-ID: <20261217131210.0c2167de@pumpkin>
+In-Reply-To: <20261216213059.23508-2-deller@kernel.org>
+References: <20261216213059.23508-1-deller@kernel.org>
+	<20261216213059.23508-2-deller@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -85,50 +105,85 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 12:03:24 +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
+On Wed, 16 Dec 2026 22:30:54 +0100
+Helge Deller <deller@kernel.org> wrote:
+
+> From: Helge Deller <deller@gmx.de>
 > 
-> This series addresses ten Critical and High severity reports across the
-> MTD raw NAND and QPIC drivers, rebased onto mtd/nand/next.  The fixes
-> cover Ingenic BCH register offset and ECC error-correction bounds,
-> Qualcomm NAND raw codeword length, bad-block error propagation, and BAM
-> DMA descriptor lifecycle, Renesas SH FLCTL DMA completion and unmap
-> handling, FSMC dead DMA removal, and Nuvoton MA35 controller subpage
-> buffer sizing.
+> The comment for the msqid64_ds states that:
+> "On big-endian systems, the lower half [the 64-bit time entries] is
+> in the wrong place."
 > 
-> [...]
+> This is wrong and does not reflect the reality.
+> Most big endian architectures in the tree have an own copy of this struct and
+> store the 64-bit value at the correct place (high/low layout).
+> 
+> Drop this wrong statement.
+> In addition, add the implementation for 32-bit big-endian targets, so that
+> upcoming patches can drop the architecture-specific headers and switch to this
+> generic header instead.
+> 
+> Note that this patch does not affect 64-bit architectures since they continue
+> to use the 64-bit "long" entries.
 
-Applied to nand/next, thanks!
+Does that mean there is some 'really horrid (tm)' code for compat calls?
 
-[01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register offset in jz4725b_correct()
-        commit: 9255803f06a7a3f7d2a7b9f5893f8f7b2728957d
-[02/10] mtd: rawnand: ingenic: Return corrected bitflip count in jz4725b_correct()
-        commit: 7b1952f2729597268ccdc298d0460156a949887b
-[03/10] mtd: rawnand: ingenic: Bound byte offset in jz_nand_correct_data()
-        commit: 184cd7ae45c681a3b5038e23b481ae9aeb631a6d
-[04/10] mtd: rawnand: qcom: Pass raw_cw to nandc_set_read_loc() on raw reads
-        commit: 7b7ca7f8ac3d948f537174f2e0e44a6d9c197a16
-[05/10] mtd: rawnand: qcom: Propagate read errors in qcom_nandc_block_bad()
-        commit: b153952dff8d5828e27f5037028f16a357f415d1
-[06/10] mtd: nand: qpic_common: Clear and validate last_cmd_desc before submission
-        commit: 0a34028388d78efb63fbdec19936f1a8dc498d6d
-[07/10] mtd: rawnand: sh_flctl: Reinitialise dma_complete before DMA submission
-        commit: 92f22a448fd6c9a9ce784f08e4420baaac8428ee
-[08/10] mtd: rawnand: sh_flctl: Fix DMA unmap on mapping and prep errors
-        commit: 900c4944f5c3cd1a06056718fc0e586562e74b7f
-[09/10] mtd: rawnand: fsmc: Remove unreachable DMA support
-        commit: 3cbdf687b1f89f68c63685b09af2815e439afe23
-[10/10] mtd: rawnand: nuvoton: Grow controller subpage buffer for larger chips
-        (no commit info)
+David
 
-Patche(s) should be available on mtd/linux.git and will be
-part of the next PR (provided that no robot complains by then).
-
-Kind regards,
-Miquèl
+> 
+> Signed-off-by: Helge Deller <deller@gmx.de>
+> Cc: Arnd Bergmann <arnd@arndb.de>
+> Cc: TAKANO Mitsuhiro <takano32@gmail.com>
+> Cc: Andreas Schwab <schwab@linux-m68k.org>
+> Cc: Geert Uytterhoeven <geert@linux-m68k.org>
+> Cc: linux-mips@vger.kernel.org
+> Cc: linuxppc-dev@lists.ozlabs.org
+> Cc: linux-parisc@vger.kernel.org
+> Cc: sparclinux@vger.kernel.org
+> Cc: Chris Zankel <chris@zankel.net>
+> Cc: Max Filippov <jcmvbkbc@gmail.com>
+> ---
+>  include/uapi/asm-generic/msgbuf.h | 17 ++++++++++++-----
+>  1 file changed, 12 insertions(+), 5 deletions(-)
+> 
+> diff --git a/include/uapi/asm-generic/msgbuf.h b/include/uapi/asm-generic/msgbuf.h
+> index 6504d7b741ce..8d496ba5423e 100644
+> --- a/include/uapi/asm-generic/msgbuf.h
+> +++ b/include/uapi/asm-generic/msgbuf.h
+> @@ -11,13 +11,11 @@
+>   * Note extra padding because this structure is passed back and forth
+>   * between kernel and user space.
+>   *
+> - * msqid64_ds was originally meant to be architecture specific, but
+> - * everyone just ended up making identical copies without specific
+> - * optimizations, so we may just as well all use the same one.
+> - *
+>   * 64 bit architectures use a 64-bit long time field here, while
+>   * 32 bit architectures have a pair of unsigned long values.
+> - * On big-endian systems, the lower half is in the wrong place.
+> + *
+> + * Note that powerpc uses the high/low layout for both big-endian
+> + * and little-endian userland.
+>   *
+>   * Pad space is left for:
+>   * - 2 miscellaneous 32-bit values
+> @@ -29,6 +27,15 @@ struct msqid64_ds {
+>  	long		 msg_stime;	/* last msgsnd time */
+>  	long		 msg_rtime;	/* last msgrcv time */
+>  	long		 msg_ctime;	/* last change time */
+> +#elif defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
+> +      defined(__PPC__)      || defined(__powerpc__)	|| \
+> +      defined(__sparc__)    || defined(__hppa__)
+> +	unsigned long	msg_stime_high; /* last msgsnd time */
+> +	unsigned long	msg_stime;
+> +	unsigned long	msg_rtime_high; /* last msgrcv time */
+> +	unsigned long	msg_rtime;
+> +	unsigned long	msg_ctime_high; /* last change time */
+> +	unsigned long	msg_ctime;
+>  #else
+>  	unsigned long	msg_stime;	/* last msgsnd time */
+>  	unsigned long	msg_stime_high;
 

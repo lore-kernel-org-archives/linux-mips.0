@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616943;
-	b=vedk6IgwiLVR+PQxSmJYS/ryAt17gZJQ0itF6eIuHVN9rmrhhbL5QbyNrXkdYSmsXaZd
-	 Bsa4aCbcMXVC6cUWhJwoGdGf3qp5l7SDk++JWIyFIp3mSci5p/sy/WKOVmf/owc0oNqTW
-	 hvdYT0ptJmcF7xAz+rkFRj921Vzf5qU2twU4wc8o9ZH18CWtnR4xUqqwsXGHZ0B1Cbu8p
-	 egRTZqu8fkuJ6B32qbLXTKd9YNs747Uz/TXMBdxGT+iLw1Uj6392EuwPAj62kyu1RGtrx
-	 4kNzeqqJVUnFkLoLGDvyr2kyYNC3jSAAqN3Ix6h3CWXJzuELq9zCQ/xQbmEIf1jXkIA==
+	t=1797616945;
+	b=1bs2ct3hnq2F2Dz4oZjp1O8Ra5+i3+cRN/ItVrphz5BbIorYvBijbNk8GhmTqSWxpSey
+	 TYQLHVrvVt6obdQ3nn/0j8gY6uQLFBOCZKXHra+lhyoQtG6T44a5PaMla3FObwDMCZR9b
+	 Fb+L+q6cGBkS4Z26shlYyU/5z9PhSCG+BywM3IFLZLW7XTlHj9DcG4aXJhrbo4PRLkHQk
+	 kQ2kSIqPo6/TU04E8L1UwBbj+t/0aVcvvrDpC64JmpLSuagIAXgxzDR+efdzRLn8og3t9
+	 6IjPhHDJXz1e48v1nwxgjL38Pa762c5nVCE9BymPYJlMgprIelCQ0kWgk9dAJ/YuuTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616945;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZRqrmANWTtzZ1l+TiZx6+W6UrtXwz0m9d6wEDjTNd7Q=;
-	b=w47x+8gg5b8IWmWhtEMrTi/MHti6xxK3ZLuALfG3HcJctWZrLLoTtbr1rQSi9CYP7dNQ
-	 rGsCITI6D1hKdHHPrtgwVqyN0VRo5jJgt50wBhIv+vrpIB1G/YtXJ4ys3GmD4i4xtoKif
-	 dtxl40/J9d6VQpVNQ8DrsriJxK/7+p+kWV7+yBlqsAbg01XH9WLQgB2ACscRtHbiXN2oH
-	 L6UmZir35uXDOuocXhnjYSqzlMF4UBKVQWIGDHDro+Ci/KmXEHxwEmpYdKfTecKsBJDaD
-	 vvBUgDySgMWImi8NLb3ctZOJgKijGnqFERw8q4bVkIG92xH+qDQpFIte1yz+l6J0uPQ==
+	bh=hsinpO0LRvBVDbZxWZ5cXIlBhQF/tG5ff33BQO+bQfc=;
+	b=q9t/kWXJCXd98nzGJiVhMHsh2IVnRCIrtFpOckvqCMcS3eBfT6BVgPQpqk7oYsBwwmHl
+	 NQcOSdAstc/I60sQTDja0BsL28tO7JMCY1Pc9skFo54cr9znFIZq5O6HXnPT01UlWdof4
+	 7KL8e2iY7SjhbqV1Tbwt/evwYYjrDVZQxNCRlyZCTV+t+SERI5uBSBSPraI/wrR9IM67R
+	 vIubEdL6fyNNPdhL+zAMzTo20kB3+75PZwJ2TSb6GcwTVNXd/Iu9snjtHH6o7UssU3htZ
+	 /X9WUyWwla97QpwVcf5r/j5IiAw9sq1Or6h8ZO9DN33wDXbXO6sA471x2Qmj5tJY6Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VY5fgpva;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTGf8vf6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D78606A32D;
-	Fri, 18 Dec 2026 18:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC07606A32F;
+	Fri, 18 Dec 2026 18:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VY5fgpva
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23DC61F000DA;
-	Fri, 18 Dec 2026 18:02:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTGf8vf6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B0361F000DA;
+	Fri, 18 Dec 2026 18:02:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797616942;
-	bh=ZRqrmANWTtzZ1l+TiZx6+W6UrtXwz0m9d6wEDjTNd7Q=;
+	s=k20260515; t=1797616945;
+	bh=hsinpO0LRvBVDbZxWZ5cXIlBhQF/tG5ff33BQO+bQfc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VY5fgpvaeFh3tMI0T7oKhfeLU2xH6iKGXG5I9NNab7TI+wJGT4uhG/sJ90/J1dBfL
-	 IUMcd0TgP7Ox4Nfs404jmo5uo3NACDAkvueZFTvBT+OQ3w2pCdo7SMDIE3RtrVQrPQ
-	 l0z1a7TO/0DDLVrnG+8qTkTNHWAs9qPcDj93/JAyZTL6NH+YwtJfT1N+PVTlC0tKm0
-	 FINbwSJuL1AOISXZ5tTjzlJQzZEkYORLFdMsujNuYNw4fdPF0Ag1aE9cUiF0YsZMKR
-	 FWwnyJ0GuxPQQcpjbYX+MfrYNMFtHWDaP0+g2YIESidbDq579zU4cm/wwkhIYWkXU6
-	 yz9pIMiGnaD+Q==
+	b=OTGf8vf6Z6RYMXAoKPkuyS+uIuF15UQFnukc1n8rTDj36r9Jt0xAj3nZa5s1zZ0SK
+	 cPfuGsjFg5VOqHrevW7g8HkWqDdkKx5r0CPCJFGtvTWmhb4Y+VwX548YxisJQU0y8x
+	 uQao47GmCBQ7lQkdVKkQKgHqFZRcmoyRnEns1kJwuml5Cjvramkt1syIulpx1mDeHE
+	 TUag+CLUysNXXfqs/Y3Q7tBDBulNOnosHO1JQ8o3HZw32iJ05L9/LV1PUlOyIg4R5E
+	 YmmcNS9lrJFSracWDRyHHlDzvAClVu5RaAZedwdpVV1yHFomP5HzoLrKi5UCc3Ka2d
+	 31feJTuZHoZNQ==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	netdev@vger.kernel.org
@@ -49,9 +49,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	linux-mips@vger.kernel.org
-Subject: [PATCH net-next v4 10/14] net: sgi: ioc3-eth: take ioc3_lock in the interrupt handler
-Date: Fri, 18 Dec 2026 19:01:43 +0100
-Message-ID: <20261218180147.6721-11-kaloz@kernel.org>
+Subject: [PATCH net-next v4 11/14] net: sgi: ioc3-eth: unmap completed TX buffers
+Date: Fri, 18 Dec 2026 19:01:44 +0100
+Message-ID: <20261218180147.6721-12-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218180147.6721-1-kaloz@kernel.org>
 References: <20261218180147.6721-1-kaloz@kernel.org>
@@ -66,104 +66,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ioc3_timeout() can free the RX ring on another CPU while the unlocked
-ioc3_rx() walks it.
+ioc3_tx() frees completed TX skbs without unmapping their buffers, and
+ioc3_clean_tx_ring() unmaps the descriptor addresses, as rewritten by
+ioc3_map(), instead of the DMA handles.
 
-Take ioc3_lock once in ioc3_interrupt(), around the EISR read and all
-three paths.
+Keep the handles and unmap them in both paths.
 
-Discovered by an AI code review agent; the race needs a second CPU and
-was not triggered. Regression-tested on an SGI Fuel.
+Discovered by an AI code review agent. With CONFIG_DMA_API_DEBUG on an
+SGI Fuel, 20 1000-byte pings leak 20 TX mappings without this change
+and none with it.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: ed870f6a7aa2 ("net: sgi: ioc3-eth: use dma-direct for dma allocations")
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- drivers/net/ethernet/sgi/ioc3-eth.c | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ drivers/net/ethernet/sgi/ioc3-eth.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-index d4c64070b85f..e70d7a451cfc 100644
+index e70d7a451cfc..568a05efaba3 100644
 --- a/drivers/net/ethernet/sgi/ioc3-eth.c
 +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-@@ -454,7 +454,6 @@ static inline void ioc3_tx(struct net_device *dev)
- 	struct sk_buff *skb;
- 	u32 etcir;
+@@ -88,6 +88,9 @@ struct ioc3_private {
+ 	dma_addr_t txr_dma;
+ 	struct sk_buff *rx_skbs[RX_RING_ENTRIES];
+ 	struct sk_buff *tx_skbs[TX_RING_ENTRIES];
++	/* The descriptors hold these with ioc3_map() applied */
++	dma_addr_t tx_b1_dma[TX_RING_ENTRIES];
++	dma_addr_t tx_b2_dma[TX_RING_ENTRIES];
+ 	int rx_ci;			/* RX consumer index */
+ 	int rx_pi;			/* RX producer index */
+ 	int tx_ci;			/* TX consumer index */
+@@ -111,6 +114,7 @@ static inline void ioc3_stop(struct ioc3_private *ip);
+ static void ioc3_init(struct net_device *dev);
+ static int ioc3_alloc_rx_bufs(struct net_device *dev);
+ static void ioc3_free_rx_bufs(struct ioc3_private *ip);
++static void ioc3_tx_unmap(struct ioc3_private *ip, int entry);
+ static inline void ioc3_clean_tx_ring(struct ioc3_private *ip);
  
--	spin_lock(&ip->ioc3_lock);
- 	etcir = readl(&regs->etcir);
+ static const struct ethtool_ops ioc3_ethtool_ops;
+@@ -465,6 +469,7 @@ static inline void ioc3_tx(struct net_device *dev)
+ 		packets++;
+ 		skb = ip->tx_skbs[o_entry];
+ 		bytes += skb->len;
++		ioc3_tx_unmap(ip, o_entry);
+ 		dev_consume_skb_irq(skb);
+ 		ip->tx_skbs[o_entry] = NULL;
  
- 	tx_entry = (etcir >> 7) & TX_RING_MASK;
-@@ -483,7 +482,6 @@ static inline void ioc3_tx(struct net_device *dev)
- 		netif_wake_queue(dev);
- 
- 	ip->tx_ci = o_entry;
--	spin_unlock(&ip->ioc3_lock);
+@@ -618,7 +623,7 @@ static void ioc3_mii_start(struct ioc3_private *ip)
+ 	add_timer(&ip->ioc3_timer);
  }
  
- /* Deal with fatal IOC3 errors.  This condition might be caused by a hard or
-@@ -496,8 +494,6 @@ static void ioc3_error(struct net_device *dev, u32 eisr)
+-static inline void ioc3_tx_unmap(struct ioc3_private *ip, int entry)
++static void ioc3_tx_unmap(struct ioc3_private *ip, int entry)
  {
- 	struct ioc3_private *ip = netdev_priv(dev);
- 
--	spin_lock(&ip->ioc3_lock);
--
- 	if (eisr & EISR_RXOFLO)
- 		net_err_ratelimited("%s: RX overflow.\n", dev->name);
- 	if (eisr & EISR_RXBUFOFLO)
-@@ -514,10 +510,8 @@ static void ioc3_error(struct net_device *dev, u32 eisr)
- 	ioc3_stop(ip);
- 
- 	/* ioc3_close() frees the rings once no handler can run */
--	if (!netif_running(dev)) {
--		spin_unlock(&ip->ioc3_lock);
-+	if (!netif_running(dev))
- 		return;
--	}
- 
- 	ioc3_free_rx_bufs(ip);
- 	ioc3_clean_tx_ring(ip);
-@@ -526,15 +520,12 @@ static void ioc3_error(struct net_device *dev, u32 eisr)
- 	if (ioc3_alloc_rx_bufs(dev)) {
- 		netdev_err(dev, "%s: rx buffer allocation failed\n", __func__);
- 		netif_stop_queue(dev);
--		spin_unlock(&ip->ioc3_lock);
- 		return;
+ 	struct ioc3_etxd *desc;
+ 	u32 cmd, bufcnt, len;
+@@ -628,12 +633,12 @@ static inline void ioc3_tx_unmap(struct ioc3_private *ip, int entry)
+ 	bufcnt = be32_to_cpu(desc->bufcnt);
+ 	if (cmd & ETXD_B1V) {
+ 		len = (bufcnt & ETXD_B1CNT_MASK) >> ETXD_B1CNT_SHIFT;
+-		dma_unmap_single(ip->dma_dev, be64_to_cpu(desc->p1),
++		dma_unmap_single(ip->dma_dev, ip->tx_b1_dma[entry],
+ 				 len, DMA_TO_DEVICE);
  	}
- 	ioc3_start(ip);
- 	ioc3_mii_init(ip);
- 
- 	netif_wake_queue(dev);
--
--	spin_unlock(&ip->ioc3_lock);
- }
- 
- /* The interrupt handler does all of the Rx thread work and cleans up
-@@ -546,6 +537,8 @@ static irqreturn_t ioc3_interrupt(int irq, void *dev_id)
- 	struct ioc3_ethregs *regs = ip->regs;
- 	u32 eisr;
- 
-+	spin_lock(&ip->ioc3_lock);
-+
- 	eisr = readl(&regs->eisr);
- 	writel(eisr, &regs->eisr);
- 	readl(&regs->eisr);				/* Flush */
-@@ -554,13 +547,15 @@ static irqreturn_t ioc3_interrupt(int irq, void *dev_id)
- 		    EISR_RXPARERR | EISR_TXBUFUFLO | EISR_TXMEMERR)) {
- 		/* The reset freed the buffers these RX/TX events refer to */
- 		ioc3_error(dev_id, eisr);
--		return IRQ_HANDLED;
-+		goto out;
+ 	if (cmd & ETXD_B2V) {
+ 		len = (bufcnt & ETXD_B2CNT_MASK) >> ETXD_B2CNT_SHIFT;
+-		dma_unmap_single(ip->dma_dev, be64_to_cpu(desc->p2),
++		dma_unmap_single(ip->dma_dev, ip->tx_b2_dma[entry],
+ 				 len, DMA_TO_DEVICE);
  	}
- 	if (eisr & EISR_RXTIMERINT)
- 		ioc3_rx(dev_id);
- 	if (eisr & EISR_TXEXPLICIT)
- 		ioc3_tx(dev_id);
- 
-+out:
-+	spin_unlock(&ip->ioc3_lock);
- 	return IRQ_HANDLED;
  }
+@@ -1086,6 +1091,8 @@ static netdev_tx_t ioc3_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		}
+ 		desc->p1     = cpu_to_be64(ioc3_map(d1, PCI64_ATTR_PREF));
+ 		desc->p2     = cpu_to_be64(ioc3_map(d2, PCI64_ATTR_PREF));
++		ip->tx_b1_dma[produce] = d1;
++		ip->tx_b2_dma[produce] = d2;
+ 	} else {
+ 		dma_addr_t d;
  
+@@ -1096,6 +1103,7 @@ static netdev_tx_t ioc3_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		if (dma_mapping_error(ip->dma_dev, d))
+ 			goto drop_packet;
+ 		desc->p1     = cpu_to_be64(ioc3_map(d, PCI64_ATTR_PREF));
++		ip->tx_b1_dma[produce] = d;
+ 	}
+ 
+ 	mb(); /* make sure all descriptor changes are visible */
 -- 
 2.47.3
 

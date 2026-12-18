@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617653;
-	b=VIU+xci+r86UJ+3EFgxjav9lvtcKxCPrYpwCjwe5MA1od7a//3Src2PTRxSWTWNSvQoS
-	 77ncj95XDV+rA25p6ow0pXY4D5yc16UeUQq/PQ16/uUdHMSjplrQ1Neac87Ha/vi95KT3
-	 0F8KLiuCQDcOfEQ9DQ2JjqWwKSOmshpVu+YXOr09QX9SYsCb1iIXd3TqAo6E+RwU/OSAU
-	 MJBGFPavAFfNgNzccPII8RWZcnqIutLM2rhUWQK+yTmx+vDHbZHpFbWt75UPrYFb0hoEx
-	 E5Pwkrp2pPptdHfhbHc25tgjvVKuhBxAZg5ooBen3Ma8rvHi06AhjIy9j1/F3f8DDZg==
+	t=1797617658;
+	b=u30seWcFXViSoPg1IwxXXZy9TZod5l69epUhc+l7sj4eXLRLT8lChVx7tEL/2vhAwTM5
+	 +yq+m3ZTN1yG5C/Vz9YGMcn6IgbLFKU92k4qgkjHkovhYi22aZOqf8MzHlXgpczAeKiJL
+	 cyFz6jWqqj/Zp8E2fEu/o7yQyVOriyABs/lDzQeMdBpVYFClgSJmWne2zHldNPjfprfIF
+	 nlewuEmG2oTssGGaMiyJuIi2a3nmCGh2+tG36DdxfeTa/1L/CjJekYajnbRcShKdgcGDP
+	 f3Z/A7nFQ5U2nV3teuxWf0JWSfBSdCAk+04QzGwHrK9QtXQL9Bqdw8hRIoIQy8JX2aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617658;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=b/vDHVAnq6nEdDOQLkBdDlJZild+UYu1etuMNJ9F+nU=;
-	b=b6179g106poNf0GN0NAJSYAZ1PhmKTxEy7tiTOKz41UHTK68nbVkNQrFzGw3smGVn4zG
-	 NzUyze83TssvKfKyXh9+wnEVkQ8N9uzQM3RrD+XVd2POLHP2hfyob59GhXWIs3WdaIWua
-	 j0rhIQQ2jp0dvL8a6tyDwDjReW/U/Rolzysg4mGeYLdFKkBmwzxb1nFvZpP7JyS/BOcKA
-	 Dpy17qbe9ko6tmgrzAFecKSRBnEFjDdGJkt//aDmTMULpwJCUNVC6HMaeZgnHy3Y6auzx
-	 uBAftyKqnOmhr7rLOkG6xZoGatJEZxTBTNhgJolp+Z5R5taMxLsfHHPtyXunM8KjLSQ==
+	bh=es0JR39mTF2hL7hnI0gFkdfAIh6kdZwhiVjZrtRcRZo=;
+	b=Ba16ic4QuYK9RJJBcZvuZxPaHUhZLUyqiiIcoIikdepBxFvIdhk8+yygXj2NBKmfP456
+	 0a2Ubw7n43BpplzZQ+uGS9lxu3Z+8EvckFTSkEaTvTEk3ylzKULaqOQ23IytsyktXLvsQ
+	 fXyQrwJ9e9MKqwRo5ywdfwq8lwzjRDbQqP4QZrGvK4hl5xiyPKhzU3kXCU13abBt8swK0
+	 2Yt8gxv0pqb7G9F/s903bmdOzoEHqAeKksy4Er4BjvAjnvdDNaZ3vzHlhd95Qmn8qy1i7
+	 q7I2WTzUNSZ8MOPoUdGhV+YX+chJJ7PxzZXHQIcLq2ltDLyZMPRj5nG9FKUl1wFU5OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=17R5cPhR;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2m3jAQE4;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 128BB606A68C
-	for <linux-mips@vger.kernel.org>; Fri, 18 Dec 2026 18:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 128BB606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99FE606A32E
+	for <linux-mips@vger.kernel.org>; Fri, 18 Dec 2026 18:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D99FE606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=17R5cPhR
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2m3jAQE4
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id E92AB1A1B2F;
-	Fri, 18 Dec 2026 18:14:10 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 3CB134E41A25;
+	Fri, 18 Dec 2026 18:14:16 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BCF0E6044E;
-	Fri, 18 Dec 2026 18:14:10 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2176F103C1B77;
-	Fri, 18 Dec 2026 19:14:04 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0B0746044E;
+	Fri, 18 Dec 2026 18:14:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5EB3E103C144F;
+	Fri, 18 Dec 2026 19:14:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797617646; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797617651; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=b/vDHVAnq6nEdDOQLkBdDlJZild+UYu1etuMNJ9F+nU=;
-	b=17R5cPhRhw4rnDxjPYjpUCIACpUs1wAqFf04WJ6LbuknAqzJyD2MIl879MyKl+MJQJlMgR
-	rcXKdURNvq7i7yBy42c16pUSVR4h0Nab3dXBe7DGEpuz8swPVthR5wpVCtM8k1lK01sFS/
-	8Io8LVX4/XeTj4kgLSs0lzvE8Fn18uBo5yFTK9J7FOPC7Av4vTw5RIlcGVfcffh6VO27L1
-	zxnJUzniUJkwbto7hy7D2+ctWE7WWDbG42Vih+VIM6E573XqYcHcyYQEnzZz0tsdoNvSjM
-	7lCU/jD8tEDUXLFAnXwX6waYTJ2aR+zQAs2jWbJKh7sxpDSptpv3y+5Xl7fUuQ==
+	bh=es0JR39mTF2hL7hnI0gFkdfAIh6kdZwhiVjZrtRcRZo=;
+	b=2m3jAQE4K4QEzy97h0PhUk9t1Df4+1/km+9aprs8OUVdQtWlP4jclJcG5gU6ATE7qiqI9q
+	/iENlwI+M1YRWfWOanuIU7TWj/TPG5s9jIXAp3pyV4KgXa2y2gX0RnZ/uGf+KIZhbB2GZX
+	rY3xDKwJ/SuadABxZdkmet5FxVCeJ7TND1CiPEhjgsUNVhBvfxl/iFHSYh2GZ5f9y3T/PG
+	iPbWKO6xCHWtj/ZQnCs8gaOmNZX51xAtar7kPAIC2ZzVvJLkxgp9IgmGOrZMdgPF3jTzX6
+	GRToAdKzYWvHSNBg6BrjKucEyib7tizPVqjeBfYAA+beGPt1Brvxco62ZwwsEw==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 18 Dec 2026 19:13:55 +0100
-Subject: [PATCH 1/2] MIPS: eyeq5_defconfig: drop implicit lines
+Date: Fri, 18 Dec 2026 19:13:56 +0100
+Subject: [PATCH 2/2] MIPS: eyeq5_defconfig: enable HugeTLB support
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-rt-eyeq5-defconfig-v1-1-fa76b5d6f1b9@bootlin.com>
+Message-Id: <20261218-rt-eyeq5-defconfig-v1-2-fa76b5d6f1b9@bootlin.com>
 References: <20261218-rt-eyeq5-defconfig-v1-0-fa76b5d6f1b9@bootlin.com>
 In-Reply-To: <20261218-rt-eyeq5-defconfig-v1-0-fa76b5d6f1b9@bootlin.com>
 To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
@@ -79,52 +79,36 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Applying the defconfig then saving it immediately gives a diff.
+Enable CONFIG_HUGETLBFS. EyeQ5 uses 16 KiB pages, so the huge page size
+is 32 MiB (HUGETLB_PAGE_ORDER = 11).
 
- - BLK_CGROUP is now implicitly selected:
-   commit 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP")
+With this change, CONFIG_ARCH_FORCE_MAX_ORDER defaults to 11.
 
- - NFS_V4_1 does not exist anymore:
-   commit 7537db24806f ("NFS: Merge CONFIG_NFS_V4_1 with CONFIG_NFS_V4")
+Tested on hardware; boot dmesg contained:
 
-Patch was generated like so:
+   HugeTLB: allocation took 0ms with hugepage_allocation_threads=2
+   HugeTLB: registered 32.0 MiB page size, pre-allocated 4 pages
 
-   ⟩ make eyeq5_defconfig
-   ⟩ make savedefconfig
-   ⟩ mv defconfig arch/mips/configs/eyeq5_defconfig
-   ⟩ git diff -U0
-   -CONFIG_BLK_CGROUP=y
-   -CONFIG_NFS_V4_1=y
-
-(Sorry for the weird git-diff, checkpatch complain and advised against
-inserting git-diff formatted lines in a commit message, even when
-indented.)
+However, keep CONFIG_TRANSPARENT_HUGEPAGE=n which causes crashes on THP
+faults. We'll see that later (next year).
 
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/configs/eyeq5_defconfig | 2 --
- 1 file changed, 2 deletions(-)
+ arch/mips/configs/eyeq5_defconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/arch/mips/configs/eyeq5_defconfig b/arch/mips/configs/eyeq5_defconfig
-index 6688f56aba1c..cfb838079d59 100644
+index cfb838079d59..d939fa2ec973 100644
 --- a/arch/mips/configs/eyeq5_defconfig
 +++ b/arch/mips/configs/eyeq5_defconfig
-@@ -6,7 +6,6 @@ CONFIG_TASKSTATS=y
- CONFIG_IKCONFIG=y
- CONFIG_IKCONFIG_PROC=y
- CONFIG_MEMCG=y
--CONFIG_BLK_CGROUP=y
- CONFIG_CFS_BANDWIDTH=y
- CONFIG_CGROUP_PIDS=y
- CONFIG_CGROUP_FREEZER=y
-@@ -102,7 +101,6 @@ CONFIG_UBIFS_FS=y
+@@ -97,6 +97,7 @@ CONFIG_MSDOS_FS=y
+ CONFIG_VFAT_FS=y
+ CONFIG_TMPFS=y
+ CONFIG_TMPFS_POSIX_ACL=y
++CONFIG_HUGETLBFS=y
+ CONFIG_UBIFS_FS=y
  CONFIG_NFS_FS=y
  CONFIG_NFS_V3_ACL=y
- CONFIG_NFS_V4=y
--CONFIG_NFS_V4_1=y
- CONFIG_NFS_V4_2=y
- CONFIG_ROOT_NFS=y
- CONFIG_FRAME_WARN=1024
 
 -- 
 2.56.1

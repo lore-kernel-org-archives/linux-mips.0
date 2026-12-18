@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581466;
-	b=HKSZAMi3QEik816HGowQd4bHZ+mhdqxT8liGrMaWTS/SPK3Le/4fNkmx3OQKP3b/tkiF
-	 mEUH3PA7GcPiJ0uZWLzQH3bXbt8Rm2RBFvY57+gBzI1CIjnQUfN+YJjgcGPrmciE3nkJw
-	 KvuWrt0G7GNn1LVKXFq4QzlDcaqZP22qGUHKaosFMBkXtG0imPOEfL/8/BT6eNm+k4jtA
-	 XarqRFvfFkOC0xtIpee7sw1rH5RC4Ytzm/ZfIbTAPij4NpbhI+OJOujT3oGk8xc32yH3p
-	 E9bjTj6VIBzl1xiGiRsrlQdZAkm/47dsbcsq5X8qgfi0UMq4KAzpwDI2C2yX/ofWDfw==
+	t=1797581468;
+	b=Mc6shRUs/NkcVSjwPz5VtaZ/IIWPBC9CgDbSDCIqmeYGFeVSrn5e+vJxRoKvOikaaV4W
+	 TSnCp8mnQk601tBCM9E9re9lfZOPlL1ca1zGkGLWnsdWbfBwS7TrHZ+mE1Jzj2qpXT3MZ
+	 5ye9qjSymfAB5EaKOCMINnPXshfbYqcnClsl82ReZFM/y/NMD1oljhsLG5Wf7ABP74S3E
+	 wbTdK0FkwHsa3H8PnYA8/k0vGh4hrcB7an5Ch+orm52d3lofSJY/vh5cokrDpjtMw2hnZ
+	 jbjozZQF0gKBnST0EzSKfju6tuEnHKUOxAOf3z9BacKc4MZehDbcUvt5QTV0i4t1xGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6c1fDvQBxPTjRaLjsWocsXGEmUtIG/R/P+MMWVNIE7I=;
-	b=vbVOpKz2G1BguNuxXPuUyTVgM6hOO7fejjBsemZpBm76ascIYpItuEy2G8siDbk93LNt
-	 navXubjOVeGZ5FYe6rC8Ntg4gWhienj40eDUzNMKSrRgKJ7sf/6sZf9K7m5TSbK/x3RMb
-	 SnbSeJ90vRHJSk0IYPQYD0q1tud5CU++m55xnuBJ0ojRm8n8J4FqeE9eyu0oqppKrSKr1
-	 pmIUZlGREJAdH+IWoC7jP73lLrI/prJY7Gzo+XAXfS43s/a2tjeaNNza0ZNmSpQVXgJ6w
-	 vpKe42FMOtVcyluThePHFD32Cu71ak7RZn9czBTgu55+6REWoARVz96HQ+ao+PnGVxg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tjx5dv6uZvb/vwb5KAE4Frc1aGB1S5NoGcd2IXe8W+g=;
+	b=hgLoQGWQAhPKm14ok1XLRNoHodCkmbZe+gx//p3Pm4lyxFVEVehuwyJfDLYq1dXco+WA
+	 DMiIyD00hpB8cX3kXaTwUAWoQVTNzcNdCMlmpqVucbMeJseg9ZWfGhlQxk5endGbiViji
+	 jjfZNKhoiHHeP7SFOnoXyaQ36bfcZ+kRuHVFhDLtDO7FwcQ50SkgmdgB/dTAR4Uddq0Ns
+	 CVixpsi6Wah1gYqDjJAhoPd5u4ifr6lsjRilv+dMl8SbywAWKjmxSQ0tf/XJO3+d3kEur
+	 9WGJXG9OfURp5JWiIMSnVbp8xmH9SGDEm3tzu6lBhS+HLFmrVYmCgJYvVgg6Q30F80g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1ufRSVz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POdGJQLD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0498606A331;
-	Fri, 18 Dec 2026 08:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE85A606A32E;
+	Fri, 18 Dec 2026 08:11:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1ufRSVz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D68421F000D9;
-	Fri, 18 Dec 2026 08:11:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POdGJQLD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D8EF1F000D9;
+	Fri, 18 Dec 2026 08:11:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581465;
-	bh=6c1fDvQBxPTjRaLjsWocsXGEmUtIG/R/P+MMWVNIE7I=;
-	h=From:To:Cc:Subject:Date;
-	b=i1ufRSVzuD/GeuIFBHM1SwXEl7i3jiqKYAjbaOmMFH1aQVfScbBaTn8GwUjNf+T4o
-	 ZREhhKKp5UCulawJXvmFxMjUP4jBHwS3vbA1DFo3cgzwU7iTclNNNfkz6XCyPTfP97
-	 atL6hGiDlAb5vFoPgdilMoN5P2bbhjLgwDZ203oD6JPrfyJj8BXnDqudeFqPDv/xCU
-	 qZAGB1FBHbk8xIJiyG94JtYt/w06BbIAqQtz/BPi+JYfs1Fdu6TENRFWsc9yAwJ5uR
-	 Pz2S/44+W4B2B8/PtcA3QMk3t12iW1LXmX9DbpunQv2yhspv/S+5BolR8cAFiPGt1g
-	 y29VkY/o2eW8Q==
+	s=k20260515; t=1797581468;
+	bh=tjx5dv6uZvb/vwb5KAE4Frc1aGB1S5NoGcd2IXe8W+g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=POdGJQLDDL9fPVtuPjBI5KFQJoTdVOBh0Sqy7mMEIj3S3mKkCU64dcQXrA87nQGWv
+	 mlAx1W19QjSbRaR+cCZAuuu28uM+hcwg7NvA4Lq29VVoM7gFDw8iE/L0jxrwcSW1yO
+	 UiXzLNtVjgOhC0ZKXemubSwNV/g9Oeb6+hg4+87NKTSncK5W64rT7E+cVYVrW14Iak
+	 BJa7+PHCScTpdzdldUmZqMr4FwGOA1rU8iNywLesKndCIqy+cEf7NcXq/FYFPV5u9V
+	 b2ZofCj2RpcuUNQukdd/Hlb4JmDkqnaaZEiIipwjJ+YYncC8h8ZUAsJy2obp7oJx6a
+	 2DLQ1Dtlmr0fw==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	netdev@vger.kernel.org
@@ -48,10 +48,12 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	linux-mips@vger.kernel.org
-Subject: [PATCH net-next v3 RESEND 0/2] net: sgi: ioc3-eth: two changes for the IOC3 on SGI IP35 machines
-Date: Fri, 18 Dec 2026 09:10:57 +0100
-Message-ID: <20261218081059.25332-1-kaloz@kernel.org>
+Subject: [PATCH net-next v3 RESEND 1/2] net: sgi: ioc3-eth: apply the DMA attributes only to 64-bit addresses
+Date: Fri, 18 Dec 2026 09:10:58 +0100
+Message-ID: <20261218081059.25332-2-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218081059.25332-1-kaloz@kernel.org>
+References: <20261218081059.25332-1-kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -63,39 +65,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These two changes prepare ioc3-eth for the IOC3 of the SGI Fuel,
-which sits behind an XBridge and has no MAC PROM. They were part of
-the IP35 support series, which hands the IOC3 window addresses; its
-next version attaches the MAC property. Neither side has a build
-dependency on the other.
+A Bridge 32-bit direct window address carries no target widget, so
+DMA attributes OR-ed onto it aim it at widget 0. IP27 and IP30 only
+hand the IOC3 64-bit direct addresses; IP35 will hand it window
+addresses.
 
-v2 was tested on an SGI Fuel with the IP35 support, where the address
-comes only from the property, so the new order in patch 2 is not
-exercised there.
+DMA through the window takes its attributes and barrier only from the
+slot's Device(x) register, where no in-tree code sets them. ERBAR stays
+0 for a window address, as its upper bits would make the last RX store
+a widget 0 address.
 
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
-Resend of v3 on current net-next, no changes.
+ drivers/net/ethernet/sgi/ioc3-eth.c | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-v3: https://lore.kernel.org/netdev/20261128155146.2836-1-kaloz@kernel.org/
-
-Changes in v3:
-- Patch 1: message only; it now says that window DMA takes its
-  attributes and RX barrier from Device(x), where no in-tree code sets
-  them, and why ERBAR stays 0.
-- Patch 2 reads the device property before the 1-wire PROM, and its
-  message names the board.
-
-v2: https://lore.kernel.org/r/20261116102115.27574-1-kaloz@kernel.org
-
-Imre Kaloz (2):
-  net: sgi: ioc3-eth: apply the DMA attributes only to 64-bit addresses
-  net: sgi: ioc3-eth: take the MAC address from a device property
-
- drivers/net/ethernet/sgi/ioc3-eth.c | 29 ++++++++++++++++++++++++-----
- 1 file changed, 24 insertions(+), 5 deletions(-)
-
-
-base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
+diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
+index ee284a4f75ff..8ea6a54d6da3 100644
+--- a/drivers/net/ethernet/sgi/ioc3-eth.c
++++ b/drivers/net/ethernet/sgi/ioc3-eth.c
+@@ -152,19 +152,37 @@ static inline int ioc3_alloc_skb(struct ioc3_private *ip, struct sk_buff **skb,
+ }
+ 
+ #ifdef CONFIG_PCI_XTALK_BRIDGE
++/* A Bridge 64-bit direct-mapped DMA address carries the target widget in
++ * bits 63:60 and the DMA attributes below it.  An address in the 32-bit
++ * direct window carries neither, so attributes OR-ed onto one form a
++ * 64-bit address aimed at widget 0.
++ */
+ static inline unsigned long ioc3_map(dma_addr_t addr, unsigned long attr)
+ {
++	if (!(addr & PCI64_ATTR_TARG_MASK))
++		return addr;
++
+ 	return (addr & ~PCI64_ATTR_BAR) | attr;
+ }
+ 
+-#define ERBAR_VAL	(ERBAR_BARRIER_BIT << ERBAR_RXBARR_SHIFT)
++/* The RX barrier's upper address bits follow the same form. */
++static inline u32 ioc3_erbar(dma_addr_t addr)
++{
++	if (!(addr & PCI64_ATTR_TARG_MASK))
++		return 0;
++
++	return ERBAR_BARRIER_BIT << ERBAR_RXBARR_SHIFT;
++}
+ #else
+ static inline unsigned long ioc3_map(dma_addr_t addr, unsigned long attr)
+ {
+ 	return addr;
+ }
+ 
+-#define ERBAR_VAL	0
++static inline u32 ioc3_erbar(dma_addr_t addr)
++{
++	return 0;
++}
+ #endif
+ 
+ static int ioc3eth_nvmem_match(struct device *dev, const void *data)
+@@ -727,7 +745,7 @@ static void ioc3_init(struct net_device *dev)
+ 	readl(&regs->emcr);
+ 
+ 	/* Misc registers  */
+-	writel(ERBAR_VAL, &regs->erbar);
++	writel(ioc3_erbar(ip->rxr_dma), &regs->erbar);
+ 	readl(&regs->etcdc);			/* Clear on read */
+ 	writel(15, &regs->ercsr);		/* RX low watermark  */
+ 	writel(0, &regs->ertr);			/* Interrupt immediately */
 -- 
 2.47.3
 

@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616949;
-	b=sGbXCcAATY4N/9PCo1qFdmhsdv1qYl05axq7Ktitbl0bU/x5KnkRcIhpQ3Vn3XsKNYWT
-	 ciyJJQmrKZVS29onLcDtTKdDJBGY2huYTfYN37oOlFqWPI4RAMVxlGCzsVVqHsOMXjH5x
-	 bueKOcpAWwu0byyPHgw3ew6/rf4wX22k9Iyd4mnUIxS/FVQp83yD2f5wgWRvQL6dg9JeW
-	 f6WHm54W6MfP1FubJEtWHb8OhKfUUxK7+q7V/b1RuaIqOZQpkKzJAwJ9WIlH/YVC7HPxk
-	 u+JVBLi2peicRFH3/H/m5rVBr0YIJ4EM5jdHY1jTaIt/UDeIk7vyw9lCp2VQZwj6sIw==
+	t=1797616951;
+	b=rUO8cx9XMC1yqTwwc2eWi5UuDVBPjjO7w/H7+nuZ8y7QiPFJq0ncENfaA9QtUVQv0OUy
+	 0lK5p5FaqOPa10V33A+aeOk2fQxBQdawt4DSGdXFlBuqO61j7AXKTMOMD+E8AVgSdY6nf
+	 6Jap84Wu15nDgDeVFDeauEClR41sMJPrQK7ENKytfak8gk3ofZ8Ieg6qvyRCkBNSKdB0m
+	 EjCgpCkor/J5EOHZxQqhPMpwhMqC9vMyhk0QVnKam8BEohRJ/bxT6YDlnaUyaN+rANcHz
+	 2nHOMwD8fRYvOSdgz4gAOR9upKkrfMoJ/hwzprihxJw4GHLG+qg/kkNnkIwqbQfciAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EsjBoXBFOz0/i/51JG07Zpt/9G+oIlOK262qprzBt1w=;
-	b=V0QT5tiF6XuYIMFguQTJsbulz2oHB7iftgcWqsaWSEOPn60EQGqBfgWTPYdHD0KEJTHV
-	 eR80OCwhGCQq2aaRRwhIvcs6c7p1xLVLgboXGZ+t0OjC3QBrx0lEymz0dgyie4NMcZNWu
-	 wo6h3uoAxiA5XCkBLhKMXO1znkbOuDAwe+etdyboaaQ40N2uZ8cmOFn60EAIxinOYYsJg
-	 Dei+Gl0jdeUxtJYvLFU+mFZype366sSSaBi0/wCrGKPE+F05VOdBBvwHlb1aW9qoOZxhW
-	 3oTnvq2H5NinxWNFV0MWd4nfiOnWPdPZMv+e8iDSfTmtbcWSpVvLcoASr4zBT3o/TtQ==
+	bh=JIsnfqk1X0+kWje+ggSXLuDkm1shshub4XO+ZNbNY68=;
+	b=MdnuMk6WBQ7GMGFILDtEBlXcWDzsqCe/O/Fgz/Z0IonyKRaUHD4PLHnRQotfAEy3WARn
+	 /dF2EVoxDubB3sF5EsBwgAadqnHYKURo3ptnrAzUmC4Glk7lmpxUYOwL+qpLlC/ifXFwK
+	 Uwr8n+cJDqSe+gL1yiBccvtBw+eevbkIBkeYy2rqypzhC2XPRRM5VtaB4pQWJapjOfgLU
+	 mBbYUVJiX/LrCaPgIoNhBFgcstuD+RFnZvZJMArPicdzNOLUBirAXeKdD9f5xp7YbjgaQ
+	 JFilt4xDwylbXtlQNtj4HZ4CFOqPH0jOfmIEeLV/FdFyKbTb2EfhN7rR+sJlWYEcOWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hal5jqby;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGAtM41U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED04606A331;
-	Fri, 18 Dec 2026 18:02:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71828606A32D;
+	Fri, 18 Dec 2026 18:02:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hal5jqby
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35711F000D9;
-	Fri, 18 Dec 2026 18:02:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGAtM41U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D29DC1F000DD;
+	Fri, 18 Dec 2026 18:02:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797616948;
-	bh=EsjBoXBFOz0/i/51JG07Zpt/9G+oIlOK262qprzBt1w=;
+	s=k20260515; t=1797616951;
+	bh=JIsnfqk1X0+kWje+ggSXLuDkm1shshub4XO+ZNbNY68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hal5jqby2+ynezwoS4Pbzq9SMzRfNkBW6Z2ZBEqO/Z8abq7rk5PiGZZRKCz4VA7DX
-	 HIY8dokE9Hv8BszKJZM1PI2iWbuMfGBAYFa9Q0oOPigJyDtONTQQleM8dCNRGplqZK
-	 OHRZxHYEMFwAKSuQUCqoCQhiSb8hOvcDGZfgGuEjh61PsmvyG0bCOohyHNZfqVZ0Bd
-	 78rtgV6rakC7/IpVz60aDeswbJYQGfSeLW44pSE4LTtdtEU+v6GNX7tNRzCoJMHqOn
-	 YnOqhcLHJmSkF3ccJe07AtfRLIn90bjDZ2/9y7QGXPSLYKOIAYJyRF23HgoxUV3Agt
-	 1KLdFHSQ0TtFA==
+	b=AGAtM41UISnX1CxSDNN2EcuM2e4zSDMOx6gPQ94evlqYyWoe0Pobim06Ukn/qxTRa
+	 gKP9RVUFCCxcO0a6A6Fl8zllXgaIHGSP/G7VE+e0CSKCDv4sBH0UnkS8PWueM52Isu
+	 ZA2ZNAn12Gv+RD1Rze7qZTibgpcV2o0rTH9kneuDVnfTd93Z+JXwwZbvEScVJw5Zdr
+	 yvXz06ofEdkbQqoKdH/Fy1qIJGe8WaLFRh9rp6KKzaDtJWwYOSA/UuFtZ9Cdn/oj6S
+	 WiXf7yZGUEwoV/jlSiVfLGQeffE0X2gK8D14BclUHJWRyCHtw9rY4nI5DqA+TxnyUh
+	 6XDmoJ2n2Sa9g==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	netdev@vger.kernel.org
@@ -49,9 +49,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	linux-mips@vger.kernel.org
-Subject: [PATCH net-next v4 12/14] net: sgi: ioc3-eth: bound MDIO waits, scan for the PHY only in probe
-Date: Fri, 18 Dec 2026 19:01:45 +0100
-Message-ID: <20261218180147.6721-13-kaloz@kernel.org>
+Subject: [PATCH net-next v4 13/14] net: sgi: ioc3-eth: set ETCSR in ioc3_start
+Date: Fri, 18 Dec 2026 19:01:46 +0100
+Message-ID: <20261218180147.6721-14-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218180147.6721-1-kaloz@kernel.org>
 References: <20261218180147.6721-1-kaloz@kernel.org>
@@ -66,107 +66,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ioc3_error() and ioc3_timeout() rescan for the PHY. On an SGI Fuel
-without this change, a reset spun with IRQs off for the 2 s an MII busy
-bit was forced, and with no PHY answering, phy_id -1 reached the link
-timer.
+Only the link timer writes ETCSR, which EMCR_RST resets, so after
+ioc3_open() and error resets the MAC uses reset inter-packet gap
+timings until the timer runs.
 
-Keep the probe's PHY and bound the waits.
+Set it in ioc3_start() and hold ioc3_lock across the timer update.
 
-Discovered by an AI code review agent. The busy bit and the missing PHY
-were faked by a modified kernel; with this change, the longest MDIO
-spin was under 5 ms and the PHY was kept.
+Discovered by an AI code review agent. Tested on an SGI Fuel with a
+kernel modified to inject an error reset and read ETCSR back: it read 0
+after open without this change, the programmed value with it.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: 34a568a244be ("net: sgi: ioc3-eth: Remove phy workaround")
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- drivers/net/ethernet/sgi/ioc3-eth.c | 31 ++++++++++++++++++-----------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ drivers/net/ethernet/sgi/ioc3-eth.c | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-index 568a05efaba3..f0aeeaee548c 100644
+index f0aeeaee548c..97edd40890af 100644
 --- a/drivers/net/ethernet/sgi/ioc3-eth.c
 +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-@@ -33,6 +33,7 @@
- #include <linux/mii.h>
- #include <linux/in.h>
- #include <linux/io.h>
-+#include <linux/iopoll.h>
- #include <linux/ip.h>
- #include <linux/tcp.h>
- #include <linux/udp.h>
-@@ -256,6 +257,14 @@ static int ioc3_set_mac_address(struct net_device *dev, void *addr)
- 	return 0;
- }
- 
-+static int ioc3_mdio_wait(struct ioc3_ethregs *regs)
-+{
-+	u32 micr;
-+
-+	return readl_poll_timeout_atomic(&regs->micr, micr,
-+					 !(micr & MICR_BUSY), 1, 1000);
-+}
-+
- /* Caller must hold the ioc3_lock ever for MII readers.  This is also
-  * used to protect the transmitter side but it's low contention.
-  */
-@@ -264,12 +273,15 @@ static int ioc3_mdio_read(struct net_device *dev, int phy, int reg)
- 	struct ioc3_private *ip = netdev_priv(dev);
- 	struct ioc3_ethregs *regs = ip->regs;
- 
--	while (readl(&regs->micr) & MICR_BUSY)
--		;
-+	/* The mii library takes any value as register content.  0 reads as
-+	 * no PHY and no link, and adds no BMCR bit to a read-modify-write.
-+	 */
-+	if (ioc3_mdio_wait(regs))
-+		return 0;
- 	writel((phy << MICR_PHYADDR_SHIFT) | reg | MICR_READTRIG,
- 	       &regs->micr);
--	while (readl(&regs->micr) & MICR_BUSY)
--		;
-+	if (ioc3_mdio_wait(regs))
-+		return 0;
- 
- 	return readl(&regs->midr_r) & MIDR_DATA_MASK;
- }
-@@ -279,16 +291,13 @@ static void ioc3_mdio_write(struct net_device *dev, int phy, int reg, int data)
- 	struct ioc3_private *ip = netdev_priv(dev);
- 	struct ioc3_ethregs *regs = ip->regs;
- 
--	while (readl(&regs->micr) & MICR_BUSY)
--		;
-+	if (ioc3_mdio_wait(regs))
-+		return;
- 	writel(data, &regs->midr_w);
- 	writel((phy << MICR_PHYADDR_SHIFT) | reg, &regs->micr);
--	while (readl(&regs->micr) & MICR_BUSY)
--		;
-+	ioc3_mdio_wait(regs);
- }
- 
--static int ioc3_mii_init(struct ioc3_private *ip);
--
- static struct net_device_stats *ioc3_get_stats(struct net_device *dev)
+@@ -576,8 +576,6 @@ static inline void ioc3_setup_duplex(struct ioc3_private *ip)
  {
- 	struct ioc3_private *ip = netdev_priv(dev);
-@@ -528,7 +537,6 @@ static void ioc3_error(struct net_device *dev, u32 eisr)
- 		return;
- 	}
- 	ioc3_start(ip);
--	ioc3_mii_init(ip);
+ 	struct ioc3_ethregs *regs = ip->regs;
  
- 	netif_wake_queue(dev);
+-	spin_lock_irq(&ip->ioc3_lock);
+-
+ 	if (ip->mii.full_duplex) {
+ 		writel(ETCSR_FD, &regs->etcsr);
+ 		ip->emcr |= EMCR_DUPLEX;
+@@ -585,9 +583,6 @@ static inline void ioc3_setup_duplex(struct ioc3_private *ip)
+ 		writel(ETCSR_HD, &regs->etcsr);
+ 		ip->emcr &= ~EMCR_DUPLEX;
+ 	}
+-	writel(ip->emcr, &regs->emcr);
+-
+-	spin_unlock_irq(&ip->ioc3_lock);
  }
-@@ -1150,7 +1158,6 @@ static void ioc3_timeout(struct net_device *dev, unsigned int txqueue)
- 		return;
- 	}
- 	ioc3_start(ip);
--	ioc3_mii_init(ip);
  
- 	netif_wake_queue(dev);
+ static void ioc3_timer(struct timer_list *t)
+@@ -597,8 +592,9 @@ static void ioc3_timer(struct timer_list *t)
+ 	/* Print the link status if it has changed */
+ 	spin_lock_irq(&ip->ioc3_lock);
+ 	mii_check_media(&ip->mii, 1, 0);
+-	spin_unlock_irq(&ip->ioc3_lock);
+ 	ioc3_setup_duplex(ip);
++	writel(ip->emcr, &ip->regs->emcr);
++	spin_unlock_irq(&ip->ioc3_lock);
  
+ 	ip->ioc3_timer.expires = jiffies + ((12 * HZ) / 10); /* 1.2s */
+ 	add_timer(&ip->ioc3_timer);
+@@ -787,6 +783,7 @@ static void ioc3_start(struct ioc3_private *ip)
+ 	writel(ip->tx_ci << 7, &regs->etcir);
+ 	readl(&regs->etcir);				/* Flush */
+ 
++	ioc3_setup_duplex(ip);
+ 	ip->emcr |= ((RX_OFFSET / 2) << EMCR_RXOFF_SHIFT) | EMCR_TXDMAEN |
+ 		    EMCR_TXEN | EMCR_RXDMAEN | EMCR_RXEN | EMCR_PADEN;
+ 	writel(ip->emcr, &regs->emcr);
 -- 
 2.47.3
 

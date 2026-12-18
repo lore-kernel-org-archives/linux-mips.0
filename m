@@ -1,73 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581676;
-	b=CyQhcRe8RFZDKTfOsgdsa0hqchpihzflUGI/8G7x6JgbWAVBhburm0EE9s+7iYouQbA6
-	 /dfHBl76P0JkItgUFr5d8PqYiYVbiknESGBF0h+hHEgZ7fS5eN76d3mrKtgbVh5eEIUod
-	 ndE9wVJZjBjiWKUlB63uwqJRgUOzgmKDLuMLjbZLHNz9BKd/3sQqHu042jgmn1B9Br9Y6
-	 ugsrBYXchETD/rda24/KbCyGqpDi3MDSaZPCPjEd1/6ay9NSBdeLuNmdYm/gbKbhMGRo2
-	 z0QDAI0cW/KzxT5ZnxukhntuUtPenGUzHIuFF+rKM/IhPa0cWsrvsagOI4N6JQ0JjSQ==
+	t=1797585132;
+	b=Bm0dEB+qC+1XcEJgmDte5iOK0zjGJmsaXcCCVsh4JH5r6teOLazYnvFJLgLzbzzFQqqk
+	 ODnBT73fukDvV5Rmn+NK67SDkK0mvpU3P9Rz8RcO3j5hUvPxW/V2YxY3jTLO5JbcuE9lx
+	 iJBi811EGd99kxB4rBa1ipJrLqWHbzpy3ceBYJNE5na2i4Y3RMrfwX/bRyDDafnYS/IX0
+	 AdF5yP9rjbiv4EmjXvKoE8IR5azQX9mfivwo3nQvupKbvKiWG7UJQclybLAIs1hoWANnp
+	 VeFydUOgHV60HjYlwoTuWOJ7fUSZ+0SYaSRiWGycngX0Jsz1IoRZNMErUqiNmpo59/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581676;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=zv2Nlfepk0PUjA9DRvI+0tHAWNh0Y/iaxgo/qNo07ZQ=;
-	b=weirJvaXn9UQ24QsRwxGVZhzKemeoyWwgg6MkGcOteAOttjWhAkbawgKeUCmViSrvUsf
-	 vm+2XzJ9eRtuNiTv1BLwHu8d6WfXRQvhQd6xInpHMblYe9sdfWci88e84/1xwJL1tOzwc
-	 /fugUWyVVqzKCyTbPO72twlEiFWhP1MxWOQxeFPOTjWi/zDefKk1R9VbpOnCBDM2Q5F8h
-	 BkUOXEo94K46EknzgS4SZH90l+ktYPQDJqMDKgdvFGoqDF0futX/JurZMsVx81VU7q3Ks
-	 b//siVc7FVJwqWXvGIkXTMt3f/FCP+FZRCH7y5WeSgYFSvgmbAbPQEQu23j7mwpKBzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585132;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=zy4gzn5108PKD/QZbZ/wYZ20obQrfXVnshLJYklcPCQ=;
+	b=AR9F33lbV5unZM3zp1CHSlcfS5uMYIxEUB3eDy8h7kOsggKIrEiJNbMUrRvg594ywkbg
+	 X8OPVCrvKrbOTY9iLLQ0RO8EaAxhrGd5Lz9IkyPPKbKXw4LFRdAbQs/1Q8co7wuUmKJ/b
+	 vkYN2ver+Ay3wTxNqwGMH2oLsD4Ejp5HzuNXvDbRj0xEEIqmWGnldtvzBjalDaaXgl/xx
+	 YAAfGUVmL9LwyFnnbp+k4XdqlCCIG+UycjnMaZdpBLATe6fQ7Wy6ZgCzl0bSG9VscXiW9
+	 T28JaGrYs+5Z/TOfFbLbLHxlk+3H+BQWUTIuAAP4f04uyVsD7oK3cYvwk8OfsDLaJZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPX3OVN2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3+j9ogC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BD4606A32D
-	for <linux-mips@vger.kernel.org>; Fri, 18 Dec 2026 08:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D90D606A32E;
+	Fri, 18 Dec 2026 09:12:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPX3OVN2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35B2F1F000DA;
-	Fri, 18 Dec 2026 08:14:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3+j9ogC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A332D1F000DA;
+	Fri, 18 Dec 2026 09:11:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581675;
-	bh=zv2Nlfepk0PUjA9DRvI+0tHAWNh0Y/iaxgo/qNo07ZQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=kPX3OVN2ZQNSvvv4TjvalDuzTa3Q2kgqCKzRAoF1MNnff5vyDIgrwTG4g+nqXK+hd
-	 2cr05cx7lK18n0d7zQRGAbYHfsipqF+GxSCj/5eIcVjr+vRIJMvE51kRlcJLIeRiBl
-	 DUufsZ1v0s5mDC9mCndfoegjfQ/1ae/Q9T0fLq3pTtHEdEQEHBkzQILYM6jqDcRwm9
-	 qejSMJh18Lm9FuGYHSF1Xhp/PyN91cYm19I40l7LR06YDVtyJp/poFPx9U5DkPzmo3
-	 cbyfyWhC9Y42vBuIyhJMhrHRI/+LmrC+HrcU9vXe5Vd0PLBT+ZKM19yFD8vGZlQ42Q
-	 I66c7xEi6kRfQ==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 6DB4C198003A;
-	Fri, 18 Dec 2026 03:14:33 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Fri, 18 Dec 2026 03:14:33 -0500
-X-ME-Sender: <xms:Z-skayXMB9R4tgzb1PxbuVS4nX41VFAF3CKr-SCJw-L3tIW4tqB3cA>
-    <xme:Z-ska5b9ZWyuSfYcIubYYHmmNyu7Ia7BDrRxWXIbLgEikqdZwFb-tdjwq8vq7LGav
-    nvB5JY1RSYUUDqcBy5InjhX6ZEXxnzhfk2HMvrDuM4zBc3CSfa6NaHE>
-X-ME-Proxy-Cause: dmFkZTGZ6AuVyRa2vDO/ha9qjkmgsq6jz8ckFIS5EYqfjuKsjV3t/U1pQjezpj3EukZ+Ir
-    O7Sa7/2tQ8NMwTTemUT2VkagQubhZrmm6ihEgRqfjUmNcaGBwrITGpwSxOthSER+TIaXXX
-    2ZJ2USAODuUz+KstYXBmgDFG46w/rq7G8GUsPHhMHhHtq0FTeHEchZsW4km5pmZQSKoTTJ
-    rKR1XsJOIacDIR72hka4+4HiU1BqKRzanEDNvAaecB3cjUJHOdyvIosSCO+aOcFP3r1OHW
-    e9aMJi5lDvqd1iTEJVV7MDSngneUTaemkFVxglPXmo6Ff4/X62EJs50vl/rc7dod7AbnZB
-    /mvNQt2iniq4xhyfgupv7HxbrZ5gqdvMKlrSmLRsSbSpdQjNXFxELi53hCA2Dycbj62tYH
-    oOZ7Lt8dmkCzbMBYhJK7iSGAKFn049aUeojVbpyLt0ELILflC/i4EES/eSDf3ZaNFUOeFN
-    9Us/avmyA3pas2W/RdfUYHB10LImubk2thWqCrawuyphLrdShLzuVFpSkBLfTdkPFPyWmi
-    kvjiFCTswK57pgDxmGaPP8oB1z/sRwwCxnZTSHkim7UUfT2+qjrh1bDBDsh8C1MGl3iSpZ
-    UljVg/SbZE69ljj8rHv/COXXHklTxkm6SKvvyUGqKfRnoRm5yvpZr8kD8r+w
-X-ME-Proxy: <xmx:aeskazHGwCBUbleTLVZmuuruV6N1B_X18bnpoyW1I_lf4Z0ADd9ueg>
-    <xmx:aeskay5JBIoBA4IfvCo310JMaynSDaHY8XZRwOvWvm0SSKOwTHBJzw>
-    <xmx:aeska4xRGH-6LpGp4H81hNN0lGbbkWSPEC0KmbE1A8e7ThX6R1cY6w>
-    <xmx:aeskaxM2O5lmHsQD-uxsm9-XH2Hl-7Xeeb4DYHKMjZ9UgUuBRzsdZw>
-    <xmx:aeska-lHz0X52zZRtXdZmT4OA3MpgtAiOFxWCvh6dPFLdwv4kxS08D5L>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CF3112F8005B; Fri, 18 Dec 2026 03:14:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797585132;
+	bh=zy4gzn5108PKD/QZbZ/wYZ20obQrfXVnshLJYklcPCQ=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=M3+j9ogCTy4fKBF+W1Pe7v7pBOnM+ShR+GKlFy690FBXp5g1UXWPe4AWOA3oqBMeF
+	 cOmwTAwXtlzfD9aI3iru/7HISlB9qLWotzGsipc1CxIW51Pqc9AUSFczW6v9ZHNXjW
+	 efNVeOZdhCnDMHmtvjn3UybiIjwLCssNukHzZ+lU44oG8p4vw8phu2Qk2Y/RZY94g8
+	 c3Huu8mt4qH1uwzYU5P8zxjB6Lh03ycKoF5bAb0u+o7undR2GQx/aNcf0c7gwnKIj2
+	 RaiGXIv+FBkD2ooC2DSj0khiimHJmacpgzg1F8pYkE/zesOVItFQkY+ajH+zhnMqUi
+	 KPglRQs7Qr/Mg==
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -77,56 +49,111 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AExYj62Vu537
-Date: Fri, 18 Dec 2026 09:14:09 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: "Jakub Kicinski" <kuba@kernel.org>
-Cc: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "Andrew Lunn" <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
- linux-mips@vger.kernel.org
-Message-Id: <ac7a249c-1f87-4fc0-8c9c-ed8d878511c4@app.fastmail.com>
-In-Reply-To: <20261217175600.19db62af@kernel.org>
-References: <20261128155146.2836-1-kaloz@kernel.org>
- <20261217175600.19db62af@kernel.org>
-Subject: Re: [PATCH net-next v3 0/2] net: sgi: ioc3-eth: two changes for the IOC3 on
- SGI IP35 machines
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 12/15] optee, cpu/hotplug: Update name to match the
+ CPU hotplug state
+From: Sumit Garg <sumit.garg@kernel.org>
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, 
+ linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, 
+ linux-pm@vger.kernel.org, coresight@lists.linaro.org, 
+ linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
+ linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, 
+ linux-s390@vger.kernel.org, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-12-c358f263e6de@csail.mit.edu>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+ <20261208-fix-cpuhp-state-names-v2-12-c358f263e6de@csail.mit.edu>
+Date: Fri, 18 Dec 2026 14:41:39 +0530
+Message-Id: <179758509915.13118.17419826883399226020.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1320; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=iWR1pPgQcFT+8B6krijl2dXRvjrgkTVbqYQTiGw+R18=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVfpyfu6x9jsoUOVeF41PzL5ScMP4fUvd5+/sTT/s6m
+ GuFSrde6ihlYRDjYpAVU2RJ/fpt2jahf7WhVid4YOawMoEMYeDiFICJzJdmZDhXVjsjXK9TjS+/
+ fP7UO95HU41SboW4ack8m3B6Ddc/hb+MDPcXrl1yt2nDX08n3S2Jp2OmZnA0VVxadfzr/hnrli8
+ +uZYHAA==
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-Hi Jakub,
-
-On Fri, Dec 18, 2026, at 02:56, Jakub Kicinski wrote:
-> On Sat, 28 Nov 2026 16:51:44 +0100 Imre Kaloz wrote:
->> These two changes prepare ioc3-eth for the IOC3 of the SGI Fuel,
->> which sits behind an XBridge and has no MAC PROM. They were part of
->> the IP35 support series, which hands the IOC3 window addresses; its
->> next version attaches the MAC property. Neither side has a build
->> dependency on the other.
->> 
->> v2 was tested on an SGI Fuel with the IP35 support, where the address
->> comes only from the property, so the new order in patch 2 is not
->> exercised there.
+> The per-CPU notification IRQ callbacks are registered at
+> CPUHP_AP_ONLINE_DYN, but their state name is
+> "optee/pcpu-notif:starting". This is misleading because the 'starting'
+> suffix denotes the earlier, interrupts-disabled STARTING section, and
+> not the ONLINE section.
+> 
+> Rename it to "optee/pcpu-notif:online", following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 >
-> Sorry for the silence, various vacations led to overflow of the netdev
-> patch review queue. Could you please repost these? Looks like AI
-> reviewer was buggy when this was posted and at a glance x86 builds
-> don't cover this code so my confidence in applying a 3 week old series
-> is too low..
+> diff --git a/drivers/tee/optee/smc_abi.c b/drivers/tee/optee/smc_abi.c
+> index 51624443359b..152f51b526e6 100644
+> --- a/drivers/tee/optee/smc_abi.c
+> +++ b/drivers/tee/optee/smc_abi.c
+> @@ -1153,7 +1153,7 @@ static int init_pcpu_irq(struct optee *optee, u_int irq)
+>  	optee->smc.notif_irq = irq;
+>  
+>  	pcpu_irq_num = irq;
+> -	rc = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "optee/pcpu-notif:starting",
 
-No problem, thanks for getting back to it. Resent unchanged on
-current net-next:
+nit for subject: s/optee, cpu\/hotplug:/tee: optee:/
 
-https://lore.kernel.org/r/20261218081059.25332-1-kaloz@kernel.org
+With that fixed, feel free to add:
 
-You are right that x86 never builds this code. The driver depends on
-the SGI IOC3 MFD, which is MIPS && 64BIT only, and it includes the
-MIPS SN headers, so even COMPILE_TEST would not get it built there.
-I built both patches with W=1 for ip27 and ip30 on top of net-next,
-and they were tested on an SGI Fuel.
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
+-Sumit
 
-Thanks,
-Imre
+-- 
+Sumit Garg <sumit.garg@kernel.org>

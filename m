@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616954;
-	b=MR7YEPmOaGiJJ1TtcnRjFq61cfBZerQ+Gt+k0k8RDUcaY5KOtxUbpwoB3/Dg5lswdERf
-	 yYeYiCyKvwB0ppbBEMVj+zlgHFGpzQVQFj7aIpF/oFUtTnwNsa+52vs0JZo1xSxhmj4xR
-	 KSnyRNFQSomZDJcFOrnqUayGjKFdEUdVi9K0cgAJ66WxlsXXoYBc4ONTF/oBr6jGJBXiU
-	 m844dl8N/Qmrmn1j0RIcoDb6LEluxIMo8pFl9Uo0lis8YniMPm9V4Y0CJsrKZvtkECOSv
-	 cDNIVOZs+dT7Hd5wRTJR/PtyfpOjd119+JX5OaPN/hb3ryRw18eVAEXvpfxThk6P7eg==
+	t=1797617649;
+	b=KMTVU4A8AvnZBmYoZAvQ+Ax/l7wTkBQRSg71sQE9vIQxxmbXRQGijGfPENWyqWrzLeCq
+	 uq6nm1rcDTTPGFyVfEGUdoXI4VFMFDlmAH82wK1JnR2tESBIy7jwVyIy70APACfx5vxIY
+	 xmn+IgivEPRmrSd9e+7Z7mlXRyz4/JFcbHIjj8dN6kR4pfLSLRHI+Ta2CKwt1/dRdYsZe
+	 lwmkC1EgiE48RsdXD03MrQpfAqJf8oXb1CVTE0Na+S5SecD9GzuwzOGac39AlJSNwQbwE
+	 LTaov6i/9Ftc4CaeAK7NLJ9V3SpGIBFMjE/znCn5EYumor0XGRBN4WUYp+hid4+BQDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616954;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MLcHv7Albx2OlfeV5Xqgkg/kJQFc4XgM/JpWrhqOPas=;
-	b=oawiGGw3gqMdgm1gNdkXjWYTzOh+mxSIwFTdYnXEJb6Pzcf2uZdM3KT33Ysvc2jZ+/6a
-	 buUqTi4ahLgCRchziyNtdJWfszY6323RhsWGXUHVVwZXN/Dpygx6rMz7mIGP++/U+dBGz
-	 gRL65aGA9Vek4aY1Cl7iHrPy9nWcwJdZYouKpZxGCnaLIdyF3dzB7NX4zZVOsGSmx96Uc
-	 MtUVjbBfEJi4EEyOWPqqXBYu1fxNVyaQVWm+mfPrDhrKJ/PRZiR9BzyDcjSwiIqo1ctyZ
-	 SpEZUetGHj0XqFBOgrSyg994NJ7ufhF4ki+Mhp07s99ZpRyxrzJrMvW61dHBud80uKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617649;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=WHFwtp9YZPNevjLqE3HXy8o2MIxGDHqyq7R4/52/dN8=;
+	b=eXejPJ92g0YSxhCRjETECrklULdYGtta3rHE0ujUlZq5BfYjOhIRYcaExUxUbPf3uPsD
+	 vnsSxfB7OV1N/+A2OcKU1n8RBwsLk13mvY05hcXfDmTxS8IaqxUlXwe3ToHoZNaG4SYG1
+	 I5PeLYEtUIukHKybV7+u5+5LHrUke6/OUmXtQP7l1ly+65Cw4uPZZKh3mm6CWdEq+Jx0t
+	 8lKb+JH8n06uXHqCmM7AbSpT1iNNOP13MBAt0ORmbbPewAnPXebfJtDrKxnJoF/kzbQEz
+	 ATOmZndeJiIZewEwADrqvqPlGP0Iht/j78yYateE0iG2JAsdsdAXjX0ppIwONxrkNuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9+ENxzo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vPEcw0my;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8828A606A33A;
-	Fri, 18 Dec 2026 18:02:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D502606A684
+	for <linux-mips@vger.kernel.org>; Fri, 18 Dec 2026 18:14:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D502606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9+ENxzo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAD031F000DA;
-	Fri, 18 Dec 2026 18:02:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797616954;
-	bh=MLcHv7Albx2OlfeV5Xqgkg/kJQFc4XgM/JpWrhqOPas=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C9+ENxzoCayoDu1uH1V7xeIVTvbiiViPLBfsVf4rDEJvf53v+tETP17Mm15KvH0sd
-	 B2cf8C8mGl/Kf6hVvdmgkJP4nrkje4K7YlaRbd3Jrxmpy9KAvz6G5otc7emaOSuV90
-	 C7pOE0vlNi42jwXONZCmxv7HUzFy1wbKVcdDl4ArNSsAhbJfThY7vtzGq61h7jOP5B
-	 gnnOgcHvWu8GW8kGEhFiTLPz9sNqjxmx9UKBrDLW5bo233dao7uW9ZkpN01b2sDGW0
-	 fLJOUxIzYt4mdQkwO1lQAXBnQms2Ew38deQyzWM8654cf8gzAKmJRAZBSTjwl/+xNZ
-	 yKhZjqxOzuHsw==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-mips@vger.kernel.org
-Subject: [PATCH net-next v4 14/14] net: sgi: ioc3-eth: return IRQ_NONE when no event is pending
-Date: Fri, 18 Dec 2026 19:01:47 +0100
-Message-ID: <20261218180147.6721-15-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218180147.6721-1-kaloz@kernel.org>
-References: <20261218180147.6721-1-kaloz@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vPEcw0my
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 046C7C072BE
+	for <linux-mips@vger.kernel.org>; Fri, 18 Dec 2026 18:14:23 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B097D6044E;
+	Fri, 18 Dec 2026 18:14:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D0957103C11E9;
+	Fri, 18 Dec 2026 19:13:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797617640; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=WHFwtp9YZPNevjLqE3HXy8o2MIxGDHqyq7R4/52/dN8=;
+	b=vPEcw0mypqHJl1noIrNb7ajgft+/pF8+qRDFj7QHp0sM726zZzEmNxJs0K4cGJrTPD8vub
+	wMPJf4WlIlo6rU5+PhIra81EU0nlr/1twpFaiV2P//xsbf+vh2KAlLs9Jc7AjckYeYXraC
+	wBt8uQj9sAVCcfZh/x+4fDcoU+0QhdQcSBAHNPj8LJP0XJ9mnQv0d2YKEfymKCmtcUEr22
+	jFy02NEyCMA7LvDh7G5JNtEf4h+OxyzLA/yCah0vaa2yi6339HLFU5EhzI6DkT9yVfQK1x
+	zHRnWEJCL8IQVBvJzA85MekqAGurYwAIRa/08X3u27v+laFSSmDUMRPeUoPPsQ==
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: [PATCH 0/2] MIPS: eyeq5_defconfig: cleanup and enable HugeTLB
+Date: Fri, 18 Dec 2026 19:13:54 +0100
+Message-Id: <20261218-rt-eyeq5-defconfig-v1-0-fa76b5d6f1b9@bootlin.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -64,56 +62,45 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAOJ3JWsC/yXMQQ6CMBBG4auQWTsJLYrGqxgW2PkL46JoiwZCu
+ DtFlt/ivYUSoiLRvVgo4qdJh5BhTgW5vg0dWCWbbGlrY82V48iY8bmwwLsheO1YHEq5+bNUqCm
+ H7wiv03/6aA6n7/MFN+4nWtcN9KMSxHYAAAA=
+X-Change-ID: 20261217-rt-eyeq5-defconfig-dce0d8f4d3e6
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-The IRQ is requested shared, but ioc3_interrupt() always returns
-IRQ_HANDLED, so the core cannot detect a stuck interrupt from another
-device on the line. Return IRQ_HANDLED only for EIER-enabled events.
+First patch is cleanup of two lines that are now useless.
 
-Discovered by an AI code review agent. No reproducer exists, as nothing
-else shares the line on an SGI Fuel, where the series was tested.
+Second patch is to enable CONFIG_HUGETLBFS=y which has been tested
+successfully on hardware. Note that Transparent Huge Pages (THP) is
+another story and can crash in arch/mips/ generic code.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+Have a nice day,
+Théo
+
+Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- drivers/net/ethernet/sgi/ioc3-eth.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Théo Lebrun (2):
+      MIPS: eyeq5_defconfig: drop implicit lines
+      MIPS: eyeq5_defconfig: enable HugeTLB support
 
-diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-index 97edd40890af..52539b165809 100644
---- a/drivers/net/ethernet/sgi/ioc3-eth.c
-+++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-@@ -77,6 +77,10 @@
- #define ETCSR_FD   ((21 << ETCSR_IPGR2_SHIFT) | (21 << ETCSR_IPGR1_SHIFT) | 21)
- #define ETCSR_HD   ((17 << ETCSR_IPGR2_SHIFT) | (11 << ETCSR_IPGR1_SHIFT) | 21)
- 
-+#define EIER_EVENTS	(EISR_RXTIMERINT | EISR_RXOFLO | EISR_RXBUFOFLO | \
-+			 EISR_RXMEMERR | EISR_RXPARERR | EISR_TXBUFUFLO | \
-+			 EISR_TXEXPLICIT | EISR_TXMEMERR)
-+
- /* Private per NIC data of the driver.  */
- struct ioc3_private {
- 	struct ioc3_ethregs *regs;
-@@ -569,7 +573,7 @@ static irqreturn_t ioc3_interrupt(int irq, void *dev_id)
- 
- out:
- 	spin_unlock(&ip->ioc3_lock);
--	return IRQ_HANDLED;
-+	return IRQ_RETVAL(eisr & EIER_EVENTS);
- }
- 
- static inline void ioc3_setup_duplex(struct ioc3_private *ip)
-@@ -787,9 +791,7 @@ static void ioc3_start(struct ioc3_private *ip)
- 	ip->emcr |= ((RX_OFFSET / 2) << EMCR_RXOFF_SHIFT) | EMCR_TXDMAEN |
- 		    EMCR_TXEN | EMCR_RXDMAEN | EMCR_RXEN | EMCR_PADEN;
- 	writel(ip->emcr, &regs->emcr);
--	writel(EISR_RXTIMERINT | EISR_RXOFLO | EISR_RXBUFOFLO |
--	       EISR_RXMEMERR | EISR_RXPARERR | EISR_TXBUFUFLO |
--	       EISR_TXEXPLICIT | EISR_TXMEMERR, &regs->eier);
-+	writel(EIER_EVENTS, &regs->eier);
- 	readl(&regs->eier);
- }
- 
--- 
-2.47.3
+ arch/mips/configs/eyeq5_defconfig | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+---
+base-commit: 94216eff21f294eaabb5bd8fcbc89731e87993aa
+change-id: 20261217-rt-eyeq5-defconfig-dce0d8f4d3e6
+
+Best regards,
+--  
+Théo Lebrun <theo.lebrun@bootlin.com>
 

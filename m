@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617852;
-	b=Ckyb7wyXWMRT27uBtx6+BmZnKOT/Ik54jevWP+ZXfafQAbVXcgiLsXNn2zD2AvTM4FYP
-	 7UlXEpgtb78F0U85voft7RQO7zqWFA28dtC6u/attsNnU08EhynkUdJ7gKa9TSK10Zjq9
-	 tHxjk7J2HzhQ7RGOrfKTiB4bE80YZWpR1sMifNPChYNoBFhtIb6DiDjLxpXhpV+pZVX1J
-	 mPdm6lGCEgsUJJfnaEGWClW+nXpcTLtupiSMgnIef+pyo/b78e25cm77TsCnAT4jYybGY
-	 SqW+7d+TbLiNEd8Ivx0HgmuVXX8JTqslnBru862ziYKD7wl9SDk0OKKoiFfEhDyKT3A==
+	t=1797617855;
+	b=hArUj8H+m3exv5yBmlA/6/p4s9ywmeWIoY+8IEJo0uqN+sxAOTFuH1xvftGzqesXqBXa
+	 hRn7EMGsk9uHAbmi/iox5/x6LwFNuydcOLtnWvpM9pFLkEBLcMbtFdCSPyntdW26kCimU
+	 moNOyfZ0fvrmzVyBNr9dvgHfNymeVRBCQyLvC5yyqlDiyWQINgDOpnFhMkmAQOmMwRVQW
+	 tJ33q9EW0XSVzQpK7eNvkZAe7vKt5oy+5BuWeBLXJRCKjbpN8YL+/SBlc21YJEjKEr2cY
+	 YQc8J/xXcNWsM8UzwrY5IvaofmOLlxeWy9pyoB4h7EQuQ+jr8Ej9t5dLDL/PJHleB2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617855;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=jfg6nuRFz39/pAG8OqPTIDJ8tsj3j+VEa+TqaswAgDE=;
-	b=NmDrIVugwgOcCeLc8E44AeY5a4XWeYlHxzhdtA5qbk2OQYexPz0BgROxG8Zr7mgC2ncO
-	 l7S5wfWn3xoQND+PWNcub59gesD2z7K88gfnbZVwiXIx0FXhJvOcgxT8bLIwG5T2W46Y5
-	 +gHtCTC8CL2WoaXV+vNtU9bAiwu0WgQiG9A9yAMsZ9dH2j/qm4Yd0fwoc1EYE89Deu31x
-	 m3E9BPBTNXaxgVneBENm3/2MfK94ZEVsj852d/KDz+r3AatJocb1LZt5Pw8u+3EXTp7Pt
-	 0AbqfqtXwT3RbsVcoMu/S2PwoUH4naUZJxypqQU1lyuku+uaFp3cZu69nekraGLGO/A==
+	bh=UewH1jHAZdwuAPVuGFc/meZPHMVRnF0BY29W2KidC8M=;
+	b=njs/vwQKGW33F8zUblMnHHpa1otKcB9NudnV6Wcb3f0NAfRvpsWZ8/Bz9oK+4GsFHWh3
+	 CrBKhvXhf6/0TrhuD2UVjtzdyJnqv3xk7p2UHYnLXpQlze//zkrCGip/TZFftOlfp2eJj
+	 ajjd4nqVLxrPjShqiH/oaKWbIKHBGflaMxvGMa4Q6am5LbpuuHzFRZhLDjKqDo0QGWsYN
+	 IBUZxFmFgv3xNuKkA3tWMMLeoZSmAnHR3aewgQ95Y5VpdVfnlaTwaDPXlK6InLjwOt+nS
+	 rfVDN39fH37w7/Z5Q8iG50hdrWXPdu5aohs4jZzzm8Fcp2qLye39Xw/PffH+TwC2PQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqYWgNd8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HjY/7iTc";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10D21606A32D;
-	Fri, 18 Dec 2026 18:17:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BDA606A32D;
+	Fri, 18 Dec 2026 18:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqYWgNd8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6C6F1F000DB;
-	Fri, 18 Dec 2026 18:17:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjY/7iTc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75BBB1F000DA;
+	Fri, 18 Dec 2026 18:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617851;
-	bh=jfg6nuRFz39/pAG8OqPTIDJ8tsj3j+VEa+TqaswAgDE=;
+	s=k20260515; t=1797617855;
+	bh=UewH1jHAZdwuAPVuGFc/meZPHMVRnF0BY29W2KidC8M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FqYWgNd8R7O7v5Qkjs+kBj8qL/n5WWfRn2rcWRG+Kwr/CF0WVohDkQ6xv66wkGppI
-	 OnEuY9u/NI5yzTbpqek9t6uHjBooQTW46hUzX/MXE/RECXSHtbeOxs63kGQwXXOeVi
-	 lnWmh2GICZlstRMA5cZQPw9dQ3kcq5P8xlVp2mOiidcRlv24f/W2a3rbCvPU5DC4SE
-	 UsRqsRmT75eBWQqeI7W89a7WygqfIa5Tn9numlw380SgOKFjJWKAmWsA+0UcQ+LNBi
-	 XDSDURo/Cj5MxhvolTCL4NPVPp1vxBFXaB06tJifIkFxADuxhcAQCu5vWkdYAEOEfM
-	 RdGgpKJ05HF5A==
+	b=HjY/7iTcjkJPqZIl/qnR4NqZe9ksasH02UzhNrZWpBex2+7Q/hQ0x3kRSBib864pa
+	 FVjHscaWysSjkjn+fIcYkIDT2q9hXl63cA6ywY6mZElFrEeJj2g1Xh6E9bdDntS/Ke
+	 WVwHLoLY00L7NVdqydXoYgBY9NKjQv5pw2BWX/gV5x+8njc1AmstZF+u47R6ZE5hVU
+	 4X08py2Eu85eNSvh633SYAFrbQIkf6qoJ6G5XNRv5unNNJUxC/emVxycs8LiNhNJ22
+	 c5aRhKoFgprRCpjJi/ltIahD7Je1huxWEuRzNpL/AIUkG3V/RfjJrLYtnyhmSKZuL2
+	 ZVzgl//s6tf3g==
 From: Imre Kaloz <kaloz@kernel.org>
 To: netdev-bot+sashiko@kernel.org
 Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
@@ -50,12 +50,12 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	linux-mips@vger.kernel.org
-Subject: Re: [PATCH net-next v3 01/13] net: sgi: ioc3-eth: stop handling events after an error reset
-Date: Fri, 18 Dec 2026 19:17:17 +0100
-Message-ID: <20261218181726.27496-1-kaloz@kernel.org>
+Subject: Re: [PATCH net-next v3 02/13] net: sgi: ioc3-eth: free a partial RX ring when allocation fails
+Date: Fri, 18 Dec 2026 19:17:18 +0100
+Message-ID: <20261218181726.27496-2-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179690360152.3148.11476494728374563548@kernel.org>
-References: <20261207115005.32526-2-kaloz@kernel.org> <179690360152.3148.11476494728374563548@kernel.org>
+In-Reply-To: <179690360256.3148.17408252430609280993@kernel.org>
+References: <20261207115005.32526-3-kaloz@kernel.org> <179690360256.3148.17408252430609280993@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -67,18 +67,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> This covers the call that ran ioc3_error(). Is the next call to
-> ioc3_interrupt() also covered?
+> Is the ring actually empty after this, or only empty by its indices?
 
-Yes. EMCR_RST clears EISR. ioc3_error() and ioc3_timeout() reset the
-chip in ioc3_init(), after ioc3_stop() and before the RX allocation,
-so after a failed reset EISR reads 0 with EMCR and EIER off, and a
-later call of the handler finds no event to dispatch. Any event that
-latched in the window between the acknowledge and ioc3_stop() is
-cleared by the same reset. On an SGI Fuel, an RX event latched before
-a failed reset reads EISR 1 before the reset and 0 after it.
-
-v4 notes this at the reset in ioc3_init().
+Only by its indices, and that is enough: ioc3_rx() runs only for
+EISR_RXTIMERINT, and after a failed reset EISR is 0, because the
+EMCR_RST in ioc3_init() clears it and EMCR and EIER stay off (see my
+reply to 1/13). ioc3_close() then frees nothing, since
+ioc3_free_rx_bufs() leaves rx_ci equal to rx_pi, and the next
+successful ioc3_alloc_rx_bufs() rewrites every slot, so the stale
+rx_skbs[] entries are never read.
 
 
 Thanks,

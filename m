@@ -1,106 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608220;
-	b=4QRWuXSQBAZJLxTGMSat86r1Adyu5J3QluP6yah5wKVL0XwQ4eSY+/MXBdF0JOmyd8OS
-	 zRw7kX5vbQYRTOD5mcy2bst/20UvLc7r6ECB5HBNnlJzrx2w+Tw0uS9LnURKlA5syS0Hl
-	 iUepg/ed1O91azAC2es5xZP95SeSwMCa0tnRRROkbDQ+6mECw+RmzOWKMo/foe7jayiVV
-	 xulopGlRQRVuuyVnsVI8ucTVLHUVt+tXvDmxXkAMC9rZBVOjzjXUkEdyr2jeF6qG7ofJp
-	 AznkRTY9vkc+lTr52jdCojwgTzyTFMGY4LTHopUdAGz9YtrR0Hx/Ww+ZQC8PzaqlsBQ==
+	t=1797609948;
+	b=n+da7uYCDIqIkSlpNaXrjO+9U47lz83JDVv7fHCD2Td0qu1OltQTlS6ilfFkUsnrKdNJ
+	 gt1y5AjcvqpQBKgK4jsx3oIwraND4GyVp4jODx3ycghdnpkkzO3b/W+Qz8wxUz8W1OsCi
+	 1JSf/5QTMXpFpV5noXSldoiJ5A8fqfw5sE46KDXS4IPVuag2tlYbNkR3+BsniaEm4YwfG
+	 E755hEdUWQAPpXEcrkX4K8CLJ7UuXJLyX/s+gxii/andzmJP5DllxFAUsWP14JfsUJs6s
+	 g1ziTAieHQ0LTHz+/oBNUSQA8svyGMOENjd4FRw6HTeR7bcfYPBxB4DANxra+4CJf5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RAEmoKCmox/CG4ZH4ueGFz7vOJrov5PrwxSzEQMBZ7I=;
-	b=u62DHxjf9lVeXdfm2YlbqAdDLzCFrFOOnTe0ufuWmrN3PJaO1nTM+1E/312YjTIxHsnD
-	 VvUT9UkqZf0iZ9dPLu9/JUHzTErYigr93agVn3FkAR0DrpacNtO1Zy+2sTxJEbVV4xWQ0
-	 QeE0IsGhtZD1TI2neq9L2P22OBzMPK4VGtQ+u5XlwCZOrWn/iuiED08FkVvGrDNlbq4Q8
-	 AjCeMSfLMhy/9p+dT8bhauPuP1lCHLDmuP6xMvRTNymdLJaacjNKxWTB7ufG8sL5wlBqS
-	 94ABN2cu0xXAjwKh0rN+emYKqjV7cOZzaBz4PFcjEtIy1p+YHWJAykd15NZ1w9l+VSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609948;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=IvymRB8OdoGWaqWYsqD9LgcHKQ0mXds/k5fzYjCrsxg=;
+	b=1+2SEQhkZzqXhRhlwIRX4+rUV9vklxUiHj5JdV+apVYUi7DxTmMQ5OmxKYuS1rIOfDYa
+	 8Vu+QLYSZq9vEwnAWg9LbOEDkTioNn4P7gi8FXz8LYIk65Cf/smKtoRhU8pmwz8NkBtmo
+	 XZba/DUWjc8C3xMdMjB36ex3s1ovkJEF/+FfH+s5I0hu5OQoQh48xqyfJkkUwGxMxXQje
+	 pIYb3Oyt91HIySWe2146NfzB5OqPS+vA2U1LAD3CuidX0aYGnJZajm99IlT8SRPiaCyBL
+	 ec29IqkJ+RzLr4g9YfKlMh1+eDSUEODCfZFH60TdaCqOIjguzzZ+Wx03/5VMbCzZZhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iw4WT7YE;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Al4t52FX;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB38606A32F
-	for <linux-mips@vger.kernel.org>; Fri, 18 Dec 2026 15:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DB38606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0643606A32D
+	for <linux-mips@vger.kernel.org>; Fri, 18 Dec 2026 16:05:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0643606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iw4WT7YE
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd81927addso17013135e9.2
-        for <linux-mips@vger.kernel.org>; Fri, 18 Dec 2026 07:37:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797608219; x=1798213019; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RAEmoKCmox/CG4ZH4ueGFz7vOJrov5PrwxSzEQMBZ7I=;
-        b=iw4WT7YEEowV5+ptvNXkdsxjrO/m4JH7sQfbNtG3JSbT7JtM/CuAbVnPvt9YyfuO9N
-         CIVWJSrWymBHEtqS2di5reCWjvprxdGF3HaZsdcgX9IZs4hQM6iSPdPjDHYiFWWJUbTu
-         kujWeX8FzJBKTp5FsPQiopqXkeBLrlDBFAsCH1+yKRC+HR0HKzw50gm654XDT2BQ7YWl
-         +W60NgbvyS4D88X74mKylRMw4QfS5t+A8vwLhWXCWTBL4W/QX9a62rUnua1lfIKfYL9b
-         1eWLEfEKlXHsspEzVxA6EkbB596608RaBQJuaTVqFQDrAYIgy72LMcCjbq8DK8/0HIqi
-         xiCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608219; x=1798213019;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RAEmoKCmox/CG4ZH4ueGFz7vOJrov5PrwxSzEQMBZ7I=;
-        b=RauB3QF2j5n6Hy6ib9Lye+N23h5Gx/u4MqueCa2AWgXG4QF8+s/cgBY+mJEzERiEBx
-         h5p7gAAPhpnpZSOdgS+lOBFmruos0jj9cKFElNX6G7Circr75rDDyyMKvPJQM77Tf9+4
-         Ak99kP7CHDJ295Pe2FIJpyO+jq9m3WaRQq54jfd99Auw+fa+09Hn9jk8RoYc/0RoCU65
-         MpVIM3MePigECvX1Z1jM6WcOVTqZJgIuca1YdFGzdZIHubGpdjXMfJyMe9Fz0/pnTaJC
-         JmnsuMgYxRNHh4Ob+zAbhNwQT+JuSRqappE2RO3Dz/zMn3TuxeVrCpLzm7wJkUYHjkSc
-         E7RQ==
-X-Forwarded-Encrypted: i=1; AL+hErGr0WTTsb1XRF0fgXifKdnHFrX36sol5UYR2ixD/tXjDx0qb175tl/wV/9rdO9Bz5+zMiiVS7pIPLcm@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpDjU9lvl3qphYXohXfRMQsvEihVsRMkDe68SuQfhio3gHsaLt
-	8VJPyg+4IH/0WymU1r9BcjkMdKxfMy5SO3hAAU2oT/JSfZV7+WoBEZMS
-X-Gm-Gg: AZFdTZerriNU1o0Fu+9iEsp1QAmrtIAaKwS7RIwKmge1cqoBHr7deY1bq08nOuQK4tU
-	YimFTKtVmxb2YBwUYf28H2fInzG/W9a3QUaiZWQ03R/FDLYZg13t9HWyDX/eUjIT0VxfLkDapK0
-	SLK+6OZSXhOD65o1YYbnSJvBXds4R9jVXgg8oRowj+biRKV+pelmF5ej5OfZYWw73847fYgOT5D
-	IQ/yLNsXPlxMDKpSO8eVNPqOgx7EZOi9M72CnFKRNbEx+N1WQ60ZqeEMRV948XvW9B9chLoEHGz
-	c5Xv8FjgqvdX87bMX3RWZMbaRZkwnps3GvwtPxeRWLX92AC2fOZLEiFJUJlkNhDxyRCLelHNtJT
-	bqSxJ4J69sZpbQs7yDLU9Iaqjq+yjWfdnXZL/0yAKQoQcJGd3chW+Lv9d87/vIBOnEgAGtAVBSE
-	pR+ejkmIgZ1RwNt/O2ktaWLvBoxx7H5tczTpt8YO3+hun41oNAPQRQWUWuZv/fL3zXzJvSuoW2+
-	rVGw+H1TUSWGYJW0PzYvg1shflPIkvJ8/7dNDgDaDpWZzuNgWfx9Iry7pK82LK+A600o4LOZc31
-	+a7SwEyhA6Oi7T3MC/tIyxbDaFzLTIEvZcto3FwMS2NCIMpVquw1I4Awrq2xaEeE2shBebFTeKJ
-	YC+xamfqbUkEp
-X-Received: by 2002:a05:600c:3ba2:b0:4bd:8fea:5795 with SMTP id 5b1f17b1804b1-4bda5ee1f50mr48682765e9.4.1797608218606;
-        Fri, 18 Dec 2026 07:36:58 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf5d87csm3558925e9.0.2026.12.18.07.36.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:36:58 -0800 (PST)
-Date: Fri, 18 Dec 2026 15:36:56 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Arnd Bergmann" <arnd@arndb.de>
-Cc: "Helge Deller" <deller@gmx.de>, "Helge Deller" <deller@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- linux-mips@vger.kernel.org, "Max Filippov" <jcmvbkbc@gmail.com>,
- linux-kernel@vger.kernel.org, sparclinux@vger.kernel.org, "Chris Zankel"
- <chris@zankel.net>, "Geert Uytterhoeven" <geert@linux-m68k.org>,
- linuxppc-dev@lists.ozlabs.org, linux-parisc@vger.kernel.org, "TAKANO
- Mitsuhiro" <takano32@gmail.com>, Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?=
- <linux@weissschuh.net>, "Andreas Schwab" <schwab@linux-m68k.org>
-Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian
- architectures
-Message-ID: <20261218153656.382f5af9@pumpkin>
-In-Reply-To: <9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
-References: <20261217203946.4540-1-deller@kernel.org>
-	<20261217203946.4540-2-deller@kernel.org>
-	<20261218132811.70a09a6a@pumpkin>
-	<94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
-	<9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Al4t52FX
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id C6931C072BB;
+	Fri, 18 Dec 2026 16:06:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BC5BD6044E;
+	Fri, 18 Dec 2026 16:05:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3CF79103C144F;
+	Fri, 18 Dec 2026 17:05:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797609940; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=IvymRB8OdoGWaqWYsqD9LgcHKQ0mXds/k5fzYjCrsxg=;
+	b=Al4t52FX/fUELeRNBD8XyyW6tO5nvnP+PUJ0AOvl1txAq+UoOzdh4HkWceFdk/iKFIME3X
+	E/S9q+Nx1uQaWr+ukURUk/tAk9TtQYelVxSCc/0Ew0VQ9rqgEa1ZW+qfzHkHLhS02CW+8w
+	2n/MLMft4WaUEWGE7mdtbXgJIDPWsS0LpOofB4Pr1Nbht5OvcPykdbMruO3oo9nW/2ZHO5
+	zQHlc3gc9w5pLb+ynESnRrVbBZ0XeX4U42Ix4cq9Bcvpw/XETaWmfhioHy8wNGRsbOGjyi
+	rzDrdqg/mGWeO3YhiImQxQRur6XfrFA7xSg3pBHqXgQNOqpqUAhS5w5KVcI5TQ==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+Subject: [PATCH v9 0/5] irqchip: add EyeQ5 PCIe MSI controller
+Date: Fri, 18 Dec 2026 17:05:34 +0100
+Message-Id: <20261218-eyeq5_msi-v9-0-d93f214662d9@bootlin.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -110,128 +62,236 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23PQU7DMBAF0KtUXhNkj8djpyvugRCK7TE1ogkkI
+ aKqenecsqirsPzSf380ZzHxmHkS+91ZjLzkKQ99Ce3DToRD179xk2PJAiSQkuAaPvGXeT1OuXH
+ UdSqaVpJDUfqfI6f8c916fvnL07d/5zCvA2vjkKd5GE/XY4tae//tLqqRTUBCayB5Y9KTH4b5I
+ /ePYTiKdXmBmy24tlAsdp2OmqSThFura4u11cWCI0pWQ4jabS1WVlFtcbWsQGsvFXq5taayYGp
+ rirWgkUJU0mraWrpZkLq2VKxLiS1iiz7C1tra2traYjtm6XzANji7ta6y9/+6YhVF2foULXB7b
+ y+Xyy/mgd7gWgIAAA==
+X-Change-ID: 20261028-eyeq5_msi-86aa1d590684
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Gregory CLEMENT <gregory.clement@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, 18 Dec 2026 16:03:50 +0100
-"Arnd Bergmann" <arnd@arndb.de> wrote:
+Hello,
 
-> On Fri, Dec 18, 2026, at 14:38, Helge Deller wrote:
-> > On 12/18/26 14:28, David Laight wrote:  
-> >> On Thu, 17 Dec 2026 21:39:40 +0100
-> >> Would it be clearer to use _u32 and _u64 rather than __kernel_ulong_t
-> >> for the msg_time fields.  
-> >
-> > It might be "clearer", but that would be very wrong.
-> > __kernel_ulong_t resolves sometimes to "long long" (u64) even on a 32-bit
-> > platform. x32 and MIPS n32 seem to be such platforms.  
-> 
-> It's only x32, and that is probably going away in the next merge window.
-> MIPS n32 has the normal 32-bit __kernel_{u,}long_t.
+This series adds support for the MSI controller present in the
+Mobileye EyeQ5 PCIe ports.
 
-That means that n32 needs to be excluded from the initial check and
-select the correct one of the two 32-bit options.
-See bit lower down...
+Although the driver uses the standard MSI library, the EyeQ5 hardware
+has several specific features. First, each PCIe port has its own MSI
+controller, which snoops the MSI write TLPs that the port receives. A
+port supports a maximum of 4 MSI vectors, and the memory-region
+property gives the base address of the doorbell window. In addition,
+the GCSR mode selects the role: in root complex mode the driver
+registers a PCI MSI parent, while in endpoint mode it registers a
+platform MSI parent. The last specific point is that the driver handles
+the parent GIC interrupt with a regular interrupt handler installed from
+the domain init() callback, so the handler is in place before the domain
+is published.
 
-> 
-> Please just leave x32 out of the change, to make it easier to remove
-> that later along with the other __kernel_ulong_t references, and
-> that means you don't have to pretend that these fields can ever
-> be accessed together on 32-bit architectures.
+The series adds the binding document, the irqchip driver, the EyeQ5
+DTS changes, and the MAINTAINERS entry. In particular, the DTS changes
+add the two MSI controllers to the EyeQ5 SoC.
 
-Doesn't that also mean that the __kernel_long are always just long?
-(which does let you use %lu)
+I tested the series on two EyeQ5 SoCs that have a PCIe link. One SoC
+acted as the host and the other SoC acted as the endpoint. The
+pci_endpoint_test kselftest passed the MSI-X and DOORBELL_TEST cases.
+The MSI test uses one vector because the controller does not support
+standard Multi-MSI. Additional tests made sure that each MSI-X vector
+uses its target CPU (using affinity), and that concurrent MSI delivery
+and disable_irq()/enable_irq() races do not lose or duplicate interrupts.
 
-> Note that things are more complicated for shmbuf.h which only has 48-bit
-> timestamps on mips32 and sembuf.h, which has 64-bit timestamps but
-> has the upper bits out of sequence there.
-> 
-> >> And/or test sizeof(__kernel_ulong_t) == 8 instead of __BITS_PER_LONG == 64.  
-> >
-> > Not 100% sure. I kept the __BITS_PER_LONG because it was there before.  
-> 
-> You cannot use sizeof() checks in preprocessor conditionals, so __BITS_PER_LONG
-> is the correct thing to check for.
+This ninth series addresses the reviews of v8 from Sashiko and Thomas
+Gleixner. See the changelog below for the details. The setup and teardown
+ordering follows the documentation posted by Thomas Gleixner in
+"[patch 0/5] genirq/irqdomain: Setup/teardown related updates and
+documentation":
+https://lore.kernel.org/r/20261211162752.390735087@kernel.org
 
-Brain-slap...
+Grégory
 
-> On new compilers, we could use the
-> builtin __SIZEOF_LONG__ constant, but that is not portable to all supported
-> userspace toolchains.
+Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+---
+Changes in v9:
+- irqchip: address the reviews of v8 from Sashiko and Thomas Gleixner:
+  report IRQ_NONE for a masked pending vector, call synchronize_irq()
+  in the domain free callback, disable the MSI snooper on probe failure,
+  simplify locks and declarations, drop the redundant IRQ_DISABLE_UNLAZY
+  flag, and fix the commit message.
+- Link to v8: https://patch.msgid.link/20261216-eyeq5_msi-v8-0-16d09bfd72e9@bootlin.com
 
-Would that be wrong for x32?
-Isn't long still 32bits.
+Changes in v8:
+- irqchip: ack the vector unconditionally in eyeq_msi_pre_redirect() and in
+  the UP ack path, so a disabled vector can no longer keep the
+  level-triggered parent asserted; with the vector disabled,
+  handle_edge_irq() latches IRQS_PENDING.
+- irqchip: select HARDIRQS_SW_RESEND so the pending edge is replayed when
+  enable_irq() unmasks a vector whose MSI was already acked. Without a
+  replay mechanism (no irq_retrigger, no software resend) the edge was
+  lost on the SMP disable_irq() race.
+- irqchip: mask on disable through the parent chip (irq_chip_disable_parent)
+  instead of relying only on IRQ_DISABLE_UNLAZY, which __free_irq() clears
+  and request_irq() does not restore.
+- irqchip: validate the MSI vector memory region: the doorbell base must be
+  32-byte aligned and below 2^37, and the region must cover the four-vector
+  window.
+- irqchip: install the demultiplex handler from the domain init() callback
+  and tear it down in exit(), so the handler is in place before the domain
+  is published. Store the domain pointer before it can be used and clear
+  it again if installing the handler fails.
+- irqchip: use a regular interrupt handler instead of a chained one, so the
+  core provides re-entrancy protection, interrupt storm handling and procfs
+  visibility.
+- irqchip: protect the vector bitmap and acknowledge path with msi->lock in
+  the alloc and free callbacks, since the bitmap is also accessed from the
+  ISR.
+- The redirect, MSI race and disable race tests, the MSI affinity test and
+  the pci_endpoint MSI/MSI-X kselftest pass with this revision.
+- Link to v7: https://patch.msgid.link/20261207-eyeq5_msi-v7-0-aee08bc49c87@bootlin.com
 
-> 
-> >>> + * Note that
-> >>> + * - powerpc uses the high/low layout for both big-endian and little-endian
-> >>> + *   userland
-> >>> + * - MIPS n32 defines __mips64 and uses the 64-bit long types, even though
-> >>> + *   __BITS_PER_LONG == 32  
-> 
-> It looks like this was the case until 2019, but I broke the uapi header
-> with commit caf5e32d4ea7 ("y2038: ipc: remove __kernel_time_t reference
-> from headers"), failing to realize that __mips64 was defined on n32.
-> 
-> I checked glibc and musl, both of which have their own definition for
-> msqid64_ds that matches the compat_msqid64_ds layout that is actually
-> being used for n32, so neither kernel nor userspace actually used the
-> broken definition.
-> 
-> >>> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
-> >>> + *   sh-be, and arc-be use the low/high layout
-> >>> + * - x32 uses the same binary layout as 64-bit x86_64
-> >>>    *
-> >>>    * Pad space is left for:
-> >>>    * - 2 miscellaneous 32-bit values  
-> >> 
-> >> That pad is 64-bit values for 64-bit kernels
-> >> (and you might be changing it for n32 (which matters) and x32 (which
-> >> probably doesn't)  
-> >
-> > Right. I should change this in a v6...  
-> 
-> In practice we can only use two 32-bit values for any portable
-> extensions. In theory we could use a 'long' or a pointer.
+Changes in v7:
+- irqchip: ack the vector from the parent irq_data in irq_pre_redirect()
+  before a possible redirect, so a redirected dispatch does not leave
+  GCSR_IRQSTATUS set on the source CPU and storm the level-triggered
+  parent GIC IRQ; the flow-handler ack is a no-op under CONFIG_SMP.
+- irqchip: recheck under the controller lock that a vector is still unused
+  before masking and acking it, so a vector reallocated concurrently is
+  not silenced.
+- irqchip: use devm_of_iomap() and remove the manual iounmap() paths.
+- The missing irq_pre_redirect() (reported by Thomas Gleixner and
+  Sashiko) was reproduced with a dedicated redirect test on EyeQ5
+  hardware; the fixed driver passes it.
+- Link to v6: https://patch.msgid.link/20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com
 
-What to glibc and musl have for the pad?
-The kernel shouldn't do a RMW that goes beyond the end of the user
-structure - if you are really unlucky it might break something. 
+Changes in v6:
+- irqchip: address the ACK path review from Thomas Gleixner:
+  - acknowledge from the irq_chip callback under desc->lock instead of
+    write-one-to-clearing GCSR_IRQSTATUS in the chained handler, so a
+    concurrent disable_irq() cannot clear a status bit that must stay
+    latched;
+  - skip the acknowledge while the vector is disabled so the hardware
+    retriggers it on unmask;
+  - drop the bulk acknowledge and only mask and acknowledge unmapped
+    vectors under the controller lock;
+  - cache GCSR_IRQMASK and dispatch from a lockless READ_ONCE() snapshot;
+  - move the per-iteration declarations into the loop scope.
+- irqchip: delegate the acknowledge to the parent irq_data with
+  MSI_CHIP_FLAG_SET_ACK, so the callback gets the right chip_data/hwirq.
+- The issue was reproduced with a dedicated MSI race test on EyeQ5
+  hardware, and the same test passes with this revision.
+- Link to v5: https://patch.msgid.link/20261125-eyeq5_msi-v5-0-72346cd10736@bootlin.com
 
-> 
-> >>> @@ -25,25 +29,34 @@
-> >>>   
-> >>>   struct msqid64_ds {
-> >>>   	struct ipc64_perm msg_perm;
-> >>> -#if __BITS_PER_LONG == 64
-> >>> -	long		 msg_stime;	/* last msgsnd time */
-> >>> -	long		 msg_rtime;	/* last msgrcv time */
-> >>> -	long		 msg_ctime;	/* last change time */
-> >>> +#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
-> >>> +	__kernel_long_t msg_stime;	/* last msgsnd time */
-> >>> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
-> >>> +	__kernel_long_t msg_ctime;	/* last change time */  
-> >> 
-> >> Any idea why those are signed?  
-> >
-> > No idea. Seems historic.  
-> 
-> The reason is that time_t is signed.
+Changes in v5:
+- irqchip: fix the MSI loss. Mask the vector on disable_irq() with
+  IRQ_DISABLE_UNLAZY so the MSI stays pending in GCSR_IRQSTATUS until
+  enable_irq(). (sashiko)
+- irqchip: filter GCSR_IRQSTATUS with GCSR_IRQMASK in eyeq_msi_isr()
+  so a masked vector is not dispatched when a sibling fires. (sashiko)
+- irqchip: clear GCSR_IRQSTATUS on vector alloc and free, so a reused
+  vector does not deliver a stale MSI to its new owner.
+- irqchip: program the hardware before creating the IRQ domain, so no
+  vector can be allocated before the hardware is ready.
+- irqchip: bound the ISR loop, so a device that keeps setting a vector
+  cannot hang a CPU.
+- Link to v4: https://patch.msgid.link/20261116-eyeq5_msi-v4-0-2e1233b014b0@bootlin.com
 
-I guess it doesn't matter unless you set the system clock to 1960.
-Splitting signed values in two is a recipe for bugs.
-Especially since the static checkers (and clang?) don't like you
-using shifts (in either direction) on signed values.
+Changes in v4:
+- irqchip: use a plain raw_spinlock() in the mask/unmask callbacks, which
+  run with interrupts disabled.
+- irqchip: use guard_chained_irq() to balance the chained handler on every
+  return path.
+- irqchip: simplify the domain alloc/free callbacks now that nr_irqs is
+  always 1.
+- irqchip: reformat the MSI flag macros and use a distinct "EYEQ-P-" prefix
+  for the platform MSI parent.
+- MIPS: move the EYEQ5_MSI selection into a separate MIPS patch, out of the
+  irqchip driver patch.
+- Link to v3: https://patch.msgid.link/20261104-eyeq5_msi-v3-0-2866f732cd38@bootlin.com
 
-(I wish they wouldn't, it is only a problem for non 2's compliment
-systems (which I think the next C standard requires and I don't think
-gcc or clang support), and cpu without a sign replicating right shift
-(nothing I know of for the last 50 years). Next they'll be warning
-about memset() of structures containing pointers because NULL need
-not be the all-zero bit pattern.)
+Changes in v3:
+- Address review comments from sashiko.
+- dt-bindings: drop the interrupt-controller, #interrupt-cells and label
+  properties.
+- irqchip: use handle_edge_irq() with an ack callback instead of
+  handle_simple_irq(), so a vector is masked while disabled and a second
+  MSI is not lost while the first is in progress. For this one, I ran
+  some tests to confirm that the issue was real (it was) and that the fix
+  resolves it.
+- irqchip: convert to a platform driver because the node is no longer an
+  interrupt controller and is no longer probed by of_irq_init().
+- irqchip: stop parsing the label property and use the node full name in
+  the boot message.
+- MIPS: dts: update the MSI nodes according to the binding changes.
+- Link to v2: https://patch.msgid.link/20261102-eyeq5_msi-v2-0-4aa3d3608064@bootlin.com
 
-David
+Changes in v2:
+- Address review comments from Krzysztof Kozlowski, Thomas Gleixner and
+  sashiko.
+- dt-bindings: drop the num-vectors property (all ports have four
+  vectors) and simplify the example.
+- irqchip: use the fixed four-vector count, add lockdep assertions, and
+  dispatch through generic_handle_demux_domain_irq() with a redirect-based
+  irq_set_affinity() callback.
+- irqchip: drop MSI_FLAG_MULTI_PCI_MSI (standard Multi-MSI cannot work
+  with the address-based vector decoding) and MSI_FLAG_NO_AFFINITY; add
+  MSI_FLAG_PCI_MSI_MASK_PARENT.
+- irqchip: keep vectors masked during allocation, mask all vectors and
+  clear pending status before installing the chained handler, and reject
+  of_irq_get() returning 0.
+- MIPS: dts: drop the num-vectors property from both MSI nodes.
+- Reformat the driver for the 100-column limit.
+- Link to v1: https://patch.msgid.link/20261028-eyeq5_msi-v1-0-c464752fb55f@bootlin.com
 
-> 
->     Arnd
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+To: Benoît Monin <benoit.monin@bootlin.com>
+To: Gregory CLEMENT <gregory.clement@bootlin.com>
+To: Théo Lebrun <theo.lebrun@bootlin.com>
+To: Thomas Gleixner <tglx@kernel.org>
+To: Radu Rendec <radu@rendec.net>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: linux-mips@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+---
+Gregory CLEMENT (5):
+      dt-bindings: interrupt-controller: add Mobileye EyeQ5 PCIe MSI controller
+      irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI controller driver
+      MIPS: eyeq: select the EyeQ5 MSI controller
+      MIPS: dts: eyeq5: add MSI controllers
+      MAINTAINERS: add EyeQ5 MSI controller entry
+
+ .../interrupt-controller/mobileye,eyeq5-msi.yaml   |  76 ++++
+ MAINTAINERS                                        |   2 +
+ arch/mips/Kconfig                                  |   1 +
+ arch/mips/boot/dts/mobileye/eyeq5.dtsi             |  22 +
+ drivers/irqchip/Kconfig                            |   6 +
+ drivers/irqchip/Makefile                           |   1 +
+ drivers/irqchip/irq-eyeq5-msi.c                    | 495 +++++++++++++++++++++
+ 7 files changed, 603 insertions(+)
+---
+base-commit: 08b814ca0a6945b8effc1a0d64999d562f24c923
+change-id: 20261028-eyeq5_msi-86aa1d590684
+
+Best regards,
+--  
+Grégory CLEMENT, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 

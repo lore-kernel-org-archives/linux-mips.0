@@ -1,51 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797689952;
-	b=nYHleWpRVoMf+ScojeCm4bvbZ3mAZPDlQxtiVcpv4mhbilRTLAf+/w/Bjxol43U5oYbl
-	 8cTvb/74ArWFFZK4mxaSYoCMdGzG+8ksEVOOX5tyW2mTg7T4jd0szoaqc0p9XadLpgxqC
-	 JQKbgA8X22crhz9DQ2ikaRLzMQBTSrKs4+naKQsFuTs2Gq3fjCywRGGLvg5LZ0QVJuXsf
-	 htYI3pgKXBFRo/T1kuQH2W9A1vgPakNjbdZCj3fgbu7O5K8SQ0EIWloPh2whGIDhT6k6d
-	 Iu/Y1D67k3YY9nYI+oAZIcKuBfMI0/7ctahi1C8gXgwcxLaUPtaxeCDpG6/rSb+nHUw==
+	t=1797698448;
+	b=o4WYNrmHzMQLNkJ4csa5pC65FvlU1dW7harsl8+aFZCDZWOsjdG7/mOXRLVHlnzPyKeK
+	 gNIc5GrI8G/iF1n/AzqyHusaZRT2+ciy/Q20bo/Ss0sIxIwfYkxsmbD+3YLbmvTX04w7O
+	 WEvmJJ3hbTn+TEz2VikCmDQ31vOnmw/w7jRuHWPSYrjG+6mxfy2gnCskeFYloMQh0YkYY
+	 tQZLnoL7alvi2JfJodnW+Igm5UC5C/Vclw7fZQ8M8HONuEKmbEGGMF9EwUMoCfsH6MP9S
+	 5Rsvrht/F7sKApwaheF5YAiSreUo/K9tXSg8NXNq4dcRK4PsrqcL3MRwajlFHtHfYzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797689952;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k28YD1jKtyQtKoS5u6RjNm7qZMsicjPr9QAa+fKL/hg=;
-	b=Zutf5IhW/KcdwUVn1ZsWRypVDMxgttJN5vps0+53CozqIQbAqNzJo21Cn1U8R5jtHYDw
-	 BfW5QraXvIXfJyMGPNKUQbDE8zLJcYYUFqqyrKef77J2DZNFNlUTkzmpUW23rNZPG4l6E
-	 cCwvdoXyz0M2hZvP8MvNRullb+eUvjVw7sJHr+K7QQDGvxOIp8RtVv3mXL2H8KL7o1nfd
-	 5/0ue+1anZNlvrQCYlpYxXQ6OUWVuYbG0GjNp/EQUs94GXGyOQoh7eYnZ5mkVEnTb898S
-	 QHTZbDD5feqL+1hzfpw3VKPsGI/GoW4XgxfN90SdLg9xY/EmupBGTbUJbbN7nDmF6Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698448;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=d+4JirOoVpaKfz52HViscXxaZbFEXwcRHtm//JjN2Es=;
+	b=qv/3/BESe4cCVUapKARoPF0meo3NvydntaYBszUc5Ur65iPiUxxH/rK8gNvnbHlNcbbf
+	 BJl7P9diiD4rhlu2hNqaVtFVrKlivYoSO/8qtWS5bCQvgAbVEpzyPMnPdQzlvm+QBp4y3
+	 nEgmxZL0cvH0UdgPy+Q4Cfucwd5c6lu1h3XtS6dCH/g16FrS2iAmhN4jZuh2/b5ZtMM0v
+	 A19T67dHQWKHZdjMkEbAh3fuC0EZgcNtwPZURW4zNRxs9Ryv9wiK27RgUhRnTYvHU6pi0
+	 lQEsAbycioZ6v6iFvmWT+eumU2AF5Ex9GzKNVCIQ+fe7C0E9mEnnWMXTakORqb00EFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alpha.franken.de;
-	spf=pass smtp.mailfrom=alpha.franken.de;
-	arc=none smtp.remote-ip=193.175.24.41
-Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="irSAmZK/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514C5606A68E;
-	Sat, 19 Dec 2026 14:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 514C5606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id 7061A10045A; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 369F4C0EA2; Sat, 19 Dec 2026 15:12:49 +0100 (CET)
-Date: Sat, 19 Dec 2026 15:12:49 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Imre Kaloz <kaloz@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Mark Brown <broonie@kernel.org>, linux-mips@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-next@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] MIPS: PCI: xtalk-bridge: use
- pci_assign_unassigned_bus_resources()
-Message-ID: <ayaQ4fzGSj83y7L-@alpha.franken.de>
-References: <20261208182024.3355014-1-sashal@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1CB606A6AD;
+	Sat, 19 Dec 2026 16:40:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irSAmZK/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B636A1F000D9;
+	Sat, 19 Dec 2026 16:40:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797698448;
+	bh=d+4JirOoVpaKfz52HViscXxaZbFEXwcRHtm//JjN2Es=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=irSAmZK/o7RQz7ueMstjuJBIRvFzfz3j/gIZmcCeQw9YKuVSxL6glAcYNwhmxaJpe
+	 SKlAd9pURFJtkzDWofqavLBwQ02uSapwqGS/VPPEO1ARAQrH5PenxgAaXrlWdI5wkm
+	 Ja6DMrUm4/YPjezsAjMPQQPnP1ZBKhjvMhpeVpHETBuW/y9yk+rRBD491r4ykL0XUA
+	 KBN2gs5T9t42pcWWsx2xGikMSTvLQwr8m6CgYxmOdRszTD3I9r3VahCWC+EfL/6/a5
+	 T/NhF9Tcqp/HdXHTQeYPspZOOMsGVgOkK8OA1q6PKP8g62/7374XYLU3MCTSUUaaqN
+	 HeztA88tH8KLw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB8539D0C2D;
+	Sat, 19 Dec 2026 16:40:48 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -55,56 +53,55 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208182024.3355014-1-sashal@kernel.org>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next] selftests: net: Add missing system defines for
+ mips
+ to bpf.mk
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179769844731.2390732.13994690603761803315.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 16:40:47 +0000
+References: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
+In-Reply-To: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: andrew@lunn.ch, kuba@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ willemb@google.com, pabeni@redhat.com, horms@kernel.org,
+ linux@armlinux.org.uk, skhan@linuxfoundation.org, tony.ambardar@gmail.com,
+ bjorn@kernel.org, tsbogend@alpha.franken.de, matttbe@kernel.org,
+ paul@crapouillou.net, thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, linux-mips@vger.kernel.org
 
-On Tue, Dec 08, 2026 at 01:20:24PM -0500, Sasha Levin wrote:
-> Commit 2a132cd3f0ca ("PCI: Remove pci_bus_assign_resources()") in the
-> pci tree removes pci_bus_assign_resources(), after converting the
-> callers that tree has. Commit 258a9415889d ("MIPS: PCI: xtalk-bridge:
-> assign slots the PROM leaves unconfigured") added a new caller in the
-> mips tree, so the driver no longer builds once the two trees are merged,
-> as in linux-next:
-> 
->   arch/mips/pci/pci-xtalk-bridge.c:701:2: error: call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-> 
-> Call pci_assign_unassigned_bus_resources() instead, as the pci tree did
-> for ftpci100 and Dino. It also sizes the windows of any bridges on that
-> bus first, which does nothing when there are none.
-> 
-> Fixes: 258a9415889d ("MIPS: PCI: xtalk-bridge: assign slots the PROM leaves unconfigured")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
-> Build tested only (ip27_defconfig and ip30_defconfig, clang), I have no
-> SGI hardware to boot it on. pci_assign_unassigned_bus_resources() is
-> already in mainline, so this can go in through the mips tree by itself.
-> 
->  arch/mips/pci/pci-xtalk-bridge.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
-> index 8270073444933..1c5d7b10ff9db 100644
-> --- a/arch/mips/pci/pci-xtalk-bridge.c
-> +++ b/arch/mips/pci/pci-xtalk-bridge.c
-> @@ -698,7 +698,7 @@ static void bridge_setup_ppb(struct pci_dev *ppb,
->  	pci_write_config_dword(ppb, PCI_PREF_BASE_UPPER32, 0);
->  	pci_write_config_dword(ppb, PCI_PREF_LIMIT_UPPER32, 0);
->  
-> -	pci_bus_assign_resources(ppb->subordinate);
-> +	pci_assign_unassigned_bus_resources(ppb->subordinate);
->  }
->  
->  /* Map devio window @win, at its own address, in memory or I/O space. */
-> 
-> base-commit: da9099470a6f50142bdeecec6cd8922e58286fa3
-> -- 
-> 2.53.0
+Hello:
 
-applied to mips-next
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Thomas.
+On Wed, 16 Dec 2026 16:11:01 +0100 you wrote:
+> Trying to compile programs such as nk_forward.bpf.c for a MIPS platform
+> fails, as get_sys_includes is missing some MIPS definitions and fails
+> with:
+> 
+>  In file included from nk_forward.bpf.c:5:
+>  In file included from usr/include/linux/ipv6.h:9:
+>  usr/include/asm/byteorder.h:17:3: error: "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+>     17 | # error "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+>        |   ^
+>  In file included from nk_forward.bpf.c:5:
+>  usr/include/linux/ipv6.h:126:2: error:  "Please fix <asm/byteorder.h>"
+>    126 | #error  "Please fix <asm/byteorder.h>"
+>        |  ^
+>  2 errors generated.
+> 
+> [...]
 
+Here is the summary with links:
+  - [net-next] selftests: net: Add missing system defines for mips to bpf.mk
+    https://git.kernel.org/netdev/net-next/c/df7950924851
+
+You are awesome, thank you!
 -- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+

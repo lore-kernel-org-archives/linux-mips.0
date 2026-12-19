@@ -1,21 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797689952;
-	b=TajcSHdEJfy5k6kraU36h44ektOTShYxsHBMxbp37FP/ys4qXz6FXzwbp1ZSWFKzSbzj
-	 WiFUiM7O6zudkDdJa/0m7ypet3vXathD7gNay37Cym7b0n+wd4/pAm04yGIdD2P8REJOR
-	 DRXZihr4FTewW1c45eWqQVr5A8vVgX3KjKPp2d0b14zPyQjTmEJEZ67HRKRVitOcvknIx
-	 D182osY/iYueSPv/unMFlyNciFfD8qKSOV0vw+hyLBy50WcuZIcFeJM6ynYmKhz7TNU5g
-	 LtdIf6px0vTpjEYFFTDNTT6uMrjn8dUiHxWSERc0hXw7BtcNTdLYvpsNvZIZUiqy0Nw==
+	t=1797689953;
+	b=3uKD54Dxpg1Q/3C/zvtlIaCHRaJU2juY1dlqiQvFeHA3CIJPc6QPelI26I7NbeXdsrZn
+	 u8BnbjaSMgZ+OaRq6hYiXDdzZtU/DR5lksFgt1uqioMH+ZNnn8jJPdO8l/OXX82wv/IFr
+	 gBzSGExm6BgjfoissjmEEkoMONitc1Bn7Zm0JOXgoYrsQSsIkdebzv/XgmCJ/EznXhNrd
+	 NWGQpRmHVuXUBjrLIukMQfgT/PKdS7XQb3VVJ350dDXw9Ro0oaTbGU1+Cju1/lGF4gWT8
+	 Jq3lzqaMaUuMzQPaK0/gPHJn4W10YI7hyqBRqg3JKgK5xluVtLYhDABEeJh5e+JzSjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797689952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689953;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=l1byv/xxX71m9OcVRsGC7ECJCATewnaqp/OW9w0oBL4=;
-	b=vcldgnX/Ew95UpoVGTiW1IaKG07BW3H8Jx5499/dQw3NTCnvl0w9oPkxlytYZmHI1QxW
-	 TbS0tBHArS/06R/p7IdJ4gWqNtmei0GOZhN9uh3jp8x//BGxG7DRxpbxBaK6aAEwcoW/6
-	 Tv0WmUBxFnxzY99UCJBeq8G3I/3hyXDmp0v3t3pnvI4yoCIogNQi589xJnsPGZRHucoyS
-	 KxnB74m0VUdn6J6h2Fqwq3IjZRWINeactpmazqeKV/FReG2eb/lLB/Y1tHgieKgOCjLZO
-	 Qf1U8OJwVy77nA+OV2rQt2T5WxIg6yqgnLLiZ/ocYqfbuja2O2TOHqyU+E8X5PrXnug==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=EK/vSZvsq4Qe39UYmK/SuY1ylbIF7ZIcyO17HzV/RRI=;
+	b=raTBy7ZyxXjZ4XvJlq+u75FXiXCTdrJpUU7Gqxv0vIooEGqELH8/g4xW9OTBX55bplE9
+	 p7kwVi2ZYbMGRI9k1pYserx2AXfGft4aEHGR3f0A0n1QiZsj9FCPWCUAARywgUTlMYbDp
+	 RwPj3ROfv6VkRhIHPBobMYxit+uM0Y2hZl4eRZCbz0sh0FAyZnI1SFxoraUnZyjxbrrLr
+	 NHh1+mGTxlhwCTIxvysFgJbBJ4UHyI2rFYmcpkoRqClgyMnVA4Kb1i9aijnf2mtk6xBjF
+	 WtGpF270kzN7D15xO7pzIi+HI5HPzuOhNZ9NWB7Mo+2vHkolKEykelCa/DSfOktR/aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,25 +25,27 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51482606A68C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29390606A33A;
 	Sat, 19 Dec 2026 14:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51482606A68C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29390606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 9E41F10049B; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
+	id 782E3100494; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id E40FCC0275; Sat, 19 Dec 2026 15:07:01 +0100 (CET)
-Date: Sat, 19 Dec 2026 15:07:01 +0100
+	id 31D10C116A; Sat, 19 Dec 2026 15:15:29 +0100 (CET)
+Date: Sat, 19 Dec 2026 15:15:29 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Florian Fainelli <f.fainelli@gmail.com>
-Cc: linux-mips@vger.kernel.org, macro@orcam.me.uk,
-	Thomas Gleixner <tglx@kernel.org>,
-	open list <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] MIPS: SiByte: Update effective IRQ affinity
-Message-ID: <ayaPhTuNCsw8xU9K@alpha.franken.de>
-References: <20261109182627.3517986-1-f.fainelli@gmail.com>
- <axPt4e9RWNra0lVr@alpha.franken.de>
+To: =?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>
+Cc: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH 0/2] MIPS: eyeq5_defconfig: cleanup and enable HugeTLB
+Message-ID: <ayaRgWeBTg2Zn7kP@alpha.franken.de>
+References: <20261218-rt-eyeq5-defconfig-v1-0-fa76b5d6f1b9@bootlin.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -52,48 +55,34 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <axPt4e9RWNra0lVr@alpha.franken.de>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261218-rt-eyeq5-defconfig-v1-0-fa76b5d6f1b9@bootlin.com>
 
-On Sat, Dec 05, 2026 at 11:56:33AM +0100, Thomas Bogendoerfer wrote:
-> On Mon, Nov 09, 2026 at 10:26:22AM -0800, Florian Fainelli wrote:
-> > Booting an SB1250 kernel with CONFIG_GENERIC_IRQ_EFFECTIVE_AFF_MASK
-> > enabled reports:
-> > 
-> >   genirq: irq_chip SB1250-IMR did not update eff. affinity mask of irq 2
-> > 
-> > The interrupt mapper selects the first online CPU in the requested mask,
-> > but sb1250_set_affinity() does not update the effective affinity mask.
-> > Returning IRQ_SET_MASK_OK makes the IRQ core copy the requested mask to
-> > irq_common_data.affinity, but leaves the separate effective affinity mask
-> > empty, triggering irq_validate_effective_affinity().
-> > 
-> > Update the effective affinity with the single logical CPU selected as
-> > the hardware target. Apply the same update to the analogous BCM1480
-> > callback, and use IRQ_SET_MASK_OK explicitly in both callbacks.
-> > 
-> > The IRQ core already rejects masks without an online CPU for normal
-> > affinity changes, so no additional mask validation is needed here.
-> > 
-> > Fixes: 421d1563c662 ("mips: Validate online cpus in irq_set_affinity() callbacks")
-> > Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
-> > ---
-> > Changes in v2:
-> > 
-> > - update commit message
-> > - cover bcm1480, remove the check on nr_cpu_ids
+On Fri, Dec 18, 2026 at 07:13:54PM +0100, Théo Lebrun wrote:
+> First patch is cleanup of two lines that are now useless.
 > 
-> while you removed the nr_cpu_ids check compared to your v1 version,
-> you are missing
+> Second patch is to enable CONFIG_HUGETLBFS=y which has been tested
+> successfully on hardware. Note that Transparent Huge Pages (THP) is
+> another story and can crash in arch/mips/ generic code.
 > 
-> +	irq_data_update_effective_affinity(d, cpumask_of(i));
+> Have a nice day,
+> Théo
 > 
-> As I have not reverted the applied v1, I need either a v3 with
-> the part the added line above or something which gets mips-next
-> fixed correctly. I'm fine with both.
+> Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+> ---
+> Théo Lebrun (2):
+>       MIPS: eyeq5_defconfig: drop implicit lines
+>       MIPS: eyeq5_defconfig: enable HugeTLB support
+> 
+>  arch/mips/configs/eyeq5_defconfig | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> ---
+> base-commit: 94216eff21f294eaabb5bd8fcbc89731e87993aa
+> change-id: 20261217-rt-eyeq5-defconfig-dce0d8f4d3e6
 
-I've resolved it myself. So applied to mips-next
+series applied to mips-next
 
 Thomas.
 

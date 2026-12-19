@@ -1,22 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797689952;
-	b=ySNYLjDUTiAV8GBztf/lnDcdJ+cEAXVZB937+QLI6YHmQSuxyf13tZVvtBoBZkJuRS5G
-	 EpXA9Nrd7V7/S7cP6wzNb2BAsZUzDkjhVlL+IS+nfJSS+YDAQqjjavhz8vZDLfahHCNk/
-	 CacK9lDetrM8r3OwXTrEeg9fpH1dekA/DFHfu6m9wrkM5WgmQ/Z4A8rKsAhuBMetIXxqp
-	 K1XrODAqAzBkJAcacr/vDEDvIAVB/RxOvuTrx/I8P+xJOcFnbJG6bcmUaWVkLOpD69R1C
-	 WGuQbDhWFxcA7FCRXQtPDPdqloMo28kx1Ka6CBkIQdR2s5RtUb1uy878TvQrqOP/9fA==
+	b=TajcSHdEJfy5k6kraU36h44ektOTShYxsHBMxbp37FP/ys4qXz6FXzwbp1ZSWFKzSbzj
+	 WiFUiM7O6zudkDdJa/0m7ypet3vXathD7gNay37Cym7b0n+wd4/pAm04yGIdD2P8REJOR
+	 DRXZihr4FTewW1c45eWqQVr5A8vVgX3KjKPp2d0b14zPyQjTmEJEZ67HRKRVitOcvknIx
+	 D182osY/iYueSPv/unMFlyNciFfD8qKSOV0vw+hyLBy50WcuZIcFeJM6ynYmKhz7TNU5g
+	 LtdIf6px0vTpjEYFFTDNTT6uMrjn8dUiHxWSERc0hXw7BtcNTdLYvpsNvZIZUiqy0Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797689952;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=bjmdQiK+lzZgebpOYshga+Rdoj1jURPg90T1jFe5EmE=;
-	b=vOWduANhHSDaXh5fcqyTTbTf417gUmjSRwPLHZ2TAYl1T3A6dNQG2nMi06SRvwkx0msH
-	 tFDJU+YzvOanIZOf+60Un9buloh7kBJTqt0krEic/m9rvvFo2345RxsAdsf6Fp9cLGwq5
-	 HVb5NV66qAqENeu/a4xdggVHqiXgNns1J8oEx1kEmqn0pw2lzT+jA7ZsSY+e9AApTKRSq
-	 7SR3Ee/1iYIZp0zAXtax6uL8mOUMXsER/obkevfP/QLtFhtDVjAHd17CJvZgdFu2pMWXU
-	 3I+eJwGs/bgGr/9XHHbkdx/1+13UV3PZOH2Q3kgeV0LDf/cNmDzltjt+T7o0dGRZ7Gg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=l1byv/xxX71m9OcVRsGC7ECJCATewnaqp/OW9w0oBL4=;
+	b=vcldgnX/Ew95UpoVGTiW1IaKG07BW3H8Jx5499/dQw3NTCnvl0w9oPkxlytYZmHI1QxW
+	 TbS0tBHArS/06R/p7IdJ4gWqNtmei0GOZhN9uh3jp8x//BGxG7DRxpbxBaK6aAEwcoW/6
+	 Tv0WmUBxFnxzY99UCJBeq8G3I/3hyXDmp0v3t3pnvI4yoCIogNQi589xJnsPGZRHucoyS
+	 KxnB74m0VUdn6J6h2Fqwq3IjZRWINeactpmazqeKV/FReG2eb/lLB/Y1tHgieKgOCjLZO
+	 Qf1U8OJwVy77nA+OV2rQt2T5WxIg6yqgnLLiZ/ocYqfbuja2O2TOHqyU+E8X5PrXnug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -25,25 +24,25 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52021606A33E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51482606A68C;
 	Sat, 19 Dec 2026 14:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52021606A33E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51482606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 7C197100491; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
+	id 9E41F10049B; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 00F08C1128; Sat, 19 Dec 2026 15:14:25 +0100 (CET)
-Date: Sat, 19 Dec 2026 15:14:25 +0100
+	id E40FCC0275; Sat, 19 Dec 2026 15:07:01 +0100 (CET)
+Date: Sat, 19 Dec 2026 15:07:01 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Philippe =?iso-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>
-Cc: linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Rob Herring <robh@kernel.org>,
-	devicetree@vger.kernel.org, linux-mips@vger.kernel.org,
-	Paul Burton <paulburton@kernel.org>
-Subject: Re: [PATCH 0/2] MIPS: malta: Fix ASCII display DT node
-Message-ID: <ayaRQVohTBU4IeL_@alpha.franken.de>
-References: <20261215103543.26650-1-philmd@oss.qualcomm.com>
+To: Florian Fainelli <f.fainelli@gmail.com>
+Cc: linux-mips@vger.kernel.org, macro@orcam.me.uk,
+	Thomas Gleixner <tglx@kernel.org>,
+	open list <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2] MIPS: SiByte: Update effective IRQ affinity
+Message-ID: <ayaPhTuNCsw8xU9K@alpha.franken.de>
+References: <20261109182627.3517986-1-f.fainelli@gmail.com>
+ <axPt4e9RWNra0lVr@alpha.franken.de>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -53,39 +52,48 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215103543.26650-1-philmd@oss.qualcomm.com>
+In-Reply-To: <axPt4e9RWNra0lVr@alpha.franken.de>
 
-On Tue, Dec 15, 2026 at 11:35:41AM +0100, Philippe Mathieu-Daudé wrote:
-> Hi,
+On Sat, Dec 05, 2026 at 11:56:33AM +0100, Thomas Bogendoerfer wrote:
+> On Mon, Nov 09, 2026 at 10:26:22AM -0800, Florian Fainelli wrote:
+> > Booting an SB1250 kernel with CONFIG_GENERIC_IRQ_EFFECTIVE_AFF_MASK
+> > enabled reports:
+> > 
+> >   genirq: irq_chip SB1250-IMR did not update eff. affinity mask of irq 2
+> > 
+> > The interrupt mapper selects the first online CPU in the requested mask,
+> > but sb1250_set_affinity() does not update the effective affinity mask.
+> > Returning IRQ_SET_MASK_OK makes the IRQ core copy the requested mask to
+> > irq_common_data.affinity, but leaves the separate effective affinity mask
+> > empty, triggering irq_validate_effective_affinity().
+> > 
+> > Update the effective affinity with the single logical CPU selected as
+> > the hardware target. Apply the same update to the analogous BCM1480
+> > callback, and use IRQ_SET_MASK_OK explicitly in both callbacks.
+> > 
+> > The IRQ core already rejects masks without an online CPU for normal
+> > affinity changes, so no additional mask validation is needed here.
+> > 
+> > Fixes: 421d1563c662 ("mips: Validate online cpus in irq_set_affinity() callbacks")
+> > Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+> > ---
+> > Changes in v2:
+> > 
+> > - update commit message
+> > - cover bcm1480, remove the check on nr_cpu_ids
 > 
-> The Malta DTS probes the img-ascii-lcd driver with offset
-> 0x410, which is the ASCIIWORD register. The driver writes
-> character i at offset + i * 8, so the first character went
-> to ASCIIWORD (shown in hex) and characters 1-7 to ASCIIPOS0-6,
-> shifted one position left.  ASCIIPOS7 was never written.
+> while you removed the nr_cpu_ids check compared to your v1 version,
+> you are missing
 > 
-> Patch 1 sets the offset to 0x418 (ASCIIPOS0), as the display
-> code removed by commit 0b0037490f37 did (Malta User's Manual
-> MD00048, section 4.1.5). Bug present since v5.0.
+> +	irq_data_update_effective_affinity(d, cpumask_of(i));
 > 
-> Patch 2 drops the unit address of the node, which has no 'reg'
-> property, to silence the dtc unit_address_vs_reg warning.
-> 
-> Regards,
-> 
-> Phil.
-> 
-> Philippe Mathieu-Daudé (2):
->   MIPS: malta: Fix LCD register offset
->   MIPS: malta: Rename ASCII display node to 'display'
-> 
->  arch/mips/boot/dts/mti/malta.dts | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> As I have not reverted the applied v1, I need either a v3 with
+> the part the added line above or something which gets mips-next
+> fixed correctly. I'm fine with both.
 
-series applied to mips-next
+I've resolved it myself. So applied to mips-next
 
 Thomas.
 

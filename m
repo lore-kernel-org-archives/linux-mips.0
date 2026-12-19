@@ -1,22 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797689953;
-	b=3uKD54Dxpg1Q/3C/zvtlIaCHRaJU2juY1dlqiQvFeHA3CIJPc6QPelI26I7NbeXdsrZn
-	 u8BnbjaSMgZ+OaRq6hYiXDdzZtU/DR5lksFgt1uqioMH+ZNnn8jJPdO8l/OXX82wv/IFr
-	 gBzSGExm6BgjfoissjmEEkoMONitc1Bn7Zm0JOXgoYrsQSsIkdebzv/XgmCJ/EznXhNrd
-	 NWGQpRmHVuXUBjrLIukMQfgT/PKdS7XQb3VVJ350dDXw9Ro0oaTbGU1+Cju1/lGF4gWT8
-	 Jq3lzqaMaUuMzQPaK0/gPHJn4W10YI7hyqBRqg3JKgK5xluVtLYhDABEeJh5e+JzSjQ==
+	b=ylLByBLYbPP3U/Ahw3SZkiOmttRpZf76LUtqS8yisx/T6mJDXLDR0GCXGhdMgrKqhWuS
+	 XoKFF6bxefV5WV5+HyEfxgXW/VtzcTy5a3t0YiPPnIn0sJMYsz0GuuA/aGp+EBoZiLGZN
+	 N92YM+V4/GrZjGbu+rSYyQa2bfrxSklv5sYmMON957+o/5NYI7GtfPCQA4Db71x+1Nom1
+	 BP43+S2mJiNETL1Ac5noXBVozI6WmnVboueovExUok/0Cvebp81tV2dU1njAuVviS3Qmv
+	 h6CtWCCXs8TC4drflipbOW93mbO1xuHimZJ/rXdlNvG6JnknmIuT9tpZp9jLD1Kt+nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797689953;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=EK/vSZvsq4Qe39UYmK/SuY1ylbIF7ZIcyO17HzV/RRI=;
-	b=raTBy7ZyxXjZ4XvJlq+u75FXiXCTdrJpUU7Gqxv0vIooEGqELH8/g4xW9OTBX55bplE9
-	 p7kwVi2ZYbMGRI9k1pYserx2AXfGft4aEHGR3f0A0n1QiZsj9FCPWCUAARywgUTlMYbDp
-	 RwPj3ROfv6VkRhIHPBobMYxit+uM0Y2hZl4eRZCbz0sh0FAyZnI1SFxoraUnZyjxbrrLr
-	 NHh1+mGTxlhwCTIxvysFgJbBJ4UHyI2rFYmcpkoRqClgyMnVA4Kb1i9aijnf2mtk6xBjF
-	 WtGpF270kzN7D15xO7pzIi+HI5HPzuOhNZ9NWB7Mo+2vHkolKEykelCa/DSfOktR/aw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7Cf4yTUyrbM1wKP9Ze1aWVPdyqnarx7ySPiASXkpEcc=;
+	b=JhUsfpBqqfLwlYFBuRF/V/K9dZR/6yILS8L4z4GvuvuQcJI2GCWsfViqT7e8nh53zwX5
+	 QNlQLNgCpH15JTZHi5POEUXkk5VzBjG6mHv+FZmhHBHM2ADuxSa/kCNwcZaMZ6CrOkKZK
+	 VrU1eRnCaRYGeTmmohWgDWstI+YAvhaJ5oCJoFqoXhTbXZG3SigECUUZPVyhhH+pDFFxI
+	 KWWVpyGeCuMf1CDFsxh4mXTPSIOjSanfUMWdGi95hqaajo1/Y05XaezsmDOHqN4QBQK2f
+	 tgLuzTQVty1LDxwR/hqsD2gosYkIByZVyD4TPThhAdH/jeqcHmLkKlKIdaSvGoW1/Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -25,27 +24,23 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29390606A33A;
-	Sat, 19 Dec 2026 14:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29390606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30FF0606A68A
+	for <linux-mips@vger.kernel.org>; Sat, 19 Dec 2026 14:19:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30FF0606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 782E3100494; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
+	id 86D7E100496; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 31D10C116A; Sat, 19 Dec 2026 15:15:29 +0100 (CET)
-Date: Sat, 19 Dec 2026 15:15:29 +0100
+	id C7BD2C0FC7; Sat, 19 Dec 2026 15:14:00 +0100 (CET)
+Date: Sat, 19 Dec 2026 15:14:00 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: =?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>
-Cc: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH 0/2] MIPS: eyeq5_defconfig: cleanup and enable HugeTLB
-Message-ID: <ayaRgWeBTg2Zn7kP@alpha.franken.de>
-References: <20261218-rt-eyeq5-defconfig-v1-0-fa76b5d6f1b9@bootlin.com>
+To: Thorsten Blum <blum@kernel.org>
+Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>, linux-mips@vger.kernel.org
+Subject: Re: [PATCH] MIPS: r4k-bugs64: Mark read-only panic strings as
+ __initconst
+Message-ID: <ayaRKBPsAYL5CUkW@alpha.franken.de>
+References: <20261212132831.288410-2-blum@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -55,34 +50,43 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218-rt-eyeq5-defconfig-v1-0-fa76b5d6f1b9@bootlin.com>
+In-Reply-To: <20261212132831.288410-2-blum@kernel.org>
 
-On Fri, Dec 18, 2026 at 07:13:54PM +0100, Théo Lebrun wrote:
-> First patch is cleanup of two lines that are now useless.
+On Sat, Dec 12, 2026 at 02:28:29PM +0100, Thorsten Blum wrote:
+> Declare the read-only panic strings as const and mark them as
+> __initconst since they are only used during initialization.
 > 
-> Second patch is to enable CONFIG_HUGETLBFS=y which has been tested
-> successfully on hardware. Note that Transparent Huge Pages (THP) is
-> another story and can crash in arch/mips/ generic code.
-> 
-> Have a nice day,
-> Théo
-> 
-> Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+> Signed-off-by: Thorsten Blum <blum@kernel.org>
 > ---
-> Théo Lebrun (2):
->       MIPS: eyeq5_defconfig: drop implicit lines
->       MIPS: eyeq5_defconfig: enable HugeTLB support
+>  arch/mips/kernel/r4k-bugs64.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
 > 
->  arch/mips/configs/eyeq5_defconfig | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> ---
-> base-commit: 94216eff21f294eaabb5bd8fcbc89731e87993aa
-> change-id: 20261217-rt-eyeq5-defconfig-dce0d8f4d3e6
+> diff --git a/arch/mips/kernel/r4k-bugs64.c b/arch/mips/kernel/r4k-bugs64.c
+> index 83970ac7e901..e43095169391 100644
+> --- a/arch/mips/kernel/r4k-bugs64.c
+> +++ b/arch/mips/kernel/r4k-bugs64.c
+> @@ -16,13 +16,13 @@
+>  #include <asm/setup.h>
+>  #include <asm/traps.h>
+>  
+> -static char bug64hit[] __initdata =
+> +static const char bug64hit[] __initconst =
+>  	"reliable operation impossible!\n%s";
+> -static char nowar[] __initdata =
+> +static const char nowar[] __initconst =
+>  	"Please report to <linux-mips@vger.kernel.org>.";
+> -static char r4kwar[] __initdata =
+> +static const char r4kwar[] __initconst =
+>  	"Enable CPU_R4000_WORKAROUNDS to rectify.";
+> -static char daddiwar[] __initdata =
+> +static const char daddiwar[] __initconst =
+>  	"Enable CPU_DADDI_WORKAROUNDS to rectify.";
+>  
+>  static __always_inline __init
 
-series applied to mips-next
+applied to mips-next
 
 Thomas.
 

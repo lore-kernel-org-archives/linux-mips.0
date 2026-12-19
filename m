@@ -1,49 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797689950;
-	b=pxAsoht7+fE7L8n0VXUmFdI7iwc6mlnOgemcJom4F6jm2nfTYVGlKMYcoJjPJ5Gy/ZKT
-	 b5e3APFb0F8WX9NotkKdsJKgBWcJFfwzmb76iIF/Pc4+ItZHFd65MFflMfOLBbd3cswgl
-	 P7jIqivHFsN/H77IEPLXqug0pcV4Hrix7vwAPMkUN7XRlt8jjRLXPpM7dp1BI27eNPaGR
-	 /XukqrIGzG3AyVf/zaE5ro1H7Bvj7HtvHUG9AB7XIbnoexfk+ex8zGsro+TxSj1/PThh4
-	 4hg7MIiQAI2T9+kwN2F5M1oTZWA8r3G4aLjgboewpaQzChkf6z53AUFw9auCRtc8UYA==
+	t=1797689952;
+	b=q/CTUhgPwPVGSH127fZBGx7NBWuZBUHf7kQyB44CG09g18mvMSBBkSO9ihJ6plenlTJK
+	 GqNVCF6nzo8VW57tAja6LGxJSQCKSujz6B3b4QTHt/rlYD/sOzv9a9JJtSe9i7Z49feGI
+	 pf75I71tzsqAsu4c8t+gbZxFaVusFLRgd+9jAmIdY5tHwTZnDGWcFgVwA2dIErUZW0YQe
+	 cz4nJCzUPodWNAm2/QIqbT9dmEKoFcvRxSwAGpGZkr4ciZtqb541tvJ6fGq9STY/TgcMI
+	 WMd2+TXgigejNQ023TXQQCguBMg1DuLfoqJK0fVJFuNOfqXHEWm0KqLVJF8TzE+p73w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797689950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689952;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y3++/0wAs0x/vFx0+NGICg+l6CBfAqQ3Rn8Cm1OCv5M=;
-	b=bCqJCl99Iax29OWHu9KzfdC8+sZn9v4R3qRu69HB6P+pX1AxhERTICOm3uAenBHRK6bI
-	 uuGUUW73XtuatzjjndZprWy3b2mlT0BwVJg4xrFfl4OlJrEys8/nKTJHmOrhYMSbfa023
-	 VRtcRjTdMplzbXY0ifG+MoGYDGuH5AGmqNukfk7l7pGlfRkZ2tAPXY7BeTz0aO26rpYeG
-	 1FBn30dk9OnhfQxCM2FBMtVRLlWloJeNDkupxlOZwrQQ+W+au55GvZgdDqaEl8FX1pZW3
-	 kS+nOLBHLV4p8uRRrT6J8+QgfK1r/y9U/wW4LZ5KP50fa79OyCxrP+S5pMRqbZiVyCw==
+	bh=vR2ti/qRGFvx2DwR0jDHms9216HD6KaxaMndkUl/PMQ=;
+	b=OV+6hQ5YP+SIm9KnGdQOF1DN3F4LMxFF470NmY2frh7a2qaUdsr9mk1oRwXS4DGHkvfG
+	 syRd06QVj/lzrcliGImaUCEn+/vNWnzJq1Cpyl7OM+V8eCW15LojUKGaNYP2OlpefNDV+
+	 ttZi/yh4W+yde+JAbzx3uf+akc9wWo/wcrU4sqcFX9+P+5dJDl4YQnKXMEmknOYPNF5az
+	 cS7oK4HLq1x5CYtPl98ttNw7DRwMxXYvx1aResIt6W9j/GDmSdAlCy91ByITQUS5d2j0V
+	 QFH8EEGCx0iBhxF+0hIak2dajmiwN9Vzl98EkjzPBXUcG2iX8RTLlzTPVcOnUYlJSYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
 	arc=none smtp.remote-ip=193.175.24.41
 Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76166606A334
-	for <linux-mips@vger.kernel.org>; Sat, 19 Dec 2026 14:19:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76166606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FF4606A68B
+	for <linux-mips@vger.kernel.org>; Sat, 19 Dec 2026 14:19:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FF4606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 6C78210048E; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
+	id 967A110049C; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id EB0A4C112C; Sat, 19 Dec 2026 15:14:47 +0100 (CET)
-Date: Sat, 19 Dec 2026 15:14:47 +0100
+	id 3D972C0F68; Sat, 19 Dec 2026 15:13:44 +0100 (CET)
+Date: Sat, 19 Dec 2026 15:13:44 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 To: Thorsten Blum <blum@kernel.org>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Jonas Jelonek <jelonek.jonas@gmail.com>,
-	Imre Kaloz <kaloz@kernel.org>, Paul Cercueil <paul@crapouillou.net>,
-	linux-mips@vger.kernel.org
-Subject: Re: [PATCH] MIPS: smp: Stop sibling search early in
- calculate_cpu_foreign_map()
-Message-ID: <ayaRV8GGe1QU0osn@alpha.franken.de>
-References: <20261215132333.90813-2-blum@kernel.org>
+Cc: Paul Burton <paulburton@kernel.org>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, linux-mips@vger.kernel.org
+Subject: Re: [PATCH] MIPS: r4k-bugs64: Restore -mdaddi test
+Message-ID: <ayaRGHw4FqB_r8z7@alpha.franken.de>
+References: <20261212003709.210284-3-blum@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -55,47 +52,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215132333.90813-2-blum@kernel.org>
+In-Reply-To: <20261212003709.210284-3-blum@kernel.org>
 
-On Tue, Dec 15, 2026 at 02:23:32PM +0100, Thorsten Blum wrote:
-> Stop searching for a sibling CPU after the first match and use bool for
-> core_present.
+On Sat, Dec 12, 2026 at 01:37:09AM +0100, Thorsten Blum wrote:
+> The rename of cpu-bugs64.c to r4k-bugs64.c did not update the
+> CFLAGS_cpu-bugs64.o variable in the Makefile, so HAVE_AS_SET_DADDI is
+> never defined. Rename the variable so Kbuild runs the -mdaddi test for
+> the correct object.
 > 
-> No functional change.
-> 
+> Fixes: 071d2f0b5419 ("MIPS: r4k-bugs64: Limit R4k bug checks to affected systems")
 > Signed-off-by: Thorsten Blum <blum@kernel.org>
 > ---
->  arch/mips/kernel/smp.c | 11 +++++++----
->  1 file changed, 7 insertions(+), 4 deletions(-)
+> Compile-tested with a toolchain without -mdaddi support.
+> Is a patched toolchain still available/used somewhere?
 > 
-> diff --git a/arch/mips/kernel/smp.c b/arch/mips/kernel/smp.c
-> index 0f28b4a62e72..d6c57a6bfc88 100644
-> --- a/arch/mips/kernel/smp.c
-> +++ b/arch/mips/kernel/smp.c
-> @@ -139,16 +139,19 @@ static inline void set_cpu_core_map(int cpu)
->   */
->  void calculate_cpu_foreign_map(void)
->  {
-> -	int i, k, core_present;
-> +	int i, k;
-> +	bool core_present;
->  	cpumask_t temp_foreign_map;
+>  arch/mips/kernel/Makefile | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/mips/kernel/Makefile b/arch/mips/kernel/Makefile
+> index 95a1e674fd67..b7336ca2c443 100644
+> --- a/arch/mips/kernel/Makefile
+> +++ b/arch/mips/kernel/Makefile
+> @@ -97,7 +97,7 @@ obj-$(CONFIG_EARLY_PRINTK_8250)	+= early_printk_8250.o
+>  obj-$(CONFIG_SPINLOCK_TEST)	+= spinlock_test.o
+>  obj-$(CONFIG_MIPSR2_TO_R6_EMULATOR)	+= mips-r2-to-r6-emul.o
 >  
->  	/* Re-calculate the mask */
->  	cpumask_clear(&temp_foreign_map);
->  	for_each_online_cpu(i) {
-> -		core_present = 0;
-> +		core_present = false;
->  		for_each_cpu(k, &temp_foreign_map)
-> -			if (cpus_are_siblings(i, k))
-> -				core_present = 1;
-> +			if (cpus_are_siblings(i, k)) {
-> +				core_present = true;
-> +				break;
-> +			}
->  		if (!core_present)
->  			cpumask_set_cpu(i, &temp_foreign_map);
->  	}
+> -CFLAGS_cpu-bugs64.o	= $(shell if $(CC) $(KBUILD_CFLAGS) -Wa,-mdaddi -c -o /dev/null -x c /dev/null >/dev/null 2>&1; then echo "-DHAVE_AS_SET_DADDI"; fi)
+> +CFLAGS_r4k-bugs64.o	= $(shell if $(CC) $(KBUILD_CFLAGS) -Wa,-mdaddi -c -o /dev/null -x c /dev/null >/dev/null 2>&1; then echo "-DHAVE_AS_SET_DADDI"; fi)
+>  
+>  obj-$(CONFIG_PERF_EVENTS)	+= perf_event.o perf_regs.o
+>  obj-$(CONFIG_HW_PERF_EVENTS)	+= perf_event_mipsxx.o
 
 applied to mips-next
 

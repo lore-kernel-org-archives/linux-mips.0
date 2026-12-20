@@ -1,92 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785782;
-	b=itjr9F9LyUx0CcU9Pnhy1/fZwb/Nyu7MJOtAeotLV6sdw7YnKLhHzvyhoz9PZvof2JPV
-	 4s6tK8s2W2XWM1yeZnJODMGUDYvk18tPefQq9MnIvg4dgJFqX8TL04m8eX4gYLFubxmJL
-	 qCfD2g0ia03+C5RUxgJXyi5dO3ioJMVGfx5/ihwWKfVBB13yv8Ifnt6eKguwE+t+Ioby6
-	 jVGDHK7dT7D2WGfIbAjtwDcSZXerkJSUfeM3xOHWniYbgLW4F96sxP5WmR+OQeNsRICHY
-	 jY7RZxfML3ZSfLeLR3TMiV9BbV8h0m92tkwEwmqGu6b2AbIM+PSv3eanwUlTNcKJj+w==
+	t=1797785789;
+	b=MX4Td8scHWaIzyAGYsqt1bJ4zK7N3zzqXcVm/GFmjMZ/YeQE5iedIlChGtpKo7n2saj8
+	 b81h3J0W/kSm52+yub64VZOeaSPI2a5ZNKim7p1skN10SkdKtO+09wkQa2puzadzf6YYd
+	 6fL2f7ngvXkozYypKIRm0EyP7Vx2iN8/ffG+WonV7u4NUB0Oeu4xacVWRrYnjP4aD2rEI
+	 WDAip8n6MAu5l8dFhIEfzNrJgkjyjXMdLtgp7rpCDWDIiICjAC8kjJw6t7XBjW1qPDgDu
+	 0I+qv3CvAPGMNs+iwajBNmcr59Wl3stHY6WKX3wiWbB6jFYS57G5Ys5NTStPh/Uj2ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785789;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IWjyGiQPGcuRdY5h3aljqM37Hl/QlgdApzdINraPmRw=;
-	b=NBPf0X1f4rp2hC+4BI/izsqj08Apfot+GvVBvNKd/PzVW1i1RpMyoKcK0oIOHYx/42rP
-	 9T+BXvYdASckTo2Pdk/N4SwHdd4XHfFpm9mJP6rMhwzu079fIey8vf2FfjtPqUg9RFjtk
-	 efeoc4+dcJyqY4noXY8ohWD6YJa+KBONDvjEpIInB0aRglpBDeaGpSXMsKTcwNDEvHdVg
-	 vHlH82rkZ+2nxrDT7ShVL32AR2cTgwL2pD8PLwhhdBmwqltfOlXGd+6sgyb/9AsA/3lt0
-	 9nCEuEbsW2QGh6zJ6aLGkcAuZqboFRpfAE76jx9iey0g5VbnCNYNK2+LJwKyS1ixIBw==
+	bh=ZUqg8bjm/coRchWYRaSBlGRtVa1BjOpznTSZ6wr/04c=;
+	b=Oc10PRsfZ8zdWgYHBUUXqCUf+qArGL7bc1UTzzE7sXT74MwMa1PTLMyyMxAv4T78Q8qM
+	 UR77sxpVQVc/6ny0GiIWTgtAaZUF5MWGgQmacJzCqUEqKBoMdNELe3eP+ZGRSzMKgRoYT
+	 byDhuPvHRftgrmIquH7jLqHz8Gxjya0gu0Cd3kJZGbiH9HTEn2TFvGIokrt6bLt/U++Cr
+	 sTrDmFnhyTJzR7s/rJ0MbllkHqFKpnYa6dCJjcnof1MokXittElEYJJUrxu7a3xxjrTgP
+	 kadgxxG1Q+NKIgVFkvuJuAg/sLoXx8Gvi5NJDMSJa7iV7qwsUJgZ+5hbblJqDe0E8gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuNe8n1M;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nl7uHZYy;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886EF606A338
-	for <linux-mips@vger.kernel.org>; Sun, 20 Dec 2026 16:56:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886EF606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325DD606A335
+	for <linux-mips@vger.kernel.org>; Sun, 20 Dec 2026 16:56:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 325DD606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuNe8n1M
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a2761c69fbso7992768c88.0
-        for <linux-mips@vger.kernel.org>; Sun, 20 Dec 2026 08:56:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nl7uHZYy
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3375184c88.1
+        for <linux-mips@vger.kernel.org>; Sun, 20 Dec 2026 08:56:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797785781; x=1798390581; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797785788; x=1798390588; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IWjyGiQPGcuRdY5h3aljqM37Hl/QlgdApzdINraPmRw=;
-        b=cuNe8n1M6U+WaiglehSRdcJBiCch4U46FP8PZ4MUV/KeDfVaHJmdmV5VMogzgoXUuR
-         IWvUQTH4/3/G0Gxdsue9HBqnDohbSKlBE922vTjv4LzDpbwoNPoxtxDmY0OVbUn3S8zQ
-         zbYrSSwTPo/BtD87nbDM+mYm9uHLVR2DxnTXRPoxhZInZeg+Zpg6EJ3QUH0uSmjF6dJ/
-         MMTosEfXmSmsL8VODb8uqW6ujpUry2Qmo4BSUACKXTu7I/c3om4AOMy3yDqpOlKThpsH
-         QQUFZhkkxPoE1LJNsgGJN/VLREih4p3iCdL381KU/6zGkEM1S+vEmOKktRu3vGslqumV
-         tcOQ==
+        bh=ZUqg8bjm/coRchWYRaSBlGRtVa1BjOpznTSZ6wr/04c=;
+        b=nl7uHZYyrr6+A7OTNIEjrDlQYfnvLpHeFg5jeVpnEEcHt2DZ2pyg1wNBJX0sG7RYhN
+         3BPBUarh+yJksNBs6SDzp1re/gWMjzk1dNenNQb+sc+9BpulJd6mgJ2ojBpFosNEXKkB
+         EhlTuCE/QEb/+wmk1Ui4ZhsUubeOaGBhTWAuychMe/W6KFP+0wlMQgaOQVjqB7HFqqKx
+         HFrbOBRiBhxRat60OBr8l+3eY2dJCz7DPaW3EBTWE1VPTrPa1BoUAoROKRITOBqpPtNh
+         pMNChAbpJXnOSYduyjV/3FiKJyWn+IBg/LniI1ogUl6kDWN57zZwMhXJIlOQ/EssV00b
+         vC7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797785781; x=1798390581;
+        d=1e100.net; s=20260707; t=1797785788; x=1798390588;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IWjyGiQPGcuRdY5h3aljqM37Hl/QlgdApzdINraPmRw=;
-        b=LX0Vv9OBWPMA3bznOvF26jGYstat7xzkipWpQjsq1nfJDyzq/lQUE/NqGALt1m0wkQ
-         SWoiQmlUwC5n+bm9j0qoQi9wfh5JqnTzhtOmO2AlXQsyJsEIR3n9wKiuUMGzP2JDqx4h
-         SVR4GGHMhK9MMvVBmDw+PvxOFqqQ532VgLkEZoHKYSjE3wAKUVd0IKWZ91SG++pCJcMf
-         pDaEfRWCo5uGgqwQe9qvtZX6Af0E9650EkXFK/JqtioeEJR9JOmDp4MJrhrJP9Wl1zQd
-         oG1egBeiGYY0zuaCVkwAe5bN0F3OaquZ5dhsbMxQZPIPNLhCXAxM1mncOpaC+G0+T0K3
-         xehQ==
-X-Gm-Message-State: AB4q+uGNu6JQe6fSA8cYLv4dkurngeQgGcr0n1+QTxnsJuVUbOCw5uu0
-	g4n6U3f3M7qJD6gMJJa2LQL5oNK1CRsMgQQ+m5t19KYAqtGfZerrMcSkxnrqzw==
-X-Gm-Gg: AZFdTZcsAvke8S+QoSFTwixRR+kNZC77Tva0vfTAjgZV3MPoaHW6yX8IgeQ3l74HHHd
-	j0+fqCBQ7ckFuM2B21qKCmaCwBbYmeia8cU+rIH5k4YR1qZ0DfCEsE+BUGOboV5oEJB3pYXF3Lw
-	F0Lxfl9uLkGKS6pggRSiZHQ4WCHWQo07BAKUqqxqR3bgt5c39e3xt1VGtdcVi0zFRt+wmcINK2Y
-	JOT8F3QLab5IoPnsHCvu9L3ozt20gITIK8787JnxeUpq/saCEA7VQRcXLt1NWb9gZYJQBuI88bq
-	ssRuLBz0xL/zxZD8tO4/sKzcKez/RRP6IpKBPUhLc3wYCR05ul1TF3juR8zTWqt1VcVNsdMpbtH
-	cnCSJKEfAU2QGfbyX7x0x8AQjE1RVAlZ1u9qZJHEinjxqQdemq1wq+xBAZXPkbiWsBGz2gl0Tv8
-	Yh4ONAPAHIgU5q/xLpTS0uOCoIu4ytVZZ4YmYeSi5DdIRRw0Hsts0s8l9vz5fpwaHax+ZAhDuHJ
-	K/I9PpEdWLDd5/poKb9KwP45pbNkMJFj8ImwaAeiix/zGpyflXbQx40U7PVXAEuyP9WqPCU2rCK
-	8iu0TE7d45Q9WjuhqVpGlAWPAMdr7A==
-X-Received: by 2002:a05:701a:814d:10b0:1bb:388e:31be with SMTP id a92af1059eb24-1c14e5f568bmr4730826c88.7.1797785781553;
-        Sun, 20 Dec 2026 08:56:21 -0800 (PST)
+        bh=ZUqg8bjm/coRchWYRaSBlGRtVa1BjOpznTSZ6wr/04c=;
+        b=U7SX+xFZjXRE4a7JMF3pWFOLprhYv2ukuVxPHJm2YYTqIVDXzKjGU06YbeT+zX5nk/
+         c+8s0oqudWaNgrEFx1rgujDZNfEvJd/J7QilZ2LUTMj9cB2WOoQDuTvHb0P4jL/eNvCB
+         CDdMPnd2tqxmAmTMG1j9GHZaGB+QA44LgLQNeeTVBP7igge2AS+VIOK3SHcfg31+zpyC
+         xybhvTS1bCZCRa782XqnOXH+zX3p5mBeU9a0hO1APySwcsgYDEm3/kF5RfxLRO2TfHi/
+         +pRzIrkgcOUxhuCvmkdw895SX19k8He6ChQzQ3KifvbT6BOiX5oAHaUysvvE+9QUekmb
+         AP9A==
+X-Gm-Message-State: AB4q+uFrFHcGSmogCXJMtV0zZlwGBTtn6ovkkpKEoo71vvTumfiR5MB+
+	Oys2wETHRaLoDlfBneqTRK5ffTCDsQHJuSimtNRV4gaFSJ00cZUGDZyGq8rxkA==
+X-Gm-Gg: AZFdTZcfvg0WvExO6Dz0SAtmtC2bN6Pxzdfcsm5/PPgej8lfGyUdTfIGrzD4qCoyrsB
+	fnQfbxhxUZ0bLqU0QpH30W6RizsnQpFqEN2VOtwiysdf1sqBp+Azz6mTQW3WWeAiFDEz5PuaJ9/
+	OmnJQId8Q+jKETALJPYWjOKDjtt0ME9Mm30YdFvv5qVVnhDq7TtMce8PdbQaVHO/DScJ4F/zUCe
+	9AhIIvH5YFMXAODPNvcYwIO5C1Y8CjE+frHdVyB6b+dFuHMKsgQqJ2uBy7MkKNtkSpMfdR9j41+
+	69RQDF1RxXgzHHAKBbAwffFsDKLy1ctfJlgw0cu/hLLscKYRexgAsZFrbgRUlESMOfBw2K6cLMR
+	mxdbrZ2rcrfmr9O0Oz1Idbgc04WVotZEaXkPE+YdIljqLLyvQY6axpBQ+F8sGDP+v1cUBS/dehA
+	Eg91xzjKE3gj+wecNGn2XGgPp4t/zwpO8q76ZY7yuzJRKAtVZDaIeZ4XbimqWfPSf2NFhxV/Si6
+	/5vJJEwiEzEYsJihs4j8V8m+e6+l25VRLHBi+PBcMZtgMgAce/OrH2+cAj/SyN+DY4soWVtXhMg
+	ios2K5N+TnxUbXukxx5PMEend1QAnA==
+X-Received: by 2002:a05:7022:b052:20b0:1b5:f642:c9ac with SMTP id a92af1059eb24-1c1c3519bd8mr4373925c88.19.1797785788178;
+        Sun, 20 Dec 2026 08:56:28 -0800 (PST)
 Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm16516250c88.14.2026.12.20.08.56.20
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm16516250c88.14.2026.12.20.08.56.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 08:56:20 -0800 (PST)
+        Sun, 20 Dec 2026 08:56:27 -0800 (PST)
 From: Florian Fainelli <f.fainelli@gmail.com>
 To: linux-mips@vger.kernel.org
 Cc: geert@linux-m68k.org,
 	kaloz@kernel.org,
 	tsbogend@alpha.franken.de,
 	Florian Fainelli <f.fainelli@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
 	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH 2/3] MIPS: Use the generic compat signal set definitions
-Date: Sun, 20 Dec 2026 08:54:35 -0800
-Message-ID: <20261220165444.2601479-3-f.fainelli@gmail.com>
+Subject: [PATCH 3/3] MIPS: Use the generic compat signal set helpers directly
+Date: Sun, 20 Dec 2026 08:54:36 -0800
+Message-ID: <20261220165444.2601479-4-f.fainelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220165444.2601479-1-f.fainelli@gmail.com>
 References: <20261220165444.2601479-1-f.fainelli@gmail.com>
@@ -101,34 +103,179 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The generic compat header takes the number of signals from _NSIG,
-which is 128 on MIPS. It also uses a 32-bit word for the signal
-mask, just as MIPS does.
+The MIPS signal set conversion wrappers delegate both directions to
+get_compat_sigset() and put_compat_sigset(). Call these helpers
+directly when saving and restoring o32 and n32 signal frames, passing
+the full size of compat_sigset_t when copying to userspace.
 
-Drop the local definitions of _COMPAT_NSIG, _COMPAT_NSIG_BPW and
-compat_sigset_word. The o32 and n32 signal masks still consist of
-four 32-bit words.
+Keep the checks on the signal set size and native word count as
+static assertions in signal32.c, which is built for both compat ABIs.
+Remove the unused asm/compat-signal.h header and its includes.
 
 OpenAI Codex assisted with the conversion, testing and commit message.
 ---
- arch/mips/include/asm/compat.h | 4 ----
- 1 file changed, 4 deletions(-)
+ arch/mips/include/asm/compat-signal.h | 29 ---------------------------
+ arch/mips/kernel/linux32.c            |  1 -
+ arch/mips/kernel/signal32.c           |  4 ++--
+ arch/mips/kernel/signal_n32.c         |  5 ++---
+ arch/mips/kernel/signal_o32.c         | 10 ++++-----
+ 5 files changed, 9 insertions(+), 40 deletions(-)
+ delete mode 100644 arch/mips/include/asm/compat-signal.h
 
-diff --git a/arch/mips/include/asm/compat.h b/arch/mips/include/asm/compat.h
-index ec01dc000a41..7e0a9e848ce0 100644
---- a/arch/mips/include/asm/compat.h
-+++ b/arch/mips/include/asm/compat.h
-@@ -20,10 +20,6 @@ typedef __compat_gid_t	__compat_gid32_t;
- #define compat_statfs		compat_statfs
- #define compat_ipc64_perm	compat_ipc64_perm
- 
--#define _COMPAT_NSIG		128		/* Don't ask !$@#% ...	*/
--#define _COMPAT_NSIG_BPW	32
--typedef u32		compat_sigset_word;
+diff --git a/arch/mips/include/asm/compat-signal.h b/arch/mips/include/asm/compat-signal.h
+deleted file mode 100644
+index c3b7a2550d1d..000000000000
+--- a/arch/mips/include/asm/compat-signal.h
++++ /dev/null
+@@ -1,29 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-#ifndef __ASM_COMPAT_SIGNAL_H
+-#define __ASM_COMPAT_SIGNAL_H
 -
- #define COMPAT_RLIM_INFINITY	0x7fffffffUL
+-#include <linux/bug.h>
+-#include <linux/compat.h>
+-#include <linux/compiler.h>
+-
+-#include <asm/signal.h>
+-#include <asm/siginfo.h>
+-
+-#include <linux/uaccess.h>
+-
+-static inline int __copy_conv_sigset_to_user(compat_sigset_t __user *d,
+-	const sigset_t *s)
+-{
+-	BUILD_BUG_ON(sizeof(*d) != sizeof(*s));
+-	BUILD_BUG_ON(_NSIG_WORDS != 2);
+-
+-	return put_compat_sigset(d, s, sizeof(*d));
+-}
+-
+-static inline int __copy_conv_sigset_from_user(sigset_t *d,
+-	const compat_sigset_t __user *s)
+-{
+-	return get_compat_sigset(d, s);
+-}
+-
+-#endif /* __ASM_COMPAT_SIGNAL_H */
+diff --git a/arch/mips/kernel/linux32.c b/arch/mips/kernel/linux32.c
+index fe9a787db569..6f5892131ac8 100644
+--- a/arch/mips/kernel/linux32.c
++++ b/arch/mips/kernel/linux32.c
+@@ -37,7 +37,6 @@
+ #include <net/sock.h>
+ #include <net/scm.h>
  
- #include <asm-generic/compat.h>
+-#include <asm/compat-signal.h>
+ #include <asm/sim.h>
+ #include <linux/uaccess.h>
+ #include <asm/mmu_context.h>
+diff --git a/arch/mips/kernel/signal32.c b/arch/mips/kernel/signal32.c
+index 73081d4ee8c1..566a393e7085 100644
+--- a/arch/mips/kernel/signal32.c
++++ b/arch/mips/kernel/signal32.c
+@@ -15,14 +15,14 @@
+ #include <linux/signal.h>
+ #include <linux/syscalls.h>
+ 
+-#include <asm/compat-signal.h>
+ #include <linux/uaccess.h>
+ #include <asm/unistd.h>
+ #include <asm/syscalls.h>
+ 
+ #include "signal-common.h"
+ 
+-/* 32-bit compatibility types */
++static_assert(sizeof(compat_sigset_t) == sizeof(sigset_t));
++static_assert(_NSIG_WORDS == 2);
+ 
+ typedef unsigned int __sighandler32_t;
+ typedef void (*vfptr_t)(void);
+diff --git a/arch/mips/kernel/signal_n32.c b/arch/mips/kernel/signal_n32.c
+index 139d2596b0d4..f8106b663bb5 100644
+--- a/arch/mips/kernel/signal_n32.c
++++ b/arch/mips/kernel/signal_n32.c
+@@ -18,7 +18,6 @@
+ #include <asm/abi.h>
+ #include <asm/asm.h>
+ #include <asm/cacheflush.h>
+-#include <asm/compat-signal.h>
+ #include <asm/sim.h>
+ #include <linux/uaccess.h>
+ #include <asm/ucontext.h>
+@@ -59,7 +58,7 @@ asmlinkage void sysn32_rt_sigreturn(void)
+ 	frame = (struct rt_sigframe_n32 __user *)regs->regs[29];
+ 	if (!access_ok(frame, sizeof(*frame)))
+ 		goto badframe;
+-	if (__copy_conv_sigset_from_user(&set, &frame->rs_uc.uc_sigmask))
++	if (get_compat_sigset(&set, &frame->rs_uc.uc_sigmask))
+ 		goto badframe;
+ 
+ 	set_current_blocked(&set);
+@@ -105,7 +104,7 @@ static int setup_rt_frame_n32(void *sig_return, struct ksignal *ksig,
+ 	err |= __put_user(0, &frame->rs_uc.uc_link);
+ 	err |= __compat_save_altstack(&frame->rs_uc.uc_stack, regs->regs[29]);
+ 	err |= setup_sigcontext(regs, &frame->rs_uc.uc_mcontext);
+-	err |= __copy_conv_sigset_to_user(&frame->rs_uc.uc_sigmask, set);
++	err |= put_compat_sigset(&frame->rs_uc.uc_sigmask, set, sizeof(compat_sigset_t));
+ 
+ 	if (err)
+ 		return -EFAULT;
+diff --git a/arch/mips/kernel/signal_o32.c b/arch/mips/kernel/signal_o32.c
+index 4f0458459650..a8a9f654d533 100644
+--- a/arch/mips/kernel/signal_o32.c
++++ b/arch/mips/kernel/signal_o32.c
+@@ -8,6 +8,7 @@
+  * Copyright (C) 1999, 2000 Silicon Graphics, Inc.
+  * Copyright (C) 2016, Imagination Technologies Ltd.
+  */
++#include <linux/compat.h>
+ #include <linux/compiler.h>
+ #include <linux/errno.h>
+ #include <linux/signal.h>
+@@ -15,7 +16,6 @@
+ #include <linux/uaccess.h>
+ 
+ #include <asm/abi.h>
+-#include <asm/compat-signal.h>
+ #include <asm/dsp.h>
+ #include <asm/sim.h>
+ #include <asm/unistd.h>
+@@ -123,7 +123,7 @@ static int setup_frame_32(void *sig_return, struct ksignal *ksig,
+ 		return -EFAULT;
+ 
+ 	err |= setup_sigcontext32(regs, &frame->sf_sc);
+-	err |= __copy_conv_sigset_to_user(&frame->sf_mask, set);
++	err |= put_compat_sigset(&frame->sf_mask, set, sizeof(compat_sigset_t));
+ 
+ 	if (err)
+ 		return -EFAULT;
+@@ -163,7 +163,7 @@ asmlinkage void sys32_rt_sigreturn(void)
+ 	frame = (struct rt_sigframe32 __user *)regs->regs[29];
+ 	if (!access_ok(frame, sizeof(*frame)))
+ 		goto badframe;
+-	if (__copy_conv_sigset_from_user(&set, &frame->rs_uc.uc_sigmask))
++	if (get_compat_sigset(&set, &frame->rs_uc.uc_sigmask))
+ 		goto badframe;
+ 
+ 	set_current_blocked(&set);
+@@ -209,7 +209,7 @@ static int setup_rt_frame_32(void *sig_return, struct ksignal *ksig,
+ 	err |= __put_user(0, &frame->rs_uc.uc_link);
+ 	err |= __compat_save_altstack(&frame->rs_uc.uc_stack, regs->regs[29]);
+ 	err |= setup_sigcontext32(regs, &frame->rs_uc.uc_mcontext);
+-	err |= __copy_conv_sigset_to_user(&frame->rs_uc.uc_sigmask, set);
++	err |= put_compat_sigset(&frame->rs_uc.uc_sigmask, set, sizeof(compat_sigset_t));
+ 
+ 	if (err)
+ 		return -EFAULT;
+@@ -265,7 +265,7 @@ asmlinkage void sys32_sigreturn(void)
+ 	frame = (struct sigframe32 __user *)regs->regs[29];
+ 	if (!access_ok(frame, sizeof(*frame)))
+ 		goto badframe;
+-	if (__copy_conv_sigset_from_user(&blocked, &frame->sf_mask))
++	if (get_compat_sigset(&blocked, &frame->sf_mask))
+ 		goto badframe;
+ 
+ 	set_current_blocked(&blocked);
 -- 
 2.53.0
 

@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759587;
-	b=VlT2murW5dTwmy+m+cxoDtcbtWWOBzUaxXG6LrvEbvZwUdcbRVEIN40HFYRDjq5TqPUd
-	 YHSfpnlnGOr6WHg6wk5g3i0z5a7NKvkTw2yAun+haXqSecZdY1YsiZEL8dAb71iinDjUG
-	 boZr5DIICldnavh4kyX+6wpzxKNntg/M0iMJCcE+6qDZi1IGeJA/Qj1x/iF35NIUB4E1k
-	 LC98spXqIuI9r/ED5oHQJSEmQZmADE5MJ2qOhEq5AzSJVYvECotxE5TOECmxzTor+cnY8
-	 l2DozE++VJTJK0lPKj4TlR6hX+ruVpsAOzVCSkKp4hmkAwTkBKPs8vSEd2RDlh/QNNw==
+	t=1797771923;
+	b=dhQkYZCU7Jg9GZJdkwcVJ/MkXm4cnLb/FmEPiJylzXy8NkyGkjQRKSVo9xY+2aBcqPxY
+	 kMJCnkRWVew/c2uQ3VAU974r25LrKxO3z2/DpcoXL+MWsq0E1G+ei8NL+0BqbWtlmoKSw
+	 bkmhJsHxeCniIkUOnwqXrKO718Y4t7lm0zyOm5SpBQgMoIo137i4i3Hl90M/BAgqNW9nH
+	 WCki1RvyI983u6GuXeHBbuKDSzvncggn/3kJLMcDRFT7i8BHksGsmRqxyYVU1VJqxZbLe
+	 HCyTxziZbyzm8YR5iO1o9WOLdBRhJSxrWUwfm0Td7BTVYDW97O1tLh0elVrN+1qNg3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759587;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=GHz3ZkO3/vE5v25dsNe0ffr5/IlDpMTIrlOH4iSUOMQ=;
-	b=PsQIdU9jEhnstCQA5IPrvxQIrP4cr0AIXQsaCsqL8OOElY3RnqNJsAKVkARXuNbAxlup
-	 6BKDSi1IacK2NfwsBPnhFeMb7JghovExjzvOpo0mtK3jwbk11Yq6HEhs0z7gRPsMPD0yd
-	 73yCfE4RFILac6eV57k0cjhK//ZyjoZNZxsd6WK8xVRGPGknNbfn0K+AccZ/iqLr5RUhL
-	 rBM/fHHPgh/f8i7cb3rj+Bh8P/pyl2nsIZ7XFnyF9OnI86AhfAAIlUQb1Ktmm6hoQKs70
-	 X9ygzK7gfapqLYn1nhcFnULm9+bUENdGRdyCkCDyRKlUIAxkBNpU/pbcLHMCN5C8YtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771923;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Qzyr3Kli4ltG80vdOInsJ9qZL1cnIa+BJtfx2hiYxeI=;
+	b=pp0jJCAvDAoaaYl41nGj1W5Sts1ndy6+ssBA/lviRjOJj+WybeMxiI+VaBC6QVlanB5I
+	 msEmYPclwPV0DdB4bvxf55ukGbjZ1REcBN4xgvifJz7x5WWaMbMxIQHwMueenmrJCinBJ
+	 PrP3BtBDR4PvztRzga3uNLMYZmuA8THpJKGdEkJ/HjBpveeW4BmqdEd7o08XNK0UytqhS
+	 9spyqcCOGKSeKHdXPx8NMAVF7sWH4AR4toEqBF9ffrAO5wCQ62JibvMTUu8c04siwDqfb
+	 sAjiOVYH8R5vVPDg+k0W93OnNJNIkkkDX2pOmHzAW/8fhI8RoOQ5N9LGua9i7DYyqMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PpVcpHBU;
-	arc=none smtp.remote-ip=202.12.124.138
-Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MZLUkhVq;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA6F606A31A;
-	Sun, 20 Dec 2026 09:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BA6F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12AB606A332;
+	Sun, 20 Dec 2026 13:05:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E12AB606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PpVcpHBU
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 9E62C1300151;
-	Sun, 20 Dec 2026 04:39:45 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Sun, 20 Dec 2026 04:39:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797759585; x=
-	1797763185; bh=GHz3ZkO3/vE5v25dsNe0ffr5/IlDpMTIrlOH4iSUOMQ=; b=P
-	pVcpHBUi9UF15KHCTggxaeuiLuzR/LgN7m1Fv0oA/8r7RJm4cuF0hWB56TZ1nO8A
-	RyWySoanHLaeT9dBq8Gw/bxsAhnBbTHORgmO+1nTsTKW4rFb1mjFK1by1M2sy8Sj
-	Sgo3kZF85GkP/xfIFrqvyx1KZnA4qZ1JnPlNj9WnCADr70p+F4Gng3ZrfWyAfay0
-	tmznPk6gddcuLZ8NOFaQBtpM6bBhysaZvSx3C2oU/GqciJRfPuyMLgLC9jGNndL/
-	VveKRV3vwgQ6cq+svR5H9QUwGrR2K5mDNqshdUjQrPJIwKI+3Jj1CAcmTfxPrSfc
-	dMaSyEgsRw6ymRGguSljQ==
-X-ME-Sender: <xms:XaIna30qz4Sz5E5tVqyQDiJt3Ld3BijSaYl1PfGXYmMXt9h1goJoBA>
-    <xme:XaInaw45LBnB_8cW7-1TqRDS0oyfcAgCTquUpE0FyeTEOfgZGNuArTIsnx288066r
-    PVxs3Kmxs3o-Pw6WqbiQ940Z5WjpIlnGaytDj-BKABmqa2i0jsM7Fl->
-X-ME-Proxy-Cause: dmFkZTEO73bhySZpUk797vbFfaC42VklIKvgEs2BhqijOKildVYO0iKDj2zTH/sshRVyWs
-    QMBKUuqnIWqAXTt3LPbC7CSWy27XMSR22AP4HB78EWR685va+8mXJURSEw9mouUv/ZD3Rs
-    w2QSUQY9aepYnnkzal/gmN1QjMWCbKUwe3mQp2+hsWSgtBzxDrf/nVO+AniDiUWHEKd1SN
-    Ne6FqyuoUlaf+9Qe0feQUxuOPjTfDYrfDAtS/nFO1Z4LBciH6SfSE3B0P+U6iF+y6nMxPR
-    Fy4iL4unNDQOtWu2hUhm3h5W0oEDVST7l5/5fQkKbvpMZ7TRfIgJtm4RxnX/MPkgqYConX
-    igSdvHSnkwn/fn4eYDLTzu1IA1gIbP6MRzIeYEOTdgTwahVeDgxS3gFb/2XMTmE3c/t6gP
-    LFZmNKQR+1WkMheC9TJlAvSyw78gLAuPrfFcds68slNB+JHgdben2MhAkm+bpjhPgtXuX3
-    fCxPwdc6QzspP0ICLOTC4DuoWEXyxgFa5Evk5SgjGHinJZ8CVvgKzWVICnrp1k6IJh42LY
-    ckPRApsj1j1MRGU+BJ+1HEQlWcBbEd/pH85o0WP1HUK2kOo7e9xqsaIymi95eI6i6zPHqR
-    eocNaJQ3q85A7ait4kiiyEyvzD1TmNx6f8Dx3QKG0ycu/L1fz5ZDyjQ2P5Hg
-X-ME-Proxy: <xmx:XqIna4kp8o9CIb0FDK2OKQEfrscIsLPu8cjbDQZTbETax_ArPCix0g>
-    <xmx:XqIna6albCbRHgzoPPIl61woX1KZhG-jqmOlD_E9sVAgnVrqIbLKVQ>
-    <xmx:XqIna6SAOymBEvfBeEDAgoFVX_kZwcsGgeEzoevNrv4OkSH0B4DN6A>
-    <xmx:XqIna0vTpeBc2z_B5ICh9Lo-FvPY9oPRqnQHVcs9ZzpfbCQ1UsxcuA>
-    <xmx:YKIna0DmrszwmCcq9UhsklA8BFQ8ZFv793QMPrNDEi5Oi2CTlR1Xt8Ud>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 11D2FF8009E; Sun, 20 Dec 2026 04:39:41 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MZLUkhVq
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=Qzyr3Kli4ltG80vdOInsJ9qZL1cnIa+BJtfx2hiYxeI=; b=MZLUkhVqQZLammZbrIAevKW0Jw
+	F8orG2fAXetcbzAhELuIJevTzH1S1S4Kjg1cb07yeU/eeGVRlkMcuRWDkIaPJ+U6GludZrS1JUvCo
+	E393mDzeBwg45kSTeXvvdLpHK3ayhWEgC3BxGzh0Nizo4s3ydcgE8/XCmhr/WUGVI6kA=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfGb3-006Efz-56; Sun, 20 Dec 2026 14:05:05 +0100
+Date: Sun, 20 Dec 2026 14:05:05 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>, linux-mips@vger.kernel.org
+Subject: Re: [PATCH net-next v4 12/14] net: sgi: ioc3-eth: bound MDIO waits,
+ scan for the PHY only in probe
+Message-ID: <d08fad4b-3315-4d8c-b511-09ba52df352d@lunn.ch>
+References: <20261218180147.6721-1-kaloz@kernel.org>
+ <20261218180147.6721-13-kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -83,50 +67,23 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AsVr-CnpTBNw
-Date: Sun, 20 Dec 2026 10:39:20 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Florian Fainelli" <f.fainelli@gmail.com>
-Cc: kaloz@kernel.org, "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
- "open list" <linux-kernel@vger.kernel.org>, linux-mips@vger.kernel.org
-Message-Id: <0019dc03-1189-4255-97a5-6ae000bc41e9@app.fastmail.com>
-In-Reply-To: <20261219201231.1920984-1-f.fainelli@gmail.com>
-References: <20261219201231.1920984-1-f.fainelli@gmail.com>
-Subject: Re: [PATCH] MIPS: Use the generic exception table header
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218180147.6721-13-kaloz@kernel.org>
 
-On Sat, Dec 19, 2026, at 21:12, Florian Fainelli wrote:
-> MIPS uses the same pair of unsigned long addresses and the same
-> fixup_exception() prototype as asm-generic/extable.h. Only the name
-> of the second field differs.
->
-> Drop the private header and have Kbuild generate the wrapper. Use
-> entry->fixup in fixup_exception() and do_be() for the address at
-> which to resume execution. This preserves the layout of both the
-> exception and data bus error tables.
->
-> With CONFIG_MODVERSIONS and genksyms, the field rename changes the
-> module_layout CRC, so versioned modules need to be rebuilt.
->
-> Boot tests on 32-bit and 64-bit MIPS hardware and QEMU confirmed that
-> faulting user accesses still return -EFAULT. The generated code and
-> exception tables were unchanged.
->
-> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+On Fri, Dec 18, 2026 at 07:01:45PM +0100, Imre Kaloz wrote:
+> ioc3_error() and ioc3_timeout() rescan for the PHY. On an SGI Fuel
+> without this change, a reset spun with IRQs off for the 2 s an MII busy
+> bit was forced, and with no PHY answering, phy_id -1 reached the link
+> timer.
+> 
+> Keep the probe's PHY and bound the waits.
+> 
+> Discovered by an AI code review agent. The busy bit and the missing PHY
+> were faked by a modified kernel; with this change, the longest MDIO
+> spin was under 5 ms and the PHY was kept.
 
-Reviewed-by: Geert Uytterhoeven <geert@linux-m68k.org>
+Since you have the hardware, it might be better to port to
+phylink. The very old mii code is deprecated.
 
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+	 Andrew

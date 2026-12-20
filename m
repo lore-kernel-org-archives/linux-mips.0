@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728005;
-	b=2EEnlIHVwMPDCH5tl6xNHZ19oFpr/BdSsSjkiwuTG6U2x61XsayMow26C6xnM4EaPJGG
-	 A4P5nE3xWafQW0tnkC0eb0oI3/gq8a87geTVqjFcayzq61j4PmzOzwVSh/NdZsCrorHeY
-	 7ynCUoliHQTzGcDVkXuI4S2G2Cbzoc03ngfU+vqeGTkNYR/qqWCyPJCCqOvtANiuCxz5L
-	 2mm2+ke3ezpyBsZIh2Fj505D1MKPmZKI/0Dt7oMsTfCtsj2h2bmSoRcKYBlVbHrKbq3l8
-	 wNo0uOPYTqJ+eu8amEwS74IKaTRlANsxBvWTzjo2NthJQe22+4OFQ2V4E0sjEAWK+tQ==
+	t=1797728006;
+	b=KBo/vFdHtBXVBaNUssUfMvNY4pbnOVe+J5hOYjcZsqxPG2lTnwYfSOJo2xULjNPfaV3Q
+	 tyY1QyKA8KbpLBVLL5A405HULjiyDj5H7Bpxt4xNsHQLpOWjz1aBTjEW1WjYKs41G5Hd8
+	 oewH8k5CY0bjuy1Bopqc6Vb8MR4qgs+gXRYqwrXamTqQ6B6/3yiDcBBwXuzVsKLR5252K
+	 LZXS1LKX/Mbg1CR5WFLqETqNqw98gqt5RO7oYKBK7WaLOU3NzQbP9fXeu/CCmTBf5IZ89
+	 1mo4zxJXTq/VsytYbkqcQ4GtVh2XCpqT8M6teIdpxHSMra1EuvwASyoxGa9toq6MxXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728006;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=i0aESaKhMgIYs5Fr3ucbrougMKjntlLqA8S0hWcsxqQ=;
-	b=zrPQzeB8BhzP+es7tyJXqAo5aliFYo6MqZVfsF6EDUa/X5A9m76UW2WHO4CMKrZ8BYFh
-	 AsgLYaJ5sMHZiteDgQlFl+z7DqMfc/UHOw2nnDOdUlIix++/yvgLmFHDzbUJyhXYEE/jG
-	 Hyuwh46itBgH76fZzfUAKMbe/P/39Ix08bSvHxa6z4wbdckXXLnB5RUxzOjqTvfvgoADb
-	 PIXTaZ82VCP2ePlCbZBex3MsY0QswaY/9+EWFI2UbneVbqytXJE/VemRIGlHLOsV2SSXa
-	 D4nvJxghM4Uh+k0qpk8WoXA5+uiP2Oc1zZLFza7dX016k5pvK4I2Xnkjd1PkwFeojMg==
+	bh=NmEiB6X6qBd/esyBfr5UiSH2P5cR7vYB+WWrBuwnKyU=;
+	b=xXO8w6YwQxlVzf5KyFKEW0qsVxhnswLngy4ghBR4Avcn125RXlHPvEgEAnitbFtE8M4Q
+	 ClCU3u6JJSHOGlau2ysOdThpwUR4ZjOpuL4HmttA4VaYnd1dOqSqpIuG1gDsj9OstUca+
+	 b1fAkECQmlSBesKv4bxbH/mBKzL60QCcvEKrumKcin5Nv9Wkoagw8DB83WIzL0NF0rQpw
+	 YYZ/hACmVIXs1p7wGnrRls6Iy9048KSEymAbV+ze/iOdX/bmwbTyJU3q7J8icW0YeFwV8
+	 GkYNJeDpcQzLXfyklkMncs+bSRsfNSMtWWon4/vric9ymrK24MEOwexiFCXs20DDmgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqgu0SCM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrcNpi7w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71630606A332;
-	Sun, 20 Dec 2026 00:53:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843D4606A337;
+	Sun, 20 Dec 2026 00:53:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqgu0SCM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCD121F000DE;
-	Sun, 20 Dec 2026 00:53:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrcNpi7w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE6C41F000DE;
+	Sun, 20 Dec 2026 00:53:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728005;
-	bh=i0aESaKhMgIYs5Fr3ucbrougMKjntlLqA8S0hWcsxqQ=;
+	s=k20260515; t=1797728006;
+	bh=NmEiB6X6qBd/esyBfr5UiSH2P5cR7vYB+WWrBuwnKyU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oqgu0SCM1ww35PsmXn6JkmfZuJgfoSb4Z5X3PCgIvmkPYKev6bxxJzan6BPiCVOaq
-	 9TfAUdeCfJNqiY2nkvuIMmZuaoGDbUuFi1ADgbY/GXZUFn1g0Top50t7wZ7PVKUjcz
-	 7Om5lFfvSF5/UThi+6Cr5IMnGkgiBCXTQOrCIUGQK1a9lkRyKTH4y6V2AynSRoK1Iu
-	 Sjf4bZxnRXzbhbgNetYaEvmzEeNIafq/ShnKx6w3Z+yOJCTV6is3vCeaH1SuRTeqqX
-	 A/2c8XGwQmzEfz78WP8Plk4g6VIFIoTNTbGEb8D0igHOUjrr4qpOtBlh8elZ5LST40
-	 OMxlBnhdJxQIQ==
-Subject: Re: [PATCH net-next v4 07/14] net: sgi: ioc3-eth: stop the chip under
- ioc3_lock in ioc3_close
+	b=SrcNpi7w0WxKJTEE94pfejQy9RBW7RuFhfE11hsm8VCreiEgJQZ3EoZPtm1sGVqD3
+	 uPTA97FGw2W1vAyvonW4JbM8CQum3OQUGyx2L1rJx4vdtfCTbiH213fMFnlj041S+H
+	 H1Qx/8o5u+XSMM/5gUxoc7OX8Rq/A1IdEHJieZzFRX6Vk1slExePBqWvrX28USsNih
+	 iwdObLtP3FmSBLk8R5vRgLuA8pg1TYCRj8TEMtr/+6csUnbyTUhujFCUh0MAI7UZhT
+	 BjjYeGttZrCPf01d6teCu8OY82hmqrFLv9B1A1Bs6ooyI1laR3/ALqAW3uKnnBin7a
+	 jnw+IvDYui31A==
+Subject: Re: [PATCH net-next v4 09/14] net: sgi: ioc3-eth: stop the queue when
+ an error reset fails
 From: netdev-bot+sashiko@kernel.org
 To: kaloz@kernel.org
 Cc: tsbogend@alpha.franken.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, linux-mips@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:53:24 +0000
-Message-ID: <179772800430.3147.3310709709152803176@kernel.org>
-In-Reply-To: <20261218180147.6721-8-kaloz@kernel.org>
-References: <20261218180147.6721-8-kaloz@kernel.org>
-X-sashiko-severity: Low
+Date: Sun, 20 Dec 2026 00:53:25 +0000
+Message-ID: <179772800548.3147.10756692302158215623@kernel.org>
+In-Reply-To: <20261218180147.6721-10-kaloz@kernel.org>
+References: <20261218180147.6721-10-kaloz@kernel.org>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-mips@vger.kernel.org
@@ -64,94 +64,152 @@ List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-- [Low] The commit message does not say that this patch depends on the
-  previous patch in the series, commit "net: sgi: ioc3-eth: do not wait…
-- [Low] The commit message understates the impact.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+- [Medium] When ioc3_timeout()'s RX-buffer allocation fails (lines
+  1144-1148), it unlocks and returns without netif_stop_queue().
 
 --
 
-net: sgi: ioc3-eth: stop the chip under ioc3_lock in ioc3_close
+net: sgi: ioc3-eth: stop the queue when an error reset fails
 
-This patch takes ioc3_lock around the ioc3_stop() call in ioc3_close().
-That serializes ioc3_stop() against ioc3_set_multicast_list(), which can
-run on another CPU during close. Without the lock, it could write the RX
-and TX enables in ip->emcr back to the hardware.
+This patch stops the TX queue in ioc3_error() when the RX buffer refill
+fails after a reset, so the watchdog will retry the reset. It also moves
+netif_wake_queue() under ioc3_lock in ioc3_timeout().
 
-> ioc3_close() calls ioc3_stop() unlocked, while ndo_set_rx_mode can run
-> on another CPU (IFF_UP is cleared after ndo_stop, and dev_mc_add() needs
-> no RTNL) and write ip->emcr's RX and TX enables back.
+> diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
+> index 0ce224a3020d2..d4c64070b85fe 100644
+> --- a/drivers/net/ethernet/sgi/ioc3-eth.c
+> +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
+> @@ -525,6 +525,7 @@ static void ioc3_error(struct net_device *dev, u32 eisr)
+>  	ioc3_init(dev);
+>  	if (ioc3_alloc_rx_bufs(dev)) {
+>  		netdev_err(dev, "%s: rx buffer allocation failed\n", __func__);
+> +		netif_stop_queue(dev);
+>  		spin_unlock(&ip->ioc3_lock);
+>  		return;
+>  	}
 
-[Severity: Low]
-Could the commit message say what happens after the enables are written
-back? As written, it reads like a race on register state only.
+[Severity: High]
 
-Right after ioc3_stop(), ioc3_close() calls ioc3_free_rx_bufs(). That
-function unmaps and frees each RX skb but leaves the DMA addresses in
-ip->rxr[]:
+Can ioc3_open() undo this netif_stop_queue()?
 
-drivers/net/ethernet/sgi/ioc3-eth.c:ioc3_free_rx_bufs() {
+ioc3_open() turns on the error interrupts in ioc3_start(). It calls
+netif_start_queue() afterwards, without holding ioc3_lock:
+
+drivers/net/ethernet/sgi/ioc3-eth.c:ioc3_open() {
     ...
-		skb = ip->rx_skbs[n_entry];
-		if (skb) {
-			dma_unmap_single(ip->dma_dev,
-					 be64_to_cpu(ip->rxr[n_entry]),
-					 RX_BUF_SIZE, DMA_FROM_DEVICE);
-			dev_kfree_skb_any(skb);
-		}
+	netif_carrier_off(dev);
+	ioc3_start(ip);
+	ioc3_mii_start(ip);
+
+	netif_start_queue(dev);
+	return 0;
+}
+
+__dev_open() sets __LINK_STATE_START before it calls ndo_open, so the
+netif_running() check in ioc3_error() passes during this window.
+
+Suppose one of the EISR error bits fires between ioc3_start() and
+netif_start_queue(), and the GFP_ATOMIC refill in ioc3_alloc_rx_bufs()
+fails:
+
+ioc3_open()
+  ioc3_start()                  /* EIER enabled */
+                                ioc3_interrupt()
+                                  ioc3_error()
+                                    ioc3_stop()   /* emcr = 0, eier = 0 */
+                                    ioc3_alloc_rx_bufs() fails
+                                    netif_stop_queue()
+  netif_start_queue()           /* clears __QUEUE_STATE_DRV_XOFF */
+
+The link timer then brings the carrier up through mii_check_media(). The
+qdisc is activated and the stack transmits into the stopped chip.
+
+ioc3_start() had reset txqlen to 0. The queue only stops again after 127
+packets, and only then can dev_watchdog() fire.
+
+Isn't this the state the commit message says it fixes? It reads: "the
+queue keeps running on the stopped chip until the TX ring fills and the
+watchdog fires".
+
+The ioc3_timeout() change moves netif_wake_queue() under ioc3_lock, which
+closes this kind of late-wake race. ioc3_open() keeps the same ordering.
+Would calling netif_start_queue() before ioc3_start() in ioc3_open(), or
+under ioc3_lock, close the race there too?
+
+The commit message also doesn't say why the wake in ioc3_timeout() was
+moved, and it doesn't mention the open path. Could both be described?
+
+> @@ -1148,9 +1149,9 @@ static void ioc3_timeout(struct net_device *dev, unsigned int txqueue)
+>  	ioc3_start(ip);
+>  	ioc3_mii_init(ip);
+>  
+> -	spin_unlock_irq(&ip->ioc3_lock);
+> -
+>  	netif_wake_queue(dev);
+> +
+> +	spin_unlock_irq(&ip->ioc3_lock);
+>  }
+
+[Severity: Medium]
+
+Should the failure branch in ioc3_timeout() also call netif_stop_queue(),
+like the new branch in ioc3_error()?
+
+That branch is just above this hunk. It still returns without stopping
+the queue:
+
+drivers/net/ethernet/sgi/ioc3-eth.c:ioc3_timeout() {
+    ...
+	ioc3_init(dev);
+	if (ioc3_alloc_rx_bufs(dev)) {
+		netdev_err(dev, "%s: rx buffer allocation failed\n", __func__);
+		spin_unlock_irq(&ip->ioc3_lock);
+		return;
+	}
     ...
 }
 
-The ring base and producer registers that ioc3_start() programmed also
-stay in place. Suppose ioc3_set_multicast_list() then does this while
-EMCR_RXDMAEN and EMCR_RXEN are still set in ip->emcr:
+This assumes the queue is still stopped, because dev_watchdog() only
+calls ndo_tx_timeout for stopped queues. However, dev_watchdog() checks
+netif_xmit_stopped() holding only tx_global_lock. IRQs are enabled and
+ioc3_lock is not held.
 
-		ip->emcr |= EMCR_PROMISC;
-		writel(ip->emcr, &regs->emcr);
+Before ioc3_timeout() takes ioc3_lock, ioc3_interrupt()->ioc3_tx() can
+complete a late descriptor and wake the queue:
 
-The MAC can then DMA received frames into the freed pages.
+drivers/net/ethernet/sgi/ioc3-eth.c:ioc3_tx() {
+    ...
+	if (netif_queue_stopped(dev) && ip->txqlen < TX_RING_ENTRIES)
+		netif_wake_queue(dev);
+    ...
+}
 
-Since the result is memory corruption by the device, would it help stable
-triage to say so in the changelog?
+The queue stops at TX_RING_ENTRIES - 1, so one completion is enough to
+wake it.
 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+ioc3_timeout() then stops the chip (emcr = 0, eier = 0). If the refill
+fails, it returns with the queue awake. After netif_unfreeze_queues(), the
+stack transmits into the stopped chip.
 
-[Severity: Low]
-This patch depends on the previous patch in the series, "net: sgi:
-ioc3-eth: do not wait for the link timer in ioc3_init". Should the commit
-message say so?
+ioc3_start() is never reached on this path, so txqlen is not reset. The
+queue keeps running until txqlen climbs back to the stop threshold, and
+only then can the watchdog retry.
 
-That patch added the ip->emcr clear to ioc3_stop():
-
-	/* Keep later writes of ip->emcr from re-enabling DMA */
-	ip->emcr &= ~(EMCR_TXDMAEN | EMCR_TXEN | EMCR_RXDMAEN | EMCR_RXEN);
-	writel(0, &regs->emcr);			/* Shutup */
-
-Without that patch, ioc3_stop() only writes 0 to regs->emcr, and the
-enables stay set in ip->emcr. A later call to ioc3_set_multicast_list()
-would still write them back to regs->emcr, whether or not ioc3_close()
-holds ioc3_lock.
-
-The call path is:
-
-dev_mc_add()->__dev_set_rx_mode()->ioc3_set_multicast_list()
-
-The window stays open because __dev_close_many() calls ndo_stop() before
-netif_set_up(dev, false).
-
-The prerequisite also removes timer_delete_sync() from ioc3_init() and
-changes ioc3_timeout(), so it may not apply cleanly to older stable trees.
-This two-line change is more likely to apply on its own. A tree that takes
-only this patch would still have the race that the Fixes: tag says is
-fixed.
-
-Would a stable prerequisite note, or squashing the two changes, avoid
-that?
+Isn't this the same "queue running on a stopped chip after a failed
+reset" state that the patch fixes in ioc3_error(), only in the other
+reset path?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218180147.6721-1-kaloz%40kernel.org

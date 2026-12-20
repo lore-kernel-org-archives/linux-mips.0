@@ -1,59 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728092;
-	b=DI1VynhvBdDq2ZRegP83uEWi/TvtpP58KAdNZaUKd+GCY0U7bxIsLbaLcGS7v2gLYmgu
-	 61wAGH2CG5QntDZcVUOptz3d/++9OF67Sey+llKbwMdX0VE4+lO2ZdfTkMxsheYDqCQXe
-	 ocNjy79ZfIq6KCObcT9bN00Kw1Wf2zf7TamiUuOBWN4upwu///WMdMFxgWdXw9oEDp9yM
-	 1WhfAVDTao/2j20CGO5Bp6rgcUj/ILP4XiQby5XJH5cjIXsuu4rMJT/jbynczCe8hSPPZ
-	 TQprZbze8PwEKi7NlqG22Vjm4pRPvHG5HeUboFPHXiTnFpVPjO0jrR1UKf0nf4Us+nw==
+	t=1797739085;
+	b=KEzUG7AFi2XMJ3B3gjGSt/Wx2G64tqTrvhGsp3Dl2Q468oAKBvJzeezpfHuhe4THpYIr
+	 aeZh5c40q+8Oqz/xZdrTsqP2WoZNz2iv4PYW3tTJJ4e2IScTribmJGQGK9T1hWJciDNzD
+	 GU/Os172Xq0HqtIrnSqLCNYFeuNE6eEVbQ+oijihGTDFdE38E+Pk+kvqJ2QyKkLybQBTK
+	 83EU0zgK1sQx6j6KcfplKw3bjfDuPSM2gO6Lv0jD+qUBu1VqtHaPAAWsSIiLwraeP7HAB
+	 +lTzA62402NE28ADxUQGoRBf3MLwRtN5/CQZUbqSdzUjkAUQWY3wnLxkETOq9k6NKAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728092;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=yQanWuDIIFGWTsQgi9dlgrw+Ne4ZQflEWZcOC+Jw14k=;
-	b=YgtermqMdSs2edJQcDrbi7ISlI5rl9B93SM6rPe3NMkiNmB8FAOlQ8fRPsvlCYKrPHrW
-	 x2PlhRAU4sIiaXLmfF75Mp4R//Je+djbLzBBvywrGTQZscJ/7Fgj97nBwIpw3+FiPx1z/
-	 B06cPmqr7uDFM4Dp78Y3R//BJeFDr3aZA/006FnsoU1kONq3mymCbQKtLrRk8yP0NM4Ot
-	 yo1Q21OPrNCdn3cxdrX9lXYzrjllLs6d3XdFEC/TXlAKyyvMECVFUC0Iq+xBQfBLgV+8K
-	 aHLe48U2N7E42cRBIL72Z2QsuflXAmpgLZ61m5gsE4Ze65mtqO+1QOdFAidh9B8nuYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797739085;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=z8O6VwCAnzVmpBWwQXO3hPd96m0tZU9SRCi1Y4rcnnw=;
+	b=R7gck5FhLbt/Qsx1B/VVrfMN+XxLdOJpPkQTm6MBPGFhOcPr1DpbipMjpOakLJDS3d3a
+	 qt/nOoUQqH4tdEBcpKuTQ55e5kweYumaCjkFAPx+4jRbx7suS4G6bROgjNstBqqLGiKKb
+	 D5HD4egPt90ibe+Rm40Jri+A2LMceRBvvxzdXfWljUYrT+b6K6eUwcIjFnXNlOTrTV95f
+	 DwT7ikiVsTO6DLuTyEFdcExUAS4AsV9iU+dMQyku+A132ImifeXDofIuXL/kEt6mwtrUI
+	 LMuntNN11RCCIxzZ8ihXjdHzYzxU4H5GryFdw9LUgIXUWCzyBX3nMnfKyNJ2bLL30Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2ehgzn7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VkAihGOj;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4B6606A6AF;
-	Sun, 20 Dec 2026 00:54:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FDC606A31A
+	for <linux-mips@vger.kernel.org>; Sun, 20 Dec 2026 03:58:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FDC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2ehgzn7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E181F000E4;
-	Sun, 20 Dec 2026 00:54:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728092;
-	bh=yQanWuDIIFGWTsQgi9dlgrw+Ne4ZQflEWZcOC+Jw14k=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=a2ehgzn7dmEXSc8kM2F5xOpQgRIOAGeOXYeigIRNtWH+BKG4hT+ABS3xAT0FmueUg
-	 EN9LP2Oi11/uZcgbBK7PvJzYpYUB9zD8+QjkycEXCxrznLLKljEMHL81NcH5Va+HaV
-	 OJJ/dtuOuwR3Pho1+wH90dp4QdSC+ZPJyYWKUkfguBUgvqLpumZ6zjlWocVeiLy7WU
-	 NQqd6Psnz2VAIOxCiQzo0djqmp4LW5FgOuKSJ++YBRidoiMLScE0ilr1MN+D9nyxL6
-	 c9vpPG5SWOWAjDlyhTz2jenLGqx/zJrr/0OK7sNMb+FjktpScRY/enQvih3MjgMDNv
-	 fMV/q5zrJYUlw==
-Subject: Re: [PATCH net-next v3 RESEND 2/2] net: sgi: ioc3-eth: take the MAC
- address from a device property
-From: netdev-bot+sashiko@kernel.org
-To: kaloz@kernel.org
-Cc: tsbogend@alpha.franken.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-mips@vger.kernel.org, sashiko-bot@kernel.org
-Date: Sun, 20 Dec 2026 00:54:51 +0000
-Message-ID: <179772809128.3147.722362869144739469@kernel.org>
-In-Reply-To: <20261218081059.25332-3-kaloz@kernel.org>
-References: <20261218081059.25332-3-kaloz@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VkAihGOj
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38ab585c86aso55060eec.0
+        for <linux-mips@vger.kernel.org>; Sat, 19 Dec 2026 19:58:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797739083; x=1798343883; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z8O6VwCAnzVmpBWwQXO3hPd96m0tZU9SRCi1Y4rcnnw=;
+        b=VkAihGOjQBIDb4EJduETiUoQmLd+PA7jgAqWF/W2bi81OhGXhL26BHRzrIgNLsCCft
+         jkpnhUrCEVDQGMNSh5Brn1ePDl3FcaXcxCiOf1gBr6yfUj9/x19tUlOysTDlSlQKAyfb
+         L92cBaa865wVodwhJSHkvVBnAqAdQuCEPldRhM/yjBS+CCT/3LxG1DpYWtCZQ0cZ3Ior
+         n3Xd3oTdEWVU/8Pu3DwdnlaQwjTwbH6u5ZG9AOiyIZ4vrkoknymV9uhhmiI8v07jnBSU
+         z+c0ZoiVx6CmwfT0g/BLA43pN4viYnnFx8Ar45mFqoUHiibLDHYKO7OCZdpOWDhtiyt+
+         56gQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797739083; x=1798343883;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z8O6VwCAnzVmpBWwQXO3hPd96m0tZU9SRCi1Y4rcnnw=;
+        b=Mch2d24Jw4FjhvmKmOmvuWHUeSMMytFNYHaTl4WR7dQr+6xb1Q5G5oL5yH2PaiD2bK
+         35iPpGV+MM0Ffp6FnYWx4aVVsrdRuAhqNO14KtzT9JkwbTCtUjQtznPimm/fRfIqM/j6
+         wyzCUcUWVRKjKHxDYsUtmJly3uMRFNjjw8deymIn7ol5YCe+TLjVxKhSZoW/EiByimZR
+         uRYpd8u16xBDWkZrMW9pEvDNFT3l0BjCYJmH9cRP6vfRYVi7sKSi9R2fKoL9D9Qf82HR
+         77NwtS6P/4kgaVFJV4cjD7ECB2ZYzmt6/hHAbLpQpvewePyM3FGOgXchhQytkT5tUudk
+         WeLA==
+X-Gm-Message-State: AB4q+uHu44pg9GkTWjVNCu9HJ7r44hiIheWzXJyn32om6HPUie3XGeVL
+	9b5qHZXwBaDFUg0Embku83avKdk4N4sGQeI2nnnnEJ3AaKLWuiAX6kDP8qm86w==
+X-Gm-Gg: AZFdTZcwr9d7R9j951BgMvWGv5d/ZoPvaR1LZmR7bO1FS3UsRdEfrZcEF7x1Pgn8f/j
+	IOMKlLjmqwNGHZ/JvNdiLpAv05WtoqZvTGUxgvVn5JGiYJB5seUwsIY7SR4XDg1pawC3GFmqw9u
+	M3/WQfqn8lP649oCdMuEhK4IINXIsMH2hLYjlPhzfty6J5jmASq46dJEKmlL28IZPiAeN/OE79F
+	gstXs4r8CgLn/aRdVDuY1kOiuVxjLxLaIqQKTuruMytPTaUEVXLNpUus1yE4HAxE71f4zndD0nF
+	rvUetJtw0rV7G61ESQxsdLBgjB2j0Xe5ZzdSSy3q1fAiEUdjoV38fHuZp2l9kAVKjXfAvuwXPqj
+	vht3cxBJR5X3MOyXOhxYLw9qiti8TOPxXz6QA/5Fwn0RVGHm6E8cLFHtH80eRbw5uX6qX1FeZBG
+	Sinkt884pdL9GAkZMXeaFeBPo9/ECopHYQ272JfsCipYYQQ0nRoxSLQePKE3QXpJUbm1IRJcuye
+	5oFf3K0kWULYtX5E6w7qglEwbnhDptynhS0fKHena3bGLyQCB2GflGKcAvy/3yWzSuza7x1ijmk
+	20Gb/NdDwS8ECyrrpFmge7oRekm3iw==
+X-Received: by 2002:a05:7300:3241:b0:387:13e7:d0bf with SMTP id 5a478bee46e88-38a9a3617edmr4628840eec.12.1797739083330;
+        Sat, 19 Dec 2026 19:58:03 -0800 (PST)
+Received: from eldorado ([2600:8802:b00:1f88::287])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a30030bsm12016062eec.9.2026.12.19.19.58.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 19:58:01 -0800 (PST)
+From: Florian Fainelli <f.fainelli@gmail.com>
+To: linux-mips@vger.kernel.org
+Cc: kaloz@kernel.org,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH] MIPS: Use the generic spinlock types header
+Date: Sat, 19 Dec 2026 19:57:51 -0800
+Message-ID: <20261220035756.2477788-1-f.fainelli@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -63,128 +103,47 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+The MIPS spinlock_types.h includes the generic queued spinlock and
+queued rwlock types in the same order as asm-generic/spinlock_types.h.
+Use the Kbuild-generated wrapper and drop the duplicate header.
 
-Low priority / nit picks for your consideration:
+Keep the MIPS queued_spin_release() implementation in asm/spinlock.h
+for its mmiowb() before releasing the lock.
 
-- [Low] The commit message carries 'Reported-by: Sashiko <sashiko-
-  bot@kernel.org>' and a 'Closes:' link.
+Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+---
+ arch/mips/include/asm/Kbuild           | 1 +
+ arch/mips/include/asm/spinlock_types.h | 8 --------
+ 2 files changed, 1 insertion(+), 8 deletions(-)
+ delete mode 100644 arch/mips/include/asm/spinlock_types.h
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is a use-
-  after-free.
-
---
-
-net: sgi: ioc3-eth: take the MAC address from a device property
-
-This patch makes ioc3eth_probe() try device_get_mac_address() first. It
-falls back to the 1-wire PROM via ioc3eth_get_mac_addr() only when no
-property is present. The motivation is the SGI Fuel system-board IOC3,
-which has no MAC PROM and gets its address from the L1 controller.
-
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/179508377126.3136.8138823841306639675@kernel.org/
-
-[Severity: Low]
-Are these trailers a good fit for this change?
-
-Reported-by and Closes: present the commit as a fix for a reported bug.
-The failure the message describes, an ioc3-eth probe on the Fuel deferring
-forever, doesn't seem to be reachable in-tree today:
-
-arch/mips/Kconfig defines only SGI_IP27, SGI_IP30 and SGI_IP32. There is no
-SGI_IP35 symbol, only stale CONFIG_SGI_IP35 branches in asm/sn/addrs.h,
-agent.h and klconfig.h.
-
-drivers/mfd/ioc3.c registers the ioc3-eth cell with resources only. Nothing
-in-tree supplies a MAC property, so device_get_mac_address() always fails
-and the code falls back to ioc3eth_get_mac_addr() as before.
-
-Documentation/process/submitting-patches.rst says Reported-by "is intended
-for bugs; please do not use it to credit feature requests". It also says
-Closes: is for "In case your patch fixes a bug".
-
-Other LLM-originated changes either use a plain Link: to the Sashiko review
-and say they are not fixes, or add a
-"Cc: stable+noautosel@kernel.org # LLM report ..." tag.
-
-Would one of those work better here? That would keep stable autoselection
-and backporters from treating a preparatory IP35 change as a stable fix.
-
-> diff --git a/drivers/net/ethernet/sgi/ioc3-eth.c b/drivers/net/ethernet/sgi/ioc3-eth.c
-> index 8ea6a54d6da3b..a3e6f511d43df 100644
-> --- a/drivers/net/ethernet/sgi/ioc3-eth.c
-> +++ b/drivers/net/ethernet/sgi/ioc3-eth.c
-> @@ -857,8 +857,9 @@ static int ioc3eth_probe(struct platform_device *pdev)
->  		dev_err(&pdev->dev, "Invalid resource\n");
->  		return -EINVAL;
->  	}
-> -	/* get mac addr from one wire prom */
-> -	if (ioc3eth_get_mac_addr(regs, mac_addr))
-> +	/* get mac addr from a device property, or from one wire prom */
-> +	if (device_get_mac_address(&pdev->dev, mac_addr) &&
-> +	    ioc3eth_get_mac_addr(regs, mac_addr))
->  		return -EPROBE_DEFER; /* not available yet */
->  
->  	dev = alloc_etherdev(sizeof(struct ioc3_private));
-
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch. Can
-ioc3_interrupt() run on a freed net_device after ioc3eth_probe() fails or
-after ioc3eth_remove()?
-
-The IRQ is requested through devres, with the net_device as dev_id:
-
-drivers/net/ethernet/sgi/ioc3-eth.c:ioc3eth_probe() {
-    ...
-	if (devm_request_irq(&pdev->dev, dev->irq, ioc3_interrupt,
-			     IRQF_SHARED, "ioc3-eth", dev)) {
-    ...
-out_free:
-	free_netdev(dev);
-	return err;
-}
-
-Probe can fail after this point: no PHY is found, a DMA ring allocation
-fails, or register_netdev() fails. In that case free_netdev() frees dev
-right away, because it was never registered. The shared IRQ stays
-installed until devres runs after probe returns.
-
-ioc3eth_remove() frees things in the same order:
-
-drivers/net/ethernet/sgi/ioc3-eth.c:ioc3eth_remove() {
-	...
-	unregister_netdev(dev);
-	timer_delete_sync(&ip->ioc3_timer);
-
-	dma_free_coherent(ip->dma_dev, RX_RING_SIZE, ip->rxr, ip->rxr_dma);
-	dma_free_coherent(ip->dma_dev, TX_RING_SIZE + SZ_16K - 1, ip->tx_ring, ip->txr_dma);
-
-	free_netdev(dev);
-}
-
-When devres later calls free_irq(), __free_irq() calls IRQF_SHARED handlers
-one extra time under CONFIG_DEBUG_SHIRQ. Without that option, another
-device on the shared IOC3 PCI interrupt line can still raise an interrupt
-in that window. Either way, ioc3_interrupt() then does:
-
-	struct ioc3_private *ip = netdev_priv(dev_id);
-	struct ioc3_ethregs *regs = ip->regs;
-	...
-	eisr = readl(&regs->eisr);
-	writel(eisr, &regs->eisr);
-
-This reads ip->regs from freed memory and does MMIO through that pointer.
-If EISR bits are latched, it then calls ioc3_rx(), ioc3_tx() or
-ioc3_error() on rings and skb arrays that are already freed.
-
-Would it help to switch to request_irq()? Calling free_irq() explicitly
-before free_netdev() and the dma_free_coherent() calls, in both the probe
-error paths and ioc3eth_remove(), should close this window.
-
+diff --git a/arch/mips/include/asm/Kbuild b/arch/mips/include/asm/Kbuild
+index bf99fa191eec..1d96ce30b498 100644
+--- a/arch/mips/include/asm/Kbuild
++++ b/arch/mips/include/asm/Kbuild
+@@ -14,5 +14,6 @@ generic-y += parport.h
+ generic-y += qrwlock.h
+ generic-y += qspinlock.h
+ generic-y += ring_buffer.h
++generic-y += spinlock_types.h
+ generic-y += user.h
+ generic-y += text-patching.h
+diff --git a/arch/mips/include/asm/spinlock_types.h b/arch/mips/include/asm/spinlock_types.h
+deleted file mode 100644
+index 28fd4b140bea..000000000000
+--- a/arch/mips/include/asm/spinlock_types.h
++++ /dev/null
+@@ -1,8 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-#ifndef _ASM_SPINLOCK_TYPES_H
+-#define _ASM_SPINLOCK_TYPES_H
+-
+-#include <asm-generic/qspinlock_types.h>
+-#include <asm-generic/qrwlock_types.h>
+-
+-#endif
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218081059.25332-1-kaloz%40kernel.org
+2.53.0
+

@@ -1,80 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797884194;
-	b=lVvb77928HGVVyRMCs42Lx58C1vcD1N2M0YsSHxkceFDOC9SIm2UFRKE+N27QR8qzgfc
-	 Hz1cYb9Tj0rZ5p90pQSB0WCCSF5P0QZX9rnWqltwfmLW4tzoVZ3cs3RzZV/6xLzm35d74
-	 cnD1hYmZqJcsRkh3BVJU+4eGWIovjHK0aXqkZZSc8GLjptK/fq+al3UXet0wbaJ1D15g1
-	 OvAWLjaJFaw+GnYPNJrj2RTnjrNw/YXdl5tkGZIm6iW7PmPbPojyrkv16kW/MSjYO/dXT
-	 cBoCn44h47eaQtsoXTVwgy76NL5UI+2dtWsRumZOLk25fRYMmvKiY+ZeQLaR8jEa/LQ==
+	t=1797897013;
+	b=GDqOWYi+uO6SLqcmiOZjPFKiA3Aomjxq38W+jXOmoqKUtu8EVriKK/kYD+01DCrl5ND0
+	 ddF6GRyJT4P+ql4hmuZkirxxB2iXNGvbOd1pVlq/USH2z6EmRkbmvcSNVvSWFxo0UtqLj
+	 sDdI8eDrCvDJY98O+KakDd5z+l6bHmjUWfFDiIbT1EE64mg5q9+qUVAcsVdYpfBl6Zt7e
+	 VxkZrOMmMNgGeNEG+6Hfiio+CJc5NI1hKGLCNDwt3Jkd0NVD+tUK5oB1GP5lBHStgRbJ6
+	 XZdRhQalCKdpRuT+aEjmnLqjSW/9u8qFoN7kIy+2jO4aCCsZlxLhugyyH8/JEIdhNAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797884194;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=afFFJjEW5R5vd8N9logE072QRV8xWFKDvpM6IXgni7w=;
-	b=Sm1NWUoaE7PKQY0e5sei0gizGCmOq4LTHdt5qmzb02LueVcGX46+CetGPEdg+ai8Lfpt
-	 7ylYmjpuJ9CR1iUwZsG+Vf4BYtngpwOojEuSZ6QEm0BsXL51DFO/+eBwk+dB8tq5ScnaL
-	 xrjzEN1DknSLkqJwLhz0iUAHWfZvdKu1EvkO6kebsM+LeNzNGVg0jDGA+drHYLG7F/lXe
-	 XEYsCyqREOCO0flvykuFLo12pgLsQY5C+es/MGvHHO7x66r//FBZUpkoNElCDRhwAuDHf
-	 kOcbj8zoYMfo+MjgXzIwoHhPHVI9xlEhr3u84JCpPHez39eTGXAQ0Xzb4zMZgpE1zsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897013;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=9LmKWSsGszaV/nUgwoLRpXWI1iDMA/CFzU93h6dtWMg=;
+	b=zzVrufKx0XUmOL3nlxVCFUbOka3/VAySJTs+yvEGN9NxPQnqyA4KVaRpFPMkIL2jfwjT
+	 BKFCS73ssBrCW5T6U29wD8QuJhN2fBQPlwtSBBzSKSEpMqJeUWCqRBT0yNtrIVNccBOmE
+	 rr9d9VK2wW8R9951T/riJ9AZtczqMvLXqQlUYmQYp+VRMUCO3I4DyX1L6nLGp5yekfeEr
+	 ymjkzzW0LBB4xskTKPcDLtB2Y8L1cry1C3GlcgxUyWPUEcnvt33culC+1K+z5Koevm9hE
+	 ztV0FoBrfRChRfBG2iihXZ9ZI0Pgxi/2mZ+tgRDiH2IWOUcpwvUKHjWE5A8KGCQgBfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kUpMAW6K;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WBtLz8/4";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A217C606A31A;
-	Mon, 21 Dec 2026 20:16:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A217C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2260A606A334;
+	Mon, 21 Dec 2026 23:50:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kUpMAW6K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797884194; x=1829420194;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=afFFJjEW5R5vd8N9logE072QRV8xWFKDvpM6IXgni7w=;
-  b=kUpMAW6KpYQrqN9cSL0kywUeosTFER+HatOHmDiNuZRPE0+N3zK/kMpr
-   SAOrbz4LITzfpCwFiSERw0DDsdFHg8MvTGsRknC0TEpVWLTKsewDDyMsV
-   CU0hSwbEe3sULpjen32DBGdsCCL6K45fw0vlewuIGadGCnn9vOE0vzut1
-   mCcx10dvAfIWvPXv2azk72bUysciKzasNM9rB+jjMNxOnKEiz+t356p0c
-   WjdlFw5beqDrUrs52Fw8pqsF2IIn/eNDjDCr97vel5tgV1nZwQSzja8Cl
-   OVMsDQHGSLcPQMD5JfGQdd1PEeB0dt5DeXzBven+EJrAIDkabTVOOsl5E
-   Q==;
-X-CSE-ConnectionGUID: 8r+2Mko8TKu9MC1baxftDQ==
-X-CSE-MsgGUID: sTbgRLcBQRqrEvAOX0iD/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6867997"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6867997"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:16:33 -0800
-X-CSE-ConnectionGUID: XK3PsOncTFOclZ4tT4dFhw==
-X-CSE-MsgGUID: LbXODmecQYaGKvyw0sEISA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19385212"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:16:30 -0800
-Date: Mon, 21 Dec 2026 22:16:28 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: Paul Cercueil <paul@crapouillou.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-mips@vger.kernel.org,
-	linux-iio@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: ingenic: request IRQ with IRQF_NO_AUTOEN after
- setup
-Message-ID: <aymJHN--peJjo5UA@ashevche-desk.local>
-References: <20261221161034.557248-1-0xbeac@gmail.com>
- <aymI-KSc8jv_gKx5@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBtLz8/4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 001501F000D9;
+	Mon, 21 Dec 2026 23:50:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797897013;
+	bh=9LmKWSsGszaV/nUgwoLRpXWI1iDMA/CFzU93h6dtWMg=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=WBtLz8/4yYJFrKSlJ5HGxZfppp/wo3DHPle3qn0iffhn8XusijbMQkl5dfXRUqMOm
+	 WKmf9tjgtCL8MfpF+Z7Cmud6X9FV8bMeaEGUtAxobAy+3/hQ//vLuBJSrkw9nCM59N
+	 Bl66PFe7VfoBtFhmWDWHq4z3+F4i+eVHez0D5TcZW0tMxmF8x/Pztxq6Wgnqd2eFxf
+	 cBXfCbXTEbF9ezh6HSSmAgllJIMyYMCJvv0GtyAXculxSMa2IQ3HQ/9h/KHAyw+qT/
+	 y2aCBOtgav8mhcADut/6zhx1BlGKA29RIZnupFcXU6ZbiPuBj7JXtAbDP1+fXXgITf
+	 2vOHQ1U1x/bMA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9E9A3808236;
+	Mon, 21 Dec 2026 23:50:12 +0000 (UTC)
+Subject: Re: [GIT PULL] MIPS changes for v7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <aygd6E7TalmoMaav@alpha.franken.de>
+References: <aygd6E7TalmoMaav@alpha.franken.de>
+X-PR-Tracked-List-Id: <linux-mips.vger.kernel.org>
+X-PR-Tracked-Message-Id: <aygd6E7TalmoMaav@alpha.franken.de>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux.git/ tags/mips_7.5
+X-PR-Tracked-Commit-Id: 75a4086856ce8dfda60e09466f28820f7ac1070c
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 271afa609f6b51486ca22c277acd5b6400c6af8b
+Message-Id: <179789701149.470419.1935594606716111617.pr-tracker-bot@kernel.org>
+Date: Mon, 21 Dec 2026 23:50:11 +0000
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: torvalds@linux-foundation.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -83,37 +67,16 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aymI-KSc8jv_gKx5@ashevche-desk.local>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 21, 2026 at 10:15:57PM +0200, Andy Shevchenko wrote:
-> On Tue, Dec 22, 2026 at 12:10:34AM +0800, Yuansheng Yang wrote:
+The pull request you sent on Sun, 20 Dec 2026 19:26:48 +0100:
 
-...
+> git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux.git/ tags/mips_7.5
 
-> > +	ret = devm_request_irq(dev, adc->irq, ingenic_adc_irq, IRQF_NO_AUTOEN,
-> > +			       dev_name(dev), iio_dev);
-> > +	if (ret < 0) {
-> 
-> > +		dev_err(dev, "Failed to request irq: %d\n", ret);
-> > +		return ret;
-> > +	}
-> 
-> We don't need the dup message. Also the ' < 0' part is redundant.
-> 
-> 	ret = devm_request_irq(dev, adc->irq, ingenic_adc_irq, IRQF_NO_AUTOEN,
-> 			       dev_name(dev), iio_dev);
-> 	if (ret)
-> 		return ret;
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/271afa609f6b51486ca22c277acd5b6400c6af8b
 
-You may drop the message in a separate patch.
+Thank you!
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html

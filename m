@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874200;
-	b=sDn15/cLJGYSfpd9FFWwl0brOu3he1vnHy56n1YvFnsN9zL9yx3D5PTgA9XAuqCUn4Xl
-	 p6vBhxAzHjQWzFunLBGJ+iN5e15Gafg54TVLq4l/kllw7jokJfa5taRqTPo3iZ4fXH+4H
-	 KKAlJyqJbYCB3W/xDqYdqvyYtmJdG8HS+tFKDiRGP5a2WbS+kvrwf8HZyE0bHR6z5ec0/
-	 Z0CnkSJ9pUxMMsSh4ltsGdh5wH19lkavM0J33GS6Q9EMZS4t9iTHO6YnP6Q8rGDjEQteC
-	 EeDpNxruM0Of/CUQvQqBDXCzGzwvqfVXRTsDITZM/nr8ZgHlLwY9wFmREAFPsrKJwTw==
+	t=1797874467;
+	b=OKjREYzt39e2moUGU2wWoWlGCcoL3MBFeVBxVkn0sqLSFMy6OpLa19NP7K4GvtiFeNff
+	 kkilEvEBI3YnEIfNWOOZiu/W3KvrRtVU/GCc1AFKJNNZHaQd2q6v4UsdrEg/VI72avx+o
+	 4lL2B92c+NZ1vdhWGngzo1qVg/avna2z9GUt+MeSJlhZyQyIHwo/c8EfxqBTdd6FbPCnO
+	 9YXQD/zZ/aiGSh2j8XZYEb2E3wvnZiXGum2CBOHutumAUhb9ZUMgioAFJ7lLF+Q3Ohjjg
+	 AvijbOS44PmsaxCXaUH33N2G9FOvL0WW5lqizT3wBksXEBJuocIIwZNHLSISO20jCcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874467;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7YwdgrasAxhAtsA4/Q85ll/XUuO6Wf4OvaIOzBJZzMU=;
-	b=tjHGU4pq9dU1W5WMrCAvLNCzAVKFJ0I5kRKsHSZT6RQZLY2lRyXp3FOvYzW3recf1aB9
-	 gh1oqiiNpuME7L1f9Ay3p9gjCDQ94sMy9aVoqOTU6unaBgkVXYvdw1ABkGMYayiYO5rJO
-	 OM9pYNEGip6+QE89qBU/IJeKQP+ylvyPLk0+wTUpZ0friIvO5f1PlLN9Pg6dnNcCFwS6q
-	 asvzIPqq1mpi4q3EWEKm6uz1KiZSBBVZUV9qAroltk/aQdnGlhBeMz67EmPDdxiIcyLvS
-	 4AFFCXQaiYA9QRWBs8LntMgKY8nbpW9FMDX1vBT/tJeObcjrUwAQb7NIvI+SjUQT1aA==
+	bh=F9YKKkEIybtA0wywAvZL5+xxa2XDZrztyf93CbNdgOY=;
+	b=RUcLOvUl+0jxEC08i09l32h/UEIb3PUW8cIXCI/Ai1mLzuGuxyJgeB3Gj+1hoKPEmKw3
+	 E5FaNY8Ytj1Fa+31+3cfXS5kwoiu3PeDG/qWG78iyauSVOxAKsxoDR4ETVFQXkuLpoWkD
+	 t7sbdANVZ13RnnCI7Ov8Yvfl6E/dvZp4MCUyYzGt2Paq8RJrTHAIpBiMvgjG1lM1qDGn7
+	 /37XDwDVn8yybNOq7ankYENSPG4UM2H3gA8Owq3w9a2cQWKzdj68cDPWN4h9eHZBFEIDH
+	 t7Cl9S7OrT5HywowF3O/IqAC8TgIgWaYfjB5v2uW2HIQJ6bRk4bhwNL/0EeoRe92qtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6h+t7Fz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxP8YPBK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF91760F4438;
-	Mon, 21 Dec 2026 17:29:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C8E60A86D6;
+	Mon, 21 Dec 2026 17:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6h+t7Fz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077531F000DA;
-	Mon, 21 Dec 2026 17:29:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxP8YPBK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0EDE1F000DB;
+	Mon, 21 Dec 2026 17:34:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874199;
-	bh=7YwdgrasAxhAtsA4/Q85ll/XUuO6Wf4OvaIOzBJZzMU=;
+	s=k20260515; t=1797874466;
+	bh=F9YKKkEIybtA0wywAvZL5+xxa2XDZrztyf93CbNdgOY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P6h+t7FzTmDeMInvi6lwTyUkjHjVFi4UOEBRiIQ8x2jWbe4dVUNDlZQ67WfIAoKF1
-	 I32bD1ClAgcjlJ9fuuMbc3Q+9g2D6Xg6dO6au40JQ5g6sy7tUy77kAsAjpWQHBkj1h
-	 1/WDoC2L0OncUKM/GAIeVBFBEodymGHHCXcVowugCq2+gtE5T0yVYLqZyNaD/m/gR6
-	 rpLnTqVq9lrj+ujAamKTzjQJwj8UlQtc61lMvjXjzN9/CMrck/IyuNq2RlzdTGkIwj
-	 juJ7l0NBjFDKiZggEZMdCXEiIW8EXcQ2KDyv6aCax/rOWUMbXjH6hV+hA38aJSyli7
-	 szNGAX97DKZ1A==
+	b=RxP8YPBKqYlmQwGZxQL/3CupHMqsAbxFuSFP5YJSCSFrXXNmxZRSt4ZPdFfKv2U7w
+	 4WtHiRZOFYyC4bQeak+zD0ynhJjLmNDSvaia27p72yiirjcTvPjGhjI5DMbQ6yq33j
+	 iKTM2BK10RailM7Q+4FXbuYKm97kaH3Jpclwb5VomoAVQB55nAfXhWKYeq4BYEexMs
+	 VGE/wDEaHddNcPy8UGLNsetGNCaN2uCRU73upJ4icVVQf3vdMBxMAqSHWxc8zUIFKg
+	 0o3gjqCEaP2ibqcwhlbPBrcDt1HSMFCClsO13KfHR4fLV2KNFOWJTTDKdVPypHHJu8
+	 z/T6xwB7+1DoQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Orgad Shaneh <orgads@gmail.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
 	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sasha Levin <sashal@kernel.org>,
 	linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: OCTEON: cvmx-l2c: add the CN66XX L2 geometry
-Date: Mon, 21 Dec 2026 11:57:28 -0500
-Message-ID: <20261221171316.1184659-533-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: boot: compressed: fix the vmlinuz link with ld.lld
+Date: Mon, 21 Dec 2026 11:59:56 -0500
+Message-ID: <20261221171316.1184659-681-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,338 +69,310 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 2d1d4f443975acc64d81f0ededd44864542dbd08 ]
+[ Upstream commit 960bb0eea66a5ce3828a83212357c17a430f432f ]
 
-cvmx_l2c_get_set_bits() and cvmx_l2c_get_num_assoc() know the CN63XX as
-the only OCTEON II part, so on a CN6635 both fell through to their
-"Unsupported OCTEON Model" defaults: 2048 sets, and 8 ways which the
-CN3XXX/CN5XXX fuse path - a read of L2D_FUS3, which is not a register
-on OCTEON II - then shifted down to 2.
+ld.lld cannot link a 32-bit executable at a sign-extended address. With
+a sign-extended ZBOOT_LOAD_ADDRESS, such as the BCM47XX default of
+0xffffffff80400000, the vmlinuz link fails:
 
-The CN66XX L2 has the CN63XX geometry, 16 ways and 1024 sets, and
-reports its fused-off ways in MIO_FUS_DAT3[l2c_crip] like the rest of
-OCTEON II, so name it in those three branches. With this the board
-reports assoc 16, sets 1024, and cvmx_l2c_lock_line() computes the tag
-alias from the right associativity.
+  ld.lld: error: section .text at 0xffffffff80400000 of size 0x35a4
+  exceeds available address space
 
-The CN68XX and CN61XX are deliberately left alone: their L2 geometry
-differs from the CN63XX, and the CN68XX also uses bit <2> of
-MIO_FUS_DAT3[l2c_crip], which the decoding here does not handle. I have
-no such board to test on.
+arch/mips/Makefile already avoids this for vmlinux by linking at
+LINKER_LOAD_ADDRESS, which drops the upper 32 bits on 32-bit kernels.
+Do the same for vmlinuz. The address computed by calc_vmlinuz_load_addr
+is already derived from LINKER_LOAD_ADDRESS, which is why only an
+explicit ZBOOT_LOAD_ADDRESS is affected.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+Assisted-by: LLM
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2d1d4f443975` to the checked-out **Linux v7.3.6** tree. On the
-author’s CN6635, the existing helpers returned **2,048 sets and 2
-ways**. The patch selects the correct fuse register and returns **1,024
-sets and 16 ways** on that board. It applies cleanly, and the patched
-source cross-compiles for MIPS64. The separate register-selection fix
-`9a486d67423e` is needed for CN66XX to use the OCTEON II cache-locking
-path. The geometry correction has value independently. [Original
-submission](https://lore.kernel.org/linux-
-mips/20260915071306.15006-2-orgads@gmail.com/)
+Backport `960bb0eea66a` to the checked-out **Linux v7.3.6** tree. I
+reproduced the BCM47XX compressed-image link failure with LLD 21.1.8.
+Applying only this patch made the same link succeed. The resulting MIPS
+ELF32 image had both its entry point and `.text` at the intended
+address, `0x80400000`.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `MIPS: OCTEON: cvmx-l2c`. The verb is **add**. The
-stated intent is to describe the L2 geometry of an existing processor
-family. |
-| 1.2 | Complete trailers are `Assisted-by: Claude:claude-opus-5`,
-`Signed-off-by: Orgad Shaneh <orgads@gmail.com>`, and `Signed-off-by:
-Thomas Bogendoerfer <tsbogend@alpha.franken.de>`. The commit has no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
-or `Cc` trailers. |
-| 1.3 | The author reports before-and-after results on a CN6635. Both
-helpers missed the model. One defaulted to 2,048 sets. The other
-defaulted to 8 ways and then read `L2D_FUS3`, a register for earlier
-OCTEON families. The value read on this board reduced 8 to 2. The
-message gives no affected kernel version or crash report. |
-| 1.4 | This is a hardware correctness fix under an additive subject.
-The tree already recognizes CN66XX. The omission is in the cache
-helpers. |
+| 1.1 | Subsystem `MIPS: boot: compressed`. Action `fix`. The patch
+corrects the address passed to `ld.lld` when linking `vmlinuz`. |
+| 1.2 | All trailers were `Assisted-by: LLM`, `Signed-off-by: Rosen
+Penev <rosenp@gmail.com>`, and `Signed-off-by: Thomas Bogendoerfer
+<tsbogend@alpha.franken.de>`. There were no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers. |
+| 1.3 | The author reports that a 32-bit link fails because the BCM47XX
+default supplies the sign-extended address `0xffffffff80400000`. LLD
+reports that `.text` exceeds the available address space. The body
+identifies the existing `vmlinux` workaround and gives no affected
+release range. |
+| 1.4 | This is an explicit build fix. The diagnostic identifies the
+failing target, address, and linker. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `arch/mips/cavium-octeon/executive/cvmx-l2c.c`,
-**+6/−3**. Three hunks modify two existing functions. |
-| 2.2 | Hunk 1 gives CN66XX 10 set bits instead of the fallback 11. Hunk
-2 gives it 16 ways before fuse adjustment instead of 8. Hunk 3 reads
-`MIO_FUS_DAT3.l2c_crip` instead of `L2D_FUS3`. All three affect normal
-geometry queries. |
-| 2.3 | The defect is model selection. The corrected decoder returns 16,
-12, 8, or 4 ways for fuse values 0, 1, 2, or 3. Cavium’s SDK
-independently confirms the 1,024-set geometry, OCTEON II base
-associativity, and fuse-register choice. [Cavium SDK cache
-implementation](https://github.com/HighW4y2H3ll/OCTEON-
-im8724-SDK/blob/master/executive/cvmx-l2c.c#L1218) |
-| 2.4 | Regression risk is low. Each edit adds the same CN66XX predicate
-to an existing branch. The patch changes no interface or register write.
-CN61XX and CN68XX retain their existing behavior. |
+| 2.1 | One file, `arch/mips/boot/compressed/Makefile`, with 9
+insertions and 1 deletion. The changes add a make variable and edit
+`cmd_zld`. No C or assembly function changes. |
+| 2.2 | The first change derives `VMLINUZ_LINK_ADDRESS` from the load
+address. A 64-bit build passes the value through. A 32-bit build removes
+the literal `0xffffffff` prefix when present. The second change passes
+this value to `-Ttext` on the normal `vmlinuz` link. |
+| 2.3 | The bug is an address-width mismatch. The configured BCM47XX
+address reaches the ELF32 linker directly. The calculated-address path
+already starts from `LINKER_LOAD_ADDRESS`. |
+| 2.4 | The fix uses the same expression as the local `vmlinux` build
+and confines it to the linker argument. uImage and FIT metadata still
+use `VMLINUZ_LOAD_ADDRESS`. The before-and-after link test and address
+checks support a low regression risk. [Compressed-image
+rule](/home/sasha/linux-cve/arch/mips/boot/compressed/Makefile:87) ·
+[Existing MIPS conversion](/home/sasha/linux-cve/arch/mips/Makefile:311)
+|
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame traces the fallbacks to `58f07778ce9d` and the CN63XX
-geometry and fuse branches to `b8db85b5b5c2`, first released in v2.6.37.
-`751c9f684963` added the CN66XX model definition, first released in
-v3.3, without adding it to these branches. Both relevant changes are
-ancestors of local `HEAD`. This dates the identifiable omission, rather
-than the first successful boot on this board. |
-| 3.2 | No `Fixes:` target to follow. The introducing changes above were
-identified from blame, model-header history, and release ancestry. |
-| 3.3 | Local file history includes bitfield, type, and comment changes.
-The upstream file history places `9a486d67423e` immediately before the
-candidate. That companion broadens register-model checks across the L2
-implementation. |
-| 3.4 | Orgad Shaneh is a recurring OCTEON contributor. Local history
-includes his USB and swiotlb fixes. `MAINTAINERS` names Thomas
-Bogendoerfer, the committer and second signatory, as MIPS maintainer. |
-| 3.5 | The geometry helpers have no missing prerequisite. The claimed
-locking benefit has one. In v7.3.6, `cvmx_l2c_lock_line()` enters the
-OCTEON II way-search branch only for CN63XX. `9a486d67423e` extends that
-branch to CN66XX and is absent from `HEAD`. [Local locking
-branch](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/cvmx-l2c.c:314) |
+| 3.1 | `b76a4c1ae192` introduced the platform-supplied decompressor
+address in v4.1. `6507831f0e00` enabled BCM47XX ZBOOT with this exact
+sign-extended address in v4.16. `79876cc1d7b8` moved that value into
+Kconfig in v5.17. These dates establish the code history. The linker
+failure itself was verified on v7.3.6. |
+| 3.2 | The candidate has no `Fixes` target. Blame, commit diffs, and
+ancestry checks independently confirm that the fixed-address path and
+BCM47XX default are in this checkout. |
+| 3.3 | `ff487d410360` normalized the `vmlinux` link address and passed
+it to the compressed-image address calculator. The explicit-address
+branch bypasses that calculator. The candidate’s immediate parent,
+`07cd3ed41539`, changes orphan-section placement in `ld.script`. |
+| 3.4 | Rosen Penev has prior MIPS commits, including `aeaa898780a4` and
+`e5d64f868e48`, and authored the companion linker-script fix.
+`MAINTAINERS` lists Thomas Bogendoerfer, the candidate’s committer and
+second signatory, as the MIPS maintainer. [MIPS maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:18207) |
+| 3.5 | The companion commit is absent from local `HEAD`. The patched
+link succeeded with the original v7.3.6 `ld.script`, establishing that
+the companion is independent of this address fix. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list research
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the patch by exact patch ID. It found one
-revision, v1, submitted September 15, 2026 as patch 2/5. Bogendoerfer
-replied on September 26 that he had applied it to `mips-next`. The
-retrieved thread contains no objection, requested revision, or stable
-nomination. [Patch](https://lore.kernel.org/linux-
-mips/20260915071306.15006-2-orgads@gmail.com/) · [Maintainer
+| 4.1 | `b4 dig` matched the submission by patch ID. `-a` found one
+revision, v1, posted October 9, 2026. The sole reply was Bogendoerfer’s
+November 5 confirmation that he applied it to `mips-fixes`. The thread
+contained no objection, requested revision, or stable nomination.
+[Submission](https://lore.kernel.org/linux-
+mips/20261009232923.655907-1-rosenp@gmail.com/) · [Maintainer
 reply](https://lore.kernel.org/linux-
-mips/areRvL0ywRZ76NWZ@alpha.franken.de/) |
-| 4.2 | `b4 dig -w` identified Shaneh, Bogendoerfer, `linux-mips`, and
-`linux-kernel`. The maintainer’s reply confirms acceptance. There is no
-independent review or testing trailer. |
-| 4.3 | The submission documents one CN6635 board. Cavium’s product
-brief lists a 2 MB L2 for that model, consistent with 1,024 sets × 16
-ways × 128 bytes. I found no independent board report or affected-user
-count. [Cavium CN66XX product brief, p.
-2](https://datasheet.octopart.com/CN6640-210SV-G-Cavium-Networks-
-datasheet-25352748.pdf) |
-| 4.4 | Patch 1 changes the register model used by locking and other L2
-operations. Patch 3 fixes a separate fuse read in `prom_init()`. Patches
-4 and 5 address packet-I/O arbitration and a prefetch workaround. The
-severe boot-memory loss described in patch 1 cannot be credited to patch
-2 alone. [Patch 1](https://lore.kernel.org/linux-
-mips/20260915071306.15006-1-orgads@gmail.com/) · [Patch
-3](https://lore.kernel.org/linux-
-mips/20260915071306.15006-3-orgads@gmail.com/) |
-| 4.5 | No stable-specific discussion was verified. Direct archive
-access and stable-list searches returned access or server errors. The
-original MIPS thread was retrievable through `b4`. |
+mips/auyfuLr4Vdc40uzt@alpha.franken.de/) |
+| 4.2 | `b4 dig -w` and the message headers show that Penev sent the
+patch to `linux-mips` and copied Bogendoerfer and `linux-kernel`. The
+maintainer replied. No independent testing or formal review trailer was
+recorded. |
+| 4.3 | An archive search for the configuration symbol and linker
+diagnostic returned the submission and reply. The author supplied the
+build failure. The number of affected users is unknown. |
+| 4.4 | The orphan-section fix was a separate, unnumbered submission. It
+addresses excess image size and section placement, a distinct issue also
+visible in the test image. [Companion
+submission](https://lore.kernel.org/linux-
+mips/20261009232857.655265-1-rosenp@gmail.com/) |
+| 4.5 | Searches of the stable archive for the patch subject and for
+`ZBOOT_LOAD_ADDRESS` with `ld.lld` returned no matches. A control query
+against the same archive returned results. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 | The modified functions are `cvmx_l2c_get_set_bits()` and
-`cvmx_l2c_get_num_assoc()`. [Local geometry helpers](/home/sasha/linux-
-cve/arch/mips/cavium-octeon/executive/cvmx-l2c.c:770) |
-| 5.2 | Set bits feed `cvmx_l2c_get_num_sets()` and the index and tag-
-address macros. Associativity feeds the core and hardware way-partition
-setters, cache-size calculation, flush, tag validation, lock, and unlock
-code. In `lock_line()`, **set bits determine the tag shift**, while
-**associativity bounds the way search**. [Macro
-definitions](/home/sasha/linux-
-cve/arch/mips/include/asm/octeon/cvmx-l2c.h:38) |
-| 5.3 | The helpers use `OCTEON_IS_MODEL()`. The associativity helper
-reads one CSR and decodes its fuse bits. Neither helper allocates memory
-or takes a lock. |
-| 5.4 | The verified external path is `setup_arch()` → `prom_init()` →
-`cvmx_l2c_lock_mem_region()` → `cvmx_l2c_lock_line()`, conditional on
-the L2-lock configuration and boot fuse test. The local CN66XX legacy
-branch can use set bits for aliasing. The OCTEON II way search requires
-patch 1. No direct userspace trigger was found. [Boot call
-sites](/home/sasha/linux-cve/arch/mips/cavium-octeon/setup.c:803) |
-| 5.5 | Local `octeon-model.c` already restricts its `L2D_FUS3` read to
-CN3XXX/CN5XXX. Also, `cvmx_l2c_flush()` already selects its indexed
-flush loop for CN6XXX and uses both geometry helpers. Correct geometry
-therefore fixes that loop’s bounds independently, although the tree-wide
-search found no external caller of this flush routine. [Model
-detection](/home/sasha/linux-cve/arch/mips/cavium-
-octeon/executive/octeon-model.c:74) · [Flush loop](/home/sasha/linux-
-cve/arch/mips/cavium-octeon/executive/cvmx-l2c.c:431) |
+| 5.1 | The affected executable rule is `cmd_zld`.
+`VMLINUZ_LINK_ADDRESS` is a make variable. The host helper
+`calc_vmlinuz_load_addr` is relevant to the alternative address path. |
+| 5.2 | The `$(objtree)/vmlinuz` recipe invokes `cmd_zld`. The
+architecture Makefile dispatches compressed-image targets to this
+directory and adds `vmlinuz` to the default build when
+`CONFIG_SYS_SUPPORTS_ZBOOT=y`. [Target selection](/home/sasha/linux-
+cve/arch/mips/Makefile:85) · [Build dispatch](/home/sasha/linux-
+cve/arch/mips/Makefile:408) |
+| 5.3 | `cmd_zld` invokes `$(LD)` with `-Ttext`, `ld.script`, and the
+decompressor objects, including `piggy.o`. A successful link is followed
+by `$(STRIP)`. On the calculated path, the host helper reads the payload
+size and computes the load address. [Link recipe](/home/sasha/linux-
+cve/arch/mips/boot/compressed/Makefile:103) · [Address
+calculator](/home/sasha/linux-
+cve/arch/mips/boot/compressed/calc_vmlinuz_load_addr.c:15) |
+| 5.4 | The verified path is `bcm47xx_defconfig` → 32-bit kernel with
+ZBOOT enabled → `make vmlinuz` → compressed-image link. It runs as part
+of an ordinary user’s build. There is no running-kernel call path
+involved. |
+| 5.5 | The sibling `vmlinux` path already uses the same substitution,
+and its linker script consumes `LINKER_LOAD_ADDRESS`. [MIPS linker
+script](/home/sasha/linux-cve/arch/mips/kernel/vmlinux.lds.S:60) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The local file contains all three faulty decisions, and the local
-headers define the model and register used by the fix. |
-| 6.2 | `git apply --check --verbose` passed against the checkout. The
-exact patch also applied to an isolated copy of the local source, and
-the patched object cross-compiled for big-endian MIPS64. No backport
-edit was required. |
-| 6.3 | Path-limited history and direct inspection found no equivalent
-geometry correction. The companion register-model commit is also absent.
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138e`. The
+local BCM47XX default is `0xffffffff80400000`, and local `cmd_zld`
+passes it directly to `-Ttext`. [Kconfig default](/home/sasha/linux-
+cve/arch/mips/Kconfig:2104) · [Affected command](/home/sasha/linux-
+cve/arch/mips/boot/compressed/Makefile:104) |
+| 6.2 | `git apply --check --verbose` passed. The only Makefile
+difference between local `HEAD` and the candidate’s parent was an
+unrelated `+` on the compression recipe. The patch needs no adjustment.
 |
+| 6.3 | The earlier `ff487d410360` fix is present. The direct-address
+branch still failed in the local before-test, confirming that the
+earlier change did not cover it. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** by population. This is architecture-specific L2
-cache code for Cavium OCTEON. It handles cache operations important to
-the affected platform. |
-| 7.2 | The latest 20 changes under `arch/mips/cavium-octeon/` show
-ongoing platform maintenance. The narrower L2 file history shows the
-CN63XX-only geometry decisions surviving across that work. |
+| 7.1 | **Peripheral** in tree-wide scope. This is MIPS compressed boot-
+image construction. For the affected platform configuration, it is part
+of the default build. |
+| 7.2 | The last 20 path-limited `arch/mips` commits show active
+maintenance, including build, platform, and MM fixes. File-specific
+history and blame establish that this particular fixed-address path is
+longstanding. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | The change affects CN66XX systems using the OCTEON executive
-cache helpers. The hardware observation is specifically from a CN6635. |
-| 8.2 | A geometry query on this model takes the wrong branches
-deterministically. The observed two-way result depends on the value read
-from the unsupported register. Boot locking has additional configuration
-and fuse gates. No race or unprivileged trigger was established. |
-| 8.3 | **MEDIUM** verified severity. The kernel reads an unsupported
-register and computes wrong hardware geometry. With the author’s
-reported values, the cache-size helper computes 512 KiB for a 2 MiB
-cache. A crash, corruption event, or boot-memory loss caused by this
-geometry error alone is unverified. |
-| 8.4 | **Meaningful platform benefit, low regression risk.** Three
-model checks correct the register read, set count, and way count. The
-benefit is established on hardware, and the scope is narrow enough for
-this tree. |
+| 8.1 | Affected users include people building 32-bit BCM47XX compressed
+kernels with LLD. The generated defconfig selected `CONFIG_32BIT=y`,
+`CONFIG_SYS_SUPPORTS_ZBOOT=y`, `CONFIG_LD_IS_LLD=y`, and the failing
+address. |
+| 8.2 | The failure occurs at the final compressed-image link with those
+settings. It requires neither special privileges nor a timing condition.
+|
+| 8.3 | **High for the affected build.** The unmodified linker exited
+with an error and could not produce `vmlinuz`. The observed failure is
+at build time. |
+| 8.4 | **High benefit for affected builders, low backport risk.** The
+same decompressor objects linked after the one-file fix. Make expansion
+also preserved the already-short 32-bit address, the calculated 32-bit
+address, and the tested 64-bit address. |
 
 ### Phase 9 — Synthesis
 
-**9.1 — Record:** Evidence for backporting includes the board
-observation, the SDK implementation, the incorrect local CSR path, clean
-application, cross-compilation, and fuse-decoder tests. The limiting
-evidence is one reported board, no independent hardware retest, and the
-separate dependency for boot locking.
+**9.1 Record:** The evidence for backporting is a reproducible failure
+on a shipped defconfig, a successful link after the isolated change, an
+existing same-tree precedent, and a clean application. The benefit is
+limited to affected builds. The companion section-layout issue remains
+relevant to image size. The test used a small ELF payload with the real
+kernel decompressor objects. Full-kernel bootability and hardware
+behavior were unverified.
 
-**9.2 — Record:** The six requested stable criteria evaluate as follows.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8)
+**9.2 Record:**
 
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Author’s CN6635 result, SDK
-corroboration, MIPS64 object build, and four tested fuse values. |
-| Fixes a real user-affecting bug | PASS | The board returned the wrong
-number of sets and ways. |
-| Important issue | PASS | Confirmed unsupported hardware register
-access and incorrect cache-operation parameters. Severity is medium. |
-| Small and contained | PASS | One file, two helpers, +6/−3. |
-| No new feature or API | PASS | Only existing model predicates change.
-|
-| Applies to this tree | PASS | Exact diff applied and compiled without
-adjustment. |
+| Obviously correct and tested | PASS | Before-and-after link with LLD
+21.1.8. `llvm-readelf` confirmed ELF32, entry point, and `.text`
+address. |
+| Fixes a real user bug | PASS | The local BCM47XX configuration
+produces the failing linker argument. |
+| Important issue | PASS | The failure prevents production of the
+compressed image. The local stable rules explicitly include build
+errors. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| Small and contained | PASS | One Makefile, 9 insertions and 1
+deletion. |
+| No new feature or API | PASS | One internal make variable changes the
+existing linker invocation. |
+| Applies to this tree | PASS | Clean apply check and successful patched
+link against v7.3.6 sources. |
 
-**9.3 — Record:** This fits the hardware-specific correction exception
-for an already supported processor.
-**9.4 — Record:** The standalone geometry defect warrants the backport
-to v7.3.6. The boot-locking dependency limits which symptoms this commit
-resolves.
+**9.3 Record:** The build-fix exception applies.
+
+**9.4 Record:** The candidate independently fixes the demonstrated local
+link failure and meets the stable criteria.
 
 ### Verification
 
-- **Phase 1.** Checked the repository root, Makefile and `HEAD`. Located
-  the exact upstream subject with path-limited `git log` and read the
-  complete commit with `git show`.
-- **Phase 2.** Checked `--numstat`, all three hunks, the local helper
-  bodies, model definitions, CSR layout, and Cavium SDK source. The SDK
-  register definition restricts `L2D_FUS3` to the older families. [SDK
-  register definition](https://github.com/HighW4y2H3ll/OCTEON-
-  im8724-SDK/blob/master/executive/cvmx-l2d-defs.h)
-- **Phase 3.** Ran line-range blame on the helpers and model header,
-  inspected the introducing commits, checked release boundaries and
-  local ancestry with `git merge-base --is-ancestor`, and searched file
-  and author history. Inspected the full companion diff to identify the
-  locking dependency.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the saved
-  ten-message thread. The recipient and mbox options required separate
-  invocations. Direct web retrieval failed, but the mbox supplied the
-  submission and replies. Stable-specific archive results remain
-  **unverified**.
-- **Phase 5.** Semcode was unavailable. Used `rg`, tree-wide `git grep`
-  at `HEAD`, macro expansion, and function-body inspection to verify
-  callers, CSR reads, the boot chain, configuration gates, tag shift,
-  way-search bound, and flush bounds.
-- **Phase 6.** Checked the local file against its history and upstream
-  parent, ran the clean-application check, then applied the patch in a
-  temporary source tree. The first build setup encountered generated
-  files from the checkout. After isolating them, Clang rejected the
-  default CN63XX pass-1 assembler option. With `CONFIG_CAVIUM_CN63XXP1`
-  disabled, the patched object built successfully. `file` and `llvm-nm`
-  confirmed big-endian MIPS64 output containing both helpers.
-- **Phase 7.** Checked `MAINTAINERS`, the OCTEON build rules, and the
-  latest 20 path-limited subsystem commits.
-- **Phase 8.** Compiled the actual local helper bodies before and after
-  patching with mocked model and CSR inputs. A legacy-register value
-  with bit 35 set reproduced 2,048 sets and 2 ways. The patched code
-  selected `MIO_FUS_DAT3` and returned 1,024 sets with 16/12/8/4 ways.
-  All 40 comparisons across ten other model inputs were unchanged. This
-  test verifies software behavior. Physical fuse variants and a local
-  hardware boot remain **unverified**.
-- **Phase 9.** Compared the findings with the checked-out stable rules.
-  The verdict relies on the verified hardware-description defect. It
-  takes no credit for the separate boot-memory failure.
+| Phase | Verification action and result |
+|---|---|
+| 1 | Located `960bb0eea66a5ce3828a83212357c17a430f432f` by path-limited
+subject search. `git show` confirmed the message, author, committer, and
+complete trailer list. |
+| 2 | `git show --numstat` and the parent diff confirmed the line counts
+and both edits. Read the local Makefiles, Kconfig, calculator, and
+linker script to verify each address consumer. |
+| 3 | Ran line-limited `git blame`, inspected the historical diffs, and
+checked ancestry against `HEAD` and adjacent release tags. Path-limited
+file, author, and dependency searches identified the earlier
+normalization and the companion commit. |
+| 4 | Ran `b4 dig` with `-a`, `-w`, and `-m` and read both archived
+messages. Direct web fetches were inaccessible. The b4/public-inbox
+interface recovered the thread, related submission, and search results.
+An initial archive API call needed configuration initialization and
+succeeded on retry. |
+| 5 | Semcode was unavailable. `git grep` and direct reads traced target
+selection, the sole `cmd_zld` invocation, the calculator, the metadata
+consumers, and the sibling linker rule. |
+| 6 | Checked the tag, Makefile version, local file history, preimage
+difference, and clean patch application. The first out-of-tree
+configuration attempt encountered existing build artifacts. A temporary
+source view allowed testing without cleaning the checkout. |
+| 7 | Read `MAINTAINERS` and the 20 most recent path-limited MIPS and
+compressed-Makefile history entries. |
+| 8 | Generated `bcm47xx_defconfig`, ran `prepare`, and built the
+compressed wrapper around the test payload. Before the patch, LLD
+rejected `.text` at `0xffffffff80400000`. Afterward, link and strip
+succeeded, and `llvm-readelf` showed `.text` and entry at `0x80400000`.
+Compared make expansion for explicit, calculated, and 64-bit addresses.
+|
+| 9 | Checked the results against the local stable rules. The source
+checkout’s affected files remained unchanged. No full kernel or hardware
+boot test was performed. |
 
 **YES**
 
- arch/mips/cavium-octeon/executive/cvmx-l2c.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ arch/mips/boot/compressed/Makefile | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/arch/mips/cavium-octeon/executive/cvmx-l2c.c b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-index 33b303691bc2c..d7ce276e6fbc9 100644
---- a/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-+++ b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
-@@ -773,7 +773,9 @@ int cvmx_l2c_get_set_bits(void)
+diff --git a/arch/mips/boot/compressed/Makefile b/arch/mips/boot/compressed/Makefile
+index e0b8ec9a95162..ee554eaaa18f4 100644
+--- a/arch/mips/boot/compressed/Makefile
++++ b/arch/mips/boot/compressed/Makefile
+@@ -96,12 +96,20 @@ VMLINUZ_LOAD_ADDRESS = $(shell $(obj)/calc_vmlinuz_load_addr \
+ endif
+ UIMAGE_LOADADDR = $(VMLINUZ_LOAD_ADDRESS)
  
- 	if (OCTEON_IS_MODEL(OCTEON_CN56XX) || OCTEON_IS_MODEL(OCTEON_CN58XX))
- 		l2_set_bits = 11;	/* 2048 sets */
--	else if (OCTEON_IS_MODEL(OCTEON_CN38XX) || OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	else if (OCTEON_IS_MODEL(OCTEON_CN38XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN66XX))
- 		l2_set_bits = 10;	/* 1024 sets */
- 	else if (OCTEON_IS_MODEL(OCTEON_CN31XX) || OCTEON_IS_MODEL(OCTEON_CN52XX))
- 		l2_set_bits = 9;	/* 512 sets */
-@@ -805,7 +807,8 @@ int cvmx_l2c_get_num_assoc(void)
- 	    OCTEON_IS_MODEL(OCTEON_CN50XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN38XX))
- 		l2_assoc = 8;
--	else if (OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	else if (OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN66XX))
- 		l2_assoc = 16;
- 	else if (OCTEON_IS_MODEL(OCTEON_CN31XX) ||
- 		 OCTEON_IS_MODEL(OCTEON_CN30XX))
-@@ -816,7 +819,7 @@ int cvmx_l2c_get_num_assoc(void)
- 	}
++# Like LINKER_LOAD_ADDRESS in arch/mips/Makefile: ld.lld cannot link a
++# 32-bit executable at a sign-extended address, so drop the upper 32 bits.
++ifdef CONFIG_64BIT
++VMLINUZ_LINK_ADDRESS = $(VMLINUZ_LOAD_ADDRESS)
++else
++VMLINUZ_LINK_ADDRESS = $(subst 0xffffffff,0x,$(VMLINUZ_LOAD_ADDRESS))
++endif
++
+ vmlinuzobjs-y += $(obj)/piggy.o
  
- 	/* Check to see if part of the cache is disabled */
--	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
-+	if (OCTEON_IS_MODEL(OCTEON_CN63XX) || OCTEON_IS_MODEL(OCTEON_CN66XX)) {
- 		union cvmx_mio_fus_dat3 mio_fus_dat3;
+ targets += ../../../../vmlinuz
  
- 		mio_fus_dat3.u64 = cvmx_read_csr(CVMX_MIO_FUS_DAT3);
+ quiet_cmd_zld = LD      $@
+-      cmd_zld = $(LD) $(KBUILD_LDFLAGS) -Ttext $(VMLINUZ_LOAD_ADDRESS) -T $< $(vmlinuzobjs-y) -o $@
++      cmd_zld = $(LD) $(KBUILD_LDFLAGS) -Ttext $(VMLINUZ_LINK_ADDRESS) -T $< $(vmlinuzobjs-y) -o $@
+ quiet_cmd_strip = STRIP   $@
+       cmd_strip = $(STRIP) -s $@
+ 
 -- 
 2.53.0
 

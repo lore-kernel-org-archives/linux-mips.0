@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863573;
-	b=RgaMxnSjRJMpl19EJvrgbpthwfj/yPXur4M1Gq3eMrpQQ5FDm939ylbbf7gD2+bLcuAJ
-	 881OGyai179v5X5FHbzO7ryOSOFfWdpHPmBGImZlWacJgRPVR5JF2V2V4WhaDiF2G+85M
-	 nJaOmVIs/0stHgDDNUqPJ/O1NVs1BYRvX0O2AjUOGaziSzbniyr3mH36m86ptcCxTnkGl
-	 wyghkztuEutAv/CXOkobBYO7Pjd3o++Mf6gYK4WjHqq3kj0fAeIYPNMv5FZRYeNBMABL2
-	 M75b5h1JabXioIVhPR/7lobpmgmgbRosY7Z/6YMiRgHOyUGf0HswN/EaHW02O7v/N8w==
+	t=1797864408;
+	b=LmSHDaecBQqwM6nkYqFf/p0NjVmjf1KTtTeh+pgAEiuT+jfyr5xXaNqycJoORoFjnvwo
+	 EoDmE86lAHgStf9gVPMGn64M3th58xu+ugsmwjh1ojtV8ME7sHibMOjtM/hF14Kg+A05v
+	 z+5VVkq9wph6ltkuSpKW+Ub9n/VsEWW3N8u5cuvxA0PJS2Y6CqYCPNlCx5h4mYOwCdcdt
+	 1XX8AyU/9tP992NMn21khCnHKG1Bzc5ezak4lPkci2qGoI4kEAhjKRtzs1rFY0G35JHXm
+	 NmeRorc+TAP5boqPcF2cgkm9sLSEH7I5aU4nIQB9goQbz/jxu2Vcw10KJ35/VwJcf4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864408;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
-	b=Vd6XbhfcQuaZ+oU4/gItqSuq5wfm2I59pcUeFLIDCc1Vrp9kKbJxQdHfBYpHsaPsGHKq
-	 U/IMTpp7YMmTVrnmINm/e+Haqv8lFzWeuyvNCdvENMaH2+uOoxOYnMms4NmRqezKMivM5
-	 NZqkrzwwAhQcOTdR/TeQXS34ltYGFP6TZ3Wd5Ql6Sz0AFJdFDfnCzAAj7bDryGCR3lTEz
-	 CLGyv/s2nTPaESEmMAAXhMoJkxC8kXuhBQzA7buQ7JcxYi3ckiQ6ngoROpCORxSIui2wN
-	 iSHgZh/2Js2C3YwGHrEB+XvifBJ1Gr45+N06s8zpbLRr5V9SNSDj0nVYBSLcPdA/i4g==
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=Bx5aq6dVq5O+FZSr6oyLSozI1PTnfr3W5xSX75J8Ev26ZmVNBZWKZwCovgTK0H5T6umU
+	 dmq4oTGf05IabHlPwE25xFApGj5y26evxngB/YnT2i5JNNvpcRn+9AKU/9e+TTlYHjlb0
+	 FAVsGtkVGbCT8Kp0EpU+887FzWR5xJ1eixtffGdczcTtk96v5hz2JG8dpqypdWN1KdcES
+	 4bq4iBKUF8mX9tCuYNvQ3r266pwzCFcx6GbFDL2YUJJJpsLhincvsUoAPxumTz53GHXAe
+	 KN7JwMRQsa0kFpdpTBnL6BqwEzlCpvcQWxDDpa09Jp3uoaq540WK8TnMV1UKHTwWaew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tA9UKclr;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+wK5sRov;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0XqMBCKL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eI1REd6K;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA31606A31A;
-	Mon, 21 Dec 2026 14:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDA31606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85008606A333;
+	Mon, 21 Dec 2026 14:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85008606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=tA9UKclr;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+wK5sRov
-Date: Mon, 21 Dec 2026 15:32:48 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0XqMBCKL;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=eI1REd6K
+Date: Mon, 21 Dec 2026 15:46:43 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797863570;
+	s=2020; t=1797864405;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
-	b=tA9UKclrlcqkNQInZdnxOoGbg7R4B6hEn3LVuU6QmW+37SAV9Bis8Kjqc2x2apKoPgcxao
-	wTdTRS4c1NvVwo7MUVWU8+1sBEuBijdAny9Snijs7jn7FYDJepygPE50lF48d0ko/bBjst
-	hn+bj8XfE0v1SL1DfLiud+xmro8qEHL5pb48zqehymZ5dgwdqQNW2Q+bOkPYQBzNO9HU75
-	OfE4AMpoDFpU9Sf+HLbi0hUOUzYyum/rVN9wM6Dyk0N+t6V8DFvIXx1cLZQLFwJ7SJV4Oo
-	+BxbAtaBXoQ5i+9E/p++002Yi4BIrXiJHGbHGn6+ETBdjBxvdP3qQk7IsW89Eg==
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=0XqMBCKLwScLYSh13CTZi7wLpRIr0+DUudC7FOdWJbDKadScSMqyo6qKiIVrzPXfP00DEm
+	mq54Lkj66BZ26aDadlQZI4oFGyKb5vshPZTYegeu6NAxvLQpMp0xisyeMCjH8fFHClVroz
+	PLuxaDIq5vg5v3gfle36iguSRsdqANTFrUe+j96gblUIb6r1dtXEXrBqtOagAaVteWa2TY
+	ot/5u+hzgHg6g/JxcgvD35UPoJX/jrlLyto6GUaVMKQSIBxl0ZU2XAzW0UUbUf14M8IDp+
+	e2jKPbHWqnqgF2bYJFlcS+nMACGUR72FpzBqZNX5w2MrRciSYtPML8wVpyP7Yg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797863570;
+	s=2020e; t=1797864405;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=4fwkAWSplPrIUB0L0YTpBU1UXpHQc9JxTvY1ICLhKe4=;
-	b=+wK5sRovKPNa76twBoM1EOYAs9eAhx+3E8hBurz+ZCEtJmVSpmdm4aOBqi6r9gZj2WK4YX
-	0tfh8iIc3Hz6LTAg==
+	bh=Q2475QeXOlYkIRigR9+U2ahBD+8TD5D1FiaR7xHA0Fk=;
+	b=eI1REd6KcW8B4lFnAiSq/SYlUcH9oBRkLu03sMN6BPx1TpMRS1DMnWlpvUrUokpodtxrPd
+	TZh2oGo5uWjBqzBA==
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
 Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
@@ -97,12 +97,13 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Gregory CLEMENT <gregory.clement@bootlin.com>,
 	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
 	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH 10/21] MIPS: traps: enable interrupts before sending
- SIGBUS on bus error
-Message-ID: <20261221143248.qYFbdX5B@linutronix.de>
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	stable+noautosel@kernel.org
+Subject: Re: [PATCH 12/21] MIPS: SGI-IP28: drop the uninitialised spinlock in
+ prom_cleanup()
+Message-ID: <20261221144643.khk_HvdF@linutronix.de>
 References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
+ <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -115,22 +116,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-12-860f28dc63e9@bootlin.com>
 
-On 2026-12-18 21:43:02 [+0100], Th=C3=A9o Lebrun wrote:
-> do_be() runs with interrupts disabled and ends by sending a SIGBUS
-> signal to userspace if the bus error came from User Mode.
->=20
-> Sending a signal on PREEMPT_RT systems must be done with interrupts
-> enabled because of sighand->siglock; re-enable them just before the
-> force_sig(SIGBUS) call. Notice this is already done by do_fpe() and
-> do_msa_fpe().
->=20
-> local_irq_enable() is put before die_if_kernel() to shrink the
-> irqs-off section a tiny bit.
-
-This looks reasonable. You may have similar issues with breakpoints.
-
+On 2026-12-21 14:03:37 [+0100], Th=C3=A9o Lebrun wrote:
+> Cc: <stable+noautosel@kernel.org> # did the code even work?
 > Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+
+It is a UP so unless lockdep was enabled, it will never complain.
 
 Sebastian

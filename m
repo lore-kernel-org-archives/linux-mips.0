@@ -1,51 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.182.54.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860711;
-	b=aFJTklxjMZahDCtO2lJn73mMUclb5voG8m4/CYtXS6ZgJg0K3JzXpb6QRTZSmUqGEnp6
-	 TWM/DgRqaZk0Hq4704VmN/9NoX55IS/CkX56kgZSygm5hU7ypj3AUH0QLEIDxVsTcQJPj
-	 /IBuxVxq1cpqtLTRYWFXMW2JBC6sgak8c94oqsGUhXHBQXGX92PpaX7/kJsK8+q/ZWiN5
-	 rYsRqaK1VMi++/65uoEr2wWXF7QUPscNgNGKQ5PPvi9JBugPZdI9+n8IxmpPG8bjgeqtW
-	 oW3OB2GQHXMGHJpGmkaQc6JUFN1R52dDqX82xdZ2FpiUXi0AnmrpB/HOijN7oniXjhg==
+	t=1797860899;
+	b=uqTyUDUM50MdQTvHfafBmRK6wOI5OkA5JKnTZg/8uFtPoMYI305gMgvqqXzK+cHosQXv
+	 EsP0zw+kIryHA9sSfHFOruyKD3XI8bEiLlPW7uJN7+8eINWLN5igmQAG9jcEYQ9k+Kdxl
+	 M4OO/fFPLjKGjfVsKpFlWxN5YFW7dGgcMQc+veoh30tdUzgEsRI6Lxqz5ayI00TY0FmsB
+	 D0h8YUMFsr9XRW/5IFZPKZ67YKdF+4Ztc4v0j9PJ8hgTDM96sqbRk71W+U3bvSiQ5ADCf
+	 6uAM/lpBj31QA1xhEC3NAj6tUoAlNHHz9xLhRZ55rhlkwMU1F0XYEDLMB/WKWNUgCyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860711;
-	h=DMARC-Filter:DKIM-Signature:Received:X-EA-Auth:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Zgz1rlarZMrIbumBszkOtJ+faNtSwIJCeDYrTi/17Aw=;
-	b=ddhYQt2RMZ/CIyUPj0ENHd9Gt8JWgAYv7gnwi28lRGv2JSG4siHm+4KwHdzGKSxbHKXp
-	 VkwFa1z+Nwr7AQ0aztpbmB+20dJVKmJ5aKdc7zdutePbrUazVW1NvzSyfvWUkNqONF6nX
-	 w+hS4c+UKsilodc+zIALahTN2XlfgASiqN21BH71sL8s6HK8BCiHdcMJkWCK4D6H8OoXT
-	 Ztscsp3PJaWNqqzNDxPyvsinZ1dD0N9x8FXYUl+40jOBXn5cZLuzYnI3GK8LcuZzpZj4O
-	 Z43658HPkOTQTTUTe6jyWNovQBkHyP5OaPactHw9pol2oNp9xwQMr6Ub9nfFF4QZjXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860899;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0p0AxlB9TDuqcBNFh4k2tX2WTq48HynKhwyfWc2KWeY=;
+	b=wzGB3nHJWGx/n+P62QIFN/RbB3rDoyyNloTbDD32TmgXHLAZTb9T84+LoTwgzmE7ZB0I
+	 1gstdxkRj3IQSRoj5XTlo6U19wpMm+EZfSE+HmIVE++e8wUEyCJMB07wR79nIO1f3JcV9
+	 KBO7gQOC5fI4E8G63o6rj7cFc0FAfeKrZFtmfHssTeDhUjAuUDDKSqv0o5jtIYJ5yjKB1
+	 UlPz4pr/PkZoyQ5cQwDzJ5R1ZDse2L3iDFVdTabdMCMLNqtgbRKhqcPfFFlZMGgEqnDlf
+	 97WbxgKOyODRVkojxGgLLmpDwo1MoiqvyRtSTat0bDHfTkP9i0e52JA+nhLt8ZBTIhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailo.com;
-	spf=pass smtp.mailfrom=mailo.com;
-	dkim=pass header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Z5wxitRy;
-	arc=none smtp.remote-ip=213.182.54.8
-Received: from mailo.com (msg-3.mailo.com [213.182.54.8])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2U1vFzk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0944606A685;
-	Mon, 21 Dec 2026 13:45:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0944606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mailo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8751606A337
+	for <linux-mips@vger.kernel.org>; Mon, 21 Dec 2026 13:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mailo.com header.i=@mailo.com header.a=rsa-sha256 header.s=mailo header.b=Z5wxitRy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailo.com; s=mailo;
-	t=1797860701; bh=Zgz1rlarZMrIbumBszkOtJ+faNtSwIJCeDYrTi/17Aw=;
-	h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	b=Z5wxitRyazEEpyq9gmJnliZVuaOagvAmg8OPPWlkeImPX2Jb4BRUPWPlrWqbD3bF2
-	 SjOloJ1GzVpB8mAHLVchS5nxuSNJzjnltBgY0b4jymuPUXUrhtJLmEExmKm0u4OaZH
-	 hEg/M1g9ICfzQZq4Kt2joPjaBa3eXbPFp6K0uOJk=
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
-	via ip-206.mailobj.net [213.182.55.206]
-	Mon, 21 Dec 2026 14:45:00 +0100 (CET)
-X-EA-Auth: Ni+5o2116j0rZ8N7fJwoJbotnTEMRSUapy1GWaiRKg02DLiRXyC8inG1IqYBGMV50NztskaUS3Jo9/sek1wkEpr+tc+GkTze
-Message-ID: <25301f86-00a4-4636-9e3c-76afd27ee628@mailo.com>
-Date: Mon, 21 Dec 2026 14:44:59 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2U1vFzk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FBE41F00AF0
+	for <linux-mips@vger.kernel.org>; Mon, 21 Dec 2026 13:48:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797860898;
+	bh=0p0AxlB9TDuqcBNFh4k2tX2WTq48HynKhwyfWc2KWeY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=V2U1vFzkRXkz4hZBd9Fg8N37LZ1crU7pyQANrTo5+4jwQbFoFwKkDsHnm1ZetQY6S
+	 YXYEYa9gD9M+5AAmg/V7ym/DYDTRSNoxQzzSdHII2x7XcpO/qxBnl6Wzvvm0UE1qyK
+	 YUmYcpEQPzo6TL/C1ct1yWI3GwwunlGtACKi2e5V9DaoRriaU8Efdh6/hksdPbStse
+	 VVowDeRPxrq2o7GGjKoXnbMfK1zsxPz75ja6PLTbJ1Gz4e0XZD1+223AlXGP+P5Miu
+	 KKW3OeFfir68zR2Fg9bcc4/bz1H79jdyOQd8/VgB/ICo2npi/vopf9DCJ3fPLjfZkJ
+	 IuQy4vJKOgUWw==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c56ac34384bso629845066b.0
+        for <linux-mips@vger.kernel.org>; Mon, 21 Dec 2026 05:48:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHfZ02UheLGFhrpszeKZz/O2q8ptLNQMq8ZmrAPgycDkFsEZ5un3NywlvI0/BIsZWaqDjZ6tdYUrnBp@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPv51GdYx2gzloQOA9fw/bADI2euwwUnyhvkcBKrqw/ZWZARkw
+	eyPhVkVlbz2IJ0aJcaXP7Sfsli/Eh42TzK2wNdJSVXsVJbM+2Q4Q9A8lvT0o+RQrYEYkf+uES+j
+	q938gkEWbd3iSSRnK0tnZ2HVUTGfVCec=
+X-Received: by 2002:a17:907:968c:b0:c46:8913:d89d with SMTP id
+ a640c23a62f3a-c599c65c660mr437596466b.14.1797860896977; Mon, 21 Dec 2026
+ 05:48:16 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -55,35 +59,91 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] MIPS: Use the generic ELF definitions in asm/module.h
-Content-Language: en-US
-To: Florian Fainelli <f.fainelli@gmail.com>, linux-mips@vger.kernel.org
-Cc: geert@linux-m68k.org, kaloz@kernel.org, tsbogend@alpha.franken.de,
- open list <linux-kernel@vger.kernel.org>
-References: <20261220165444.2601479-1-f.fainelli@gmail.com>
- <20261220165444.2601479-2-f.fainelli@gmail.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@mailo.com>
-In-Reply-To: <20261220165444.2601479-2-f.fainelli@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com> <20261218-rt-mips-preempt-rt-v1-21-860f28dc63e9@bootlin.com>
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-21-860f28dc63e9@bootlin.com>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Mon, 21 Dec 2026 21:48:05 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H6xZQA+VT-qE64-bUJoBgVhf2GnK=t22PpEJ=D+dMH37A@mail.gmail.com>
+X-Gm-Features: Aa3M54oS2UtZHkAfSg1ik3lmMACSaoRkvCNI5pWeaSIucGRX-91BbXNst3PtX5Y
+Message-ID: <CAAhV-H6xZQA+VT-qE64-bUJoBgVhf2GnK=t22PpEJ=D+dMH37A@mail.gmail.com>
+Subject: Re: [PATCH 21/21] MIPS: Allow to enable PREEMPT_RT
+To: =?UTF-8?B?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Paul Burton <paulburton@kernel.org>, 
+	James Hogan <jhogan@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Kevin Cernekee <cernekee@gmail.com>, 
+	Jonas Gorski <jonas.gorski@gmail.com>, John Crispin <john@phrozen.org>, 
+	Petr Cvek <petrcvekcz@gmail.com>, Jiaxun Yang <jiaxun.yang@flygoat.com>, 
+	Wu Zhangjin <wuzhangjin@gmail.com>, David Daney <ddaney@caviumnetworks.com>, 
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Sanjay Lal <sanjayl@kymasys.com>, Kevin Brodsky <kevin.brodsky@arm.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+	Gregory CLEMENT <gregory.clement@bootlin.com>, =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 20/12/26 17:54, Florian Fainelli wrote:
-> The ELF type aliases and relocation accessors for 32-bit and 64-bit
-> MIPS match those in asm-generic/module.h. Include that header and
-> drop the duplicate definitions.
-> 
-> MIPS already selects HAVE_MOD_ARCH_SPECIFIC, so the generic header
-> leaves struct mod_arch_specific to the architecture. Keep the MIPS
-> relocation types and accessors for the special ELF64 layout.
-> 
-> OpenAI Codex assisted with the conversion, testing and commit message.
+Hi, Theo,
 
-With S-o-b:
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+On Mon, Dec 21, 2026 at 9:05=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@bootl=
+in.com> wrote:
+>
+> MIPS meets all requirements in
+> Documentation/core-api/real-time/architecture-porting.rst:
+>
+>  - IRQ_FORCED_THREADING, with clockevent, PMU and IPI interrupts kept in
+>    hard irq context.
+>  - Kernel preemption.
+>  - POSIX CPU timers expire in task context.
+>  - Soft interrupts do not run on a separate stack.
+>  - No FPU or MSA use by the kernel itself.
+>  - Exception handlers enable irqs before sending signals.
+>  - Locks taken in hard irq context are raw spinlocks.
+>
+> Allow to enable PREEMPT_RT, except with MACH_DECSTATION and PCI_LANTIQ.
+> They take a spinlock_t shared with other drivers with irqs disabled:
+> rtc_lock in the DS1287 clockevent callbacks, ebu_lock in the Lantiq PCI
+> configuration space accessors.
+>
+> Lazy preemption is not supported yet, as MIPS does not use the generic
+> entry code.
+We have tried generic entry code for MIPS:
+https://lore.kernel.org/linux-mips/cover.1634177547.git.chenfeiyang@loongso=
+n.cn/
 
+Huacai
+
+>
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 > ---
->   arch/mips/include/asm/module.h | 19 +------------------
->   1 file changed, 1 insertion(+), 18 deletions(-)
-
-
+>  arch/mips/Kconfig | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+> index b87def49930f..68eb5d97b5f4 100644
+> --- a/arch/mips/Kconfig
+> +++ b/arch/mips/Kconfig
+> @@ -26,6 +26,7 @@ config MIPS
+>         select ARCH_USE_QUEUED_RWLOCKS
+>         select ARCH_USE_QUEUED_SPINLOCKS
+>         select ARCH_SUPPORTS_HUGETLBFS if CPU_SUPPORTS_HUGEPAGES
+> +       select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ
+>         select ARCH_WANT_DEFAULT_TOPDOWN_MMAP_LAYOUT if MMU
+>         select ARCH_WANT_IPC_PARSE_VERSION
+>         select ARCH_WANT_LD_ORPHAN_WARN
+>
+> --
+> 2.56.1
+>

@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875274;
-	b=FGnjVFJRaCOAIy/tw0i4bSZEaJ+QW6+BwP/Hc0n+4eln9XajIQ5Ib3csln45b832IKtp
-	 3nour7fjFKCylPE0p9iq1HPe06h+e2BD5Atnfrah8Nbl22MF2m2mYPqZjDe/1dWTT9G/M
-	 5jJk1cm8z2E38+fDNL4FgPMVzDxeH4onGtjlRAgxIFDmWc748DfmUXMC/9tI4XDqexVMB
-	 +qQweTcGEOgEsXn4tfLKdFVYq2PLHdq1hvSFyTmKb1jENccnCbaMIiRdt/6iWHA/l4HE5
-	 byB5f8sSpsEm399VZb49blMD+8EGVbssX3Hfjkz83eD7hYFi+hbs/txrymJyHrj8WKw==
+	t=1797875437;
+	b=lQvOLVeCLJuWJfRLpv89cnrg9uI6YgjYNTv17NSt3WCXw6riau/bQzzuGofGiocNLt1W
+	 7o+8/su6BL5QD2Dt2cMoPMx+f48Hdrx4n2f+KgcFl8BdRZJxZ3z0ZrpEk/Tg5N3YsPjN4
+	 C8hiDd+UuiEhh/m1eYnsK1GGQ+T3LKa14+8e215WfrYL7yECpOjo0YfkCSzBcq8yypVmB
+	 BT606RCrsT7zTyNSeiSZMCh99eyh0PHFDHV1pvBwFpz7lfFvJARwjlzVvYul+dkAMjbmH
+	 efRcy6K2h75PIYONL4iUMNW8lbS48bQm7evDnHgW1edXEHnoxZGAYJBIrp0/QWixHWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875437;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1inJqfeDP8AOA0d11KeLxL6L5TITRMWrD9p/0247aH0=;
-	b=z7T3vhhFDz6n2DgOzPYs3uqmwS9qKJHyGYwCapg4+odl/NVY0gjsXt/2pstGWrNxoa32
-	 ge/+J0RWtfFORdvITxUQjFPBpA7Je6x1fg+Bislbwv9+zZBqjCT0V9qzGmRG5brmLp8nn
-	 1qR3RngKP/yMlm7pn+pBycU1ZjBGbXV7153jxxrpFiodWlWP2ASRCPaneoS7+enx5Wswo
-	 B6lR4gmAQ2fg4tR2T6q8rWfxIuMiqWlGMTqZynBXeCFKQtttWyZ9QTcNh1tBMhuQRzSi3
-	 TOmo+2P7Vo8/zqUBs/NX5Lt+ip8bZMI1K+nLOC/yuG3JVneTPo6riEf2IFatLzw9GFQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=wNaqlQCT7mcNxbMQ8PBxqCEDGorY1hsEmVl3T2NFWuc=;
+	b=oVzohwQ53aCuil9M33IvVL9Kb/VjuTiuRdknEoAh1/hHhslr8GijGRlxunSqSUv8Ip5J
+	 K6QNfLlCi5MB0rf23UVdLGTzP4+YWtrkKbNOzpUBdG2jhdB4DJzzsLodIcZxCQjXfdmGr
+	 /vt/wxHK+a6TGrKAix1xJUi3kOFNu53Lk0gHddVWE3ThEyFqBuwEsdRodmLwV9kxpL9sG
+	 wan2Hbc8aj1I1T60SDNgjTIlmIXgob13LHcTWMTKkcG9ZwGH+n7w+Xt8KSu+bt2VAqj6j
+	 upWUAGN8G77RaacWDJDgfVVAA/ZKqLLGA2cu/zDpIGJsWm4UJ76MoNMGPqWOhhEIhog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZB8ndoM/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mke/RhiI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BDE619844C;
-	Mon, 21 Dec 2026 17:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F39960DBC49;
+	Mon, 21 Dec 2026 17:50:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZB8ndoM/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33D781F000D9;
-	Mon, 21 Dec 2026 17:47:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mke/RhiI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 036871F000DD;
+	Mon, 21 Dec 2026 17:50:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875274;
-	bh=1inJqfeDP8AOA0d11KeLxL6L5TITRMWrD9p/0247aH0=;
+	s=k20260515; t=1797875437;
+	bh=wNaqlQCT7mcNxbMQ8PBxqCEDGorY1hsEmVl3T2NFWuc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZB8ndoM/IkoFqJqmyKL4ITLnm4KGZ+kkda6DMfi6We6xx3NXkU1cnlpSbSu7KGM+W
-	 gAYSD9knhSfsS26cSjYMnIrPv0SKkOo2PCbFl7q4FvqzWYefzPVboA8fPjrk86Hik3
-	 v+SFLx2x2N105EQN8FSqdHhaP+imaq1iAg3YqLPVyBq/OhWwGo344N1KHPDzT7Si5j
-	 lxweo+FDiR/4+Pi7tVkRYzhLpuKL2XxACFI2x/8vCI1YLUd/Nc9W3ofv+wY/mi7KxQ
-	 JJEPcKdPzXIySDFe/g4F7V0uRRf981MUz/Yo64bLXZRnPK67VtfUPJpuvHUQg2lcNl
-	 SAtAtY2lAoOsA==
+	b=Mke/RhiIUJ6XaXk1rnzcawEnBc41RgQq7qv7DRnQtALRtV54GpvSO2MBHR+lQE/5f
+	 udl1dT0J67ByHAdb2FJ4KZxOsuQ87pJoNwj0HFC+zdkEoH9fQXjEYyoaykGRCyxnoR
+	 t0DeU1hg8jJpE59lK/pFlGYtNrwoeEIX9ymgxYXkC0c6F6T1PhUQjJ2qqEyFeyOA0m
+	 lbbDD9eulS8937mUUsmjoS0cAq2PaVCkkqHcKrUa6IV6rqVKR2jWKzq8ATOEHlZ5kx
+	 +rye7kQFXeIrzevWwnWLetNohL3HZHSr72EvGSH//2pIrVXr+bgdIJoxD3kS0CAzXk
+	 kCK4PkJx/FORA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johan Almbladh <johan.almbladh@anyfinetworks.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
 	paulburton@kernel.org,
-	tsbogend@alpha.franken.de,
-	bpf@vger.kernel.org,
 	linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] bpf, mips: Add JIT support for JMP32_JA
-Date: Mon, 21 Dec 2026 12:07:26 -0500
-Message-ID: <20261221171316.1184659-1131-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: generic: Remove undefined image 'ramdisk'
+Date: Mon, 21 Dec 2026 12:08:55 -0500
+Message-ID: <20261221171316.1184659-1220-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,371 +65,358 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 
-[ Upstream commit f4f496decae188ab1621023fecb3d2c191e6e43a ]
+[ Upstream commit a799df8824dd0cb850b0775a6b8e0177d1c95fc2 ]
 
-The JMP32_JA instruction from the eBPF v4 ISA was not implemented.
-This caused programs using the instruction to fall back to the
-interpreter.
+As originally reported by Guenter Roeck [1] and subsequently confirmed by
+me [2], a MIPS allmodconfig build can fail with:
 
-Implement the JMP32_JA instruction.
+Error: configuration 'pcb110' references undefined image 'ramdisk' in property 'ramdisk'
+make[3]: *** [../arch/mips/boot/Makefile:173: arch/mips/boot/vmlinux.gz.itb] Error 1
+make[2]: *** [../arch/mips/Makefile:403: vmlinux.gz.itb] Error 2
 
-Signed-off-by: Johan Almbladh <johan.almbladh@anyfinetworks.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20260925231932.1063678-3-johan.almbladh@anyfinetworks.com
+Or with:
+
+Error: configuration 'pcb105' references undefined image 'ramdisk' in property 'ramdisk'
+make[3]: *** [../arch/mips/boot/Makefile:173: arch/mips/boot/vmlinux.gz.itb] Error 1
+make[2]: *** [../arch/mips/Makefile:403: vmlinux.gz.itb] Error 2
+
+Guenter's original report made the observation that this was triggered by
+an operating system update since he saw the same errors appear on
+previously working kernels after the update.
+
+I prompted an LLM with the information available and it provided the
+following additional information:
+
+This is not a kernel bug — it's a mkimage behavior change in u-boot-tools.
+Your system recently received an upgrade from u-boot-tools 2024.01 =>
+2025.10 (Ubuntu 24.04 noble-security), which included two upstream commits
+from June 2025:
+
+- tools: mkimage: validate image references in FIT configurations (commit 7a8b25a)
+- tools: mkimage: propagate error codes from fit_handle_file() (commit 21705d3)
+
+These commits made mkimage strictly validate that every image name
+referenced in a configurations node actually exists in the images section.
+Previously it silently ignored undefined references, now it errors out.
+
+The offending files in the kernel are arch/mips/generic/board-jaguar2.its.S
+and arch/mips/generic/board-serval.its.S — their configurations reference
+ramdisk = "ramdisk" but no ramdisk image node is ever defined anywhere in the
+FIT source. This was always technically wrong; the new u-boot-tools 2025.10
+just enforces it.
+
+To fix the issue, remove the stale ramdisk references from both ITS files.
+
+Assisted-by: LLM
+Reported-by: Guenter Roeck <linux@roeck-us.net>
+Link: https://lore.kernel.org/all/f817c158-412b-4fd1-9941-9c2ff421b91a@roeck-us.net/ # [1]
+Reported-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Link: https://lore.kernel.org/all/7eca1c7f-52d5-43bc-afcb-1f6ac198e391@oss.qualcomm.com/ # [2]
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Tested-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f4f496decae1` to the checked-out Linux v7.3.6 tree.** Both
-MIPS JITs reject `JMP32_JA`, an instruction this kernel’s verifier
-accepts and can itself generate. When an interpreter is available, the
-program can fall back to it. With `CONFIG_BPF_JIT_ALWAYS_ON=y`, an
-otherwise valid program that needs this instruction fails to load with
-`-ENOTSUPP`. The patch applies cleanly, and both patched backends passed
-focused checks across the signed 16-bit displacement boundary. [Runtime
-selection](/home/sasha/linux-cve/kernel/bpf/core.c:2671) · [Verifier-
-generated long jump](/home/sasha/linux-cve/kernel/bpf/fixups.c:1583)
+Backport `a799df8824dd` to the checked-out **Linux v7.3.6** tree. With
+this tree’s MIPS `allmodconfig` board selections, Ubuntu’s `mkimage
+2025.10` rejected the FIT before the patch and generated it after the
+patch. The test used all ten board device trees compiled from this
+checkout and a stand-in compressed kernel payload. The upstream patch
+applies without adjustment.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `bpf, mips`. Action `Add`. The stated intent
-is to compile the eBPF v4 unconditional long jump on MIPS. |
-| 1.2 Tags | `Signed-off-by: Johan Almbladh
-<johan.almbladh@anyfinetworks.com>` and `Signed-off-by: Alexei
-Starovoitov <ast@kernel.org>`. The sole `Link:` points to the [original
-submission](https://patch.msgid.link/20260925231932.1063678-3-
-johan.almbladh@anyfinetworks.com). No other trailers appear. |
-| 1.3 Body | The author identifies the missing opcode implementation and
-interpreter fallback. The message gives no kernel release, crash trace,
-or user report. “v4” identifies the eBPF ISA revision. |
-| 1.4 Hidden fix | The subject describes backend support. The additional
-functional consequence is visible in the local runtime selector, which
-returns `-ENOTSUPP` when native compilation is required and the program
-remains uncompiled. [Error path](/home/sasha/linux-
-cve/kernel/bpf/core.c:2705) |
+| 1.1 Subject | `MIPS: generic:` is the subsystem prefix. The verb is
+`Remove`. The stated intent is to remove references to an undefined
+ramdisk image. |
+| 1.2 Tags | `Assisted-by: LLM`. `Reported-by:` Guenter Roeck
+`<linux@roeck-us.net>` and Jeff Johnson
+`<jeff.johnson@oss.qualcomm.com>`. `Tested-by:` Guenter Roeck. `Signed-
+off-by:` Jeff Johnson and Thomas Bogendoerfer
+`<tsbogend@alpha.franken.de>`. The two `Link:` trailers point to
+[Roeck’s report](https://lore.kernel.org/all/f817c158-412b-4fd1-9941-
+9c2ff421b91a@roeck-us.net/) and [Johnson’s
+confirmation](https://lore.kernel.org/all/7eca1c7f-52d5-43bc-
+afcb-1f6ac198e391@oss.qualcomm.com/). There are no `Fixes:`, `Cc:
+stable`, `Reviewed-by:`, or `Acked-by:` trailers. |
+| 1.3 Body | The reported symptom is a failed `vmlinux.gz.itb` build.
+`mkimage` identifies either `pcb110` or `pcb105` as referencing an
+undefined `ramdisk`. Roeck observed the failure after an Ubuntu update
+on previously working kernel sources. The body attributes it to stricter
+host-tool validation. |
+| 1.4 Hidden fix | This is an explicit build fix. Removing a property
+lets the image-packaging command complete, as the before-and-after test
+confirmed. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | Under `arch/mips/net/`, `bpf_jit_comp.c` and
-`bpf_jit_comp.h` each change **+1/−1**. `bpf_jit_comp32.c` and
-`bpf_jit_comp64.c` each change **+7/−0**. Total **+16/−2**, confined to
-the shared `emit_ja()` helper and the two `build_insn()`
-implementations. |
-| 2.2 Four hunks | The common implementation widens `emit_ja()`’s
-displacement from `s16` to `s32`. The header matches it. Each backend
-adds the same load-time dispatch case. A zero immediate emits nothing. A
-nonzero immediate goes to `emit_ja()`, with the existing `toofar` path
-handling an unencodable target. |
-| 2.3 Mechanism | Previously, the opcode reached the default case and
-`build_insn()` returned `-EINVAL`. The new case reads `insn->imm`. The
-older `BPF_JMP \| BPF_JA` case still reads `insn->off`. The wider
-argument preserves long forward and backward displacements. [MIPS32
-dispatcher](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp32.c:1865) ·
-[MIPS64 dispatcher](/home/sasha/linux-
-cve/arch/mips/net/bpf_jit_comp64.c:1029) |
-| 2.4 Quality | The helper computes `current BPF index + displacement +
-1`, matching the verifier and interpreter. It reuses the existing native
-target-region check, jump emission, and delay-slot NOP. The main
-regression risk is a wrong target from using the wrong field or
-narrowing the displacement. Both were covered by the focused checks.
-[Target calculation](/home/sasha/linux-
-cve/arch/mips/net/bpf_jit_comp.c:826) · [Verifier
-calculation](/home/sasha/linux-cve/kernel/bpf/cfg.c:574) |
+| 2.1 Inventory | [board-jaguar2.its.S](/home/sasha/linux-
+cve/arch/mips/generic/board-jaguar2.its.S:31) has two deletions. [board-
+serval.its.S](/home/sasha/linux-cve/arch/mips/generic/board-
+serval.its.S:21) has one. There are no additions or modified functions.
+|
+| 2.2 Hunks | The Jaguar2 hunk removes `ramdisk = "ramdisk"` from PCB110
+and PCB111. The Serval hunk removes it from PCB105. Each configuration
+retains its kernel and board-specific device-tree reference. Both hunks
+affect normal image generation. |
+| 2.3 Mechanism | The three properties name `/images/ramdisk`, which
+does not exist. `mkimage` validates the configurations while packaging
+the FIT, so one dangling reference can prevent generation of the entire
+multi-board image. |
+| 2.4 Quality | The deletions match the image contents exactly.
+Inspection of the resulting FIT confirmed that the kernel and device-
+tree references resolve for all three configurations. Regression risk is
+very low. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `eb63cfcd2ee8` introduced the shared emitter and MIPS32
-short-jump case. `fbc802de6b10` introduced the MIPS64 case. Both first
-appeared in v5.16. The coverage gap dates to v6.6, when `4cd58e9af8b9`
-added the long-jump instruction to the verifier, interpreter, and x86
-JIT. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
-inspected `4cd58e9af8b9` independently and confirmed it is an ancestor
-of local `HEAD`. Its diff did not touch MIPS. |
-| 3.3 File history | Recent local changes include `db762fd96be2`,
-correcting MIPS32 immediate equality comparisons, and `8110ba097778`,
-correcting MIPS64 byte swaps. Neither handles this jump. The candidate
-was submitted as patch 2/2. |
-| 3.4 Author | Johan Almbladh authored both MIPS eBPF backends and the
-two recent fixes above. The local `MAINTAINERS` file lists him as a
-maintainer for both MIPS JITs. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:4851) |
-| 3.5 Dependencies | Patch 1/2, `89d8e19811f2`, adds unconditional byte
-swapping. The jump patch uses no code from it. Applying and building
-patch 2 alone against v7.3.6 confirmed that it stands on its own. |
+| 3.1 Blame | Gregory Clement introduced the Jaguar2 references in
+`f84778f7d8c3` and the Serval reference in `fe0052018a84`. Both commits
+entered mainline in the v5.11 merge window and are ancestors of local
+`HEAD`. |
+| 3.2 Introducing commits | There is no `Fixes:` target. Inspection of
+the two commits identified by blame confirmed that each added the
+dangling reference with the original board description. |
+| 3.3 File history | The only subsequent change to these files in local
+history was `e607ff630c60`, which renamed FIT nodes to avoid unit
+addresses. It updated the kernel and FDT references and left all three
+ramdisk references in place. |
+| 3.4 Author | Johnson has prior MIPS contributions, including
+`2c716cf17ede` and `f5e9d56199f7`. The local `MAINTAINERS` entry names
+Thomas Bogendoerfer as MIPS maintainer. He signed the commit and
+acknowledged applying it in the thread. |
+| 3.5 Dependencies | The patch is standalone. It only deletes
+properties, and both local files are byte-identical to the upstream
+patch’s preimages. The cited U-Boot commits explain the host behavior.
+They are not kernel backport prerequisites. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists and external evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched patch 2/2 by patch ID.
-It found one revision, v1. The retrieved thread contained the cover
-letter and both patches. It contained no reviewer objection, requested
-change, or stable nomination. [Patch
-submission](https://lists.openwall.net/linux-kernel/2026/09/25/2358) |
-| 4.2 Review | Original recipients included MIPS maintainer Thomas
-Bogendoerfer, MIPS JIT maintainer Paul Burton, BPF maintainers including
-Alexei Starovoitov, and the `linux-mips`, `bpf`, and `linux-kernel`
-lists. Starovoitov committed and signed the patch. There is no
-independent `Reviewed-by` or `Tested-by` trailer. [Submission
-headers](https://lists.openwall.net/linux-kernel/2026/09/25/2358) |
-| 4.3 Bug report | The commit link leads to the patch. Neither it nor
-the retrieved thread identifies a separate reporter, a production
-incident, or an affected-user count. |
-| 4.4 Series and testing | The author reported zero `test_bpf` failures
-and native compilation of every JIT-eligible test on 12 QEMU targets
-covering MIPS32 and MIPS64, revisions r1/r2/r6, and both byte orders.
-That run included both series patches plus MEMSX. It used no physical
-hardware. [Author’s test report](https://lists.openwall.net/linux-
-kernel/2026/09/25/2356) |
-| 4.5 Stable discussion | Stable-list subject and opcode searches
-through the `b4` archive client returned its no-match response. Direct
-archive access returned HTTP 403. I found no stable-specific technical
-objection or nomination. |
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, v1, dated September 22, 2026. Roeck replied with his
+test result, and Bogendoerfer applied the patch to `mips-next`. The
+retrieved thread contains no objection, change request, or stable
+nomination. [Original thread](https://lore.kernel.org/all/20260922-mips-
+ramdisk-fix-v1-1-959d163c2445@oss.qualcomm.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Johnson, Paul Burton,
+Bogendoerfer, Roeck, `linux-mips`, and `linux-kernel`. Roeck’s reply
+supplies the independent test evidence. [Test reply](https://lore.kernel
+.org/all/7ca39d09-3fda-4a13-b3b6-34a88cd3d8b8@roeck-us.net/) |
+| 4.3 Reports | Roeck logged the PCB110 diagnostic and later said he had
+stopped building MIPS `allmodconfig` because of it. Johnson
+independently confirmed the build failure after an Ubuntu update. These
+establish two affected builders. The exact package transition on their
+machines is unverified. [Original report](https://lore.kernel.org/all/f8
+17c158-412b-4fd1-9941-9c2ff421b91a@roeck-us.net/) ·
+[Confirmation](https://lore.kernel.org/all/7eca1c7f-52d5-43bc-
+afcb-1f6ac198e391@oss.qualcomm.com/) |
+| 4.4 Series | The kernel submission was a single patch. The two cited
+U-Boot diffs independently confirm that `mkimage` gained a lookup of
+referenced image names and that `fit_handle_file()` propagates its
+error. [U-Boot validation change](https://github.com/u-boot/u-
+boot/commit/7a8b25a771f069819eab6134fd1c4df520ebc9ca) · [Error
+propagation change](https://github.com/u-boot/u-
+boot/commit/21705d39144a51a50c0206c74588c6e9e4018e7a) |
+| 4.5 Stable discussion | Focused stable-list searches found the older
+node-renaming discussion. They did not turn up a nomination or technical
+objection for this fix. The archive search was not exhaustive. |
 
 ### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `emit_ja()` and the MIPS32 and MIPS64 implementations
-of `build_insn()`. |
-| 5.2 Callers | `build_body()` calls the selected backend’s
-`build_insn()` while compiling a program. The MIPS JIT uses
-`build_body()` for discovery, layout, and final emission. The two
-backends call `emit_ja()` for unconditional jumps. [Compilation
-passes](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp.c:912) |
-| 5.3 Callees | `emit_ja()` calls `get_target()`, which resolves the BPF
-instruction through the descriptor table and checks the native jump
-region. Successful emission produces `j` and its delay-slot NOP. [Target
-resolver](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp.c:169) |
-| 5.4 Call chain | `BPF_PROG_LOAD` → `bpf_prog_load()` → `bpf_check()` →
-`__bpf_prog_select_runtime()` → JIT compilation → `build_body()` →
-`build_insn()`. On failure the MIPS compiler returns the program with
-`jited` clear. The runtime selector then determines whether interpreter
-execution is possible. The verifier can also introduce this opcode when
-expanding a sufficiently distant `may_goto`. [Program
-load](/home/sasha/linux-cve/kernel/bpf/syscall.c:3156) · [Runtime
-selection](/home/sasha/linux-cve/kernel/bpf/core.c:2671) · [Long-jump
-expansion](/home/sasha/linux-cve/kernel/bpf/fixups.c:1585) |
-| 5.5 Comparable code | The local arm64 and RV64 backends also take the
-long-jump displacement from `imm`. The local interpreter advances by
-`insn->imm` before its normal next-instruction increment.
-[arm64](/home/sasha/linux-cve/arch/arm64/net/bpf_jit_comp.c:1572) ·
-[RV64](/home/sasha/linux-cve/arch/riscv/net/bpf_jit_comp64.c:1686) ·
-[Interpreter](/home/sasha/linux-cve/kernel/bpf/core.c:2202) |
+| 5.1 Functions | No function changes. The affected objects are three
+declarative FIT configuration nodes. |
+| 5.2 Callers | The MIPS platform rules select each board fragment
+through `CONFIG_FIT_IMAGE_FDT_JAGUAR2` or `CONFIG_FIT_IMAGE_FDT_SERVAL`.
+The generated local `allmodconfig` enables both. [Platform
+rules](/home/sasha/linux-cve/arch/mips/generic/Platform:16) |
+| 5.3 Callees | The MIPS boot Makefile concatenates the selected
+fragments, preprocesses them, and invokes `scripts/mkuboot.sh`, which
+runs the host `mkimage`. [FIT build rules](/home/sasha/linux-
+cve/arch/mips/boot/Makefile:115) · [Host-tool
+wrapper](/home/sasha/linux-cve/scripts/mkuboot.sh:8) |
+| 5.4 Reachability | The generic MIPS default build requests
+`vmlinux.gz.itb`. A user running that build reaches the failure during
+packaging, before any board boots. [Default target](/home/sasha/linux-
+cve/arch/mips/generic/Platform:16) · [Target
+dispatch](/home/sasha/linux-cve/arch/mips/Makefile:401) |
+| 5.5 Siblings | Searching every generic MIPS `.its.S` file found
+exactly these three `ramdisk` occurrences. Ocelot and Luton already
+describe kernel-and-FDT configurations without that property. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
 | Step | Record: |
 |---|---|
-| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. Both local MIPS backends lack the case. The focused
-baseline test observed `-EINVAL` from each backend. |
-| 6.2 Apply and build | `git apply --check --verbose` accepted all four
-hunks with line-number offsets only. I applied the candidate alone to a
-temporary copy of the v7.3.6 files and cross-compiled the shared JIT and
-the respective backend for MIPS32r2 and MIPS64r2, both with
-`CONFIG_BPF_JIT_ALWAYS_ON=y`. |
-| 6.3 Equivalent fixes | Path-limited history and direct inspection
-found no equivalent MIPS handler. The baseline dispatch results
-independently confirm the omission. |
+| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The offending properties are at Jaguar2 lines 31 and 37
+and Serval line 21. All three are present in `HEAD`. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted both hunks. The local blobs match the candidate’s
+parent, and the exact diff was applied to scratch copies for testing. |
+| 6.3 Equivalent fix | The path-limited history showed no equivalent
+correction. The pre-patch packaging failure independently confirmed that
+the defect remains observable in this checkout. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** in tree-wide scope. This is
-architecture-specific BPF code selected for non-microMIPS MIPS
-configurations with the JIT enabled. [MIPS Kconfig](/home/sasha/linux-
-cve/arch/mips/Kconfig:71) · [Backend selection](/home/sasha/linux-
-cve/arch/mips/net/Makefile:4) |
-| 7.2 Activity | The last 20 `arch/mips/net/` history entries show a
-maintained backend, including two opcode correctness fixes in September
-2026. Blame establishes that the unconditional-jump machinery itself
-dates to 2021. |
+| 7.1 Criticality | **PERIPHERAL**, architecture- and configuration-
+specific. The impact extends to anyone building a generic MIPS FIT
+containing either board fragment, including builders without the
+hardware. |
+| 7.2 Activity | The recent `arch/mips` history contains active fixes.
+The two affected descriptions have had no local changes since the 2021
+node rename. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | MIPS32 and MIPS64 users loading host eBPF programs
-whose final instruction stream contains `JMP32_JA` and for which native
-compilation is requested. |
-| 8.2 Trigger | Deterministic at program load, including for small
-displacements. Unprivileged reachability is conditional on the system
-allowing unprivileged BPF, the program type, and normal verifier limits.
-Production frequency is unverified. [Load permission
-checks](/home/sasha/linux-cve/kernel/bpf/syscall.c:2982) |
-| 8.3 Severity | **HIGH for the affected workload when the JIT is
-mandatory**: the entire program fails to load. With interpreter
-fallback, the program can execute and the consequence is loss of native
-compilation. No performance magnitude, kernel crash, corruption, or
-security impact was established. [JIT configuration](/home/sasha/linux-
-cve/kernel/bpf/Kconfig:58) · [Runtime error](/home/sasha/linux-
-cve/kernel/bpf/core.c:2705) |
-| 8.4 Trade-off | High benefit for affected JIT-required programs and
-low backport risk. The patch reuses an existing emitter, preserves the
-old short-jump operand, builds independently, and passed signed-
-displacement boundary checks on both backends. |
+| 8.1 Population | Generic MIPS image builders selecting Jaguar2 or
+Serval, including MIPS `allmodconfig` builders. |
+| 8.2 Trigger | An ordinary user can trigger the failure by packaging
+either fragment with a validating `mkimage`. In the local test it
+occurred with Jaguar2 alone, Serval alone, and both together. |
+| 8.3 Severity | **HIGH for affected builds.** The requested boot-image
+target fails, and one reporter dropped that build from testing. The
+demonstrated failure is at build time. |
+| 8.4 Benefit versus risk | High benefit for affected builders and very
+low regression risk. The strict tool produced the patched image with all
+eight selected board fragments. The older tool also accepted the patched
+Jaguar2 and Serval descriptions. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The strongest evidence for backporting is the loss of
-program-load functionality on a supported configuration, including for
-an opcode the kernel can generate. The main arguments against are its
-narrow platform scope and its inclusion in an ISA-support series.
-Deployment prevalence and physical-hardware results are unknown. The
-decision rests on the verified local failure path, clean application,
-and test results.
+**9.1 Record:** The evidence for backporting is a locally reproduced
+build failure, two reporters, independent testing, a three-line
+correction, and a clean application to v7.3.6. The limiting factor is
+the configuration-specific reach. The local test exercised FIT packaging
+with a stand-in kernel payload. A full kernel build, hardware boot, and
+the reporters’ individual package histories remain unverified.
 
-**9.2 Record:** Applying the requested criteria to this checkout gives
-the following results. [Local stable rules](/home/sasha/linux-
+**9.2 Record:** The checkout’s stable rules explicitly include real
+build errors. [Stable kernel rules](/home/sasha/linux-
 cve/Documentation/process/stable-kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Target arithmetic agrees with
-the verifier. Focused before/after checks passed on both widths,
-alongside the author’s broader series testing. |
-| Fixes a real user-visible bug | PASS | An otherwise valid program
-requiring native execution can fail to load. |
-| Important issue | PASS | The affected workload loses the entire BPF
-program under mandatory JIT. |
-| Small and contained | PASS | Four MIPS JIT files, +16/−2. |
-| No new feature or public API | PASS | The opcode, verifier semantics,
-and interpreter behavior already exist in v7.3.6. The patch supplies the
-missing native translation. |
-| Applies to this tree | PASS | All hunks apply, and both target builds
-succeeded with this commit alone. |
+| Correct and tested | PASS | Reporter’s `Tested-by`, local before-and-
+after packaging, and inspection of the resulting FIT. |
+| Real user-affecting bug | PASS | Two builder reports and a matching
+local failure. |
+| Important issue | PASS | The affected build cannot generate its
+requested boot image. |
+| Small and contained | PASS | Three deletions across two board
+descriptions. |
+| No new feature or API | PASS | The diff removes three references to an
+absent image. |
+| Applies to this tree | PASS | Identical preimages and successful `git
+apply --check`. |
 
-**9.3 Record:** No device-ID, hardware-quirk, DT, build, or
-documentation exception applies.
+**9.3 Record:** The build-fix exception applies.
 
-**9.4 Record:** The verified program-load failure and low backport risk
-justify taking the commit for v7.3.6.
+**9.4 Record:** The exact upstream change restores FIT generation for
+the checked-out tree without prerequisites or backport adjustments.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show -s --format=fuller` verified the commit identity, author,
-committer, body, and trailers. |
-| 2 | Inspected `git show --numstat --patch`, both local dispatchers,
-the common emitter, and the verifier’s target calculation. `git diff
---check` passed. |
-| 3 | Blamed the relevant ranges in all four changed files and the
-interpreter. Inspected `4cd58e9af8b9` and used `git merge-base --is-
-ancestor` at the release boundaries and local `HEAD`. Checked path-
-limited file, author, and function history, the sibling patch, and
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read the
-three-message mbox and cross-checked the submission and cover letter
-against their public mirrors. Stable-list searches found no match. |
-| 5 | Traced callers, callees, error propagation, verifier rewrites,
-interpreter semantics, and sibling JIT implementations directly in the
-checkout. |
-| 6 | Confirmed the tag and Makefile version, checked application,
-applied the patch in a temporary tree, and verified four MIPS ELF
-objects across the two builds. The reviewed checkout’s JIT files have no
-diff against `HEAD`. |
-| 7 | Read MIPS and BPF Kconfig, the backend Makefile, maintainer
-entries, and the last 20 subsystem commits. |
-| 8 | Ran focused QEMU user-mode checks against baseline and patched
-`build_insn()` on both widths. All nine baseline cases returned
-`-EINVAL`. Patched cases passed for `0`, `+1`, `−2`, `+32767`, `+32768`,
-`−32768`, `−32769`, and `±40000`. The harness checked the target and
-delay-slot operation at the micro-assembler boundary. |
-| 9 | Compared the findings with the checkout’s stable rules.
-**Unverified locally:** a booted MIPS kernel running the full syscall
-path, physical-hardware behavior, production prevalence, and performance
-magnitude. The load errno was verified by tracing the local source. |
+| 1 | Read the upstream Git object, full message, and trailers. Matched
+the subject, two reports, two links, test attribution, and sign-offs to
+the supplied candidate. |
+| 2 | Inspected `git show`, `--numstat`, both board files, and the
+common FIT template. Counted zero additions and three deletions. `git
+diff --check` passed. |
+| 3 | Blamed all three lines, opened both introducing diffs, and checked
+ancestry against v5.10, v5.11-rc1, v5.11, and `HEAD`. Examined path-
+limited file and author history and the MIPS `MAINTAINERS` entry. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the
+patch thread and both linked reports through `b4` and `lei` after direct
+web fetches failed. A broad stable search timed out. Narrower subject
+and diagnostic searches completed. Checked both U-Boot diffs through the
+upstream repository API and Ubuntu publication records through
+Launchpad. |
+| 5 | Traced Kconfig, the platform fragment list, MIPS target dispatch,
+FIT recipes, and the host-tool wrapper. Searched all generic MIPS FIT
+templates for sibling references. |
+| 6 | Checked the release and commit ID, compared both `HEAD` blobs with
+the upstream parent, inspected local history, and dry-ran the exact
+patch. Both files applied cleanly. |
+| 7 | Examined the last 20 path-limited commits for `arch/mips` and
+`arch/mips/generic`, plus the separate history of the two board files. |
+| 8 | The out-of-tree configuration command encountered existing build
+artifacts in the checkout. Running the checkout’s Kconfig frontend in
+scratch with the MIPS Clang assembler flags generated `allmodconfig`
+successfully. Compiled all ten selected DTBs. With all eight board
+fragments, `mkimage 2025.10` exited **1 before** and **0 after**.
+Separate Jaguar2 and Serval runs reproduced PCB110 and PCB105
+respectively. `mkimage 2025.01` accepted the individual and combined
+board cases before and after. `fdtget` confirmed that all three patched
+configurations resolve their kernel and FDT references. |
+| 9 | Compared those results with the local stable rules. The test
+establishes the packaging fix directly. Full-kernel compilation,
+hardware boot, and the reporters’ exact upgrade paths were outside the
+verified result. |
 
 **YES**
 
- arch/mips/net/bpf_jit_comp.c   | 2 +-
- arch/mips/net/bpf_jit_comp.h   | 2 +-
- arch/mips/net/bpf_jit_comp32.c | 7 +++++++
- arch/mips/net/bpf_jit_comp64.c | 7 +++++++
- 4 files changed, 16 insertions(+), 2 deletions(-)
+ arch/mips/generic/board-jaguar2.its.S | 2 --
+ arch/mips/generic/board-serval.its.S  | 1 -
+ 2 files changed, 3 deletions(-)
 
-diff --git a/arch/mips/net/bpf_jit_comp.c b/arch/mips/net/bpf_jit_comp.c
-index 6ee4abe6a1f70..5caf06be49f06 100644
---- a/arch/mips/net/bpf_jit_comp.c
-+++ b/arch/mips/net/bpf_jit_comp.c
-@@ -823,7 +823,7 @@ void emit_jmp_r(struct jit_context *ctx, u8 dst, u8 src, s32 off, u8 op)
- }
- 
- /* Jump always */
--int emit_ja(struct jit_context *ctx, s16 off)
-+int emit_ja(struct jit_context *ctx, s32 off)
- {
- 	int target = get_target(ctx, ctx->bpf_index + off + 1);
- 
-diff --git a/arch/mips/net/bpf_jit_comp.h b/arch/mips/net/bpf_jit_comp.h
-index a37fe20818eb9..89dd1390c41c4 100644
---- a/arch/mips/net/bpf_jit_comp.h
-+++ b/arch/mips/net/bpf_jit_comp.h
-@@ -204,7 +204,7 @@ void emit_jmp_i(struct jit_context *ctx, u8 dst, s32 imm, s32 off, u8 op);
- void emit_jmp_r(struct jit_context *ctx, u8 dst, u8 src, s32 off, u8 op);
- 
- /* Jump always */
--int emit_ja(struct jit_context *ctx, s16 off);
-+int emit_ja(struct jit_context *ctx, s32 off);
- 
- /* Jump to epilogue */
- int emit_exit(struct jit_context *ctx);
-diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp32.c
-index c181cdc83f8fe..54275df427f47 100644
---- a/arch/mips/net/bpf_jit_comp32.c
-+++ b/arch/mips/net/bpf_jit_comp32.c
-@@ -1807,6 +1807,13 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
- 		if (finish_jmp(ctx, jmp, off) < 0)
- 			goto toofar;
- 		break;
-+	/* PC += imm */
-+	case BPF_JMP32 | BPF_JA:
-+		if (imm == 0)
-+			break;
-+		if (emit_ja(ctx, imm) < 0)
-+			goto toofar;
-+		break;
- 	/* PC += off if dst == src */
- 	/* PC += off if dst != src */
- 	/* PC += off if dst & src */
-diff --git a/arch/mips/net/bpf_jit_comp64.c b/arch/mips/net/bpf_jit_comp64.c
-index ce5f0a82288a2..2a6a70f0ba9de 100644
---- a/arch/mips/net/bpf_jit_comp64.c
-+++ b/arch/mips/net/bpf_jit_comp64.c
-@@ -965,6 +965,13 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
- 		if (finish_jmp(ctx, jmp, off) < 0)
- 			goto toofar;
- 		break;
-+	/* PC += imm */
-+	case BPF_JMP32 | BPF_JA:
-+		if (imm == 0)
-+			break;
-+		if (emit_ja(ctx, imm) < 0)
-+			goto toofar;
-+		break;
- 	/* PC += off if dst == src */
- 	/* PC += off if dst != src */
- 	/* PC += off if dst & src */
+diff --git a/arch/mips/generic/board-jaguar2.its.S b/arch/mips/generic/board-jaguar2.its.S
+index c2b8d479b26cd..a91a06f1254fa 100644
+--- a/arch/mips/generic/board-jaguar2.its.S
++++ b/arch/mips/generic/board-jaguar2.its.S
+@@ -28,13 +28,11 @@
+ 			description = "Jaguar2 Linux kernel";
+ 			kernel = "kernel";
+ 			fdt = "fdt-jaguar2_pcb110";
+-			ramdisk = "ramdisk";
+ 		};
+ 		pcb111 {
+ 			description = "Jaguar2 Linux kernel";
+ 			kernel = "kernel";
+ 			fdt = "fdt-jaguar2_pcb111";
+-			ramdisk = "ramdisk";
+ 		};
+ 	};
+ };
+diff --git a/arch/mips/generic/board-serval.its.S b/arch/mips/generic/board-serval.its.S
+index dde833efe980a..3b89e208d29aa 100644
+--- a/arch/mips/generic/board-serval.its.S
++++ b/arch/mips/generic/board-serval.its.S
+@@ -18,7 +18,6 @@
+ 			description = "Serval Linux kernel";
+ 			kernel = "kernel";
+ 			fdt = "fdt-serval_pcb105";
+-			ramdisk = "ramdisk";
+ 		};
+ 	};
+ };
 -- 
 2.53.0
 

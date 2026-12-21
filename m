@@ -1,73 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797802687;
-	b=ezo2NCKkv5gGWU1NIqEHOgXqQCjoUrmHxL2euUOLh0Rnl61nnVecZEgfqgW/yEJc3inx
-	 hvcE+zPU0THYauFDMypRG1FsZky3s/TFXZm6a2D3VRAYxK8YJzfO1zWSht6otrDt7UycS
-	 KM3t4+PPodX1yyHXZJD1aTsmAPDzDi4iiUvOYqLYwHuW802i7o2kOMzlG9/Ssax1j8k8C
-	 9xUzIV1s/6IZoGXxOYIpQGBgPkX5PNABcxfacykKgeUymUBwuBBtQCNtwQ06I2nOfkjgU
-	 oZy/aCKp64u0us8UNoqOk33mDRmYHv/iTppH5iqP7+dqoECxcwYOfImmQiEHFL/RdQA==
+	t=1797846474;
+	b=3yD0F+E2jggxTNFt7ojAtSoH6u0q2Qfa9PstbKtYQjodP21C2HPO3CKME16Mi8nkkT7R
+	 FXCdm7TpFd8R22MZTqwAxhpq4y4ppE4Geg5Oev0XzvRCDdg7pMa7qfh2pov0eUZS9JtcE
+	 QYzZQ89RyWc3RA3DOBhCuhdlaoNMtG00jQVbOVkZnIFnXKn1/j3Q1NCXCu4FvX8Qqq1eH
+	 zFjvWzLf/qtE2qFrwJnZmR1/r9Ve/yhcwdraLSKjGhxjEih3P0/jkmQCH7OBYSHgkzym2
+	 RAEgVJd2ERZL1gCUEmJVh2MmpK/aCR6OfA1H1w2AicGphGRb1h8IVUWTT8EQeqtRlSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797802687;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=/UQ83bZgOfgqoTiSoUGrHdF/apzE3RpXfUZP4gX9BCw=;
-	b=E3wYrbgvq6vTv5GO78/8jou4wg1827zw1gq0cxEh+lX+nqXw2pu+LNpRLDuMonm5F5Ic
-	 s9wm8aFgBchhLck/YHWkM5bpVfIv55GJW1VVll/GmmxjOIeqGZQUg8TeNZwybyKtzIsQn
-	 cffMQdZoWKm934jtZd28rzjmCWTTI8FA9wNFggN2SmfUEeLnIa8Kmfj9YGnxqtW07vsMM
-	 a+7jlXwcyYA6iF8PYWSkpRchFTEcMYRyE5tfb+AQw7A9RYEAGP3q2D4OLDysbtfAAwsQ2
-	 +1+IC03kBwcAkXy4Ls2aJPfFE6foQzDPDKjMD31oLWbUgHPSx+W/wAdiYYSd52bB1Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846474;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
+	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=bbmZPUyTu3G5TvTriIvVMUfD+/7G8ZJcIUKeQj+YmrQ=;
+	b=X10m2DvMN/cFB8ZgcEdDd+V5iof/lOJEwWoRAKq3OBYWRhEmkKx18FZx/y/ahhK9rLmE
+	 6rmIOqltt6HfbqmunTvF5n8OhgMbIxHT0NjrHJhVJpcOl58jHYZVq3t1es/cL/RFsrKI3
+	 f2s20FYh4D0A0nI1vcJiAjxEH7MRkAEF7bcIbdlBNXHcmZcaZ9PBBaO+Ov+5GYHJ/PrbE
+	 ALEmwuSVQQ7YUq46Txg//jd2llAIEa+fXUFNoEorJ6fxZdCMxt/L1qTpK6epyFKcQGhIY
+	 b5rGLtnVjpER/dFgQQ5I8L1dcpO0b4oPU7gpIbPYZegri24MguyMHZD3kPkwAPljPHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss29lDws;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eNx66DGt;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23A0606A31A
-	for <linux-mips@vger.kernel.org>; Sun, 20 Dec 2026 21:38:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE7A606A31A
+	for <linux-mips@vger.kernel.org>; Mon, 21 Dec 2026 09:47:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DE7A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss29lDws
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4798C1F000DB;
-	Sun, 20 Dec 2026 21:38:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797802686;
-	bh=/UQ83bZgOfgqoTiSoUGrHdF/apzE3RpXfUZP4gX9BCw=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Ss29lDwsIsRhDxqRas12MpOa588NdcsBjkxSUKtTLqE6F9GvQwaOTJYYzKvYvU6GJ
-	 4S+ityPkfWfx/bp56uA1kNqFR05MbDqx51XVVN7iK0AVsAp1NZ9smM16tRJO0dTpqS
-	 JRpa+M8sA83a/5zY/iEJOW/jfJHouR+hTE3T1tYKZ+qHeE0yy5rEMfII69FU9wKRGS
-	 w22asN7edFizniQHTLdRu25TS6T9JTeagOSxhwMaToc4UGe9jbqL04NXvRrGESXYEs
-	 SdIq0IgUH6SxsrFDLNNOvdSImAP1gz4ibPwbHoiS56srtx9/+s9L4t7jUFOwQ+FBjU
-	 WPV5rG1CqA1MA==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 6B55C198003A;
-	Sun, 20 Dec 2026 16:38:04 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Sun, 20 Dec 2026 16:38:04 -0500
-X-ME-Sender: <xms:uUooa0207jN7OJQg6FjELOVI3TqBApprO4KP0qza-IFzYcRpR-Px8Q>
-    <xme:uUooa57GKmsyd0lPtY10xFBqmKadw78cn_cpRN542ocFpuJc4cWDiiPiPOyO1ExPu
-    -Q5NBgGefVg-6A8hTQruhpRF56ItmHndslPnPFimz2zJxYDAroAryc>
-X-ME-Proxy-Cause: dmFkZTFXh79XpEBnbDxqmxpUyuL8btda1Phx9yM2AjI//h78qu8GyktNyzntZB8MqWbDI9
-    C9eKlwWjx9Jpgi/NdzhYM446FMh+hShIQP0Dq9recLynIq7UdpDPVZZZDNW8t/ShdAOfz6
-    otFREtKC7p2Qg7pLto825MGNPALTPy/ArPYYDXcKFG+QMXqIbZIS7WYZPSrZMJlezkseRf
-    ksyEEcS2TnupPTHXccFOOOPByp4+0P+wuSmRc+lQIeAU7YSMrTEKbO+/ZoGmsTeGedVwbM
-    00M5i5WyQaagDcfIbuyoe4H9fKBDYG/9qO/xAdkUKFrhkIRd8yNVWzxGpZxVVcJBWOpuGC
-    ByMtzu8jvO+AaQv+Dgqp5498EtyIwdxvQA5qc7GVUfVcsFXqywbly/M20IvfG8AvQ20iWt
-    3AyibnozBApfQIeNZVSZHD1eOnKByR4FoHfnoyPOgH4GbBq7L4XyjHR0EobHR6YGQZC9uY
-    LVuKitQ7MAYoL8xq95ramhsSLGxvBZTwARxhlbRMyLqusCJbGigfGq0fVG0SzNGLyeNQ8X
-    UltlkvUQ8Hrp7qwzAemriBLIp4egdsAwjpjZqTZbLXdHABDVQAzTh7JqgyQxF9aew7uQSi
-    v3hbfCtX5MQhlKMzCacq5ov9vWVKXRsG79RWXaZeSQ57vizJ+ioGQ/1QuiyA
-X-ME-Proxy: <xmx:vEooa70aWJCgeiGsxgDMKfAClzIKbH1nAjY382qZGp51MsD2xqY4dw>
-    <xmx:vEooa2oXkaFyUJNZLePUplwjIUjsdnuN1Ad8p0GtfApb54EVbzLRbQ>
-    <xmx:vEooawVtLhu_DmtZO4rm4lTPZoYXZRnI5YoKPfL1wei3zWPaIzaFpA>
-    <xmx:vEooa3rqx08k0zuJAknsUOAyRYZfb0g1JJSFNPV6Txrcbnn5y_6JZQ>
-    <xmx:vEooa_BJXuWCIMe_8NXMi9cLWLRXTMMzDnMdQsBIfbWptJXVVfUFj3_p>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id D50902F8005A; Sun, 20 Dec 2026 16:38:01 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eNx66DGt
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id CDF711A1B80
+	for <linux-mips@vger.kernel.org>; Mon, 21 Dec 2026 09:47:50 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A2CB860360;
+	Mon, 21 Dec 2026 09:47:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 40E7B103C10D5;
+	Mon, 21 Dec 2026 10:47:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797846470; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=bbmZPUyTu3G5TvTriIvVMUfD+/7G8ZJcIUKeQj+YmrQ=;
+	b=eNx66DGtY3LAV9FNU1hHGTMCjllz6SP/fcwwG7113IruD/XTbcaMkMS4Wp8VhoJFYRO/am
+	imoZhhmLNeJuVat7c5VD4e2VV514eqi2TkE4bO1vIjgIyPI32bXOEKDnxdLUxNkQ91pVw5
+	ey/lOEhAVKGcUBSzyv8nFM8hjhnWPuWrxGMnQ5mtp2Z0j23Wyoxo8IvSgKu7HQdq0Z+ppd
+	F+Pm4TSbXbSD9iY+U6Fg6tLys+0R4yczYbRbBw7vWPqfnmAEyHnEwroDF+ZI78g9StH9Tp
+	bUgxT9cFRsutRgV+aV1MNwDvKhW4elXDpvDP6I82g5gusjPMe5A6PzT6Pd0a/Q==
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -76,46 +58,55 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: A3ULhegf_uu7
-Date: Sun, 20 Dec 2026 22:37:00 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: "Jakub Kicinski" <kuba@kernel.org>
-Cc: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "Andrew Lunn" <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>, linux-mips@vger.kernel.org
-Message-Id: <809093a3-318a-481a-aa2e-ba81c0405d9a@app.fastmail.com>
-In-Reply-To: <20261220080203.6892aec0@kernel.org>
-References: <20261218180147.6721-1-kaloz@kernel.org>
- <20261220080203.6892aec0@kernel.org>
-Subject: Re: [PATCH net-next v4 00/14] net: sgi: ioc3-eth: error reset, locking and DMA
- fixes
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 10:47:46 +0100
+Message-Id: <DNQBDSYGQ0XG.3RLJQT6SH31QZ@bootlin.com>
+Cc: "Vladimir Kondratiev" <vladimir.kondratiev@mobileye.com>,
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, "Gregory CLEMENT"
+ <gregory.clement@bootlin.com>, <linux-mips@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, "Tawfik Bayouk"
+ <tawfik.bayouk@mobileye.com>, "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>
+To: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: Re: [PATCH 0/2] MIPS: eyeq5_defconfig: cleanup and enable HugeTLB
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261218-rt-eyeq5-defconfig-v1-0-fa76b5d6f1b9@bootlin.com>
+ <ayaRgWeBTg2Zn7kP@alpha.franken.de>
+In-Reply-To: <ayaRgWeBTg2Zn7kP@alpha.franken.de>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Jakub,
-
-On Sun, Dec 20, 2026, at 17:02, Jakub Kicinski wrote:
-> On Fri, 18 Dec 2026 19:01:33 +0100 Imre Kaloz wrote:
->> When the reset in the error interrupt fails to allocate RX buffers, the
->> handler goes on to process TX completions on the emptied ring (1), the
->> old RX buffers are freed again at close (2), and the queue keeps
->> feeding the dead TX ring (9).
+On Sat Dec 19, 2026 at 3:15 PM CET, Thomas Bogendoerfer wrote:
+> On Fri, Dec 18, 2026 at 07:13:54PM +0100, Th=C3=A9o Lebrun wrote:
+>> First patch is cleanup of two lines that are now useless.
+>>=20
+>> Second patch is to enable CONFIG_HUGETLBFS=3Dy which has been tested
+>> successfully on hardware. Note that Transparent Huge Pages (THP) is
+>> another story and can crash in arch/mips/ generic code.
+>>=20
+>> Have a nice day,
+>> Th=C3=A9o
+>>=20
+>> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+>> ---
+>> Th=C3=A9o Lebrun (2):
+>>       MIPS: eyeq5_defconfig: drop implicit lines
+>>       MIPS: eyeq5_defconfig: enable HugeTLB support
+>>=20
+>>  arch/mips/configs/eyeq5_defconfig | 3 +--
+>>  1 file changed, 1 insertion(+), 2 deletions(-)
+>> ---
+>> base-commit: 94216eff21f294eaabb5bd8fcbc89731e87993aa
+>> change-id: 20261217-rt-eyeq5-defconfig-dce0d8f4d3e6
 >
-> Looks like there's a conversation going on and I need to wrap up our PR
-> Please resend after the merge window.
+> series applied to mips-next
 
-Will do, and thank you for applying the two IP35 changes.
+Thanks Thomas!
 
-I know the old drivers cost review time out of proportion to their
-users. The next version takes Andrew's suggestion and moves ioc3-eth
-to phylink and NAPI, which replaces most of the code the review tools
-kept finding old issues in, so only six fixes remain in front of the
-conversion. I hope that makes it a lighter read.
+--
+Th=C3=A9o Lebrun, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-
-Thanks,
-Imre

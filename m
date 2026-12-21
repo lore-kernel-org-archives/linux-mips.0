@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873512;
-	b=3okkPrKUcnhtgmEaz02rjzIp6aAJ0TEOQgnCh7k0Y6vlmDBgB7uhQoxdZWSabKgEaMFZ
-	 B8St/n9HHvvp0rP9UcXfzPwzWYjAxo3MyPFNylmrfhqAaZ2XsC2EV6snJta0Vnh4ZIZZL
-	 knF7/m0kg5WM3ZXq4FNvsBDWF4X8cT8v9hNJ2d3sQxH8dGB3aXA2bR9b2VUeD4mwiqbnc
-	 aHHb5sa++HEG+va8GCpBO4iHUpQ8GrPa8w/Xm7S1NNmk19VitBhmIGlp+ZRyeGqqsSd6a
-	 MqQwZO/cXy5suK0b3AD0qZlCzXF0MzI6E1L804B7XJjNneckgdMJACCb8H6mWjcF8WQ==
+	t=1797873955;
+	b=5GtvDFpQWCtPgMEs9GoeYAo6tYQ5+d3EAEQmKN33A9awP6t10dd1mKyccmjw9RQGEc0P
+	 XgFmsTDQYu7rB/jwOxjzgko/B24mXG7ii6BkkNfqM7p7SOOTFgxzhQZdGfmzqjFBekvvn
+	 7hATXYMHnPTEbJvZ3RrmrKViZ0+vHDcXPiGRQB6sysvRKOtDvnVT0kWmIOIuVGHrthqed
+	 TA12cGN4YKwQOJ7gAyO4gb+/R0+z3yYz2UPPtKNaRVxbn9kYSaRF/aBbrC+7elo8XwvTK
+	 tE6MqlupltGGxRo8O3dazstSgglqbhs8d5sEwd/S40/yKYmv9gakUSOj9CmgMvfE4oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873955;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=U7+aBSO7IKCj/LI7yxL5iP1XDIRPLWM/8RGWy3LYmME=;
-	b=xRrJYKCFQOfLgZQ/0GvONVqru6bWo+cRhQ0bkt5EWwiNyWs5hDi8SJzK6Q5mJQjFjd6L
-	 QsWvrRFyyfD7QjaLz3fKuSVi/UDChUl1ZHZGh+g36MH8SnPcDw3KacyRZnyed39wTwh0l
-	 /3Ur1ZzHNelA/44zd8eQFKWfpsF1l1rmlAPiW/otoJChXZippdX0gf6y5EpqjhT8SchWl
-	 a4fHPugwoxxMoFuISLCd0DsgWEcp7gQN91b/eJLqb11MVXBuMh0oHf9qEpZ5qMTNQPZ7v
-	 ubuXxfabiuNylQS2HuF0f6v2tF3p+F8KLydXGDaTSP0TsoerHz5UdWLqhQ4y6wSMA9g==
+	bh=6eRsjzALgtzMHmh2MJ5P9nS7Cuw3mdcIgheLUV8r2Wo=;
+	b=LOUzfXBrhkKZIq+v27XgAK490jN1gOlKkK+jxCjCBuyB6pcCHP5D/NV7Mei8b/pgWGU1
+	 DisrCSCG1VfxulWhxYqdzN6tvN3AGKGKl7PgtkFaZgPRiqN+pr9Vap+HN0Yf3EaY4YGhE
+	 gD8KwlgnpzjB3y4GyxPUEd97t9mHGuuUKzvv/TNEXrCBEPIA+Jw+0nuct164Bn1dWG6m+
+	 0JYBU3IOXYPRK/A2b5yNixYnYaqDWufNzY6u/NmfnK01b5bwVn9rJE3ovFH+WKs98CbB/
+	 Ln7u3iAGwt/TRqzQdGK0fCpUN2D8WJSjNYyNhM6/L9ami54e7Q+8X5+xHTAmWdwGFgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciE+esdi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qn+ohnNK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCA3606AB27;
-	Mon, 21 Dec 2026 17:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06CF606AB0A;
+	Mon, 21 Dec 2026 17:25:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciE+esdi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEA51F00ACA;
-	Mon, 21 Dec 2026 17:18:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qn+ohnNK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCEE41F008B3;
+	Mon, 21 Dec 2026 17:25:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873512;
-	bh=U7+aBSO7IKCj/LI7yxL5iP1XDIRPLWM/8RGWy3LYmME=;
+	s=k20260515; t=1797873955;
+	bh=6eRsjzALgtzMHmh2MJ5P9nS7Cuw3mdcIgheLUV8r2Wo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ciE+esdiA9cU3AiSDnv0IUDImYXQTsEldo3/TR2AJwmlz70i/iVhw1JRcW9gp1R2e
-	 eHj1/A4EwuBHv/yKsPHn5RlU3RRsVyaocIiqF7AkryuU2jjPedOLG33Pb3X5RRaNlH
-	 yKQgdpxoyCVO+LiT+mHAkylAf9f+5a1iGSlV98OfwJeLm2RG24T/Fl1uZkr08LP1cM
-	 gDV2p0AfOpQEUG8gogAHzC+z2U0H0JS5aYim0O0ntxQA9ZdzYBhoSRwfxiJ0CrtRC+
-	 pTzPltlQcyPxijN56/n1O9e3U369xAlsQ8BCV5zaSt03diyaAGSROnkrtk1PmtQpcy
-	 iUtm31k3cBk4w==
+	b=Qn+ohnNKMXRX28B+7pYnXP9vl6pegZRKfuAS2EacrlvK7KQjfaBoo6RPCsJaCKkWU
+	 XcPN0OBC+moGl5B8dtipX91Zjhggj/NcFivwuv4sI+0p7Vgde+QTy/P8y9fuDWnJFL
+	 NuizkHUvtgkGBzjBEvowCMzDvrgS9ctnxHeHuS234013neaSxuhgWx6ERnGU/Dd/0M
+	 xac9cgIREwNaAiVLSN2HTraC7apr4qgDWpdv8AVx6zsC3/W6Yl16o/0jVZwjKBhvpW
+	 jv9mayc2oqj9Z81n1Qy5PiltQ8ebiB8QSnLJu3eIoC3xfD4sPXvCPvzwFu1m4OkGz6
+	 jqCdRxhARjCZQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johan Almbladh <johan.almbladh@anyfinetworks.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Orgad Shaneh <orgads@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	paulburton@kernel.org,
-	tsbogend@alpha.franken.de,
-	bpf@vger.kernel.org,
 	linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] bpf, mips: Add JIT support for unconditional BSWAP
-Date: Mon, 21 Dec 2026 11:51:25 -0500
-Message-ID: <20261221171316.1184659-170-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: OCTEON: cvmx-l2c: use the OCTEON II register model on all CN6XXX
+Date: Mon, 21 Dec 2026 11:55:21 -0500
+Message-ID: <20261221171316.1184659-406-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,328 +69,446 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
+From: Orgad Shaneh <orgads@gmail.com>
 
-[ Upstream commit 89d8e19811f2b18c273fe4056d193e82afaa6e1a ]
+[ Upstream commit 9a486d67423ea2f95d1f1b085a981f8c33c45452 ]
 
-The unconditional BSWAP instruction from the eBPF v4 ISA was not
-implemented. This caused programs using the instruction to fall
-back to the interpreter.
+The L2 helpers pick between the OCTEON II and the CN3XXX/CN5XXX
+register model with OCTEON_IS_MODEL(OCTEON_CN63XX), which matches the
+CN63XX only. Every other OCTEON II part - CN66XX, CN68XX, CN61XX -
+takes the CN3XXX/CN5XXX branch and touches registers that do not exist
+on it: L2C_DBG, L2C_LCKBASE, L2C_LCKOFF and L2C_SPAR4 instead of the
+LCKL2 cache operation, the L2C_WPAR_{PPX,IOBX} way-partitioning
+registers and L2C_TADX_TAG.
 
-Implement the unconditional BSWAP instruction.
+On a CN6635 board cvmx_l2c_lock_line(), called from prom_init() under
+CONFIG_CAVIUM_OCTEON_LOCK_L2 to lock the TLB refill and exception
+vectors, therefore went through L2C_DBG/L2C_LCKBASE. Whatever those
+writes hit inside the L2 controller left it silently dropping stores to
+DRAM above 512 MB: a probe that wrote 0x20400000, 0x40000000,
+0x80000000 and 0xe0000000 in prom_init read its values back before the
+lock block and the old contents right after it, on CCA 0, 2 and 3
+alike, while writes below 256 MB and every u-boot "mw" stuck. Since the
+cvmx bootmem free list keeps its nodes inside the free blocks
+themselves, the kernel's first split above 0x20000000 was lost, the
+walk of the free list stopped there, and the board came up with 248 MB
+of its 8 GB.
 
-Signed-off-by: Johan Almbladh <johan.almbladh@anyfinetworks.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20260925231932.1063678-2-johan.almbladh@anyfinetworks.com
+Match the whole CN6XXX family, which is what these register accesses
+are keyed to. The CN63XX keeps exactly the same path.
+
+The geometry helpers in this file need the same treatment but not the
+same condition; they are handled in the next patch.
+
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `89d8e19811f2` to the checked-out Linux v7.3.6 tree.** Both
-MIPS JITs reject an unconditional byte swap that the local verifier
-accepts. When interpretation is available, the whole program falls back
-to the interpreter. With `CONFIG_BPF_JIT_ALWAYS_ON=y`, an otherwise
-valid program containing that instruction fails to load with
-`-ENOTSUPP`. The eight-line fix removes that failure. Both patched
-backends cross-compiled successfully. [Runtime
-selection](/home/sasha/linux-cve/kernel/bpf/core.c:2671) · [Patch with
-v7.3.6 context](/tmp/mips-bswap-review.awtWTp4T/bswap-v7.3.6.patch)
+Backport `9a486d67423e` to the checked-out **v7.3.6** tree. On a CN6635,
+the author traced silent loss of high-memory writes to the L2-locking
+block in early boot. The board exposed **248 MB of its 8 GB**. The local
+kernel contains the exact affected code. In a test using the local
+`cvmx_l2c_lock_line()` body, the patch eliminated all five writes to the
+legacy debug and lock registers on CN66XX and issued `LCKL2` instead.
+The patched object also cross-compiled with the OCTEON defconfig.
+[Original hardware report](https://lore.kernel.org/linux-
+mips/20260915071306.15006-1-orgads@gmail.com/)
+
+There are two limits to that conclusion. The companion commit
+`2d1d4f443975` corrects CN66XX cache geometry, which the kernel needs to
+verify which way was locked. CN68XX also has a four-section cache for
+which the candidate’s index and tag lookup remain incorrect. Neither
+limitation requires the boot path to keep issuing the legacy register
+writes. [CN66XX geometry follow-up](https://lore.kernel.org/linux-
+mips/20260915071306.15006-2-orgads@gmail.com/) · [Cavium SDK index and
+section selection](https://github.com/HighW4y2H3ll/OCTEON-
+im8724-SDK/blob/master/executive/cvmx-l2c.c#L957-L1045)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `bpf, mips`. Action `Add`. The stated intent
-is to implement native code generation for unconditional BSWAP. |
-| 1.2 Tags | `Signed-off-by: Johan Almbladh
-<johan.almbladh@anyfinetworks.com>` and `Signed-off-by: Alexei
-Starovoitov <ast@kernel.org>`. The `Link` trailer points to the
-[original submission](https://patch.msgid.link/20260925231932.1063678-2-
-johan.almbladh@anyfinetworks.com). These are the complete trailers. |
-| 1.3 Body | The author identifies a missing eBPF v4 instruction in the
-MIPS JIT and reports interpreter fallback. The message gives no kernel
-release, crash, or individual user report. |
-| 1.4 Hidden fix | The subject describes added support. The local
-runtime establishes a functional consequence beyond the reported
-fallback: configurations that require JIT compilation reject the program
-load. [JIT requirement](/home/sasha/linux-cve/kernel/bpf/core.c:130) ·
-[Load failure](/home/sasha/linux-cve/kernel/bpf/core.c:2705) |
+| 1.1 | Subsystem `MIPS: OCTEON: cvmx-l2c`. Action `use`. Select the
+OCTEON II L2 register model across the CN6XXX family. |
+| 1.2 | Complete trailers are `Assisted-by: Claude:claude-opus-5`,
+`Signed-off-by: Orgad Shaneh <orgads@gmail.com>`, and `Signed-off-by:
+Thomas Bogendoerfer <tsbogend@alpha.franken.de>`. There are no other
+trailers. Shaneh supplied the board observations in the body. |
+| 1.3 | On CN6635, high-memory probes read back the written values
+before the lock block and stale values afterward, across three cache
+attributes. Low-memory writes and U-Boot writes succeeded. The author
+attributed the lost bootmem free-list split to those dropped stores. The
+exact internal controller effect and the kernel version used on the
+board were unspecified. |
+| 1.4 | The subject describes a model-selection change. The body
+identifies a concrete boot failure and the operation that triggers it. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
+**2.1 Record:** One file, `arch/mips/cavium-
+octeon/executive/cvmx-l2c.c`, with 11 lines added and 11 removed across
+nine functions. Every replacement changes `OCTEON_CN63XX` to
+`OCTEON_CN6XXX`. [Upstream diff](https://git.kernel.org/linus/9a486d6742
+3ea2f95d1f1b085a981f8c33c45452)
+
+**2.2 Record:** The changes below describe the newly matched processors.
+
+| Function or functions | Before → after |
 |---|---|
-| 2.1 Inventory | `arch/mips/net/bpf_jit_comp32.c` and
-`arch/mips/net/bpf_jit_comp64.c` each gain four lines in `build_insn()`.
-Eight insertions, zero deletions, two backend implementations of the
-same operation. |
-| 2.2 Hunk behavior | On MIPS32, opcode `BPF_ALU64 \| BPF_END` goes from
-the unknown-opcode path to `emit_bswap_r64(ctx, dst, imm)` on a register
-pair. On MIPS64, the same change dispatches to the native 64-bit
-register helper. Both hunks affect compilation during program load.
-[MIPS32 dispatch](/home/sasha/linux-
-cve/arch/mips/net/bpf_jit_comp32.c:1634) · [MIPS64
-dispatch](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp64.c:803) |
-| 2.3 Mechanism | This is an opcode-dispatch omission. The verifier
-accepts widths 16, 32, and 64. The ISA specifies an unconditional swap
-for the `ALU64` encoding, so the new case correctly bypasses the host-
-endian test used by the adjacent conversion instructions.
-[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:19282) · [ISA
-definition](/home/sasha/linux-
-cve/Documentation/bpf/standardization/instruction-set.rst:438) |
-| 2.4 Quality | Both backends already use the selected helper for byte
-swapping. Each local helper is byte-identical to its counterpart in the
-candidate’s upstream parent. The verifier limits the immediate to the
-widths those helpers implement. Regression risk is low. |
+| `cvmx_l2c_get_core_way_partition`, `cvmx_l2c_set_core_way_partition` |
+Packed `SPAR0`–`SPAR3` fields → per-core `WPAR_PPX`. The setter also
+permits an all-ways mask under the existing OCTEON II rule. |
+| `cvmx_l2c_get_hw_way_partition`, `cvmx_l2c_set_hw_way_partition` |
+`SPAR4` → `WPAR_IOBX(0)`. The setter makes the corresponding all-ways-
+mask change. |
+| `cvmx_l2c_lock_line` | Legacy debug-register writes and a fault-in
+load → physical-address `LCKL2`, followed by an indexed tag check. This
+is the change reached by the reported boot failure. |
+| `cvmx_l2c_unlock_line` | On a matching tag, indexed `flush_line` →
+physical-address `WBIL2`. |
+| `cvmx_l2c_get_tag` | Legacy debug-mode tag read → `LTGL2I`,
+synchronization, and a read of `TADX_TAG(0)`. |
+| `cvmx_l2c_address_to_index` | When index aliasing is enabled, the
+legacy index calculation → the calculation previously used for CN63XX. |
+| `cvmx_l2c_flush_line` | Debug-register flush → indexed `WBIL2I`. |
+
+**2.3 Record:** This is a hardware register-selection bug. The local
+model header distinguishes the CN63XX model from the CN6XXX family. A
+CN6635 consequently enters the branch that writes `L2C_DBG`,
+`L2C_LCKOFF`, and `L2C_LCKBASE`. [Local lock
+implementation](/home/sasha/linux-cve/arch/mips/cavium-
+octeon/executive/cvmx-l2c.c:314) · [Model predicate](/home/sasha/linux-
+cve/arch/mips/include/asm/octeon/octeon-model.h:351)
+
+**2.4 Record:** The fix reuses existing cache instructions and register
+definitions. The main correctness caveat is CN68XX. With aliasing
+enabled at address `0x1000`, the local pre-patch expression gives index
+32, the candidate gives 33, and Cavium’s SDK gives **37 and tag section
+1**. The candidate reads section 0. This establishes a remaining lookup
+defect on a model whose old calculation was also wrong. [SDK
+implementation](https://github.com/HighW4y2H3ll/OCTEON-
+im8724-SDK/blob/master/executive/cvmx-l2c.c#L957-L1045)
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and introduction | Blame traces the adjacent endian cases to
-`eb63cfcd2ee8` on MIPS32 and `fbc802de6b10` on MIPS64, both first
-released in v5.16. The support gap began in v6.6, when `0845c3db7bf5`
-introduced unconditional BSWAP in the verifier and interpreter. That
+| 3.1 | Blame and the introducing diff trace all 11 predicates to
+`b8db85b5b5c2`, David Daney’s CN63XX L2 update. One line last changed in
+whitespace cleanup `7034228792cc`. The predicates first shipped in
+v2.6.37. Named detection for CN61XX, CN66XX, and CN68XX followed in
+`751c9f684963`, first shipped in v3.3. These dates establish code
+history. The first failing board boot is unknown. |
+| 3.2 | No `Fixes:` trailer to follow. The blame-derived introducing
 commit is an ancestor of local `HEAD`. |
-| 3.2 Fixes trailer | The candidate has no `Fixes` trailer. The
-introduction above was established from the interpreter change and
-release-tag ancestry. |
-| 3.3 Related changes | Local history includes `8110ba0977787`, which
-corrected zero extension for 16- and 32-bit swaps on older MIPS64 CPUs.
-The corrected helper is present. The candidate was submitted as patch 1
-of 2. |
-| 3.4 Author | Johan Almbladh is a listed MIPS BPF JIT maintainer,
-authored both backend introductions, and authored the MIPS64 zero-
-extension fix. Alexei Starovoitov is a listed BPF core maintainer and
-the candidate’s committer. [MIPS JIT maintainers](/home/sasha/linux-
-cve/MAINTAINERS:4851) · [BPF core maintainers](/home/sasha/linux-
-cve/MAINTAINERS:4918) |
-| 3.5 Dependencies | The existing local emitters supply everything the
-new cases call. Upstream signed-division work changed an adjacent call’s
-arguments, which affects textual patch context. Neither that work nor
-the companion jump patch is required to compile the backport. |
+| 3.3 | Local file history shows a warning fix, whitespace and bitfield
+changes, a static spinlock change, and documentation cleanup. The last
+local file change was in 2021. Upstream, the next change to this file is
+the CN66XX geometry correction. |
+| 3.4 | Shaneh has other OCTEON and MIPS fixes in the path-limited
+history. `MAINTAINERS` lists Bogendoerfer as MIPS maintainer. He
+committed the patch and replied to its submission. |
+| 3.5 | All symbols and both register-access implementations exist
+locally. The geometry follow-up is needed for correct CN66XX set counts,
+way counts, and lock verification. The physical-address `LCKL2`
+operation and the removal of legacy writes work independently of that
+follow-up. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list and external evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch ID. Its
-revision search found v1 only. The retrieved thread contains the cover
-letter and two patches, with no reviewer objection or stable nomination.
-The author reported zero `test_bpf` failures across 12 QEMU targets
-covering MIPS32 and MIPS64, r1/r2/r6, and both byte orders. The tested
-configuration included the series and an additional MEMSX patch. [Series
-cover letter](https://lore.kernel.org/bpf/20260925231932.1063678-1-
-johan.almbladh@anyfinetworks.com/) |
-| 4.2 Review recipients | `b4 dig -w` confirmed that the submission
-included MIPS JIT co-maintainer Paul Burton, BPF maintainers Alexei
-Starovoitov and Daniel Borkmann, and the BPF, Linux MIPS, and kernel
-mailing lists. The thread contains no independent `Reviewed-by` or
-`Tested-by`. |
-| 4.3 Bug report | The commit link resolves to the patch submission. The
-retrieved thread supplies author testing but no separate bug report or
-affected-user count. |
-| 4.4 Series context | Patch 2, `f4f496decae1`, implements `JMP32_JA`.
-Its diff concerns jump handling. The isolated BSWAP backport built
-without it or MEMSX. [Companion patch](https://lore.kernel.org/bpf/20260
-925231932.1063678-3-johan.almbladh@anyfinetworks.com/) |
-| 4.5 Stable discussion | Exact-subject searches returned no match on
-the stable list. A broader MIPS byte-swap search found discussion of the
-separate MIPS64 zero-extension fix. I found no stable-specific technical
-objection to this candidate. |
+| 4.1 | `b4 dig` matched the original by patch ID. `-a` found v1, patch
+1/5, dated September 15, 2026. The retrieved thread contained five
+patches and five maintainer replies. Bogendoerfer confirmed application
+to `mips-next` on September 26. The thread contained no objection,
+revision request, or stable nomination. [Original
+submission](https://lore.kernel.org/linux-
+mips/20260915071306.15006-1-orgads@gmail.com/) · [Maintainer
+reply](https://lists.openwall.net/linux-kernel/2026/09/26/532) |
+| 4.2 | `b4 dig -w` identified Shaneh, Bogendoerfer, `linux-
+mips@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. The
+maintainer’s reply establishes acceptance. It supplies no independent
+hardware-test result. |
+| 4.3 | The submission itself is the bug report. It documents one CN6635
+board, the before-and-after store probes, and the memory shortfall. The
+archive search returned the same thread. No separate reporter or
+affected-user count was verified. |
+| 4.4 | Patch 2 fixes CN66XX geometry. Patch 3 fixes the boot-time fuse
+check that decides whether to attempt locking. Patches 4 and 5 concern
+packet-I/O arbitration and a prefetch erratum. None supplies an API
+needed by patch 1. [Geometry patch](https://lore.kernel.org/linux-
+mips/20260915071306.15006-2-orgads@gmail.com/) · [Boot fuse
+patch](https://lore.kernel.org/linux-
+mips/20260915071306.15006-3-orgads@gmail.com/) |
+| 4.5 | Targeted stable-archive searches for the subject and for `CN6635
+bootmem` returned no matches. Broader archive requests encountered
+access errors, so an exhaustive absence of stable discussion is
+unverified. |
 
 ### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The modified function is `build_insn()` in each
-backend. The MIPS networking Makefile selects the implementation for the
-configured word size. [Backend selection](/home/sasha/linux-
-cve/arch/mips/net/Makefile:4) |
-| 5.2 Callers | The shared `build_body()` calls `build_insn()` for each
-instruction and propagates a negative return. `bpf_int_jit_compile()`
-calls `build_body()` and returns the program without setting `jited`
-when that pass fails. [Caller](/home/sasha/linux-
-cve/arch/mips/net/bpf_jit_comp.c:871) · [Compilation failure
-path](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp.c:941) |
-| 5.3 Callees | For 16- and 32-bit swaps, MIPS32 clears the upper
-register and MIPS64 zero-extends the result. Each backend has an
-existing full-width swap implementation for 64 bits. [MIPS32
-helper](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp32.c:599) ·
-[MIPS64 helper](/home/sasha/linux-
-cve/arch/mips/net/bpf_jit_comp64.c:274) |
-| 5.4 Userspace reachability | The ordinary single-program path is
-`BPF_PROG_LOAD` → `bpf_prog_load()` → `bpf_check()` →
-`__bpf_prog_select_runtime()` → `bpf_prog_jit_compile()` → MIPS JIT.
-Runtime selection returns `-ENOTSUPP` when JIT compilation is required
-and `jited` remains clear. This error propagates to the loader. [Load
-entry](/home/sasha/linux-cve/kernel/bpf/syscall.c:6410) · [Verifier
-handoff](/home/sasha/linux-cve/kernel/bpf/verifier.c:21746) · [Runtime
-decision](/home/sasha/linux-cve/kernel/bpf/core.c:2705) |
-| 5.5 Similar patterns | The local x86 JIT routes the unconditional
-encoding to its byte-swap implementation. The local interpreter
-explicitly implements all three widths. Both corroborate the MIPS
-dispatch change. [x86 JIT](/home/sasha/linux-
-cve/arch/x86/net/bpf_jit_comp.c:2197) · [Interpreter](/home/sasha/linux-
-cve/kernel/bpf/core.c:2141) |
+| 5.1 | The nine modified functions are listed in Phase 2.2. |
+| 5.2 | `lock_mem_region` calls `lock_line`. `unlock_mem_region` calls
+`unlock_line`. Both line helpers call `address_to_index`. `unlock_line`
+and the deprecated `cvmx_get_l2c_tag` wrapper call `get_tag`. The legacy
+unlock and full-cache flush branches call `flush_line`. The source
+search found no in-tree caller of the four way-partition helpers. |
+| 5.3 | The important operations are CSR reads and writes, physical-
+address cache locking, indexed tag loads, synchronization, and
+writeback/invalidation. Set bits determine the index and tag shifts.
+Associativity bounds the tag search. `prom_init()` ignores the region-
+lock return value. |
+| 5.4 | The verified path is `start_kernel → setup_arch → prom_init →
+cvmx_l2c_lock_mem_region → cvmx_l2c_lock_line`. Later,
+`plat_mem_setup()` obtains memory from `cvmx_bootmem_phy_alloc()`. That
+allocator writes the next pointer and size into newly split free blocks.
+The reported path runs before userspace. [Boot-time lock
+calls](/home/sasha/linux-cve/arch/mips/cavium-octeon/setup.c:803) ·
+[Bootmem split](/home/sasha/linux-cve/arch/mips/cavium-
+octeon/executive/cvmx-bootmem.c:364) |
+| 5.5 | The local full-cache flush already uses `CN6XXX` for `WBIL2I`.
+The local index helper already uses `CN6XXX` to select `L2C_CTL`. These
+sibling cases support the family-wide register distinction. The SDK
+documents the finer CN68XX distinction for index and tag lookup. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. Both backend files and their swap helpers exist. Both
-dispatch switches lack opcode `0xd7`. |
-| 6.2 Backport difficulty | Plain `git apply --check` rejected both
-upstream hunks because of the adjacent arithmetic calls. A three-way
-merge resolved both files cleanly. I verified that its output adds
-exactly the intended four lines per file, refreshed the patch context,
-and cross-compiled both resulting objects. [Verified v7.3.6
-patch](/tmp/mips-bswap-review.awtWTp4T/bswap-v7.3.6.patch) |
-| 6.3 Related fixes | The local MIPS64 zero-extension fix corrects the
-value emitted by the helper. Inspection of the switches and path-limited
-history confirmed that the unconditional instruction still cannot reach
-that helper in this checkout. |
+| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
+Makefile agrees. The local file and the candidate’s parent have the
+identical blob `33b303691bc2`. All affected predicates are present. |
+| 6.2 | `git apply --check` passed without adjustment. Applying the
+candidate to a temporary copy produced the exact upstream result blob
+`535efed7b1a2`. The resulting L2 object built for MIPS64 with
+`cavium_octeon_defconfig`. The geometry follow-up also passed a dry run
+after the candidate. |
+| 6.3 | Local path history, ancestry checks, and direct source
+inspection found no equivalent register correction or CN66XX geometry
+correction in this tree. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** by the requested classification. The
-change is confined to the architecture-specific MIPS eBPF JIT. Its load
-failure matters to users of that backend. |
-| 7.2 Activity | The last 20 local `arch/mips/net` history entries
-include the MIPS64 byte-swap correction, a MIPS32 jump correction, JIT
-interface updates, and CPU errata work. The backends remain maintained.
-|
+| 7.1 | **PERIPHERAL by reach:** MIPS Cavium OCTEON platform code. Its
+boot-time role is critical on the affected board because the subsequent
+memory-discovery path depends on reliable DRAM writes. |
+| 7.2 | The platform directory has 2026 changes, including USB and
+SWIOTLB fixes. The affected L2 helper file has seen little recent churn
+in this checkout. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | MIPS32 and MIPS64 systems using the eBPF JIT. MIPS
-selects `HAVE_EBPF_JIT` when `CPU_MICROMIPS` is disabled. I confirmed
-that both tested MIPS configurations accept
-`CONFIG_BPF_JIT_ALWAYS_ON=y`. [MIPS Kconfig](/home/sasha/linux-
-cve/arch/mips/Kconfig:71) · [BPF Kconfig](/home/sasha/linux-
-cve/kernel/bpf/Kconfig:58) |
-| 8.2 Trigger | An otherwise valid program reaches the JIT with an
-unconditional BSWAP. The failure is deterministic. An unprivileged
-caller can reach this path with an allowed program type, such as a
-socket filter, when system policy permits unprivileged BPF. Deployment
-frequency is unknown. [Load permission checks](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:2983) |
-| 8.3 Severity | **MEDIUM.** An affected program cannot load when the
-JIT is mandatory. With an available interpreter and fallback permitted,
-it can still execute with the specified byte-swap semantics. The
-evidence establishes a load failure and loss of native execution. |
-| 8.4 Risk–benefit | **High benefit for affected JIT-required loads, low
-regression risk.** The patch restores a valid operation through tested
-emitters and changes dispatch for one opcode. That functional benefit
-justifies the small backport. |
+| 8.1 | Platform- and configuration-specific. The newly matched named
+models are CN61XX, CN66XX, and CN68XX. The demonstrated memory failure
+is on CN6635. |
+| 8.2 | The trigger is a normal boot that enters the L2-lock block with
+a region selected for locking. The OCTEON Kconfig defaults enable L2
+locking and the TLB and exception-vector options. The local fuse check
+can skip the block. The verified trigger requires neither a timing race
+nor an unprivileged syscall. [OCTEON Kconfig](/home/sasha/linux-
+cve/arch/mips/cavium-octeon/Kconfig:30) |
+| 8.3 | **CRITICAL on the reported board.** Stores silently failed to
+persist in high DRAM, bootmem metadata was lost, and the kernel
+discovered only 248 MB. The report documents a degraded boot. |
+| 8.4 | **High benefit, low integration risk, residual hardware-
+correctness risk.** The patch removes the demonstrated bad writes,
+applies exactly, and builds. The geometry and CN68XX lookup limitations
+constrain what can be promised about lock verification. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable rules and decision
 
-| Step | Record: |
+**9.1 Record:** The evidence for backporting is the board-level failure,
+the default-enabled boot path, exact local applicability, and the
+verified elimination of invalid register writes. The evidence against
+treating the candidate as a complete L2 correction is the missing CN66XX
+geometry and the concrete CN68XX index mismatch. An isolated post-patch
+boot showing all 8 GB and physical testing on CN61XX or CN68XX remain
+unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
 |---|---|
-| 9.1 Evidence | **For:** deterministic load failure, existing ISA
-semantics, corrected local helpers, author-reported QEMU coverage, and
-successful local cross-compilation. **Against:** architecture-specific
-reach, working fallback for eligible programs, and minor context drift.
-**Unverified:** field prevalence and runtime execution of this isolated
-backport on v7.3.6 hardware or QEMU. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Verified dispatch
-and helper semantics, upstream emulation results, and local builds. **2.
-Real user-visible bug — PASS.** A valid program load can fail. **3.
-Important issue — PASS.** A supported JIT-required configuration loses
-the ability to load affected programs. **4. Small and contained —
-PASS.** Eight insertions in two backend switches. **5. No new feature or
-API — PASS.** The userspace opcode and its meaning already exist in this
-tree. **6. Applies locally — PASS.** The context-adjusted patch passes
-`git apply --check` and builds. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | No exception category is needed. The ordinary
-functional-fix criterion applies. |
-| 9.4 Decision basis | Restoring successful program loads on JIT-
-required MIPS kernels is sufficient reason to backport the two dispatch
-cases independently. |
+| Obviously correct and tested | **PASS for the reported register-write
+fix.** The hardware report isolates the failing block, the routing test
+confirms the correction, and the target object builds. Family-wide tag
+lookup has the limitation documented above. |
+| Fixes a real user-visible bug | **PASS.** One board lost access to
+most of its installed RAM. |
+| Important issue | **PASS.** Silent loss of DRAM writes affected boot
+allocator metadata. |
+| Small and contained | **PASS.** Eleven predicate replacements in one
+architecture-specific file. |
+| No new features or APIs | **PASS.** Existing helpers, registers, and
+cache instructions are reused. |
+| Applies to the local tree | **PASS.** Exact preimage, clean
+application, matching result blob, and successful cross-build. |
+
+**9.3 Record:** Hardware-specific correctness fix for an existing
+platform. It qualifies on the demonstrated bug and its impact.
+
+**9.4 Record:** Include the register-model correction in v7.3.6.
+Carrying `2d1d4f443975` alongside it addresses the separate CN66XX
+geometry defect. The candidate has independent value because it stops
+the damaging writes even before the geometry correction.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject on `origin/master` and
-  inspected the commit object, body, author, committer, and trailers
-  with `git show`.
-- **Phase 2.** Inspected the diff, both local switches, both swap
-  helpers, the shared narrow-width emitter, the verifier’s width check,
-  and the ISA definition. The candidate adds four lines per file.
-- **Phase 3.** Ran line-limited `git blame`, path-limited file and
-  author histories, `git show` on the ISA and helper fixes, and `git
-  merge-base --is-ancestor` against release tags and `HEAD`. Checked
-  maintainer roles against `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then fetched the
-  full three-message thread with `b4 mbox`. Direct web fetches failed,
-  but the retrieved mbox supplied the submissions and test report.
-  Queried the stable archive by exact subject and broader terms. The
-  local `lib/test_bpf.c` and the candidate revision each contain eight
-  unconditional BSWAP test cases. [Local test cases](/home/sasha/linux-
-  cve/lib/test_bpf.c:8137)
-- **Phase 5.** Semcode was unavailable. Traced callers, error
-  propagation, interpreter handling, and sibling backend dispatch
-  directly in the local source.
-- **Phase 6.** Confirmed the exact kernel tag and Makefile version.
-  Tested the original diff, reduced-context application, and three-way
-  merging on temporary copies. Verified the merged files byte-for-byte
-  against the copies used to build. The refreshed patch passed `git
-  apply --check --whitespace=error`.
-- **Phase 7.** Checked the architecture Makefile, `MAINTAINERS`, and the
-  last 20 path-limited subsystem history entries.
-- **Phase 8.** Verified the syscall permission gates and JIT-required
-  error path. Enabled `BPF_JIT_ALWAYS_ON` in temporary configurations
-  derived from `econet_en751221_defconfig` and `loongson3_defconfig`.
-  Clang produced the patched big-endian MIPS32 and little-endian MIPS64
-  objects.
-- **Phase 9.** Applied the local stable rules to the verified load
-  failure, exact diff, and test evidence. The local checks cover
-  compilation. Runtime coverage comes from the author’s combined-series
-  QEMU tests.
+- **Phase 1:** Matched the supplied subject and diff to `9a486d67423e`
+  on `origin/master`. Read the complete message with `git show` and
+  parsed its three trailers with `git interpret-trailers`.
+- **Phase 2:** Checked `--numstat`, each changed predicate, the
+  surrounding function bodies, model definitions, CSR definitions, and
+  cache-instruction macros. Compared the index and tag calculations with
+  Cavium’s SDK. An executable comparison reproduced candidate index 33
+  versus SDK index 37 and section 1.
+- **Phase 3:** Blamed all 11 lines, inspected the introducing and
+  whitespace commits, and checked release-tag ancestry. Read file,
+  function-name, and author history with path limits. Inspected the
+  companion commits and the MIPS maintainer entry.
+- **Phase 4:** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`. Read
+  the saved thread and the maintainer replies. Direct web retrieval and
+  some broader archive queries failed. The original thread was recovered
+  through `b4`, and the targeted stable-list queries returned no
+  matches.
+- **Phase 5:** Semcode was unavailable. Searched source and headers for
+  callers, including the deprecated wrapper. Traced boot ordering,
+  ignored lock returns, free-block metadata writes, and the memory-
+  registration loop.
+- **Phase 6:** Checked the version, ancestry, preimage and result blobs,
+  clean application, whitespace, and companion dry run. The first
+  temporary build lacked a syscall table, and Clang’s integrated
+  assembler rejected the defconfig’s erratum flag. Restoring the table
+  and using Clang 22 with GNU MIPS binutils produced the patched MIPS64
+  object with the original defconfig.
+- **Phase 7:** Checked platform Kbuild inclusion, `MAINTAINERS`, and the
+  latest 20 path-limited platform history entries. [MIPS maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:18207)
+- **Phase 8:** Ran the original and patched lock routine against nine
+  representative processor IDs with mocked register and cache
+  operations. CN61XX, CN66XX, and CN68XX each changed from five legacy
+  writes to zero and issued one `LCKL2`. Both tested CN63XX revisions
+  retained their original routing. This test verifies dispatch. The DRAM
+  observations come from the author’s board.
+- **Phase 9:** Compared the results with the local stable rules. No
+  full-kernel boot, isolated post-patch RAM measurement, or independent
+  physical-board test was performed. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7)
 
 **YES**
 
- arch/mips/net/bpf_jit_comp32.c | 4 ++++
- arch/mips/net/bpf_jit_comp64.c | 4 ++++
- 2 files changed, 8 insertions(+)
+ arch/mips/cavium-octeon/executive/cvmx-l2c.c | 22 ++++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp32.c
-index 15a2a153dc873..c181cdc83f8fe 100644
---- a/arch/mips/net/bpf_jit_comp32.c
-+++ b/arch/mips/net/bpf_jit_comp32.c
-@@ -1631,6 +1631,10 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
- 	case BPF_ALU64 | BPF_MOD | BPF_X:
- 		emit_divmod_r64(ctx, dst, src, BPF_OP(code));
- 		break;
-+	/* dst = bswap(dst) */
-+	case BPF_ALU64 | BPF_END:
-+		emit_bswap_r64(ctx, dst, imm);
-+		break;
- 	/* dst = htole(dst) */
- 	/* dst = htobe(dst) */
- 	case BPF_ALU | BPF_END | BPF_FROM_LE:
-diff --git a/arch/mips/net/bpf_jit_comp64.c b/arch/mips/net/bpf_jit_comp64.c
-index 6681ccac9dd9e..ce5f0a82288a2 100644
---- a/arch/mips/net/bpf_jit_comp64.c
-+++ b/arch/mips/net/bpf_jit_comp64.c
-@@ -800,6 +800,10 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
- 	case BPF_ALU64 | BPF_MOD | BPF_X:
- 		emit_alu_r64(ctx, dst, src, BPF_OP(code));
- 		break;
-+	/* dst = bswap(dst) */
-+	case BPF_ALU64 | BPF_END:
-+		emit_bswap_r64(ctx, dst, imm);
-+		break;
- 	/* dst = htole(dst) */
- 	/* dst = htobe(dst) */
- 	case BPF_ALU | BPF_END | BPF_FROM_LE:
+diff --git a/arch/mips/cavium-octeon/executive/cvmx-l2c.c b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
+index d7ce276e6fbc9..373907e1e6686 100644
+--- a/arch/mips/cavium-octeon/executive/cvmx-l2c.c
++++ b/arch/mips/cavium-octeon/executive/cvmx-l2c.c
+@@ -54,7 +54,7 @@ int cvmx_l2c_get_core_way_partition(uint32_t core)
+ 	if (core >= cvmx_octeon_num_cores())
+ 		return -1;
+ 
+-	if (OCTEON_IS_MODEL(OCTEON_CN63XX))
++	if (OCTEON_IS_MODEL(OCTEON_CN6XXX))
+ 		return cvmx_read_csr(CVMX_L2C_WPAR_PPX(core)) & 0xffff;
+ 
+ 	/*
+@@ -91,14 +91,14 @@ int cvmx_l2c_set_core_way_partition(uint32_t core, uint32_t mask)
+ 	mask &= valid_mask;
+ 
+ 	/* A UMSK setting which blocks all L2C Ways is an error on some chips */
+-	if (mask == valid_mask && !OCTEON_IS_MODEL(OCTEON_CN63XX))
++	if (mask == valid_mask && !OCTEON_IS_MODEL(OCTEON_CN6XXX))
+ 		return -1;
+ 
+ 	/* Validate the core number */
+ 	if (core >= cvmx_octeon_num_cores())
+ 		return -1;
+ 
+-	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
++	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
+ 		cvmx_write_csr(CVMX_L2C_WPAR_PPX(core), mask);
+ 		return 0;
+ 	}
+@@ -147,10 +147,10 @@ int cvmx_l2c_set_hw_way_partition(uint32_t mask)
+ 	mask &= valid_mask;
+ 
+ 	/* A UMSK setting which blocks all L2C Ways is an error on some chips */
+-	if (mask == valid_mask	&& !OCTEON_IS_MODEL(OCTEON_CN63XX))
++	if (mask == valid_mask	&& !OCTEON_IS_MODEL(OCTEON_CN6XXX))
+ 		return -1;
+ 
+-	if (OCTEON_IS_MODEL(OCTEON_CN63XX))
++	if (OCTEON_IS_MODEL(OCTEON_CN6XXX))
+ 		cvmx_write_csr(CVMX_L2C_WPAR_IOBX(0), mask);
+ 	else
+ 		cvmx_write_csr(CVMX_L2C_SPAR4,
+@@ -160,7 +160,7 @@ int cvmx_l2c_set_hw_way_partition(uint32_t mask)
+ 
+ int cvmx_l2c_get_hw_way_partition(void)
+ {
+-	if (OCTEON_IS_MODEL(OCTEON_CN63XX))
++	if (OCTEON_IS_MODEL(OCTEON_CN6XXX))
+ 		return cvmx_read_csr(CVMX_L2C_WPAR_IOBX(0)) & 0xffff;
+ 	else
+ 		return cvmx_read_csr(CVMX_L2C_SPAR4) & (0xFF);
+@@ -313,7 +313,7 @@ static void fault_in(uint64_t addr, int len)
+ 
+ int cvmx_l2c_lock_line(uint64_t addr)
+ {
+-	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
++	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
+ 		int shift = CVMX_L2C_TAG_ADDR_ALIAS_SHIFT;
+ 		uint64_t assoc = cvmx_l2c_get_num_assoc();
+ 		uint64_t tag = addr >> shift;
+@@ -460,7 +460,7 @@ void cvmx_l2c_flush(void)
+ int cvmx_l2c_unlock_line(uint64_t address)
+ {
+ 
+-	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
++	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
+ 		int assoc;
+ 		union cvmx_l2c_tag tag;
+ 		uint32_t tag_addr;
+@@ -661,7 +661,7 @@ union cvmx_l2c_tag cvmx_l2c_get_tag(uint32_t association, uint32_t index)
+ 			     (int)index, cvmx_l2c_get_num_sets());
+ 		return tag;
+ 	}
+-	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
++	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
+ 		union cvmx_l2c_tadx_tag l2c_tadx_tag;
+ 		uint64_t address = CVMX_ADD_SEG(CVMX_MIPS_SPACE_XKPHYS,
+ 						(association << CVMX_L2C_TAG_ADDR_ALIAS_SHIFT) |
+@@ -745,7 +745,7 @@ uint32_t cvmx_l2c_address_to_index(uint64_t addr)
+ 	}
+ 
+ 	if (indxalias) {
+-		if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
++		if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
+ 			uint32_t a_14_12 = (idx / (CVMX_L2C_MEMBANK_SELECT_SIZE/(1<<CVMX_L2C_IDX_ADDR_SHIFT))) & 0x7;
+ 
+ 			idx ^= idx / cvmx_l2c_get_num_sets();
+@@ -881,7 +881,7 @@ void cvmx_l2c_flush_line(uint32_t assoc, uint32_t index)
+ 		return;
+ 	}
+ 
+-	if (OCTEON_IS_MODEL(OCTEON_CN63XX)) {
++	if (OCTEON_IS_MODEL(OCTEON_CN6XXX)) {
+ 		uint64_t address;
+ 		/* Create the address based on index and association.
+ 		 * Bits<20:17> select the way of the cache block involved in
 -- 
 2.53.0
 

@@ -1,110 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870292;
-	b=lsZGbVdC9vGBuBe0pktmt5AADbKmHIFmk4yQbrzx/6v0tqhPbGmHq7ryCxOX2648TVvY
-	 t/QJEYlTZibrtFoxxomyFatpPZO8Uqxs53Srfaen4xGS35kSsCnyx3X2qlvtQHF7TmlsE
-	 qN6CPaZ/wQ4asgn+0FWlDASXdC+iudSvGc9EOuIlA9kctmi1jbXVkNzTAOk/IW17eBj4X
-	 EaTT6l3S+r4GLYNGc19IvHP7wqLVcd2Q/0iOAAR7NHrYmMWn6AsKojfw+rScnqrPtOJzx
-	 VS7RvfBo5XALFDsU6kGUQCDbZARKViZA6808y/LqHDjukXbNeWglVeyaJUyX+tgNqhA==
+	t=1797871296;
+	b=kURxPgcE0bc96PSsSCUdZ+Dud5iFGklld3icy2/zX61GEYtcJNjqXcfy8GLqNCF0OzLI
+	 6IOTZJy4Tev+a69gG9rR6kqgJGxXlK1bN5DnjJt3qBNX10o1Sd0irKLNCziluz/mhaOtq
+	 J/4HiD8EDdGzL26i/PmtFf72kQAyjz48JSAq6gvGhdu7Ti0W3Y3krr4QPyqs0Ul3dl1ut
+	 CoolQnqCony5uS8iu3d+cklWn/S8zmz7v6bJ3ztFQ/rMQRkqWkTAR+WSo0Rsqyyq4EWSA
+	 7DdNQDKT5fvQQkUyh7inOvqCZ/hlwuZpM1JvRykHKwSXRz1CTjVLOLjUpQ1XA8Tx+2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870292;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=SNrDYht0xfCkhZ5UoBk0lKN8EweB5hiYb9rAAWZnggE=;
-	b=jjSyKAJC9AGd8/5OoVm012A3htc1NY528avdSH4EI3n+u/O9LphQSq0vFuLMJaCHh/Z2
-	 z/gTEi6yNE6Spc3ucrtAYN/XBxplYfSsUw2aHcsBasuELIQW5IGYpt0aM3b3jaMK6arX2
-	 ZoRAJNESAzJ+KJv2zgyYaGbep6hqLSzTxVsHEqaKMDVXdJPzNLKzY7TSFva2OtcED7TRY
-	 P9yERvkUnivTQn0BoTUyVbIyyWS63xyVEZv66omnulMyiNJDwi6wcMB2TF5+SPEycFs6A
-	 /ufrr/5qSc+HbAjmuVIarFEQrx8mHwAI9KTjwXIO83o9BT2z/frjMAvDB49kKKm6mOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871296;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LFN6YAfrmLvPC7FqdBmqxmyLs7QG8qCykZwOFKzFozo=;
+	b=3JNAX7oCR0vQorqDlKbnQNzJRPxRRpe7V+8KtJ+u/HaH2TiedrIxJ+qg0NF3gSVp9Mzw
+	 H73nImcztp7jqgzZW/fTe2ESKR3TwbmLKK/QBvw5TFV6ugynyDqD7NA3362WvWdyQomqh
+	 G5YFrBbPPJKrv93xskCan0onF64gjIc8DcGF86JRcVRdhMGI26JzP1LWfdr4JDngH1V/w
+	 hbZPG/X6NlJ3PC2j8u3BqVv7l8qjt8hk5Nz5EpfbaNFVpQLwhfm0qMuIcnnnXoZ9AmLI3
+	 EicY2Dn6UVjdyIykpWfL7e6wtlB629JfliGlmu5MncGc1Qn8Vl6WbM1X9TirnhpOG2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=udiuAgst;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1aGq7vjg;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIKShggE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDA9606A333;
-	Mon, 21 Dec 2026 16:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DDA9606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063AF606A31A;
+	Mon, 21 Dec 2026 16:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=udiuAgst;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1aGq7vjg
-Date: Mon, 21 Dec 2026 17:24:46 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797870289;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SNrDYht0xfCkhZ5UoBk0lKN8EweB5hiYb9rAAWZnggE=;
-	b=udiuAgstvB1Sq68vn0tq4zaacUeAXSeKqEcpKIIAm43BWgWH8skuEKCB/eNRTXeEGHu1Oe
-	jWEtd72EFNUK+J129KsTFreqopxtTVlNIflSjQOdCTAFP49inA8MyKZ6a8AEc8BYWiyjRr
-	lHgUH4XWuT8lFEUnLSSGYFRho6+zDDDdZ9+h5UiauBPEqv8TZokEE+lagkLejxKukWkaVd
-	drTRUDUvgzc4TuWWTEl+gifMhDjJHP20hVSsNPnOFhUry9wpyv7gGWHKG9DwsrZNlUNa1Y
-	bRSP1SpRDfRJMi7vQxc0d4qDorRBQK5vXBXvXX8b6+RMcbOpjGQJC3bnLrW2kA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797870289;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SNrDYht0xfCkhZ5UoBk0lKN8EweB5hiYb9rAAWZnggE=;
-	b=1aGq7vjgBrz+u4iZSU375R4DeVbu5Qvmfmshm+x/GJevXWmjV334/CIxvf0M4pFIRi+wU8
-	7dHp9irAKmjzwKBA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: =?utf-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Paul Burton <paulburton@kernel.org>,
-	James Hogan <jhogan@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Dengcheng Zhu <dzhu@wavecomp.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Kevin Cernekee <cernekee@gmail.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Wu Zhangjin <wuzhangjin@gmail.com>,
-	David Daney <ddaney@caviumnetworks.com>,
-	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sanjay Lal <sanjayl@kymasys.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Qi Zheng <qi.zheng@linux.dev>, linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH 10/21] MIPS: traps: enable interrupts before sending
- SIGBUS on bus error
-Message-ID: <20261221162446.wvtS_gMZ@linutronix.de>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
- <20261221143248.qYFbdX5B@linutronix.de>
- <DNQJC5565364.301J7IBQB0O4I@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIKShggE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF9B81F000D9;
+	Mon, 21 Dec 2026 16:41:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797871295;
+	bh=LFN6YAfrmLvPC7FqdBmqxmyLs7QG8qCykZwOFKzFozo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GIKShggE5gigOrSbJvOEyitVkX97Wm9UQ0SwT2RCNij/M/P5L6nQb5RiaxzeHptxU
+	 G1vYg8LIJzEARqZOTPUtw8oEvFz5sHrGbxeEAqxgZ5nF/2BZWZfVoENT8BNWCayXay
+	 +nQ2JADaOL8aWHPI/AlJ9q7pcmDJRZyEEGj73+r9iR/Uhj9tjxzvRSU7TAq6cZybds
+	 mMoYYZilT8DVmNqjqzFaofEMban2m3LfjIJjQ1mDxmPNSGoV+c5lOxAPJEWiy1WSPA
+	 tZFqMm/C+wGMYR/Ol41JKFIqIoutwoC/Gl4A+8+rT2ltTdbV7VfYe2CUGmnA6izLG+
+	 vfWxdqqMmwgUg==
+Message-ID: <7fd58022-2fa3-4df8-be4e-74a5fb87a2a7@kernel.org>
+Date: Mon, 21 Dec 2026 17:41:31 +0100
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -114,51 +51,46 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <DNQJC5565364.301J7IBQB0O4I@bootlin.com>
+Subject: Re: [PATCH] iio: adc: ingenic: request IRQ with IRQF_NO_AUTOEN after
+ setup
+To: Yuansheng Yang <0xbeac@gmail.com>, Paul Cercueil <paul@crapouillou.net>,
+ Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-mips@vger.kernel.org, linux-iio@vger.kernel.org, stable@vger.kernel.org
+References: <20261221161034.557248-1-0xbeac@gmail.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261221161034.557248-1-0xbeac@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-21 17:01:45 [+0100], Th=C3=A9o Lebrun wrote:
-> Hello Sebastian,
-Hi Th=C3=A9o,
+On 21-Dec-26 17:10, Yuansheng Yang wrote:
+> @@ -778,6 +780,7 @@ static int ingenic_adc_buffer_disable(st
+>  {
+>  	struct ingenic_adc *adc = iio_priv(iio_dev);
+>  
+> +	disable_irq(adc->irq);
+>  	ingenic_adc_enable(adc, 2, false);
+>  
+>  	ingenic_adc_set_config(adc, JZ_ADC_REG_CFG_CMD_SEL, 0);
+> @@ -842,13 +845,7 @@ static int ingenic_adc_probe(struct plat
+>  	irq = platform_get_irq(pdev, 0);
+>  	if (irq < 0)
+>  		return irq;
+> -
+> -	ret = devm_request_irq(dev, irq, ingenic_adc_irq, 0,
+> -			       dev_name(dev), iio_dev);
+> -	if (ret < 0) {
+> -		dev_err(dev, "Failed to request irq: %d\n", ret);
+> -		return ret;
+> -	}
 
-> Reading the code for breakpoints (do_bp), trap (do_tr) and
-> watch (do_watch), they all look safe.
->  - do_bp/do_tr come from user mode so they have irqs on.
->  - do_watch does an explicit local_irq_enable().
++ blank line here.
 
-So no exception opcode which sends a signal. Good.
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
-> Also tested on EyeQ5 HW.
->=20
-> ---
->=20
-> However, found one more instance of a signal sent with irqs-off: ptrace
-> to edit FCSR (FPU control and status register). See __sanitize_fcr31()
-> which emits the signal. I reproduced it easily on hardware.
+-- 
+Kind regards,
+Joshua Crofts
 
-in switch_to(). nice.
-
-> ---
->=20
-> The ip22_be_interrupt() report by Sashiko [0] looks valid as well: the
-> kernel sends a signal from a hardirq.
->=20
-> I don't want to discriminate by age usually, but here IP22/IP28 are from
-> before the year 2000. I would take a patch in this series if someone
-> wants them supported, but if I get zero comment I'll instead do:
->=20
-> config MIPS
->     select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ && !SGI_IP=
-22 && !SGI_IP28
-
-Sure. At least one spot where to look at if someone gets a IP22 to boot
-:)
-Another thing is that on PREEMPT_RT the kernel will behave like a SMP
-system even if the system has just a single CPU. Therefore the older UP
-systems may run into locking issues in their special drivers (which get
-to exposure otherwise) if they never tested with any lock debugging at
-the time.
-
-Sebastian

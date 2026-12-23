@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029350;
-	b=5EEetjIkSI9m+75tI/BhnbPccIFnkOO4T0XlKD1q9ntg7iLOzzYtRL+LEfQ6vfnbFpln
-	 LF/kG8ebyVgNTb56A064cdKg0WPYHp6D1v6pHZYuQ8VrUmLT18lYI6MFtqtxydVJkqZqa
-	 5dwE15Pz8uuT3f75fE+rgL4HBjr/y9zLteT630u7hcd+TZNKcmKbEys/af7+9j8qUGDLQ
-	 AX8M4bmFTLs6xMjKH6jeAvPY5cHTD6++HFdDQka+V0bmcM5czcTWdxAwcviAWPbglmwo7
-	 j6OH1YNmkr1LoBDmdoHXo8TUv0v4PbY9Fv/GZXUKAxdowtgzHyGUIJaIX+TYVD0SXFA==
+	t=1798029516;
+	b=iWOdLWmIPpUf3c+B5pYITqAt0yD/EzhEaO3TbRYcAfQVqeZotOL8l0th/y/0s9mxTC+3
+	 ozdiBedgG6N46B7MqE1GTty3n4FEqOC1OsBvDBM2GO3GgoUqnltNbWfMUbqCZs5jUuApa
+	 xTQ9aQH4IMJVIEKDCV4s+TkSZrsyTJNKSzdglRe4mjfF8mtLLQijgB1b/0PhNGXUJ4j7B
+	 PZxmB+ZzfWr8HpKErBd6d3PrNwA9zZN5+SJQwm7icygPv+1WKQtsJWz2Mswp7FrADQ6OY
+	 M03Z9qCvhCmmmINgjq4VM82/2gnVmCuItLsZfP1UxW7VKJ00awD3LSOKa0hwcUlvN+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c1zKXYVz7Nb6jY2Q7+07DCB8VWM2fPmA9oQc1Nz8kEs=;
-	b=TtnPHKUJpoQCmVEI4upbdil/mIAMUaEXrS6+/D5mXQGqFf2cqDIg93WC6+61NMSQXSUM
-	 a4xKqKYx4gOnLR8oJzOSFsbgn/DPh5JoonCieD63chgExpND69d++lNFWxRHNVuJzO5bf
-	 9uyy3m2kaWxg3QUuwlo3ZT7k9XXQKB4vAk2XyVDboKB8fSIeuXrJ5mv75VPFvJKkw+FdN
-	 wcEC7Zvmig93XKGpehzuHDSslMd/JGVDcuyPAhp3NSaahOxQ3QxmKfLaelwNGBYjHxWbh
-	 7QaOAWb6vrpeQSuwoY5nObhwU0bvztdxWVX6jjm1hpe6YCstzKr0LRLFV0GvSry31AQ==
+	bh=y984BOa7G5JfmyHmxZMwpge8hcToPjJBFBDzRFvhtEo=;
+	b=RE9Oku6Cv+OjJmOl9LZXq37kGt0sjYoi4sfOOXQ1+rF50P6Efpw5DgZx2u5alM8k9T8f
+	 0ZYDXoW92wynliWxmCXz2ejWGSweekcLmMZqsC5E52QwcG6Cikg6tzRQ7HpRzz5KPE8y/
+	 BZGH6P6MwUVGJT6bQ/PV2um1KaSKdoid8WARTB/O8zHdzm4raMLsNk/chf/vHOeel5JTv
+	 sG7Gj+CXAMv3dnununHbHXbwql8Rg+uzPBlDQ8Ao68WKaxikuUHIsRFRQnuFWEAj5WAPR
+	 YO59NrgY1T5hnpYIbNSiwlKRE3TfuHixTa8pDDJYUmQlfQsDFdZlKJ6XnZUprLrAbpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UIEnu8fE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPGUL4qC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1813606A31A;
-	Wed, 23 Dec 2026 12:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30069606A31A;
+	Wed, 23 Dec 2026 12:38:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UIEnu8fE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B7801F000D9;
-	Wed, 23 Dec 2026 12:35:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPGUL4qC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D79821F000D9;
+	Wed, 23 Dec 2026 12:38:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798029350;
-	bh=c1zKXYVz7Nb6jY2Q7+07DCB8VWM2fPmA9oQc1Nz8kEs=;
+	s=k20260515; t=1798029515;
+	bh=y984BOa7G5JfmyHmxZMwpge8hcToPjJBFBDzRFvhtEo=;
 	h=From:To:Cc:Subject:Date;
-	b=UIEnu8fEA88nUj0byBTN8YV0qtC128p+cjgA6tCKQSy5sdFyY8Cgnv+WVROO5tDmj
-	 wtfPDO/tJ8Q5miBTuwW+fB9mu0uLXVK1KgWT5DT4th+pFwxAeDviXXnS2P+xDKP3Ae
-	 ++amtznIxpy91khzX/8Kkc6zFxMNe8c5FE8zRhmngHLTgmCK2mRkaR4ZbJKrWaFkxc
-	 X2xYL8PdltHIY97pA2muhT5NUUtMt9suUx0gQdF41aaxU0q3l/lvytc7X+iGoLuuR8
-	 TUVUMlr7ARVjY2/RmmaRjAakfwSpuY4OYRkq+bXqWwK4f7Kiq1P9xVLhCc6El1bMxB
-	 jca9Y5PROt+qQ==
+	b=aPGUL4qCKvu9IRC7QU0CLQlYRYNHHJ5DOlooxSYezqr2obuvalkSO+7IEMeXy4R9R
+	 +4T+8E6gOKjYzqYj8otXjutMCmJkam0oEZ70tYaWRsgBzDRHIO3MZas3EggeG4V+O1
+	 U8WMTyLo6gnriLnEsasGEVxJQaVp5VIFFv6ybkCTY55HNH0i+EKqxXkFxc2AwY7ILt
+	 AK9fZmjKgCIZaD6joCaGo9h2y3Y3rLze+oymvVf+hp5OVT12DQ4UV94Qdn56ch5P+s
+	 1U3fgkW8BNZY4pidB20o3qn5tIqFxTMOodTD0eVuYYl6ecPy/zHIJc2d5Uju6SNGUd
+	 kFbfNx98yL2Aw==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Huacai Chen <chenhuacai@kernel.org>,
 	linux-mips@vger.kernel.org
-Cc: Paul Burton <paulburton@kernel.org>,
-	Paul Cercueil <paul@crapouillou.net>,
+Cc: kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] MIPS: generic: Try legacy board detection before a built-in DTB
-Date: Wed, 23 Dec 2026 13:35:46 +0100
-Message-ID: <20261223123546.22321-1-kaloz@kernel.org>
+Subject: [PATCH] KVM: MIPS/VZ: Refuse to run a guest whose FPU cannot be hidden
+Date: Wed, 23 Dec 2026 13:38:30 +0100
+Message-ID: <20261223123830.13763-1-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
@@ -61,89 +61,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-get_fdt() falls back to the first embedded DTB, which passes
-fdt_check_header(). Since commit 323690d23be1 ("MIPS: generic: Support
-booting with built-in or appended DTB") plat_get_fdt() never reaches the
-legacy .detect path on a kernel that embeds a DTB. A BOARDS=ocelot
-kernel boots the Jaguar2 tree, which it embeds first.
+On the Octeon III CN7020, guest Config1.FP still reads as set after KVM
+clears it, so the guest sees an FPU. Unless the VMM enabled
+KVM_CAP_MIPS_FPU, the GSFC handler strips Status.CU1, the guest takes
+Coprocessor Unusable on its first FPU access and hangs.
 
-Run the legacy detection when get_fdt() returned the built-in tree, and
-switch to the machine and tree of the board whose detect() succeeds.
+Fail KVM_RUN with -EINVAL and a message in that case. The check reads
+guest Config1.FP back from hardware, so it only fires on cores that keep
+the bit set.
 
-Fixes: 323690d23be1 ("MIPS: generic: Support booting with built-in or appended DTB")
-Cc: stable@vger.kernel.org # 5.12+
+Fixes: c992a4f6a9b0 ("KVM: MIPS: Implement VZ support")
+Cc: stable@vger.kernel.org
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/generic/init.c | 42 +++++++++++++++++++++++++++++++---------
- 1 file changed, 33 insertions(+), 9 deletions(-)
+ arch/mips/kvm/vz.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/arch/mips/generic/init.c b/arch/mips/generic/init.c
-index 1d712eac1617..ea38b81e89c4 100644
---- a/arch/mips/generic/init.c
-+++ b/arch/mips/generic/init.c
-@@ -30,6 +30,23 @@ void __init prom_init(void)
- 	BUG_ON(!fdt);
- }
+diff --git a/arch/mips/kvm/vz.c b/arch/mips/kvm/vz.c
+index ccab4d76b126..d9532e432b1f 100644
+--- a/arch/mips/kvm/vz.c
++++ b/arch/mips/kvm/vz.c
+@@ -3252,6 +3252,18 @@ static int kvm_vz_vcpu_run(struct kvm_vcpu *vcpu)
+ 	int cpu = smp_processor_id();
+ 	int r;
  
-+static const struct mips_machine * __init detect_legacy_machine(void)
-+{
-+	const struct mips_machine *check_mach, *found = NULL;
-+
-+	for_each_mips_machine(check_mach) {
-+		if (!check_mach->detect)
-+			continue;
-+
-+		if (!check_mach->detect())
-+			continue;
-+
-+		found = check_mach;
-+	}
-+
-+	return found;
-+}
-+
- void __init *plat_get_fdt(void)
- {
- 	const struct mips_machine *check_mach;
-@@ -40,6 +57,21 @@ void __init *plat_get_fdt(void)
- 		return (void *)fdt;
- 
- 	fdt = (void *)get_fdt();
-+
 +	/*
-+	 * get_fdt() falls back to the first built-in tree, which says nothing
-+	 * about the board we are running on. Let the legacy boards detect
-+	 * themselves before settling for it.
++	 * Some cores, such as the Octeon III CN7020, keep guest Config1.FP set
++	 * when root clears it, so the guest sees an FPU. Without
++	 * KVM_CAP_MIPS_FPU, Status.CU1 writes are dropped and the guest hangs
++	 * on its first FPU access.
 +	 */
-+	if (IS_ENABLED(CONFIG_LEGACY_BOARDS) && fdt == (void *)&__dtb_start) {
-+		check_mach = detect_legacy_machine();
-+		if (check_mach) {
-+			mach = check_mach;
-+			fdt = mach->fdt;
-+			return (void *)fdt;
-+		}
++	if (cpu_guest_has_conf1 && !vcpu->arch.fpu_enabled &&
++	    (read_gc0_config1() & MIPS_CONF1_FP)) {
++		pr_err_ratelimited("kvm: guest FPU cannot be hidden, enable KVM_CAP_MIPS_FPU\n");
++		return -EINVAL;
 +	}
 +
- 	if (fdt && !fdt_check_header(fdt)) {
- 		/*
- 		 * We have been provided with the appropriate device tree for
-@@ -60,15 +92,7 @@ void __init *plat_get_fdt(void)
- 		 * support some number of boards with legacy boot protocols.
- 		 * Attempt to find the right one.
- 		 */
--		for_each_mips_machine(check_mach) {
--			if (!check_mach->detect)
--				continue;
--
--			if (!check_mach->detect())
--				continue;
--
--			mach = check_mach;
--		}
-+		mach = detect_legacy_machine();
- 
- 		/*
- 		 * If we don't recognise the machine then we can't continue, so
+ 	kvm_vz_acquire_htimer(vcpu);
+ 	/* Check if we have any exceptions/interrupts pending */
+ 	kvm_mips_deliver_interrupts(vcpu, read_gc0_cause());
 
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 

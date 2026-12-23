@@ -1,48 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034203;
-	b=orNbtYZPi/ZQtXphidYwg4U51yfFN35N1ajX6shQIIVjI1Gbs1xIqqRMGmS+vsT2ZaXw
-	 EFZ7s/+Zn+FuX1Cps4Rt+68slyI85/YYwgEbIbdkHUtt7GE/AOkKMAwPmHthTkgxn+/vK
-	 V334KPt0wAWZ2ap720rqsjzvJAIGY/L+JtuUSZ/2pp47GlUi4ZqwraTx4FSoYkjgOOG0L
-	 ZfBjZeJ9rOODyEC0rYCUIytcrFpK5WLpSF/gMswNmNlFD9Jb6/r0IDsk89s6DMNWRE6ia
-	 dO2/HLFgcD7wIWOhWz3UbhJxEyRxX6Fn5fTXGPFP7S58+JhueOYJrJ/crToGFyDZRNw==
+	t=1798034216;
+	b=FH/YSArTO9a+8c3pIe9I+3wxmVf7tkOIOK9YZ2m7Eax/KaE1gPQIYCz7E+qzlW2t0Sc4
+	 0a2NTT4Clp3LajujFXJZl4oKl9X5YpygrJ3nfn3Dj1/wsymINNPfIXVTWzrodkWOP/DQP
+	 X8NNOkkZGubFm17bf6CVxLbq1NHKqJpPQKNGlZK7UMbv/62BpUJXTtYjpHP7zwGKjt2Vb
+	 R2QsMmofmlh03nE7NgH11kInCmmkkjJsMY501Aaxkdeg8Zm4LdpDZhgkmwwo1HxhreCIg
+	 CoUbwy8t230HTp1kmb5m1rdhnS8wRUaSsYdVlXlzKJMJThe5mbkyN713fL4Li/i1xSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034203;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oSwPa0l0cS+tPzbN5e/E4sfjZETg0HTBQUdQ1K3tNa0=;
-	b=cOJjM++UWPN9YqfMlIwzLe/arwId+SC1r1PTDX2VdLUjZ7+f+4G5o6cOlpPmSS5z7xZp
-	 KIMHYst7SrmZeOPNvh18d32Nozk9LFFL0bMs4N6d1NcIcjkfYkTdZ4akaEFRthcYZrSiP
-	 ew++ofzg9LzZHEagGjjQTE7aBJwveGXIIdo7i9a/M7fRb+HQaXoohkgNIQlNVY7VMDtsh
-	 qYQeEok8+O1w0MCo8wjLlDNDlOOBallQEU854BaAVinxAJSTPYkuWuQhrXIMGBKa2N5QC
-	 0aqcMMzK11/xvqqJ0wcvm8zMv55hpeMbkhbe7C6RiuFSsuA3/cAZMaNpmvT8p/aTX7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034216;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wCWgUjho/TYquGWE8f+Di84YvYQiWunkhTTYQ7+H8ew=;
+	b=A6HMODXHMsdhyfvDw78W6+6W8g1YM1ewVwQWbV/DDb1udMH8qKkFKrn5vdkapweaM02q
+	 bjpX+19W42awjXh5k/t5NJZu0EoqwF7HcBlN7vSBHfZWsEiuJ4IciL/+T4XBi6AQ2Zr8t
+	 hz0b6rCEWe53dBv2es8e4WM599uRT8YFb0UViqQ/GMkWrIKBoddYURPb4qi9B2izNy2qf
+	 Ft7BXWxXRL504RhXbrN3VSdQGkhuSUU7iOBmTHpRpM/d3QXWt3wHldqIspKxmuLc18LnF
+	 tD2uYNXoRQsu863u4yQB9baS3iQ9GGRON21Pg8101Xr9NntGTl2vPr3xIFg+JD48ASw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R7L73c6y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnAwjOaM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CAAB606A31A;
-	Wed, 23 Dec 2026 13:56:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B45606A31A
+	for <linux-mips@vger.kernel.org>; Wed, 23 Dec 2026 13:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R7L73c6y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34A841F000D9;
-	Wed, 23 Dec 2026 13:56:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798034202;
-	bh=oSwPa0l0cS+tPzbN5e/E4sfjZETg0HTBQUdQ1K3tNa0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R7L73c6yzZ4d/0WS9JKTxadbW+Nc2uyiLSHl8yu0/BtS0MHe5JTrXEj807Mw/xCYF
-	 4TioHb6atFkav03015M9VGuayiRBaBxI7HKZjl2bkHn/a8dUBpRuW+0Clld2EpV5mq
-	 BlTEouvNLIiwSg2EEJgw4JLadoLUZHVfmkTrHJTY=
-Date: Wed, 23 Dec 2026 14:57:18 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Imre Kaloz <kaloz@kernel.org>
-Cc: linux-staging@lists.linux.dev, linux-mips@vger.kernel.org
-Subject: Re: [PATCH] staging: octeon: Support in-band status on SGMII ports
-Message-ID: <2026122345-bodacious-froth-5e36@gregkh>
-References: <20261223134936.8473-1-kaloz@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnAwjOaM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69811F000D9;
+	Wed, 23 Dec 2026 13:56:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798034215;
+	bh=wCWgUjho/TYquGWE8f+Di84YvYQiWunkhTTYQ7+H8ew=;
+	h=From:To:Cc:Subject:Date;
+	b=HnAwjOaML4BFwe5D8XitrTuh495REyCjsR6SOP2jZsjHkFWuzeeCyyuU2spvRotuF
+	 MXIsfNySLGhFBsVcr7WaGGGZLcrtvFCoEQIGL0efS86foWwdSLnXgolB/GqFUNpjdR
+	 A2XIAwO+4thiCzLsSPt4kAkIm8Lv7Mq4JSMWB1qyvIs72Y/zHHI+3nRftzi5VsKKx5
+	 +lN1yUFOBjKnlVnHNas0MI9J9kFJ23W6YVugETx84uFvT65aYW619PMe+dxkOg5gy4
+	 DWcBK5Nmqp9qkjVqcm2XLIrBhBVw9u+o0zZzDmuAbiyizBgUmk1RVvOBr7XN5oPn8o
+	 xWJBrtU4yH75w==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
+Subject: [PATCH] MIPS: Octeon: Read per-pknd PIP statistics on CN68XX
+Date: Wed, 23 Dec 2026 14:56:52 +0100
+Message-ID: <20261223135652.18600-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -52,25 +56,86 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223134936.8473-1-kaloz@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 02:49:36PM +0100, Imre Kaloz wrote:
-> An SGMII port with no PHY in the device tree, such as an SFP cage
-> holding a copper module, can only learn its link from the SGMII
-> autonegotiation in the PCS. With managed = "in-band-status" such a
-> port got a fixed PHY that never reports link.
-> 
-> Power the PCS up at open and take link, speed and duplex from the
-> link partner's SGMII word in the periodic link poll instead.
+CN68XX has no PIP_STAT*_PRTX or PIP_STAT_INB_*X registers; its counters
+are indexed by port kind. Read those instead, so that the staging
+octeon-ethernet driver reports RX statistics.
 
-Please don't add new feature support for this when it's in staging.
-Work to get it out of staging instead.
+Fixes: f8023da8ae40 ("STAGING: Octeon: Support CN68XX style WQE")
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+ arch/mips/include/asm/octeon/cvmx-pip.h | 55 ++++++++++++++++++-------
+ 1 file changed, 39 insertions(+), 16 deletions(-)
 
-What is left to do?  Does it work properly for you?  if so, want to move
-it and take ownership of it?
+diff --git a/arch/mips/include/asm/octeon/cvmx-pip.h b/arch/mips/include/asm/octeon/cvmx-pip.h
+index 911276ee90c2..1326e00e78e3 100644
+--- a/arch/mips/include/asm/octeon/cvmx-pip.h
++++ b/arch/mips/include/asm/octeon/cvmx-pip.h
+@@ -386,22 +386,45 @@ static inline void cvmx_pip_get_port_status(uint64_t port_num, uint64_t clear,
+ 	pip_stat_ctl.s.rdclr = clear;
+ 	cvmx_write_csr(CVMX_PIP_STAT_CTL, pip_stat_ctl.u64);
+ 
+-	stat0.u64 = cvmx_read_csr(CVMX_PIP_STAT0_PRTX(port_num));
+-	stat1.u64 = cvmx_read_csr(CVMX_PIP_STAT1_PRTX(port_num));
+-	stat2.u64 = cvmx_read_csr(CVMX_PIP_STAT2_PRTX(port_num));
+-	stat3.u64 = cvmx_read_csr(CVMX_PIP_STAT3_PRTX(port_num));
+-	stat4.u64 = cvmx_read_csr(CVMX_PIP_STAT4_PRTX(port_num));
+-	stat5.u64 = cvmx_read_csr(CVMX_PIP_STAT5_PRTX(port_num));
+-	stat6.u64 = cvmx_read_csr(CVMX_PIP_STAT6_PRTX(port_num));
+-	stat7.u64 = cvmx_read_csr(CVMX_PIP_STAT7_PRTX(port_num));
+-	stat8.u64 = cvmx_read_csr(CVMX_PIP_STAT8_PRTX(port_num));
+-	stat9.u64 = cvmx_read_csr(CVMX_PIP_STAT9_PRTX(port_num));
+-	pip_stat_inb_pktsx.u64 =
+-	    cvmx_read_csr(CVMX_PIP_STAT_INB_PKTSX(port_num));
+-	pip_stat_inb_octsx.u64 =
+-	    cvmx_read_csr(CVMX_PIP_STAT_INB_OCTSX(port_num));
+-	pip_stat_inb_errsx.u64 =
+-	    cvmx_read_csr(CVMX_PIP_STAT_INB_ERRSX(port_num));
++	/*
++	 * CN68XX counts per port kind, not per port. The pknd is the port
++	 * number and PIP_STAT_CTL[MODE] stays 0 (port kind).
++	 */
++	if (octeon_has_feature(OCTEON_FEATURE_PKND)) {
++		stat0.u64 = cvmx_read_csr(CVMX_PIP_STAT0_X(port_num));
++		stat1.u64 = cvmx_read_csr(CVMX_PIP_STAT1_X(port_num));
++		stat2.u64 = cvmx_read_csr(CVMX_PIP_STAT2_X(port_num));
++		stat3.u64 = cvmx_read_csr(CVMX_PIP_STAT3_X(port_num));
++		stat4.u64 = cvmx_read_csr(CVMX_PIP_STAT4_X(port_num));
++		stat5.u64 = cvmx_read_csr(CVMX_PIP_STAT5_X(port_num));
++		stat6.u64 = cvmx_read_csr(CVMX_PIP_STAT6_X(port_num));
++		stat7.u64 = cvmx_read_csr(CVMX_PIP_STAT7_X(port_num));
++		stat8.u64 = cvmx_read_csr(CVMX_PIP_STAT8_X(port_num));
++		stat9.u64 = cvmx_read_csr(CVMX_PIP_STAT9_X(port_num));
++		pip_stat_inb_pktsx.u64 =
++		    cvmx_read_csr(CVMX_PIP_STAT_INB_PKTS_PKNDX(port_num));
++		pip_stat_inb_octsx.u64 =
++		    cvmx_read_csr(CVMX_PIP_STAT_INB_OCTS_PKNDX(port_num));
++		pip_stat_inb_errsx.u64 =
++		    cvmx_read_csr(CVMX_PIP_STAT_INB_ERRS_PKNDX(port_num));
++	} else {
++		stat0.u64 = cvmx_read_csr(CVMX_PIP_STAT0_PRTX(port_num));
++		stat1.u64 = cvmx_read_csr(CVMX_PIP_STAT1_PRTX(port_num));
++		stat2.u64 = cvmx_read_csr(CVMX_PIP_STAT2_PRTX(port_num));
++		stat3.u64 = cvmx_read_csr(CVMX_PIP_STAT3_PRTX(port_num));
++		stat4.u64 = cvmx_read_csr(CVMX_PIP_STAT4_PRTX(port_num));
++		stat5.u64 = cvmx_read_csr(CVMX_PIP_STAT5_PRTX(port_num));
++		stat6.u64 = cvmx_read_csr(CVMX_PIP_STAT6_PRTX(port_num));
++		stat7.u64 = cvmx_read_csr(CVMX_PIP_STAT7_PRTX(port_num));
++		stat8.u64 = cvmx_read_csr(CVMX_PIP_STAT8_PRTX(port_num));
++		stat9.u64 = cvmx_read_csr(CVMX_PIP_STAT9_PRTX(port_num));
++		pip_stat_inb_pktsx.u64 =
++		    cvmx_read_csr(CVMX_PIP_STAT_INB_PKTSX(port_num));
++		pip_stat_inb_octsx.u64 =
++		    cvmx_read_csr(CVMX_PIP_STAT_INB_OCTSX(port_num));
++		pip_stat_inb_errsx.u64 =
++		    cvmx_read_csr(CVMX_PIP_STAT_INB_ERRSX(port_num));
++	}
+ 
+ 	status->dropped_octets = stat0.s.drp_octs;
+ 	status->dropped_packets = stat0.s.drp_pkts;
 
-thanks,
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.47.3
 
-greg k-h

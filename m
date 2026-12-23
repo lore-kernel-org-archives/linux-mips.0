@@ -1,101 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975401;
-	b=TCH9uV9DH/fcsM3nD6iH/s6Uy/CoWlXfgbmzae6B4+6pgjauReC71RQFLSWG5l8c8QpW
-	 S+NBG3AaMHxYt4wwDL1wSDXi/JD5P84gqYQ5OrDFSqTn4Eu7Hmhl+6H2nN0MfsjmPN7U8
-	 WhhBmmWCocawNM50AjxR1edbb7oVgX3TPj/LFTcqnaPALJgqYg+SDXZ9P9PqP9Vao8HY/
-	 F60XNGyq8VH+UNcTkkTX52KT/afyj7WOS4VF+YJ5CXH5mlUu5KAeH0/2TiDybJ8mquCAv
-	 HUMAd6a/f4RnwUSAN11ll5Nle5dcjr45nlHrcgaUEG5ZHWgKwaBS8oSYqzIrtvsmeIA==
+	t=1797987821;
+	b=SUzIsBjfik7waa3aQpOLP/NNW3N4ZVNv2DFKLtsMo+p1aHudI29p6rNrWBeqaoxLHGHr
+	 PH9cvoyCVg61uqSXO0ToterlPpPAqjeQwNnc2d7VThLxjq8dDId2XI3mJSaMFt+mCPccw
+	 a5QOxuXvu4Giq2Y/qypXENjfoa7OYB7HFOs05beXF3wFwotJea4cNQkRSfmnhJ4w9h4Lc
+	 ljOaLue1sf6xcttw8eYVyw8trsV0tE2bttyHBvzaZ3o8/6SICTXYzSouuyH8p2POAGRP0
+	 Qpupk7ZgXozZYRjcey0/awUcnBemGltVwX44S3BEm3xfAgjfCdY0EeCiPaEasBq7ZeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797987821;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JdxzvIfnFG7HwZmFRDoj1105kh+UKHxrTZA1+MM4ZGY=;
-	b=J/w8Y2u8YaQ1p+MvXkSU/L5MLOABth46i9PrGsDcsi6ITY4qdmkzz7DyxKAzti9pmQG9
-	 sPxfb0x/5+QBNFHNFT3MGWRni81lJCHxeBT5Narrxon2UJdj9kffm2Cc3GjU67yJIzNU+
-	 9D5MGJKkHizUUADgnOUu1acPSlmVn4dMOvqvTNT+DxikdBqwf4EkpKCa7ndKcEKU229Ac
-	 So/QkvxGI42V+8y6nO5g2Zs0xfVKnD2WlD6xcDSi1ttNI1IrbjxhujOHFlxpB8TRYDz95
-	 4zOGlShDdYZAU06DMoCbdBQvtWO6kBEbcZd5MAuyau7EN9mV7SB+mL0aUh4cvoVJ7zQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
+	b=Hns4FQd0xjTx3EYexqb0fdPS2ZtlU2RDHeXc7mmzxIx+SYJoEvIN2PLMnHXnSWfy+KIM
+	 WkCpATpsj4kQKTlW/TBhPU0Ja2co01vwv+2N5SSlMhnGDZUI818uuMSq4R1d37ZYOQo+A
+	 0z+ZaotMVPxpBGYFfc1vgt0u254gpe6qalf31toTt3CF0DijciO510rMT2AiUtLOgnax6
+	 /2THstNS6g/8G7xtjioR1eDBvZdDZSeHB0GKrWvRWgbu9JbAuM48syC2r9uQUTDN0gsiw
+	 e5uIfqyGnSvPKTJNtBRmSlsC5gUK7v2PmPnozy1V79q5qaUfhROrUzNQlbGeb3MHXjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nw0ivLiY;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voO27zwS;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A457606A31A
-	for <linux-mips@vger.kernel.org>; Tue, 22 Dec 2026 21:36:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A457606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2926B606A334
+	for <linux-mips@vger.kernel.org>; Wed, 23 Dec 2026 01:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2926B606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nw0ivLiY
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efb90d8790so784838f8f.0
-        for <linux-mips@vger.kernel.org>; Tue, 22 Dec 2026 13:36:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voO27zwS
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38431138772so1642757eec.1
+        for <linux-mips@vger.kernel.org>; Tue, 22 Dec 2026 17:03:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797975398; x=1798580198; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JdxzvIfnFG7HwZmFRDoj1105kh+UKHxrTZA1+MM4ZGY=;
-        b=Nw0ivLiYtxZXjSS9uzVxclG0GC/oexQ9mgU6qfmLrpQ6rKxOMhK9Xfm7fBdLGJ1nAv
-         TltBLXyqDBLSzCokKoajmCVxIoyuaMXhrly9DB49a4G7BsPr/oFa0ZKFBrM4XvYjfIL3
-         enTr+PfZ17OPigZNOVkH3CLUVl+1fv5JtPvBhE7GsQ0WFaTnrRvuxDoZSm8hYMV5tqjm
-         0S7cGA/NogIfkMWaDU6XdM+2EZHHgzLjkMpODUBxH2SY1XdY83bj7sa2zc9yWKDBoXSu
-         6xi+57G76fDJjTt1bjflx/pIcqDNUZWqRtIHdxbhmHYCU1z6ouqRTOsPstooJV88vKxA
-         nCGQ==
+        d=gmail.com; s=20260707; t=1797987820; x=1798592620; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
+        b=voO27zwSCVvXhkBPg2pZi3uJJ+U5jBU7hcUaUrW+jqmyqHTB5cpOwFTj6QBd4ZvBfl
+         g/6GW2MpzD1UA1qmHciWV/kRFTbmf8doO6PuoZCzEHFhPML5+JT0aTR54j5Ebx82N24t
+         4GFc571YMTyp6heeNY9QlfqAt9VbLjsZ9YfB7kSzuFKXOltHHSNFenQnn09NsQUhv4QQ
+         Yw6Mi5ISCso+i/qxtZYjHvEvhTQrojCHbB5Vtb++nXTFpk29H4nLs01X5fumpcu0qkR0
+         5zkRgpV98Xv4wxL8qNRISX9BBr4wpPRW4K+VncPZyJPe1rOoDYUmtHnSaaAioIEAImq7
+         1J7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797975398; x=1798580198;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JdxzvIfnFG7HwZmFRDoj1105kh+UKHxrTZA1+MM4ZGY=;
-        b=cVvv9JNimyVnZ4OR+oI4qR1ua0iMOQcjthWAB1D1F5eLuQNKNbYVuvijjOWhNobXEa
-         3iQB5POdvhb42r6Qlvzu3C2NY0MjKwqSWYM+aVsOyOdwjh3qqz51t5WIvMC5lO3kogZP
-         KW0Vb0mxB1FKVR29vQaNDgsZj7/98G1w3vLjfgjs/bGD6eSM2+mv/y5PYx7C7fKQ97qJ
-         STC7iu7jcS++19GzqOqcA28m1g29yO3FYUA+84ibgOMhHqWXnLXBwJbOzXoQSDSye6eh
-         NUgtW3tTQcMrO/CY7dyrZ8bu5lWzsJwEQ/txeOgQ+i37jnAjL6PDI70odsS9FHf5C3tu
-         98Gw==
-X-Forwarded-Encrypted: i=1; AL+hErGqKq8GDXE63hLunwQapLEaiPMDo/n9+wFexQPXGLMtB+DLpoOlEzeXPdzFR6/n2Bqu+M4LZeRiqB7z@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtaMkKqwJp/2ZDoQHYrGikJM5msuXFy5LTlU6BtRWf3kPVIfFa
-	SMicj36uoKJ+xeisqTwoGin/4cm13BWUQxAMKo6Ht3DZVteZnvmTaSIK
-X-Gm-Gg: AZFdTZdyheJg88UFJdX4HGs6GQHVkYCGZjhTJlyr77uliBHEOoqY/Lw4koaglQ4pqCu
-	YVzSOySbgue/lXa9Fucx0gqNGtLvIAhzjfaCJDZIOrp2gN9f07gEgzyM35Gk5MAeJG41mEDQIuu
-	aYd139MvtupL1wetTcG9pZ3gq3KuvhSZ9DHPBW19p9UfyHiNJzjSDbgR8g63lQkpApPnCK25ULz
-	d70cLi1nVHkkKtDnRLOi+dqZWrg6RuRQK057UkxSxd+dQ7x+5mpUiFRRFPQREfbIfOnRON2GrTt
-	CL1t4IbY+T2kXtwoKK/xdaJazEq8EvS6GOSNxsqKu9SOtUQduD39lF10tRuzuPgxbrFhZhCdbn3
-	Qud1CWQ41WVpKeyXxBks1SMMZDAJKF/q0xfdokwPtTQZFwOW3MUoXaglqCrGH5jtLfZ2qQKYTzk
-	zOaSIlQQnHAS1Xj3yr12sj88CrD+h5fGEsQ3kzm5Irm2UGwWBtWJnlLO8WyQTf2T8SmgZPTeyeh
-	qSujwW+IreMHYh5ADm7IrfUfT8euGgkcG0romKfk3dg7Wgc2vEeURBGCSU+Q0E1N0ESBMdMxMC4
-	gRDftEZ5l35CARE0BAe8jxEkV+JQoovoyh56JXSmJZBruMN36jIc7FQtOt2gN5m9l/o+B9wmCQ4
-	lepINuA==
-X-Received: by 2002:a05:6000:43d7:b0:48d:f470:6b3e with SMTP id ffacd0b85a97d-4f00ccb5279mr5802820f8f.13.1797975398354;
-        Tue, 22 Dec 2026 13:36:38 -0800 (PST)
-Received: from pumpkin (host-92-21-235-9.as13285.net. [92.21.235.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm10595394f8f.34.2026.12.22.13.36.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:36:38 -0800 (PST)
-Date: Tue, 22 Dec 2026 21:36:36 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Helge Deller <deller@kernel.org>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-mips@vger.kernel.org,
- Andreas Schwab <schwab@linux-m68k.org>, linux-kernel@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?=
- <linux@weissschuh.net>, TAKANO Mitsuhiro <takano32@gmail.com>, Chris Zankel
- <chris@zankel.net>, Arnd Bergmann <arnd@arndb.de>,
- sparclinux@vger.kernel.org, linux-parisc@vger.kernel.org, Max Filippov
- <jcmvbkbc@gmail.com>, Helge Deller <deller@gmx.de>
-Subject: Re: [PATCH v5 7/7] x86: Use generic uapi/asm/msgbuf.h header file
-Message-ID: <20261222213636.10762774@pumpkin>
-In-Reply-To: <20261218130054.3105-8-deller@kernel.org>
-References: <20261218130054.3105-1-deller@kernel.org>
-	<20261218130054.3105-8-deller@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        d=1e100.net; s=20260707; t=1797987820; x=1798592620;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qL/xE5YnOZ9GYrB6C++Oa4VcpSj2fqXSbBclHKWj3Po=;
+        b=qcoAbiYl6eTwmk379+t0O204svve1oTJi2+xp6+e5jdsABEHKReAwCwrwQ5yX2l6xe
+         irDMxCm0VXqBT+V3gATF+iwC3y5ToDrvuCrJLHAzPu8WOtUL418ZVkLy03CCX+CpatMg
+         BHPACH6gvaz83tYOQbgqOrKr3SBo4IDavZdM8mWVsqsYrOpT3Nb8lg/yxR/D1ZArLwZ0
+         2mbBN7WcE4D66BGA0fpi2AYgF4Z7GuQyfiOegV9ng+kB0eWvI8Q79p4fUnvu37kuyejJ
+         Zx0xPgIdtTEGU9I92lbl4GxsuYH/Qr+3Udy4x4G+wM6bAFkG8JoplZFLgJkMpTRgF9AE
+         Wxzg==
+X-Gm-Message-State: AB4q+uG3dP4vu/5+R134VEbGFJuIb7lZiKUlk4kUG6of2nNuvYbYQExa
+	bViShLOckKvw9wixPse8A5ryNoX4Mypgaa4ijpuI9AggRZu12e7kr8Uk
+X-Gm-Gg: AZFdTZcUg2hEefba9rACZ1JIptpaJmyWXjab4f1bLzq/Dh3omzwjDzgRldgyE3lYkQj
+	tRpcLEQ5fZfcJwulAoxWBXqh26ELscYkGX4QykVBE1xVXFigOTAJcz6FM30w73cbecOSW/mLfn9
+	yZ+d8RI9ZDOW39Yrc/XtWRROEWkMBAcXdjYJs+PIEMJ+0p35NQjGBrfjwd3sHzvhWmu+MF+5gvI
+	EnyOFsXmCYgxRqEjjYxhoEVA4fiSdGKHuNwVrQmfiVklB64YoLWA+STbLBwTpnYFzWEY6WmFH18
+	m3KvfImRHqhM6iucw8nESfNpmQ/4l6DYqBAshKht0Yz6TmpqSV7DQd0HLbplwjTVGTCSnVVWBev
+	rr+1RAN1AgwRIgCzlvEqaOkQ3BM31drwMsSCUWRXDQq72WU2V+sJ/ZP+3J9eocTT8gUaNmFeyws
+	nsdgeTgaFJfwGGCF0pJHsyYovfq8JwkaHXXG67buPhkInFQNhXECNvcppxGTB4O/sJxXy+H6ESv
+	qs+cTfMVWgmeAXXjKWtdj2TCkC/motGfUTsun5x6S7i0Jcn4gUUF/WIhHxEPx8bm6BiMab6K/4O
+	OtpZBDuINaXe1uJXHNFVvrxWH9lHUo+2PMyWQ/DmCzmyAEaDePDGU0vO5AHghtJOW3kAQOy83/l
+	u+a004bgCJI8qpzk5tUcrMaMa
+X-Received: by 2002:a05:7301:3f16:b0:387:cb1:2214 with SMTP id 5a478bee46e88-38b2790d954mr4979333eec.22.1797987820121;
+        Tue, 22 Dec 2026 17:03:40 -0800 (PST)
+Received: from [192.168.10.126] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm37058729eec.17.2026.12.22.17.03.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 17:03:39 -0800 (PST)
+Message-ID: <9936c351-53f6-4b1a-a5e3-f4264c70a005@gmail.com>
+Date: Tue, 22 Dec 2026 17:03:38 -0800
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -105,70 +90,81 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+From: Florian Fainelli <f.fainelli@gmail.com>
+Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
+To: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>,
+ "Maciej W. Rozycki" <macro@orcam.me.uk>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Kevin Cernekee
+ <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>,
+ John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>,
+ David Daney <ddaney@caviumnetworks.com>, Atsushi Nemoto
+ <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>,
+ Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>,
+ Kevin Brodsky <kevin.brodsky@arm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
+ kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, stable+noautosel@kernel.org
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 14:00:54 +0100
-Helge Deller <deller@kernel.org> wrote:
+Hi Théo,
 
-> From: Helge Deller <deller@gmx.de>
+On 12/18/26 12:42, Théo Lebrun wrote:
+> Hello all,
 > 
-> The generic header can handle x86-32, x86-64 and x32 targets now.
-
-I thought the idea was to leave x32 using its private header until it is
-removed.
-Then the common header doesn't have to worry about userspace 'long'
-being the wrong size?
-
-David
-
-
+> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+> They have clocked a few hours~days each, running part time with runtime
+> checks (to detect bugs) and part time without (to measure latency).
 > 
-> Signed-off-by: Helge Deller <deller@gmx.de>
-> ---
->  arch/x86/include/uapi/asm/msgbuf.h | 35 ------------------------------
->  1 file changed, 35 deletions(-)
->  delete mode 100644 arch/x86/include/uapi/asm/msgbuf.h
+> Cyclictest worst latency numbers are good, going from 12ms to 115µs
+> worst case on EyeQ5. EyeQ6H goes from 35ms to 190µs. System workload
+> was a mix of idle / hackbench / mbw / iperf3 both ways.
 > 
-> diff --git a/arch/x86/include/uapi/asm/msgbuf.h b/arch/x86/include/uapi/asm/msgbuf.h
-> deleted file mode 100644
-> index ac83e25bbf37..000000000000
-> --- a/arch/x86/include/uapi/asm/msgbuf.h
-> +++ /dev/null
-> @@ -1,35 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
-> -#ifndef __ASM_X64_MSGBUF_H
-> -#define __ASM_X64_MSGBUF_H
-> -
-> -#if !defined(__x86_64__) || !defined(__ILP32__)
-> -#include <asm-generic/msgbuf.h>
-> -#else
-> -
-> -#include <asm/ipcbuf.h>
-> -
-> -/*
-> - * The msqid64_ds structure for x86 architecture with x32 ABI.
-> - *
-> - * On x86-32 and x86-64 we can just use the generic definition, but
-> - * x32 uses the same binary layout as x86_64, which is different
-> - * from other 32-bit architectures.
-> - */
-> -
-> -struct msqid64_ds {
-> -	struct ipc64_perm msg_perm;
-> -	__kernel_long_t msg_stime;	/* last msgsnd time */
-> -	__kernel_long_t msg_rtime;	/* last msgrcv time */
-> -	__kernel_long_t msg_ctime;	/* last change time */
-> -	__kernel_ulong_t msg_cbytes;	/* current number of bytes on queue */
-> -	__kernel_ulong_t msg_qnum;	/* number of messages in queue */
-> -	__kernel_ulong_t msg_qbytes;	/* max number of bytes on queue */
-> -	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
-> -	__kernel_pid_t msg_lrpid;	/* last receive pid */
-> -	__kernel_ulong_t __unused4;
-> -	__kernel_ulong_t __unused5;
-> -};
-> -
-> -#endif
-> -
-> -#endif /* __ASM_GENERIC_MSGBUF_H */
+>     # cyclictest -m -S -p90 -i200 -h400 -q -D600
+> 
+> Please note that a good chunk of this series is not strictly required
+> for *my usecase*. The goal was to make a read-through arch/mips/ and
+> fix glaring issues. Hopefully others can test and report back; I can
+> give pointers to anyone unfamiliar if needed.
+> 
+> Below is a list of patches. A star means it is code I can run on my
+> targets. The rest is all theoretical (because platform-specific code).
 
+I gave this series a spin on a MIPS creator CI20 (JZ47xx), Sibyte 
+(SB1250), Cobalt Qube2 (RM5250) and MTX-1 (Au1500) and there were a 
+number of fixes that had to be done to be able to enable PREEMPT_RT, I 
+could submit the platform specific ones. You probably need to take this 
+on your patch series since they are not platform specific:
+
+MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks
+MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes
+
+https://github.com/ffainelli/linux/tree/mips-preempt-rt-fixes-upstream
+
+Thanks for doing this work!
+-- 
+Florian

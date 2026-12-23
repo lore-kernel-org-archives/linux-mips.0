@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798033321;
-	b=h4VBbyYKp6X2FOi+OBdkdAxgpqcmElC/0tco+h8K+yODbvBGYgiiFmJ7Pc/xueNthkwY
-	 3nYVmFPyhwmejOtTfVdh+Rji4+EMRCsdBRYB0OspSL7Tig+1qnbWGbv4rdG05x7UgswCl
-	 pOyVz55GRya0txhXZhIpanRG0wDCJ27moQtiQly/MR0Vo8MgJQtN8dL1JTYMeK1Q0h2ap
-	 7THk8yTyK/zGYZva80eH9fWilZFJxX+/TS8Z1esygDGhihYJZcsaSeTEUSOy+UXFxFHpV
-	 Q7WlsKKx5efiHAy8AqTghiuLhkXEJxW5ca5m1AIwjps0hRyi0rr8rEwr1P6oui/SjaA==
+	t=1798033322;
+	b=x9qSvGLSPwbrY9YSy1E+ICUJrG3ezoQ+K5qNsifUvOK7iEU4XzIRpWfnX54APJHeaGpl
+	 Dq/8OJj3Z8f2+KL2pBhQUHUA7bjl5/cSGEx4ts7N/1ab6jgbqYJHVDKVstnHltg4gLDS/
+	 /1zK5mt0JSpuVm/yG+l9P/wJqGHGLT1PylASR9Dk66GeJ70bVl/lgYg2+JJt7mHKVbHp5
+	 KxlpT9Z+m1ith3rhOv9HbaE2nNV/Vcg9FfTNfWnMHww0ZZUx8Nw+fGSziBnKOnSgNVMIt
+	 d20vEYsc6wbm+MEWAKc+G8puzDGV6DrcgY0q1G90N5QNgYbYAZvMZ/ajzNWVl+s1z8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798033321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798033322;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QhLCUDsSDMV4qu5sQLuvJ2RTGj9M5+sGWeTgsVxjB4o=;
-	b=NylSea5ek6gBFwkBEGjUYzn71WnrTxU/mQ+n/XTKSaf7wYJBFUBveyVF/1uA37pbJoUz
-	 4S0DD1aQ4FvH2bxCS9swJ2WHzAssXKEz44SN14VBuxxVueD5h+ObRFDx4p5L5WcML/FaR
-	 jVGlJV9amB/D2LtxAMJwtBiLFnv6rvh66LrfgdrMuAWodD7uhf9T6HGRa+YFu/7m6Dbjs
-	 EB+NsBKH0lny7TJvX7zhoxhY3Nu9I9OfZG1kskCssNIdKNtnL9WHJruMavnLiMXNAZc31
-	 vR8vEeUUPxw2uFD3VuQ7QjI7kY5uu79jyQIr2DZdS/68O7FiIg3F6Es745L3wXFFxWw==
+	bh=/IgL8QC2Oz7P2K2t33INFYwSI3qLNzpVe14JBzRSFEc=;
+	b=y4SV3QyphGq5Z2XPnOUnS8Ysyv0DXUVD84+4jndZsI7BqoNtWus7MrtXbQB/MPeZ45zG
+	 idazdHGseG9N3dR2J2U7XZ4HrDOhLZaomWGLmSo1Qqttd8giDCeQ7qf/UShGWBuL7mbmq
+	 Fts5bAylDDLLdtuhjGCdr06B0n/0MmUEK1sg7Kc8411p3RPG5P0UuwYYynN6bSdyzgk2w
+	 w8xUBqrQG4Tb8vZflJ7omPviASAcx1ZSikLIexBniPLN8RbMGH/4uwD7gFMnZwfTFYnhY
+	 pYP3KkGPq1scRlc0bLdyvXfSOAsSGrHOfQ0sY1Acrhash15bUthXD12tG19XOZ5/Udg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2mKNYiA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJKwdxjH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2197F606A31A;
-	Wed, 23 Dec 2026 13:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B713E606A31A;
+	Wed, 23 Dec 2026 13:42:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2mKNYiA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EEB71F000DA;
-	Wed, 23 Dec 2026 13:41:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJKwdxjH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30CA21F000D9;
+	Wed, 23 Dec 2026 13:42:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798033320;
-	bh=QhLCUDsSDMV4qu5sQLuvJ2RTGj9M5+sGWeTgsVxjB4o=;
+	s=k20260515; t=1798033322;
+	bh=/IgL8QC2Oz7P2K2t33INFYwSI3qLNzpVe14JBzRSFEc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J2mKNYiAGzmNFiE31duTs8iR7vBULy0QdKHYHUdwfiP+x0P9m+isU6gmmTeuIeD4E
-	 v9qvzQLf8gG0EaNQH/ixHU9nCC5+moXDpNo57ruIwqfKt6Z5V446lRHAixlzvjy9Kb
-	 /+vJ14ia1oJFeLSVYHmfWx3byUz5oA9GHIdAAn/UyE6DmtJSi7wc+bw88JjWUkIN1o
-	 3l5W7cSdvlzvXMU1p1EFrPkeiLMWqrOCM4eMswWgK06EhWIcQHkwI4GltVd6j7a/qa
-	 DMHsWnGTL5NMejHfa+Xv5tB95DMOKYdkKSlC1t939oib/aZDeHFt4JZZq0XDQht9kn
-	 +s/IxejQzSAgw==
+	b=TJKwdxjH75g1QbDvoy5xV0Bd46+XvPxeafB+OUATRZ1y5yUVth3Eebox0vMIkITDs
+	 EHbhDEwVL57IfPbRdf+EOuX35XWqHp5edRL8P9jK20hrHkw5nno2wLsj8x+5AFxk48
+	 4Cyw0UzA9Bhw4kAQajGauPyOrAKQaqw5wWBrrlKDHDzsgCyTOl2zZx0N971MVrBy8N
+	 QVM6jyD5qvQbADW+dUliZATQC6Q7D4URegvk3eaGEHVjWL2GRlHhlETGfwAC+3zXWT
+	 6hilMr4eUwXSpcvpBx8nM6DnCQ1X9VlC70UPdoVP5H+QI+Ms8de37eREjlB53080Mq
+	 rLb9T2vq0PJfA==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-staging@lists.linux.dev
 Cc: linux-mips@vger.kernel.org,
 	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Subject: [PATCH 1/2] staging: octeon: skip ports disabled in the device tree
-Date: Wed, 23 Dec 2026 14:41:54 +0100
-Message-ID: <20261223134155.26752-2-kaloz@kernel.org>
+Subject: [PATCH 2/2] staging: octeon: set the port device-tree node on the net_device
+Date: Wed, 23 Dec 2026 14:41:55 +0100
+Message-ID: <20261223134155.26752-3-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261223134155.26752-1-kaloz@kernel.org>
 References: <20261223134155.26752-1-kaloz@kernel.org>
@@ -61,32 +61,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver registers a net_device for every port the interface helper
-reports, whether or not the board wires it. The helper reports two
-ports for the CN30XX GMII interface, so a board that wires only one
-gets a second, dead ethN. Do not create a net_device for a port whose
-device-tree node is disabled.
+A DSA switch whose CPU port names an octeon port as its "ethernet"
+conduit is matched against the net_device's device node, which the
+driver never sets. The switch then defers probing forever. Set it to
+the port's node.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- drivers/staging/octeon/ethernet.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/staging/octeon/ethernet.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/staging/octeon/ethernet.c b/drivers/staging/octeon/ethernet.c
-index 8b519b7b4585..daf032709286 100644
+index daf032709286..49de6f4cd1aa 100644
 --- a/drivers/staging/octeon/ethernet.c
 +++ b/drivers/staging/octeon/ethernet.c
-@@ -847,6 +847,13 @@ static int cvm_oct_probe(struct platform_device *pdev)
- 			priv->netdev = dev;
- 			priv->of_node = cvm_oct_node_for_port(pip, interface,
- 							      port_index);
-+			/* The board may not wire every port of the interface */
-+			if (priv->of_node &&
-+			    !of_device_is_available(priv->of_node)) {
-+				of_node_put(priv->of_node);
-+				free_netdev(dev);
-+				continue;
-+			}
+@@ -854,6 +854,8 @@ static int cvm_oct_probe(struct platform_device *pdev)
+ 				free_netdev(dev);
+ 				continue;
+ 			}
++			/* A DSA switch finds its conduit by the port node */
++			dev->dev.of_node = priv->of_node;
  
  			INIT_DELAYED_WORK(&priv->port_periodic_work,
  					  cvm_oct_periodic_worker);

@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798005247;
-	b=NFA0dvwJIGV5jPRoASnAX7YBjQI5uJquNv0kNDydwo3sFnRo3mKFU0Qrl5fmMHc4KlTI
-	 0EuCAsnhmq5hBJKZffA26i+O+y4mlWrO8FhvZIREgo1+6jvxrIoFnHtFoGwyLrPHZKyUO
-	 EjpZQV/2QUUUDAtgAPv/ppatcvcoD3pePNp5SO+yZX+5SjjUmj0w8Gt1ppJShDwlOomJZ
-	 /9G0yERQoYrlMSnszrSTR5mxUaWY47cIHUIgY8I5ZONh8nIlUDPsbiOq2nCguSLpOVVAe
-	 LE3zIxA1kWzu48SUXWJjBqFDHsNZBrlQ+QVVsfb4AaUAkD6biaqbyKBkpCpdyhJR2mA==
+	t=1798016902;
+	b=dN2gy/0Laj6UC0XOiUIerJK4MaP0BR+mvxr4j8qcWpKKx2pPnpC6SUQ8HuYmNhKLzP76
+	 rf1TeP3Hb0kD/sxuDD6QS+hKbjJzowo17ntu0Loggk8+epksu9bPSPEoZxsOz+g2HNWzc
+	 Y73B8JdNF1XW99/+MfGlwEGeSdMDsq4fcX7gtGBZnOfcF2uxwcqmFPdTMJDez3Mxw/BqK
+	 Vn2FnG+t+Q4HF/Azo8fkTU1vcSzCEebGe6v6Tpk4EFdHjxyCqe2ugTrWYuUdaI/xUOZ5O
+	 iAYz0y6ECDfnDfLUpBKts0MyW87EKxl6Jxb0Gh4AZPxxIrckfOAgZenOX234ZHVituw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798005247;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vrGI2jAV2Z0cFsrWrkXYwxeWDxsB7IwI/XR3AjUQ+d8=;
-	b=s5PaEjLDDNPaz+2xyQXU8hQ+2WAswr3/xo1tAKzE5dvdpVrPo+0niXeGfO7B9p0MeNA6
-	 6ubrCj5RlqjDDCabb46+FtJcpMXZS9CZNZJGIDiAr96miNN145+BzlfAOvtI+EBk9S0BH
-	 OR+kz5T8/Fjhfhg8LK2PXh1iUCbS6jreAw2v/g08r6Ddb3DHpS7xsbqNX/YDc/43+bkM7
-	 aMun9v7tPMYv8rEac04xnxlQ8jPy0AHyjBMIQ7AryWpXTIbQdy4wvGXFsf4zlAv5OcBmF
-	 8XWVhuYbRSB8UAxF1p3VMjNP6PG4XiIJW5ZeJCI3L8K3siVFNYD6O2grWDc1SF/3z5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016902;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
+	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=juNNxAkFaez4fTaEHMb2+k1E3vgy0Wj/Tdo4CIzCj3M=;
+	b=0BUjR42UL7GIHlnGrIwgkMrdmnJqBNjVX9ZwwYmW3NDpBqZRbM0Z09kY+NXuoNlGyl2p
+	 iJhN+nXJc85IERHwovq3KAt2ZPbS8rZY6C+6db0/gnmcuvcP+QA7pPjZ/93dEQUcaOXZn
+	 LIZmRAdFQi2Ude5PC5Azm7ThK/PydM+O6gil6bMuHCWMramoqJxLfVjOAyjqadsro7ptP
+	 vNX0d82lFr1f2oqnFHfj4h6FfcuisBAa44rgXxuUL6HBK7Ug4m6gMDG6DfvyWrZGe8IqT
+	 Jxrmsynv2cS1L/J8kDCFNpl0V0agYQJScX8Hfzvb0HqociT6yUJVisl3LaB/pDNaO4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7w7eUvK;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JXAaxvEm;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2845E606A334
-	for <linux-mips@vger.kernel.org>; Wed, 23 Dec 2026 05:54:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2845E606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C3B606A33B
+	for <linux-mips@vger.kernel.org>; Wed, 23 Dec 2026 09:08:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C3B606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7w7eUvK
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f59f770a06so9403065ad.1
-        for <linux-mips@vger.kernel.org>; Tue, 22 Dec 2026 21:54:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798005246; x=1798610046; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vrGI2jAV2Z0cFsrWrkXYwxeWDxsB7IwI/XR3AjUQ+d8=;
-        b=Q7w7eUvKjg9FTh2ZUqSKfrpsc90pNOU5xzpwDSkpGy07ZvZyDEqYt0MBIhYegeSM/C
-         3kpAIJi8OlKpab7myH88iMVJPiZCk9ZhGufHe7v/MK8NSvR3YDLfPsJ3qpen/XsFsqrp
-         652OHBMXeyzhFBCrFChyA9YTO3GeYnHImWlR/UqDLwUZkVjjltO+rMhNaXyf0UaZwAwl
-         0A9uUiwRnsQa82zVzLWn9PNXYsSA2cHDToxL4ivaSadzN0Ouhire1a6eKZNK0Fmfkdly
-         60L6J7hIhNXZkuMwfWXH+5l05pRWbVIHeZcoiqnx8ZW5lho4NSBXej9hksKMjwWDf+H5
-         r5Rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798005246; x=1798610046;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vrGI2jAV2Z0cFsrWrkXYwxeWDxsB7IwI/XR3AjUQ+d8=;
-        b=CuoKg5esvt+cJecDEzf1DnszAsz99AXX9lrAT8GAz/SmrqKoqrOlGC0o+N9XLDpj26
-         GcE89D9RUvI8wRW4eXY8uBkto211VA3HcmrOmDZ5czwVz9rsVCOYYpW3EcZPf362m50D
-         J2m/U0ODB2nM5XqURxD3v7N+KmFznTQhaWrmdQ1caauENA9bm0LyHb0jYQELvTCZIJaA
-         h1xJropQFQ+okjbzA3ToIGU8PTIvU9Dxk7LlGoBpFErZx19LkcuBiWD10lQGpGmgAPKI
-         K9121rI7Xttmq6ktm0DAPh7bYxeWnheAVsyYbe7ymzq3mOr5pj1NrtgbisMZJ7j2A6UR
-         SKmg==
-X-Forwarded-Encrypted: i=1; AL+hErHPm8LpZO0YlUx0AwSX+Kp3lcZeoz8f+hUKa9IOxQYzeiaJfGGnRhxkuNGLkNyW7Y8B6peU9nl4V2wt@vger.kernel.org
-X-Gm-Message-State: AB4q+uGV024wVtFXWbcwv3grEf/72gA43VTp3lShvqv6mz+2LbpZWgcO
-	zDhowRSNkuTOPhRf9LEhWoraiHRbDlSzTpBu37vqnzcPwm3M/JQmS6t1X64LSFNhi/0=
-X-Gm-Gg: AZFdTZdalgefc6bk1Jb3loKVQqhNkr1rOWJbVEZhAG53F02LfpG+vBsMRf3uMVctObC
-	pIDlxryZWQbuwcKxOhl1VU7yGP549pnodTX4OTU2b9f8kwq9UZ8/v7AaYSqCW5KDQVK769N16wq
-	CLsCV7FkYy2qyha+DY1MMY2XSbRS7JWOAktx7Vdhw6iW5fUQ39/gui1khxFE3lTRu+6AlrJ77UN
-	a6wRPWVwtiGmJVKqrmldqgXUCJuHF77ccBPaGtIPgTSnwM9tIDccfpWcXskjDGgJrpHsmwwNC93
-	tIjFZg/s9/iKpSVCiKE6Anst6t1pCd4sykoffvIhWTLj2wD3MZn2urdrfRytx0Ybfuy6RuFW8LE
-	8r1yvdRucEeg45DdUWOHJ0UUhZ9Yw2J4eMbhTwswi9u13SyVWxymfzMA2tj6mZVUGCO2RurHYSQ
-	9RtGF22dgikVRb77REK95fs68XbvRdAEyGVTdKumqXYYaDkSu0pWgOCVAGohbybKJQ/ob6Ig9hj
-	zNig3wRpTp/wPwomKkeJNXjIbrg/kn+Lq/0Z2qH02BpM8fHhKMwQe2CVL2Oi7XgzReFfdSRZxa5
-	VQQrCr8+EZqYV8N2pa+S5gJkOq1gILe2TPcH8Tw9gGnpdtX/KfZPO0LTXVsojQ==
-X-Received: by 2002:a17:903:2284:b0:2f7:12b2:59fa with SMTP id d9443c01a7336-2f77210dda1mr35683275ad.18.1798005246084;
-        Tue, 22 Dec 2026 21:54:06 -0800 (PST)
-Received: from dell.vpn.host.chaitin.net ([188.241.6.34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm84947735ad.19.2026.12.22.21.54.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 21:54:05 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Paul Cercueil <paul@crapouillou.net>,
-	Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	linux-mips@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] iio: adc: ingenic: request IRQ after setup and guard buffer state
-Date: Wed, 23 Dec 2026 13:53:57 +0800
-Message-ID: <20261223055357.2121652-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JXAaxvEm
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 11F8E1A1BBC;
+	Wed, 23 Dec 2026 09:08:19 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C40AE6088F;
+	Wed, 23 Dec 2026 09:08:18 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 38771103C1255;
+	Wed, 23 Dec 2026 10:07:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798016895; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=juNNxAkFaez4fTaEHMb2+k1E3vgy0Wj/Tdo4CIzCj3M=;
+	b=JXAaxvEmP/wIHcffVwHePaY305rirwmeph3WfO/WtLBDegWnDdW0TDwO7ozTRtQMxFW0B1
+	DvKHSEPa3Y4CT4FnaXzyC+99X2GzSr1cUjajJ/DcEIg7B/W6fBJrkIrsJc6yMdZf9zlzbU
+	8QySUd/xyLXAy8kB33iwiWSNc7frB0Ig9PYnBp6uIEGoRW3x/EQnjADc4jQma/czarWgnW
+	ZJdin40IvrVPNkHs6PlU6VKS6Gj7JxMy4/yS6pB4BRDmrVWWiPd4Nl3tHzkgO3kQ45ED0X
+	/H2uf9SPBUH75FyZ+xINYdcrNSzJtXX/jKMmAfAU5HwNX7yVOS676JjOlVt1sQ==
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -99,117 +58,93 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 23 Dec 2026 10:07:49 +0100
+Message-Id: <DNRZSAP0MLKP.38R5US57DCIB5@bootlin.com>
+Cc: <linux-mips@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
+ <kvm@vger.kernel.org>, "Vladimir Kondratiev"
+ <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
+ <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
+ <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
+ "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
+ <stable+noautosel@kernel.org>
+To: "Florian Fainelli" <f.fainelli@gmail.com>, "Thomas Bogendoerfer"
+ <tsbogend@alpha.franken.de>, "Sebastian Andrzej Siewior"
+ <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Paul Burton" <paulburton@kernel.org>,
+ "James Hogan" <jhogan@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Arnaldo Carvalho de Melo"
+ <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland"
+ <mark.rutland@arm.com>, "Alexander Shishkin"
+ <alexander.shishkin@linux.intel.com>, "Jiri Olsa" <jolsa@kernel.org>, "Ian
+ Rogers" <irogers@google.com>, "Adrian Hunter" <adrian.hunter@intel.com>,
+ "James Clark" <james.clark@linaro.org>, "Dengcheng Zhu"
+ <dzhu@wavecomp.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, "Florian
+ Fainelli" <florian.fainelli@broadcom.com>, "Broadcom internal kernel review
+ list" <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
+ <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
+ Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Jiaxun
+ Yang" <jiaxun.yang@flygoat.com>, "Wu Zhangjin" <wuzhangjin@gmail.com>,
+ "David Daney" <ddaney@caviumnetworks.com>, "Atsushi Nemoto"
+ <anemo@mba.ocn.ne.jp>, "Huacai Chen" <chenhuacai@kernel.org>, "Paolo
+ Bonzini" <pbonzini@redhat.com>, "Sanjay Lal" <sanjayl@kymasys.com>, "Kevin
+ Brodsky" <kevin.brodsky@arm.com>, "Alexander Gordeev"
+ <agordeev@linux.ibm.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Qi
+ Zheng" <qi.zheng@linux.dev>
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+ <9936c351-53f6-4b1a-a5e3-f4264c70a005@gmail.com>
+In-Reply-To: <9936c351-53f6-4b1a-a5e3-f4264c70a005@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-ingenic_adc_probe() calls devm_request_irq() before mapping MMIO
-registers or putting the hardware into a known passive state. An
-interrupt arriving early during probe can access an unmapped adc->base,
-and a spurious or late interrupt outside active buffered capture can
-dereference a NULL iio_dev->active_scan_mask or read registers while
-adc->clk is gated.
+Hello Florian,
 
-Request the IRQ only after hardware initialization and IIO device setup
-complete, return IRQ_NONE in ingenic_adc_irq() when
-!iio_buffer_enabled(), and call synchronize_irq() in
-ingenic_adc_buffer_disable() after masking the interrupt source and
-before disabling adc->clk.
+On Wed Dec 23, 2026 at 2:03 AM CET, Florian Fainelli wrote:
+> On 12/18/26 12:42, Th=C3=A9o Lebrun wrote:
+>> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+>> They have clocked a few hours~days each, running part time with runtime
+>> checks (to detect bugs) and part time without (to measure latency).
+>>=20
+>> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
+>> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workloa=
+d
+>> was a mix of idle / hackbench / mbw / iperf3 both ways.
+>>=20
+>>     # cyclictest -m -S -p90 -i200 -h400 -q -D600
+>>=20
+>> Please note that a good chunk of this series is not strictly required
+>> for *my usecase*. The goal was to make a read-through arch/mips/ and
+>> fix glaring issues. Hopefully others can test and report back; I can
+>> give pointers to anyone unfamiliar if needed.
+>>=20
+>> Below is a list of patches. A star means it is code I can run on my
+>> targets. The rest is all theoretical (because platform-specific code).
+>
+> I gave this series a spin on a MIPS creator CI20 (JZ47xx), Sibyte=20
+> (SB1250), Cobalt Qube2 (RM5250) and MTX-1 (Au1500) and there were a=20
+> number of fixes that had to be done to be able to enable PREEMPT_RT, I=20
+> could submit the platform specific ones. You probably need to take this=
+=20
+> on your patch series since they are not platform specific:
+>
+> MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks
+> MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes
+>
+> https://github.com/ffainelli/linux/tree/mips-preempt-rt-fixes-upstream
 
-Fixes: b96952f498db ("IIO: Ingenic JZ47xx: Add touchscreen mode.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Changes in v2:
-- Drop IRQF_NO_AUTOEN and enable_irq()/disable_irq() in favor of
-  checking iio_buffer_enabled() in ingenic_adc_irq(), as the hardware
-  interrupt source is already masked in JZ_ADC_REG_CTRL (Jonathan
-  Cameron).
-- Add synchronize_irq() in ingenic_adc_buffer_disable() after masking
-  and clearing the interrupt registers and before clk_disable(adc->clk),
-  since adc->clk gates the SADC peripheral clock in CPM CLKGR on JZ47xx
-  SoCs (Jonathan Cameron).
-- Simplify devm_request_irq() error handling to `if (ret) return ret;`
-  and keep a blank line after the platform_get_irq() check (Andy
-  Shevchenko, Joshua Crofts).
-- Drop Joshua Crofts's v1 Reviewed-by tag due to the reworked IRQ
-  handling.
-- Drop the trimmed synthetic KASAN snippet from the commit message and
-  describe the NULL pointer / unmapped MMIO failure modes directly in
-  prose.
-- v1: https://lore.kernel.org/r/20261221161034.557248-1-0xbeac@gmail.com
+I'm taking those two patches for V2 and ignored the rest.
 
-Testing:
-Found by code inspection; not tested on physical Ingenic JZ47xx
-hardware. Compile-tested with W=1 and verified in an x86_64 KASAN QEMU
-guest using a synthetic OF overlay and IRQ injection module (reproducing
-the NULL active_scan_mask dereference in ingenic_adc_irq() before this
-patch, and passing 10/10 probe and post-probe IRQ iterations cleanly
-with v2 applied).
+> Thanks for doing this work!
 
- drivers/iio/adc/ingenic-adc.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+Thanks for testing and the patches!
 
-diff --git a/drivers/iio/adc/ingenic-adc.c b/drivers/iio/adc/ingenic-adc.c
---- a/drivers/iio/adc/ingenic-adc.c
-+++ b/drivers/iio/adc/ingenic-adc.c
-@@ -109,6 +109,7 @@ struct ingenic_adc {
- 	struct mutex lock;
- 	struct mutex aux_lock;
- 	const struct ingenic_adc_soc_data *soc_data;
-+	int irq;
- 	bool low_vref_mode;
- };
- 
-@@ -784,6 +785,7 @@ static int ingenic_adc_buffer_disable(st
- 
- 	writeb(0xff, adc->base + JZ_ADC_REG_CTRL);
- 	writeb(0xff, adc->base + JZ_ADC_REG_STATUS);
-+	synchronize_irq(adc->irq);
- 	ingenic_adc_set_config(adc, JZ_ADC_REG_CFG_TOUCH_OPS_MASK, 0);
- 	writew(0, adc->base + JZ_ADC_REG_ADSAME);
- 	writew(0, adc->base + JZ_ADC_REG_ADWAIT);
-@@ -801,10 +803,15 @@ static irqreturn_t ingenic_adc_irq(int i
- {
- 	struct iio_dev *iio_dev = data;
- 	struct ingenic_adc *adc = iio_priv(iio_dev);
--	unsigned long mask = iio_dev->active_scan_mask[0];
-+	unsigned long mask;
- 	unsigned int i;
- 	u32 tdat[3];
- 
-+	if (!iio_buffer_enabled(iio_dev))
-+		return IRQ_NONE;
-+
-+	mask = iio_dev->active_scan_mask[0];
-+
- 	for (i = 0; i < ARRAY_SIZE(tdat); mask >>= 2, i++) {
- 		if (mask & 0x3)
- 			tdat[i] = readl(adc->base + JZ_ADC_REG_ADTCH);
-@@ -843,12 +850,7 @@ static int ingenic_adc_probe(struct plat
- 	if (irq < 0)
- 		return irq;
- 
--	ret = devm_request_irq(dev, irq, ingenic_adc_irq, 0,
--			       dev_name(dev), iio_dev);
--	if (ret < 0) {
--		dev_err(dev, "Failed to request irq: %d\n", ret);
--		return ret;
--	}
-+	adc->irq = irq;
- 
- 	adc->base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(adc->base))
-@@ -896,6 +898,11 @@ static int ingenic_adc_probe(struct plat
- 	iio_dev->num_channels = soc_data->num_channels;
- 	iio_dev->info = &ingenic_adc_info;
- 
-+	ret = devm_request_irq(dev, adc->irq, ingenic_adc_irq, 0,
-+			       dev_name(dev), iio_dev);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_iio_device_register(dev, iio_dev);
- 	if (ret)
- 		dev_err(dev, "Unable to register IIO device\n");
--- 
-2.47.3
+--
+Th=C3=A9o Lebrun, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+

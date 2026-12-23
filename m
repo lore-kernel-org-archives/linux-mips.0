@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029516;
-	b=iWOdLWmIPpUf3c+B5pYITqAt0yD/EzhEaO3TbRYcAfQVqeZotOL8l0th/y/0s9mxTC+3
-	 ozdiBedgG6N46B7MqE1GTty3n4FEqOC1OsBvDBM2GO3GgoUqnltNbWfMUbqCZs5jUuApa
-	 xTQ9aQH4IMJVIEKDCV4s+TkSZrsyTJNKSzdglRe4mjfF8mtLLQijgB1b/0PhNGXUJ4j7B
-	 PZxmB+ZzfWr8HpKErBd6d3PrNwA9zZN5+SJQwm7icygPv+1WKQtsJWz2Mswp7FrADQ6OY
-	 M03Z9qCvhCmmmINgjq4VM82/2gnVmCuItLsZfP1UxW7VKJ00awD3LSOKa0hwcUlvN+w==
+	t=1798029717;
+	b=dInAoG6NhHQOrQV2SYwIoT4yo4H0prKqHQP1D6HMFERtA1MNhE62QFRft5Uy0GPg7vUn
+	 Bch+Fz5ylWVXNnCxCCbD62tux9ydjRIgeNJC6F5G7hxJKW8Z/8oyJ9lCa4w95BAjOVqiA
+	 DxTz1leGm3AqTj+Z3kmgDAwm5vXvZDUr3P2HEmEiOXrP7TxlzvLs94TZ6r74I9I5mAmND
+	 CP6Wr+aRiMNGKU3GvCke3sL1QqbJGYikw+cqz+0KmTYWwxfssNa0kGmpuf8bwNmxoooWn
+	 +YOQVjBxoNUSJdu/rOAnglfY3JOyF6Om1wrzVJjQVSo6qCBw0DIQHpuGAWkQkD8jiBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029717;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y984BOa7G5JfmyHmxZMwpge8hcToPjJBFBDzRFvhtEo=;
-	b=RE9Oku6Cv+OjJmOl9LZXq37kGt0sjYoi4sfOOXQ1+rF50P6Efpw5DgZx2u5alM8k9T8f
-	 0ZYDXoW92wynliWxmCXz2ejWGSweekcLmMZqsC5E52QwcG6Cikg6tzRQ7HpRzz5KPE8y/
-	 BZGH6P6MwUVGJT6bQ/PV2um1KaSKdoid8WARTB/O8zHdzm4raMLsNk/chf/vHOeel5JTv
-	 sG7Gj+CXAMv3dnununHbHXbwql8Rg+uzPBlDQ8Ao68WKaxikuUHIsRFRQnuFWEAj5WAPR
-	 YO59NrgY1T5hnpYIbNSiwlKRE3TfuHixTa8pDDJYUmQlfQsDFdZlKJ6XnZUprLrAbpQ==
+	bh=BMdJsXRCEFGwrFt2syQzMyB/eXivgaGjSXKdOxGpA1I=;
+	b=qnSll0bOHhCIr24ny90wPPM0i9zCle6QyFvjupK8hXw0+zac2aeaKFnfILjsf6nOQmiZ
+	 2X0g8x7JZIVWHCpqbvA6tnmnRIh4qL8IHOvuL1dMK8tfjfL5u9SYCVsGNMulIg4w0sXEJ
+	 Hm8wPGajrkp6clXWqXtyw85so0M1N6ug/bGPWEC7d8Fs9YwufiasLXtkbDVU1ejMwAflC
+	 ctRSe2Cy/5aPRauScSY9VjLrP/TQjzyEBMjGoWDsn7rZsldzRWZnavERavUS9N2LZX443
+	 bx/hqOFKX3bWD5EUo/GwIgUiaiUwuO0DoEMN6+tcP4bJEBc9aHj/jLxaY73Y55KXctQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPGUL4qC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bp8VX+ES;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30069606A31A;
-	Wed, 23 Dec 2026 12:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D31B606A31A;
+	Wed, 23 Dec 2026 12:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPGUL4qC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D79821F000D9;
-	Wed, 23 Dec 2026 12:38:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bp8VX+ES
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422B31F000D9;
+	Wed, 23 Dec 2026 12:41:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798029515;
-	bh=y984BOa7G5JfmyHmxZMwpge8hcToPjJBFBDzRFvhtEo=;
+	s=k20260515; t=1798029717;
+	bh=BMdJsXRCEFGwrFt2syQzMyB/eXivgaGjSXKdOxGpA1I=;
 	h=From:To:Cc:Subject:Date;
-	b=aPGUL4qCKvu9IRC7QU0CLQlYRYNHHJ5DOlooxSYezqr2obuvalkSO+7IEMeXy4R9R
-	 +4T+8E6gOKjYzqYj8otXjutMCmJkam0oEZ70tYaWRsgBzDRHIO3MZas3EggeG4V+O1
-	 U8WMTyLo6gnriLnEsasGEVxJQaVp5VIFFv6ybkCTY55HNH0i+EKqxXkFxc2AwY7ILt
-	 AK9fZmjKgCIZaD6joCaGo9h2y3Y3rLze+oymvVf+hp5OVT12DQ4UV94Qdn56ch5P+s
-	 1U3fgkW8BNZY4pidB20o3qn5tIqFxTMOodTD0eVuYYl6ecPy/zHIJc2d5Uju6SNGUd
-	 kFbfNx98yL2Aw==
+	b=Bp8VX+ESR9UEw9opSL1H0SpCQJ9K2ioYRBOVF0pXfYwTSgRWnU6uqKA7HEwkPVcA0
+	 FNhqO3w0wGVXyiASfz2oXpcZw3StZd1dJeQ5bGG6OYLpVhU9vs6zxGHxNb2DaRMD4u
+	 YrOev9jbwKe00G1FEBnfh5xu51ZSuQ7jZHWJRCcY0RA8yjl8OcpaSCUvua8MdnsqYX
+	 KEaOiy5hxaqLx8lIgdE+7iqTQW+eTK5LRSo2q3LB58hBDc/4e6nKSWlgcha0oRXwK0
+	 cYysYgxgxws/Xlvbe+57UASNDTZPM3f97gsDAZgggtROuf6nXDAc+ZWnJjIzy9eo77
+	 cOja5JnpGVtag==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Huacai Chen <chenhuacai@kernel.org>,
 	linux-mips@vger.kernel.org
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] KVM: MIPS/VZ: Refuse to run a guest whose FPU cannot be hidden
-Date: Wed, 23 Dec 2026 13:38:30 +0100
-Message-ID: <20261223123830.13763-1-kaloz@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] MIPS: Keep emulated FP condition codes on R6
+Date: Wed, 23 Dec 2026 13:41:51 +0100
+Message-ID: <20261223124153.31917-1-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
@@ -61,45 +58,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the Octeon III CN7020, guest Config1.FP still reads as set after KVM
-clears it, so the guest sees an FPU. Unless the VMM enabled
-KVM_CAP_MIPS_FPU, the GSFC handler strips Status.CU1, the guest takes
-Coprocessor Unusable on its first FPU access and hangs.
+The R2-to-R6 emulator keeps the condition codes of emulated
+c.cond.fmt in thread.fpu.fcr31, as the R6 FCSR has none. Each save of
+the FPU context, and each signal frame built from the live FPU, loses
+them, so an emulated bc1t or bc1f can branch the wrong way. busybox
+sleep built for MIPS IV or MIPS64r2 never returns under mipsr2emu.
 
-Fail KVM_RUN with -EINVAL and a message in that case. The check reads
-guest Config1.FP back from hardware, so it only fires on cores that keep
-the bit set.
+Patch 1 keeps the bits in thread.fpu.fcr31 when the FCSR is saved and
+leaves them out when it is restored. Ptrace and core dumps read
+thread.fpu.fcr31, so this fixes them too. Patch 2 saves and restores
+the signal frame through the kernel copy when the emulator is enabled,
+as EVA already does.
 
-Fixes: c992a4f6a9b0 ("KVM: MIPS: Implement VZ support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- arch/mips/kvm/vz.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Tested on QEMU's I6400 (Malta big-endian, Boston little-endian) with
+mipsr2emu. Pre-R6 test programs that branch on the condition codes
+across a context switch, a signal handler and ptrace fail without the
+series and pass with it; with patch 1 alone only the signal tests
+still fail. busybox sleep hangs without the series and returns with
+it.
 
-diff --git a/arch/mips/kvm/vz.c b/arch/mips/kvm/vz.c
-index ccab4d76b126..d9532e432b1f 100644
---- a/arch/mips/kvm/vz.c
-+++ b/arch/mips/kvm/vz.c
-@@ -3252,6 +3252,18 @@ static int kvm_vz_vcpu_run(struct kvm_vcpu *vcpu)
- 	int cpu = smp_processor_id();
- 	int r;
- 
-+	/*
-+	 * Some cores, such as the Octeon III CN7020, keep guest Config1.FP set
-+	 * when root clears it, so the guest sees an FPU. Without
-+	 * KVM_CAP_MIPS_FPU, Status.CU1 writes are dropped and the guest hangs
-+	 * on its first FPU access.
-+	 */
-+	if (cpu_guest_has_conf1 && !vcpu->arch.fpu_enabled &&
-+	    (read_gc0_config1() & MIPS_CONF1_FP)) {
-+		pr_err_ratelimited("kvm: guest FPU cannot be hidden, enable KVM_CAP_MIPS_FPU\n");
-+		return -EINVAL;
-+	}
-+
- 	kvm_vz_acquire_htimer(vcpu);
- 	/* Check if we have any exceptions/interrupts pending */
- 	kvm_mips_deliver_interrupts(vcpu, read_gc0_cause());
+Imre Kaloz (2):
+  MIPS: Keep emulated FP condition codes in the R6 FPU context
+  MIPS: signal: Keep emulated FP condition codes across signals on R6
+
+ arch/mips/include/asm/asmmacro.h      | 17 +++++++++++++++++
+ arch/mips/include/asm/fpu.h           | 18 +++++++++++++++++-
+ arch/mips/kernel/mips-r2-to-r6-emul.c |  2 ++
+ arch/mips/kernel/signal.c             | 19 ++++++++++++-------
+ arch/mips/kernel/traps.c              |  3 ++-
+ 5 files changed, 50 insertions(+), 9 deletions(-)
+
 
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 

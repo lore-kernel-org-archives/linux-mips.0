@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029720;
-	b=m/RjvF+8ptE66DkEzuaLjA/IebOxB0GPzaV60+PtLZwnblSSPdKve8h5GAJQJncdPXu7
-	 45+p+a8Bts7G7LBh4/+9EHIxObMm09wWwIZtBXKppndCS2MSufO48IvdOna5XGZUTU860
-	 tcZfCKHamt4cHOonsK6v2d2ea2CRQgOa48t23V4MIBmGCobuvy+3qeRMZBiOBdMojGzFN
-	 i7ycG6xwIhmhF9zefgiYD/HDSvO8Lq8JpOhhv0zamjZ4lORanLzjP5c35oB6SUAbBEfqS
-	 SdjuFxIkbuCtT0xKEp3cGMvcOuP78rqpMYZYEyHeG0GW9P1luTtEUn2o+HCCHx6PCjw==
+	t=1798033319;
+	b=rBkjCFnA43NfSVg0eCYZovqAKSwJDpvfB2w8scChi4bATkrHLO6QRkVAMdBYXp5fDxfB
+	 6Fh898sJhwmxJImf6tj56xPUdPw3nDdmqEKKFRfvE1T3PtkMSmmu3mfJ3ssmWfRXl7SzF
+	 0/dmi01xbuBl0UzTMKG+nUoLcgtj9Sh8ELYJYjafSvczZNIZ0E/n/2ua+n+SECZxZCdAx
+	 S7m9EESqothNBsUpwY083/X4efUnDbXVUnFck2UD3mNaJIga8fYBrWgRTwyrkpbcJt0We
+	 ljsx3Lsc9+n3a2NoQHdIfQ4gWpuRYX3R2rLzxM1YkoesFJEGUhZovfknOGAM8+gWr3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798033319;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GjVm1IeRBafZ9r1bdJ0jd1YwckU9OyXHz7fp2FsRmNE=;
-	b=Rk1/+aE8ho3MATmfD6Cc8u5t33lRmiqmdAreGdgQSAtiHg/Fc5/tjIz9NcTEHngCbWGQ
-	 kwYYbxf9FDgfixYwODIid+l4m6tTweu/dm4UTwv7Tx1EaZXfSdRZTP8MgVCRrl+N3Tg7A
-	 1fxMddUFxseQb69mN9mpsHzPn5jOg7C/EGFx4/96TdX/tnVV4diymBE5E7vw0kIVJ8Cik
-	 tGIlhQf4gSC/BwaCWN/PjeznIpA+R0zLfx111d8DNV77Iy07XtldVyrLdQM26smNlJhVu
-	 nsGcpgkcJ06tVCzmCvJfnAst60IqWR5hUjIBxB7VmoADeyohuRWGRcR5K5+zWKhj+gw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=nePZ15tYhl3z5FdyRyoJVZJAoNNgCNDe1MGnV/Pz6b4=;
+	b=bSf01jSDxtGkWa7lA48fh/uH+craKO6eYVbmQIsmilmUDQntyF7/ri3XSiu/gZHveoGe
+	 aV1Dd5tcl2ELuXwbqtlMml3GMNWmlov5EG23jqpWKkhHZt2FKvIiHdMDfjXwsodMxA9aG
+	 h8czpvBfhkP/wNEFaXgQMJqhGVeLg70bZz7h/l0PaK7+aiHIuHmCKe1kaW065hhKixEQk
+	 plfv0yDr5Z/QV+aUzTGB7gs6He3gUbFnQlGbU+u5rgY1HW4mYCHSdHolxWu2rVW1k7I2L
+	 fJEAQwZfbSTMbqidRfmm7lnxjTnge3ehHNsfJucjxBSyoCGTxIyKRMaX05LawhFwMmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gve28hT9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajzAoKij;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B6A606A31F;
-	Wed, 23 Dec 2026 12:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB76606A31A;
+	Wed, 23 Dec 2026 13:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gve28hT9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 679161F000DB;
-	Wed, 23 Dec 2026 12:41:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajzAoKij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B04251F000D9;
+	Wed, 23 Dec 2026 13:41:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798029720;
-	bh=GjVm1IeRBafZ9r1bdJ0jd1YwckU9OyXHz7fp2FsRmNE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gve28hT97Xqyl7Z+CYECIpxb/dX0VJCsjw4SjsON6HoRkGMZ5m/lp0a5uGf995JZN
-	 A0R3R4phSu2bB8MFQI5SWmG74ryDX7qzxBjeioGdGpNC9n0Mya9Dv0TKwI0IhlutEc
-	 hk1J4soOvOiRFViBj0AXoeyke8GpW8UlCOQinEKyrTO28ELa+xaGga3DF6urHgd6hZ
-	 u50LOyAfGC1HBOBOB0eSkcW0qDd9yUQEaDppvs1fYxYFT0bKuVyE/yy1S3ugm0LLuY
-	 ed27E5EOe0XNtUlKDriTlqxrn89bd6ApBCUqrOwYwp+JJSomp8m/wmgIIkrVRzHI3K
-	 mXoIpjdYfR+VQ==
+	s=k20260515; t=1798033319;
+	bh=nePZ15tYhl3z5FdyRyoJVZJAoNNgCNDe1MGnV/Pz6b4=;
+	h=From:To:Cc:Subject:Date;
+	b=ajzAoKij9S+UG/c/GgrcgUU2f9+WEe6gijmaANcHnshmeMApT97rOxWr+d307jCFO
+	 xHLHHQjV8fRRljgbu3h9GSClHAlZ/UP7kOS8giabSee80CR/A9T5/EJKDK0Dh7OppC
+	 lUiNiMTuALkyGVowHWSkCpVbk8AgQWk8ZyNnBX3O5/BttyKkl+oUgFeCkUAjq08j6B
+	 BUKd8GqmctxjfKM51IZjgc4MOTDZg5v6QDtxTny2WLR4T6ZPCMZZY+CugK03A0Fs2Z
+	 3E+k7K9dXloLWznPQN1LZx7Ybqp55LFaYcrbmSVNDqpaSP437bj7SNGjcQc5UPqsH/
+	 MDG2IbFYwA9Hw==
 From: Imre Kaloz <kaloz@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	linux-mips@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] MIPS: signal: Keep emulated FP condition codes across signals on R6
-Date: Wed, 23 Dec 2026 13:41:53 +0100
-Message-ID: <20261223124153.31917-3-kaloz@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-staging@lists.linux.dev
+Cc: linux-mips@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Subject: [PATCH 0/2] staging: octeon: use the port device-tree nodes
+Date: Wed, 23 Dec 2026 14:41:53 +0100
+Message-ID: <20261223134155.26752-1-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223124153.31917-1-kaloz@kernel.org>
-References: <20261223124153.31917-1-kaloz@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -61,69 +59,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On R6 the condition codes of emulated pre-R6 FP compares exist only in
-thread.fpu.fcr31. A signal frame saved from the FPU has them cleared,
-and sigreturn into the FPU leaves the signal handler's condition codes
-in thread.fpu.fcr31, so an emulated bc1t or bc1f after the handler
-reads the wrong condition.
+Two changes to cvm_oct_probe() for boards that describe their
+Ethernet ports in the device tree.
 
-Save and restore the FP context through the kernel copy when the
-R2-to-R6 emulator is enabled, as is already done for EVA, so that
-sc_fpc_csr carries the condition codes as it does on pre-R6 CPUs.
+Patch 1 skips a port whose node is disabled. The Netgear WNDAP330
+(CN3010) wires one of the two GMII ports the interface helper
+reports.
 
-Fixes: b0a668fb2038 ("MIPS: kernel: mips-r2-to-r6-emul: Add R2 emulator for MIPS R6")
-Cc: stable@vger.kernel.org
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- arch/mips/kernel/signal.c | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+Patch 2 sets the port node on the net_device. On the Netgear FVS336G
+(CN3005) a BCM5398 switch sits behind port 0, and DSA finds the
+switch's conduit by that node; without it the switch probe is deferred
+indefinitely. The board DTS goes to the MIPS tree and the BCM5398
+changes to b53 go to net-next.
 
-diff --git a/arch/mips/kernel/signal.c b/arch/mips/kernel/signal.c
-index 4a10f18a8806..5e606b71e584 100644
---- a/arch/mips/kernel/signal.c
-+++ b/arch/mips/kernel/signal.c
-@@ -37,6 +37,7 @@
- #include <asm/cpu-features.h>
- #include <asm/dsp.h>
- #include <asm/inst.h>
-+#include <asm/mips-r2-to-r6-emul.h>
- #include <asm/msa.h>
- #include <asm/syscalls.h>
- 
-@@ -341,10 +342,12 @@ int protected_save_fp_context(void __user *sc)
- 		used |= USED_HYBRID_FPRS;
- 
- 	/*
--	 * EVA does not have userland equivalents of ldc1 or sdc1, so
--	 * save to the kernel FP context & copy that to userland below.
-+	 * EVA does not have userland equivalents of ldc1 or sdc1, and the
-+	 * R6 FCSR lacks the condition codes emulated for pre-R6 code, so save
-+	 * to the kernel FP context & copy that to userland below.
- 	 */
--	if (IS_ENABLED(CONFIG_EVA))
-+	if (IS_ENABLED(CONFIG_EVA) ||
-+	    (IS_ENABLED(CONFIG_MIPSR2_TO_R6_EMULATOR) && mipsr2_emulation))
- 		lose_fpu(1);
- 
- 	while (1) {
-@@ -403,11 +406,13 @@ int protected_restore_fp_context(void __user *sc)
- 		return err;
- 
- 	/*
--	 * EVA does not have userland equivalents of ldc1 or sdc1, so we
--	 * disable the FPU here such that the code below simply copies to
--	 * the kernel FP context.
-+	 * EVA does not have userland equivalents of ldc1 or sdc1, and the
-+	 * R6 FCSR cannot hold the condition codes emulated for pre-R6 code,
-+	 * so we disable the FPU here such that the code below simply copies
-+	 * to the kernel FP context.
- 	 */
--	if (IS_ENABLED(CONFIG_EVA))
-+	if (IS_ENABLED(CONFIG_EVA) ||
-+	    (IS_ENABLED(CONFIG_MIPSR2_TO_R6_EMULATOR) && mipsr2_emulation))
- 		lose_fpu(0);
- 
- 	while (1) {
+Both patches were tested on those boards.
+
+
+Imre Kaloz (2):
+  staging: octeon: skip ports disabled in the device tree
+  staging: octeon: set the port device-tree node on the net_device
+
+ drivers/staging/octeon/ethernet.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+
+base-commit: 75ac49dbd67ae4054bc6e9ec7174b1fa9f0372b2
 -- 
 2.47.3
 

@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034216;
-	b=FH/YSArTO9a+8c3pIe9I+3wxmVf7tkOIOK9YZ2m7Eax/KaE1gPQIYCz7E+qzlW2t0Sc4
-	 0a2NTT4Clp3LajujFXJZl4oKl9X5YpygrJ3nfn3Dj1/wsymINNPfIXVTWzrodkWOP/DQP
-	 X8NNOkkZGubFm17bf6CVxLbq1NHKqJpPQKNGlZK7UMbv/62BpUJXTtYjpHP7zwGKjt2Vb
-	 R2QsMmofmlh03nE7NgH11kInCmmkkjJsMY501Aaxkdeg8Zm4LdpDZhgkmwwo1HxhreCIg
-	 CoUbwy8t230HTp1kmb5m1rdhnS8wRUaSsYdVlXlzKJMJThe5mbkyN713fL4Li/i1xSw==
+	t=1798034303;
+	b=WczQ5WZzdRv0fK6uR8Z66Ol8FkUb5v8PFvg8fZqGRwZWRpIiXKnN32RX7CU6rj+L7eqM
+	 YhW0WMjYDH90Co30UbRVAyDXhI1P4hXOMK7h3enJURTcKCIdEd59ldXCwsRb0Sn0HxA3Y
+	 rflzt6NW95Gw+C5nrclKSr3LkCEfbdeBUF5Wm3QkfZsq7yjK7kOxzAVZguM1uueROc2Nq
+	 xsjo0Qbh3bdl7ddFMKjgUFoPmlLRu9AqEdrOTw0c4obhDJGZt5BVKukfGE8mEBbYu07Lg
+	 mf8/VmYRx20FaI1XVMkLX5ZfIpe1v1+8nLwJeRx3mvEeC58K5/NXnSayiHL0NBOuB2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034216;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034303;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wCWgUjho/TYquGWE8f+Di84YvYQiWunkhTTYQ7+H8ew=;
-	b=A6HMODXHMsdhyfvDw78W6+6W8g1YM1ewVwQWbV/DDb1udMH8qKkFKrn5vdkapweaM02q
-	 bjpX+19W42awjXh5k/t5NJZu0EoqwF7HcBlN7vSBHfZWsEiuJ4IciL/+T4XBi6AQ2Zr8t
-	 hz0b6rCEWe53dBv2es8e4WM599uRT8YFb0UViqQ/GMkWrIKBoddYURPb4qi9B2izNy2qf
-	 Ft7BXWxXRL504RhXbrN3VSdQGkhuSUU7iOBmTHpRpM/d3QXWt3wHldqIspKxmuLc18LnF
-	 tD2uYNXoRQsu863u4yQB9baS3iQ9GGRON21Pg8101Xr9NntGTl2vPr3xIFg+JD48ASw==
+	bh=Lq1IapzviGBAHqpsK/AqbfF8BKuMsH8y/4ZK0BVpDOM=;
+	b=nr6n/eDik6i8UZ40/xLcsc7ErnKq5eE1PczRDVWPnbiml9bQ7n94/OnKxDw+lEw51psy
+	 mhFpur/7iMkgNBR+KZwlN6H3APu4+yTIIpn30zQzV6vXUUsXmqtSUl6uGaKA5DuSGlsxH
+	 5R1uFKY/0Cc+6D1EjPDfEoscOokZJ3VIyDnTJGlU19wbUrDEd7woGZuFjnNbVxkxmB3SI
+	 VEUsG/LzCC33ToIX2bKEoC0ZZO430hcEYv5jcNctH8NifEpHAowbChenF+Sd1ifFVzWNR
+	 r8XmzTWdJL6m11OK6uMSFEAJyyiGfAyd8zjjkLWkrb3+Z/5znTbgNyaIFmPiIFhlS3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnAwjOaM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8ZjgMZW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B45606A31A
-	for <linux-mips@vger.kernel.org>; Wed, 23 Dec 2026 13:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D25606A334
+	for <linux-mips@vger.kernel.org>; Wed, 23 Dec 2026 13:58:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnAwjOaM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69811F000D9;
-	Wed, 23 Dec 2026 13:56:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8ZjgMZW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1A61F000D9;
+	Wed, 23 Dec 2026 13:58:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034215;
-	bh=wCWgUjho/TYquGWE8f+Di84YvYQiWunkhTTYQ7+H8ew=;
-	h=From:To:Cc:Subject:Date;
-	b=HnAwjOaML4BFwe5D8XitrTuh495REyCjsR6SOP2jZsjHkFWuzeeCyyuU2spvRotuF
-	 MXIsfNySLGhFBsVcr7WaGGGZLcrtvFCoEQIGL0efS86foWwdSLnXgolB/GqFUNpjdR
-	 A2XIAwO+4thiCzLsSPt4kAkIm8Lv7Mq4JSMWB1qyvIs72Y/zHHI+3nRftzi5VsKKx5
-	 +lN1yUFOBjKnlVnHNas0MI9J9kFJ23W6YVugETx84uFvT65aYW619PMe+dxkOg5gy4
-	 DWcBK5Nmqp9qkjVqcm2XLIrBhBVw9u+o0zZzDmuAbiyizBgUmk1RVvOBr7XN5oPn8o
-	 xWJBrtU4yH75w==
+	s=k20260515; t=1798034303;
+	bh=Lq1IapzviGBAHqpsK/AqbfF8BKuMsH8y/4ZK0BVpDOM=;
+	h=From:To:Subject:Date;
+	b=D8ZjgMZWhp7ZwJVHCwQjYu7jP7djcJ2MU9jHI6P89NSL/stX640cBsHS83XwW3fn5
+	 NZ61dgkb0eFVE6r9F1qk9/evU/L/Gq+SxqWvLXsQKMOaB5rd9tyxP7u0vJ7a0RgvdI
+	 h16w72HVRTPajs00xHbrKiAKCgqbhemQFw8IjrJZP3SrT3lDqCae8evEFcQzfACXgo
+	 4wyJ+xjRiqu+7ows/Cq20lefuWiDWdOznVkFdNd4xPSo3e3eZIyU7K189VSI9PjO1C
+	 WWrrfVnQqvMpct0o+j7nKb6ZNiVTwm/hlge2Z8LjK0YqhnQisCbx2luB8HclUkL0a2
+	 0T+zljhx5iaUQ==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	linux-mips@vger.kernel.org
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
-Subject: [PATCH] MIPS: Octeon: Read per-pknd PIP statistics on CN68XX
-Date: Wed, 23 Dec 2026 14:56:52 +0100
-Message-ID: <20261223135652.18600-1-kaloz@kernel.org>
+Subject: [PATCH] MIPS: Octeon: Unmap the watchdog boot vector before a soft reset
+Date: Wed, 23 Dec 2026 14:58:20 +0100
+Message-ID: <20261223135820.28987-1-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
@@ -58,82 +57,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-CN68XX has no PIP_STAT*_PRTX or PIP_STAT_INB_*X registers; its counters
-are indexed by port kind. Read those instead, so that the staging
-octeon-ethernet driver reports RX statistics.
+octeon_wdt maps its NMI stub over the reset vector through
+MIO_BOOT_LOC_CFG0 and leaves it mapped until the module is removed.
+The CN68XX soft reset keeps the mapping, so a restart runs the stub
+instead of the bootloader and hangs.
 
-Fixes: f8023da8ae40 ("STAGING: Octeon: Support CN68XX style WQE")
+Unmap it in octeon_restart() after the watchdogs are disabled.
+
+Tested on a CN6880.
+
+Fixes: 4c076fb41ac9 ("WATCHDOG: Add watchdog driver for OCTEON SOCs")
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/include/asm/octeon/cvmx-pip.h | 55 ++++++++++++++++++-------
- 1 file changed, 39 insertions(+), 16 deletions(-)
+ arch/mips/cavium-octeon/setup.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/arch/mips/include/asm/octeon/cvmx-pip.h b/arch/mips/include/asm/octeon/cvmx-pip.h
-index 911276ee90c2..1326e00e78e3 100644
---- a/arch/mips/include/asm/octeon/cvmx-pip.h
-+++ b/arch/mips/include/asm/octeon/cvmx-pip.h
-@@ -386,22 +386,45 @@ static inline void cvmx_pip_get_port_status(uint64_t port_num, uint64_t clear,
- 	pip_stat_ctl.s.rdclr = clear;
- 	cvmx_write_csr(CVMX_PIP_STAT_CTL, pip_stat_ctl.u64);
- 
--	stat0.u64 = cvmx_read_csr(CVMX_PIP_STAT0_PRTX(port_num));
--	stat1.u64 = cvmx_read_csr(CVMX_PIP_STAT1_PRTX(port_num));
--	stat2.u64 = cvmx_read_csr(CVMX_PIP_STAT2_PRTX(port_num));
--	stat3.u64 = cvmx_read_csr(CVMX_PIP_STAT3_PRTX(port_num));
--	stat4.u64 = cvmx_read_csr(CVMX_PIP_STAT4_PRTX(port_num));
--	stat5.u64 = cvmx_read_csr(CVMX_PIP_STAT5_PRTX(port_num));
--	stat6.u64 = cvmx_read_csr(CVMX_PIP_STAT6_PRTX(port_num));
--	stat7.u64 = cvmx_read_csr(CVMX_PIP_STAT7_PRTX(port_num));
--	stat8.u64 = cvmx_read_csr(CVMX_PIP_STAT8_PRTX(port_num));
--	stat9.u64 = cvmx_read_csr(CVMX_PIP_STAT9_PRTX(port_num));
--	pip_stat_inb_pktsx.u64 =
--	    cvmx_read_csr(CVMX_PIP_STAT_INB_PKTSX(port_num));
--	pip_stat_inb_octsx.u64 =
--	    cvmx_read_csr(CVMX_PIP_STAT_INB_OCTSX(port_num));
--	pip_stat_inb_errsx.u64 =
--	    cvmx_read_csr(CVMX_PIP_STAT_INB_ERRSX(port_num));
+diff --git a/arch/mips/cavium-octeon/setup.c b/arch/mips/cavium-octeon/setup.c
+index 7497be7b9431..af723eddfc3e 100644
+--- a/arch/mips/cavium-octeon/setup.c
++++ b/arch/mips/cavium-octeon/setup.c
+@@ -438,6 +438,12 @@ static void octeon_restart(char *command)
+ #else
+ 	cvmx_write_csr(CVMX_CIU_WDOGX(cvmx_get_core_num()), 0);
+ #endif
 +	/*
-+	 * CN68XX counts per port kind, not per port. The pknd is the port
-+	 * number and PIP_STAT_CTL[MODE] stays 0 (port kind).
++	 * On CN68XX the soft reset keeps the boot vector that octeon_wdt
++	 * maps over the reset vector, and the reset would run its stub
++	 * instead of the bootloader.
 +	 */
-+	if (octeon_has_feature(OCTEON_FEATURE_PKND)) {
-+		stat0.u64 = cvmx_read_csr(CVMX_PIP_STAT0_X(port_num));
-+		stat1.u64 = cvmx_read_csr(CVMX_PIP_STAT1_X(port_num));
-+		stat2.u64 = cvmx_read_csr(CVMX_PIP_STAT2_X(port_num));
-+		stat3.u64 = cvmx_read_csr(CVMX_PIP_STAT3_X(port_num));
-+		stat4.u64 = cvmx_read_csr(CVMX_PIP_STAT4_X(port_num));
-+		stat5.u64 = cvmx_read_csr(CVMX_PIP_STAT5_X(port_num));
-+		stat6.u64 = cvmx_read_csr(CVMX_PIP_STAT6_X(port_num));
-+		stat7.u64 = cvmx_read_csr(CVMX_PIP_STAT7_X(port_num));
-+		stat8.u64 = cvmx_read_csr(CVMX_PIP_STAT8_X(port_num));
-+		stat9.u64 = cvmx_read_csr(CVMX_PIP_STAT9_X(port_num));
-+		pip_stat_inb_pktsx.u64 =
-+		    cvmx_read_csr(CVMX_PIP_STAT_INB_PKTS_PKNDX(port_num));
-+		pip_stat_inb_octsx.u64 =
-+		    cvmx_read_csr(CVMX_PIP_STAT_INB_OCTS_PKNDX(port_num));
-+		pip_stat_inb_errsx.u64 =
-+		    cvmx_read_csr(CVMX_PIP_STAT_INB_ERRS_PKNDX(port_num));
-+	} else {
-+		stat0.u64 = cvmx_read_csr(CVMX_PIP_STAT0_PRTX(port_num));
-+		stat1.u64 = cvmx_read_csr(CVMX_PIP_STAT1_PRTX(port_num));
-+		stat2.u64 = cvmx_read_csr(CVMX_PIP_STAT2_PRTX(port_num));
-+		stat3.u64 = cvmx_read_csr(CVMX_PIP_STAT3_PRTX(port_num));
-+		stat4.u64 = cvmx_read_csr(CVMX_PIP_STAT4_PRTX(port_num));
-+		stat5.u64 = cvmx_read_csr(CVMX_PIP_STAT5_PRTX(port_num));
-+		stat6.u64 = cvmx_read_csr(CVMX_PIP_STAT6_PRTX(port_num));
-+		stat7.u64 = cvmx_read_csr(CVMX_PIP_STAT7_PRTX(port_num));
-+		stat8.u64 = cvmx_read_csr(CVMX_PIP_STAT8_PRTX(port_num));
-+		stat9.u64 = cvmx_read_csr(CVMX_PIP_STAT9_PRTX(port_num));
-+		pip_stat_inb_pktsx.u64 =
-+		    cvmx_read_csr(CVMX_PIP_STAT_INB_PKTSX(port_num));
-+		pip_stat_inb_octsx.u64 =
-+		    cvmx_read_csr(CVMX_PIP_STAT_INB_OCTSX(port_num));
-+		pip_stat_inb_errsx.u64 =
-+		    cvmx_read_csr(CVMX_PIP_STAT_INB_ERRSX(port_num));
-+	}
++	cvmx_write_csr(CVMX_MIO_BOOT_LOC_CFGX(0), 0);
  
- 	status->dropped_octets = stat0.s.drp_octs;
- 	status->dropped_packets = stat0.s.drp_pkts;
+ 	mb();
+ 	while (1)
 
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 

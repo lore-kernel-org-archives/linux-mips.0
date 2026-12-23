@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016902;
-	b=dN2gy/0Laj6UC0XOiUIerJK4MaP0BR+mvxr4j8qcWpKKx2pPnpC6SUQ8HuYmNhKLzP76
-	 rf1TeP3Hb0kD/sxuDD6QS+hKbjJzowo17ntu0Loggk8+epksu9bPSPEoZxsOz+g2HNWzc
-	 Y73B8JdNF1XW99/+MfGlwEGeSdMDsq4fcX7gtGBZnOfcF2uxwcqmFPdTMJDez3Mxw/BqK
-	 Vn2FnG+t+Q4HF/Azo8fkTU1vcSzCEebGe6v6Tpk4EFdHjxyCqe2ugTrWYuUdaI/xUOZ5O
-	 iAYz0y6ECDfnDfLUpBKts0MyW87EKxl6Jxb0Gh4AZPxxIrckfOAgZenOX234ZHVituw==
+	t=1798028792;
+	b=c92gmrvH3o4E8gLDGhC3W/11fcMP6RyKQBmSoEP/0K00WiAlSS7Px98YvSDGH2PXnhYg
+	 1MCbrlGZKkSynW63M5Lh58aBuKXbQpcNLZjiWNIQd+k9tllUgLqd8jPtyzUKmgzAKsvLq
+	 TFQ0UGwrFs+L3Gg956bDihpTuNdTD9XmkP1BkgdxMjp0kB92n+9lKuMF1U8808SvqD1dZ
+	 B/t+p+jIk5M02B/CWNTUY/3WagNh8rVGKrykA5k8ldZn1y8CjrZ+9KbCVYGxQXzEgXDpJ
+	 8Vb0HbX3+UnpKxQxe11St+RyCttrunPAC8LsQI7orlvch5yFU7A2c+uTrn9tsZfm2GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016902;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=juNNxAkFaez4fTaEHMb2+k1E3vgy0Wj/Tdo4CIzCj3M=;
-	b=0BUjR42UL7GIHlnGrIwgkMrdmnJqBNjVX9ZwwYmW3NDpBqZRbM0Z09kY+NXuoNlGyl2p
-	 iJhN+nXJc85IERHwovq3KAt2ZPbS8rZY6C+6db0/gnmcuvcP+QA7pPjZ/93dEQUcaOXZn
-	 LIZmRAdFQi2Ude5PC5Azm7ThK/PydM+O6gil6bMuHCWMramoqJxLfVjOAyjqadsro7ptP
-	 vNX0d82lFr1f2oqnFHfj4h6FfcuisBAa44rgXxuUL6HBK7Ug4m6gMDG6DfvyWrZGe8IqT
-	 Jxrmsynv2cS1L/J8kDCFNpl0V0agYQJScX8Hfzvb0HqociT6yUJVisl3LaB/pDNaO4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028792;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yn4tjwz8mQN8f8iVMUXl3/YnHOEjMkIk0BHuPr6E0ck=;
+	b=tk48SN9P3YL/gEWzx5VQcy/gHsCqVV8BgEQjhqUVVDyk4hUdVgilrvOMOuhBn0+0svgi
+	 DXNuZWpurnNfOiJLqZ14t9IG1JDF4ZNoIzJ07terG/WVZ4zK0Tgfs1TzaSTLl+5kP3g7U
+	 K1GDD1E2bn30fGPuAJ6s3KAfgRCKIMGnKpaBBN1rxRL94nvd8GDQeEEAPUbcAhqJr+5CL
+	 /rtdAjVXkjpur+XkJHoBXBVCGttDB/HZRdD+YvFEpPGpuLktdcmALPIRatSokcUa2czaU
+	 ZQq3ePd8KLO5jW5kWz7c5et7r3dAbtDEJCGnsgKtZqfjREBQelySqfMv37enpeGCWow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JXAaxvEm;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKgHfe91;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C3B606A33B
-	for <linux-mips@vger.kernel.org>; Wed, 23 Dec 2026 09:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C3B606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC11C606A31A;
+	Wed, 23 Dec 2026 12:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JXAaxvEm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 11F8E1A1BBC;
-	Wed, 23 Dec 2026 09:08:19 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C40AE6088F;
-	Wed, 23 Dec 2026 09:08:18 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 38771103C1255;
-	Wed, 23 Dec 2026 10:07:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798016895; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=juNNxAkFaez4fTaEHMb2+k1E3vgy0Wj/Tdo4CIzCj3M=;
-	b=JXAaxvEmP/wIHcffVwHePaY305rirwmeph3WfO/WtLBDegWnDdW0TDwO7ozTRtQMxFW0B1
-	DvKHSEPa3Y4CT4FnaXzyC+99X2GzSr1cUjajJ/DcEIg7B/W6fBJrkIrsJc6yMdZf9zlzbU
-	8QySUd/xyLXAy8kB33iwiWSNc7frB0Ig9PYnBp6uIEGoRW3x/EQnjADc4jQma/czarWgnW
-	ZJdin40IvrVPNkHs6PlU6VKS6Gj7JxMy4/yS6pB4BRDmrVWWiPd4Nl3tHzkgO3kQ45ED0X
-	/H2uf9SPBUH75FyZ+xINYdcrNSzJtXX/jKMmAfAU5HwNX7yVOS676JjOlVt1sQ==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKgHfe91
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C8201F000D9;
+	Wed, 23 Dec 2026 12:26:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798028792;
+	bh=yn4tjwz8mQN8f8iVMUXl3/YnHOEjMkIk0BHuPr6E0ck=;
+	h=From:To:Cc:Subject:Date;
+	b=oKgHfe91sRss3XK+52m+WPMwSCUHzfMKB0RaI0eZdsHUB5LnTe+32c4Tu1lDvLkwN
+	 lrasyRIEJcE/TsKP7+8U2TvgHTd3Oh57ossaNxpCeRa6BYCCZSLQ7J7lANoaIM0cG4
+	 byM2cH8P/AldulSIuk+Q0jOYLuKsVhCdyuMVWVj4yj0wf9C946I7WD7HtCPPCd+emU
+	 wl3Eolg1HK/M0Ik7b8j1ccxyyT/w9r/yOGq3w7ClbotvpYq2lPsxVPIECUpFCxzjka
+	 kgCO8aEXyAprb2l3VrcLppmCwqVxzrZmZvCjja1Z3k6gzE0wueS5ZwzPkrOf1ijtEs
+	 AOlDZHsJrLK/g==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Robert Richter <rric@kernel.org>
+Cc: Thorsten Blum <blum@kernel.org>,
+	linux-mmc@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] mmc: cavium: Do not enable eMMC DDR mode on OCTEON
+Date: Wed, 23 Dec 2026 13:26:27 +0100
+Message-ID: <20261223122627.22960-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -58,93 +59,46 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 23 Dec 2026 10:07:49 +0100
-Message-Id: <DNRZSAP0MLKP.38R5US57DCIB5@bootlin.com>
-Cc: <linux-mips@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
- <kvm@vger.kernel.org>, "Vladimir Kondratiev"
- <vladimir.kondratiev@mobileye.com>, "Gregory CLEMENT"
- <gregory.clement@bootlin.com>, =?utf-8?q?Beno=C3=AEt_Monin?=
- <benoit.monin@bootlin.com>, "Tawfik Bayouk" <tawfik.bayouk@mobileye.com>,
- "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
- <stable+noautosel@kernel.org>
-To: "Florian Fainelli" <f.fainelli@gmail.com>, "Thomas Bogendoerfer"
- <tsbogend@alpha.franken.de>, "Sebastian Andrzej Siewior"
- <bigeasy@linutronix.de>, "Clark Williams" <clrkwllms@kernel.org>, "Steven
- Rostedt" <rostedt@goodmis.org>, "Paul Burton" <paulburton@kernel.org>,
- "James Hogan" <jhogan@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>,
- "Ingo Molnar" <mingo@redhat.com>, "Arnaldo Carvalho de Melo"
- <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland"
- <mark.rutland@arm.com>, "Alexander Shishkin"
- <alexander.shishkin@linux.intel.com>, "Jiri Olsa" <jolsa@kernel.org>, "Ian
- Rogers" <irogers@google.com>, "Adrian Hunter" <adrian.hunter@intel.com>,
- "James Clark" <james.clark@linaro.org>, "Dengcheng Zhu"
- <dzhu@wavecomp.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, "Florian
- Fainelli" <florian.fainelli@broadcom.com>, "Broadcom internal kernel review
- list" <bcm-kernel-feedback-list@broadcom.com>, "Kevin Cernekee"
- <cernekee@gmail.com>, "Jonas Gorski" <jonas.gorski@gmail.com>, "John
- Crispin" <john@phrozen.org>, "Petr Cvek" <petrcvekcz@gmail.com>, "Jiaxun
- Yang" <jiaxun.yang@flygoat.com>, "Wu Zhangjin" <wuzhangjin@gmail.com>,
- "David Daney" <ddaney@caviumnetworks.com>, "Atsushi Nemoto"
- <anemo@mba.ocn.ne.jp>, "Huacai Chen" <chenhuacai@kernel.org>, "Paolo
- Bonzini" <pbonzini@redhat.com>, "Sanjay Lal" <sanjayl@kymasys.com>, "Kevin
- Brodsky" <kevin.brodsky@arm.com>, "Alexander Gordeev"
- <agordeev@linux.ibm.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Qi
- Zheng" <qi.zheng@linux.dev>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Subject: Re: [PATCH 00/21] MIPS: add PREEMPT_RT support
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <9936c351-53f6-4b1a-a5e3-f4264c70a005@gmail.com>
-In-Reply-To: <9936c351-53f6-4b1a-a5e3-f4264c70a005@gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hello Florian,
+eMMC DMA reads in DDR52 return corrupt data on a CN7020 and report no
+error; SDR at 52 MHz reads correctly. Cavium's 3.10-based SDK kernels
+halve the bus clock for DDR on every OCTEON, so DDR there is no
+faster than SDR at the full clock. On OCTEON, set MMC_CAP_3_3V_DDR only
+from the DT (mmc-ddr-3_3v).
 
-On Wed Dec 23, 2026 at 2:03 AM CET, Florian Fainelli wrote:
-> On 12/18/26 12:42, Th=C3=A9o Lebrun wrote:
->> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
->> They have clocked a few hours~days each, running part time with runtime
->> checks (to detect bugs) and part time without (to measure latency).
->>=20
->> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
->> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workloa=
-d
->> was a mix of idle / hackbench / mbw / iperf3 both ways.
->>=20
->>     # cyclictest -m -S -p90 -i200 -h400 -q -D600
->>=20
->> Please note that a good chunk of this series is not strictly required
->> for *my usecase*. The goal was to make a read-through arch/mips/ and
->> fix glaring issues. Hopefully others can test and report back; I can
->> give pointers to anyone unfamiliar if needed.
->>=20
->> Below is a list of patches. A star means it is code I can run on my
->> targets. The rest is all theoretical (because platform-specific code).
->
-> I gave this series a spin on a MIPS creator CI20 (JZ47xx), Sibyte=20
-> (SB1250), Cobalt Qube2 (RM5250) and MTX-1 (Au1500) and there were a=20
-> number of fixes that had to be done to be able to enable PREEMPT_RT, I=20
-> could submit the platform specific ones. You probably need to take this=
-=20
-> on your patch series since they are not platform specific:
->
-> MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks
-> MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes
->
-> https://github.com/ffainelli/linux/tree/mips-preempt-rt-fixes-upstream
+Tested on a Cisco vEdge 100 (CN7020).
 
-I'm taking those two patches for V2 and ignored the rest.
+Fixes: 4ce944074e5e ("mmc: cavium: Support DDR mode for eMMC devices")
+Cc: stable@vger.kernel.org
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+ drivers/mmc/host/cavium.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-> Thanks for doing this work!
+diff --git a/drivers/mmc/host/cavium.c b/drivers/mmc/host/cavium.c
+index 37a88f2a0c86..e5490da2db10 100644
+--- a/drivers/mmc/host/cavium.c
++++ b/drivers/mmc/host/cavium.c
+@@ -1034,7 +1034,14 @@ int cvm_mmc_of_slot_probe(struct device *dev, struct cvm_mmc_host *host)
+ 	 * Disable bounce buffers for max_segs = 1
+ 	 */
+ 	mmc->caps |= MMC_CAP_MMC_HIGHSPEED | MMC_CAP_SD_HIGHSPEED |
+-		     MMC_CAP_CMD23 | MMC_CAP_POWER_OFF_CARD | MMC_CAP_3_3V_DDR;
++		     MMC_CAP_CMD23 | MMC_CAP_POWER_OFF_CARD;
++
++	/*
++	 * DDR52 returns corrupt data on CN7020. Leave DDR off on OCTEON
++	 * unless the DT sets mmc-ddr-3_3v.
++	 */
++	if (!IS_ENABLED(CONFIG_CAVIUM_OCTEON_SOC))
++		mmc->caps |= MMC_CAP_3_3V_DDR;
+ 
+ 	if (host->use_sg)
+ 		mmc->max_segs = 16;
 
-Thanks for testing and the patches!
-
---
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+base-commit: 7aa13b7bc3a4d1efc0cbe3d24233db2c033cbf01
+-- 
+2.47.3
 

@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138136;
-	b=UX4qf+zoA9aIPRRQwI26WZLvBxDBzfug3/hDZ+azM3E2+KRUEKUSKAR+Ggx1OuZ/hN5r
-	 HikhAVqt1XfDstDuMJlV9JXYnodZU02+sEg58sXv9i9iBqFeqa5+rjihH7Oj1PRst6G2G
-	 gm5zt4CepNN2NJpVFNKkMCPGXhy1JbLgYRi2MHFIJsnpCk4axm+ytE6lEMEwaV7asMQK3
-	 fasSoIyGvmwlADkONytsqm7+pF4fvW6X/00Z8W6k4cZF5sHPEnQ0aLF391+qU4NUEiL5I
-	 LCoDirUw4qvdHqqKTA+kGVlye7dxq4oG1pL82x0kPmosaiCKY/XXdNVKvZlEODpYM1w==
+	t=1798138144;
+	b=AQSA7Ng4O9BgqyZXXZu2JbrPCAQpkCzxOxkgFcgK6yqXvTZSUhWrnhrQpdmAyN2rdQ1F
+	 9zJVlDg9iAsH8qCyhPudfVlxJ9kapRroQGNwI1h8u77U4NVHXBuMEEv84Fh8+kCMaNHm0
+	 ts1IrCtikst7m0XSQopNCcS1H0dlj12Oan/I1k6PTlR/UnK2nv63O6YqT+v7673BYxNSa
+	 CxdlltUiWRIfWUVNboxXH5JSPxbtdC2jZtZsPmWg3ErXLrXJCGjiPl1Wlq62NIOMZ4xcu
+	 YMpwnWYo4wH65r+WQs6cMNQz0rI5TcjKZXU8l1cj3C3jBz6MQZDauEWZkQlw5iMXpbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138144;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=2fm7HZhqQiaWbS8CUjJugZRGQfWdklf4RBdAR5o2WaQ=;
-	b=Y+bjSXeVkyHArmdLYNikb9ktYYhr1EBvbTEgwxCr6fnKt1JSpeh6kHgaMu8MjFo85bAy
-	 v6QQ6JTgJ2zbIJ7RBjpc6vWygX4aYQZj/LixPuWC1a6R89LgAS+c6fpKbPOg9A4Tyv7na
-	 HdfFBr2pDQVfiPYaAiSouNRUyYRGxRLtmONpIeRTuimBLnbJwDgP+aKY9h246nEjRrewi
-	 RbjxFI3peDxg1YXGbOYnKfH4+SJ9zom/6IqxT6VHVGAIwucqb/oJZWzvNqSQZ3rusQp5u
-	 1agAPo/Zjmk+NWi3tW4Y8WEqhvsZFJeKo9NtODw/YpMk+VPbvi0p/L29XcW+5lpYr0Q==
+	bh=HcWmQx0Tyf++YfgGAmIcMF6vxao/xz2p0Ld0/FS2DrI=;
+	b=dJMN5/YX4XNyl9RkrZoECNMyca8+9/bOmL+4tAiraZAG5l7AKERDihQQnWYMaZwKshRV
+	 X8iu685aHHStsCzOdjbIPJJu8Unq2qaE+NTdF8B/m5ZFIc+YPiEGPErlJjz+iM365rz5y
+	 i/8pzMbzbjpUa8VjQ48kON78rWOx3qk2u1SIU+KTWB7Pb4HLPC8rWs6i11aNSqSi46ffj
+	 zLZW++V7+GF8nEUqbOhqmvcYxd7wUiSjadiNWqRVAWBV0OjhbmleQ/xeb3TtZWSHHmu/3
+	 jYusgJSV5gx8jQZliFJBxpJ6YfxmyQE77lcZkQRahOe+lr9qdHAuLA77sAKkq9wCuTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lEBYcrTJ;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UMux7Uk5;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D210606A6AC;
-	Thu, 24 Dec 2026 18:48:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D210606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDE5606A339;
+	Thu, 24 Dec 2026 18:49:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FDE5606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lEBYcrTJ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UMux7Uk5
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id ED467C0D61F;
-	Thu, 24 Dec 2026 18:48:53 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 3BF4C4E41A97;
+	Thu, 24 Dec 2026 18:49:00 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C69A9608A0;
-	Thu, 24 Dec 2026 18:48:54 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 251FA1155015C;
-	Thu, 24 Dec 2026 19:48:49 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0F1C2608A0;
+	Thu, 24 Dec 2026 18:49:00 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3F9E51155016B;
+	Thu, 24 Dec 2026 19:48:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138132; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138137; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=2fm7HZhqQiaWbS8CUjJugZRGQfWdklf4RBdAR5o2WaQ=;
-	b=lEBYcrTJ7fOq1buA0RK3XhJ9UeNBXp0/xyZ1yNSykMspKSXcYEzNUjX1/woRz2CTSnLcra
-	ORYwE+1ZZm9szk/lWGqgLqvjdqhXPzMIca7jGcurfOhwmTJQeUFFYV3vyI0CFHpmesFZdN
-	RaJWBosY9hKDXgLZH9tInQmzVUbb4+LI+foO3Frb3cfgzGVN2E3LCgjnE+2mA1QFgh7uyf
-	sad1EwbynaRz9L44VcwZKy5suFnygutg44KEIn3sTSzbkN7zR7+uafS982UXPAcO6bq1Bz
-	vDoash3YaP+ZsIFvDhkadwA1WjfZEXgCB4o+VAq1mqHbC06EOAdU6D29tV/ipA==
+	bh=HcWmQx0Tyf++YfgGAmIcMF6vxao/xz2p0Ld0/FS2DrI=;
+	b=UMux7Uk5ulr/uL8zPqmRy1Bj4WRx7+QMk3oQ+N93MOubtnf7J2oRPQzGn7OwUp4n673a+G
+	lDnQZLbtqViKlX7FPHofb/eumyTX2hs8d/uZt7h67zvtv7IeWxb9/YhrHtH7zPADrPELHz
+	4Asa6SCVqhRLh+/+eixiSXu8zCq4tcuqnKmVwEiiUhOGcNOHTUHSJLnU/exrBobAJg2xRD
+	n2nKqbT7iUNkWMT+NNaeRnPoMTvCaE+bRZtsfYCBbC/RP5/DQFGoRCTN/nWL3p4E++5H+b
+	+bKXHF11A+mvyUbpdW2+vexWn8O7cwpYzlX+kq1CfhRFKCD1lNi8SbleFrgkLg==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:59 +0100
-Subject: [PATCH v2 29/33] MIPS: KVM: make the CP0_Count hrtimer expire in
- hard interrupt context
+Date: Thu, 24 Dec 2026 19:46:00 +0100
+Subject: [PATCH v2 30/33] MIPS: KVM: handle pending work before entering
+ the guest
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-29-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-30-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -97,76 +97,121 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-On PREEMPT_RT, hrtimer_cancel() may sleep unless the timer is a hard
-one. comparecount_timer can be cancelled in atomic context from:
+Before (re-)entering the guest, MIPS KVM only checks signal_pending().
+Reschedules and TIF_NOTIFY_RESUME work are delayed until the vCPU thread
+returns to userspace.
 
- - kvm_arch_vcpu_load(), irqs off;
- - the VZ vcpu_put() callback, irqs off;
- - kvm_vz_acquire_htimer(), irqs off;
- - kvm_vz_lose_htimer(), preemption off.
-
-Mark it as hard, like the arm64 and x86 KVM timers. Replace
-hrtimer_restart(), which hardcodes HRTIMER_MODE_ABS, by
-hrtimer_start_expires().
+Select VIRT_XFER_TO_GUEST_WORK and handle pending work before each guest
+entry using the generic xfer_to_guest_mode helpers, like other
+architectures. This is needed by HAVE_POSIX_CPU_TIMERS_TASK_WORK.
 
 Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/kvm/emulate.c | 5 +++--
- arch/mips/kvm/mips.c    | 2 +-
- arch/mips/kvm/mmu.c     | 3 ++-
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ arch/mips/kvm/Kconfig |  1 +
+ arch/mips/kvm/mips.c  | 57 ++++++++++++++++++++++++++++++++++++++++++---------
+ 2 files changed, 48 insertions(+), 10 deletions(-)
 
-diff --git a/arch/mips/kvm/emulate.c b/arch/mips/kvm/emulate.c
-index 0feec52222fb..bd029e44e4f2 100644
---- a/arch/mips/kvm/emulate.c
-+++ b/arch/mips/kvm/emulate.c
-@@ -426,7 +426,7 @@ static u32 kvm_mips_read_count_running(struct kvm_vcpu *vcpu, ktime_t now)
- 			expires = ktime_add_ns(expires,
- 					       vcpu->arch.count_period);
- 			hrtimer_start(&vcpu->arch.comparecount_timer, expires,
--				      HRTIMER_MODE_ABS);
-+				      HRTIMER_MODE_ABS_HARD);
- 		}
- 	}
+diff --git a/arch/mips/kvm/Kconfig b/arch/mips/kvm/Kconfig
+index 849ce7c7c4df..fbc32d529f67 100644
+--- a/arch/mips/kvm/Kconfig
++++ b/arch/mips/kvm/Kconfig
+@@ -23,6 +23,7 @@ config KVM
+ 	select KVM_COMMON
+ 	select KVM_GENERIC_DIRTYLOG_READ_PROTECT
+ 	select KVM_GENERIC_HARDWARE_ENABLING
++	select VIRT_XFER_TO_GUEST_WORK
+ 	help
+ 	  Support for hosting Guest kernels.
  
-@@ -515,7 +515,8 @@ static void kvm_mips_resume_hrtimer(struct kvm_vcpu *vcpu,
- 
- 	/* Update hrtimer to use new timeout */
- 	hrtimer_cancel(&vcpu->arch.comparecount_timer);
--	hrtimer_start(&vcpu->arch.comparecount_timer, expire, HRTIMER_MODE_ABS);
-+	hrtimer_start(&vcpu->arch.comparecount_timer, expire,
-+		      HRTIMER_MODE_ABS_HARD);
- }
- 
- /**
 diff --git a/arch/mips/kvm/mips.c b/arch/mips/kvm/mips.c
-index 7a183a51703f..4c3d18c62feb 100644
+index 4c3d18c62feb..039115c3d7ac 100644
 --- a/arch/mips/kvm/mips.c
 +++ b/arch/mips/kvm/mips.c
-@@ -289,7 +289,7 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
- 		return err;
- 
- 	hrtimer_setup(&vcpu->arch.comparecount_timer, kvm_mips_comparecount_wakeup, CLOCK_MONOTONIC,
--		      HRTIMER_MODE_REL);
-+		      HRTIMER_MODE_REL_HARD);
- 
- 	/*
- 	 * Allocate space for host mode exception handlers that handle
-diff --git a/arch/mips/kvm/mmu.c b/arch/mips/kvm/mmu.c
-index 997b526b3452..e215e59fde1b 100644
---- a/arch/mips/kvm/mmu.c
-+++ b/arch/mips/kvm/mmu.c
-@@ -696,7 +696,8 @@ int kvm_mips_handle_vz_root_tlb_fault(unsigned long badvaddr,
- static void kvm_mips_migrate_count(struct kvm_vcpu *vcpu)
- {
- 	if (hrtimer_cancel(&vcpu->arch.comparecount_timer))
--		hrtimer_restart(&vcpu->arch.comparecount_timer);
-+		hrtimer_start_expires(&vcpu->arch.comparecount_timer,
-+				      HRTIMER_MODE_ABS_HARD);
+@@ -419,6 +419,34 @@ static int noinstr kvm_mips_vcpu_enter_exit(struct kvm_vcpu *vcpu)
+ 	return ret;
  }
  
- /* Restore ASID once we are scheduled back after preemption */
++/*
++ * Handle the work pending before (re-)entering the guest: rescheduling,
++ * signals, task_work such as expired POSIX CPU timers, etc.
++ *
++ * Must be called with interrupts disabled, and returns with interrupts
++ * disabled. They are enabled while handling the work.
++ *
++ * Return: 0 if the guest can be entered, -EINTR if we must exit to userspace
++ * (vcpu->run->exit_reason is then set to KVM_EXIT_INTR).
++ */
++static int kvm_mips_handle_guest_work(struct kvm_vcpu *vcpu)
++{
++	int r = 0;
++
++	xfer_to_guest_mode_prepare();
++
++	while (xfer_to_guest_mode_work_pending()) {
++		local_irq_enable();
++		r = kvm_xfer_to_guest_mode_handle_work(vcpu);
++		local_irq_disable();
++		if (r)
++			break;
++		xfer_to_guest_mode_prepare();
++	}
++
++	return r;
++}
++
+ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ {
+ 	int r = -EINTR;
+@@ -439,6 +467,13 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 	lose_fpu(1);
+ 
+ 	local_irq_disable();
++
++	r = kvm_mips_handle_guest_work(vcpu);
++	if (r) {
++		local_irq_enable();
++		goto out;
++	}
++
+ 	guest_timing_enter_irqoff();
+ 	trace_kvm_enter(vcpu);
+ 
+@@ -1304,22 +1339,24 @@ static int __kvm_mips_handle_exit(struct kvm_vcpu *vcpu)
+ 
+ 	local_irq_disable();
+ 
++	if (!(ret & RESUME_HOST)) {
++		/*
++		 * Only handle pending work if not already exiting to userspace.
++		 * This must happen before the hard timer is acquired, as it may
++		 * enable interrupts and schedule.
++		 */
++		if (kvm_mips_handle_guest_work(vcpu)) {
++			ret = (-EINTR << 2) | RESUME_HOST;
++			trace_kvm_exit(vcpu, KVM_TRACE_EXIT_SIGNAL);
++		}
++	}
++
+ 	if (ret == RESUME_GUEST)
+ 		kvm_vz_acquire_htimer(vcpu);
+ 
+ 	if (er == EMULATE_DONE && !(ret & RESUME_HOST))
+ 		kvm_mips_deliver_interrupts(vcpu, cause);
+ 
+-	if (!(ret & RESUME_HOST)) {
+-		/* Only check for signals if not already exiting to userspace */
+-		if (signal_pending(current)) {
+-			run->exit_reason = KVM_EXIT_INTR;
+-			ret = (-EINTR << 2) | RESUME_HOST;
+-			++vcpu->stat.signal_exits;
+-			trace_kvm_exit(vcpu, KVM_TRACE_EXIT_SIGNAL);
+-		}
+-	}
+-
+ 	if (ret == RESUME_GUEST) {
+ 		trace_kvm_reenter(vcpu);
+ 
 
 -- 
 2.56.1

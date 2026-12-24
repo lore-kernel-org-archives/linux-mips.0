@@ -1,81 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078671;
-	b=vXHZncvSJziSCCtVaDvQCLSwaUHKbxMnAKfUmz4cJVtrg7nfCIiI0ljm1PbS3bSjcKlC
-	 kCzaDBneblmk7OaDmT1yQpdcQeEWSz5Z9Ag/V0Ey+OSbxpo5baUUaiQ3hh59LQqYACSxe
-	 NSQ01Rz2Lo9pzbSimFMCsaC0xp8s6dG8Xhon7IgHbq9miaF+0DnDaC8ltmIvzrUIHJ2rx
-	 RTj4b5t78hdU7AqYoFWrGhVC9Dec+dI3+HExnJiiZuUpXPD3pP2K+M3BLN13tBAXV00fS
-	 11yfhZGyfkoiTKV1hF1kE2tRfwdWhFLvUFspgr9TI07tPKXdQ04TyPcNvVHkjz02bPQ==
+	t=1798125466;
+	b=qbSHIRUekquB4PTp9mSjd7G7pDuFKkbqeFDGp14d+Rswa89wBxn/+t+theIAnT41msPB
+	 jyPr2f/oZBhKNaSPy2P4yoeJiXjV2QAOJMxUhjHHjeSHeVBPzXnzfH/7/QxuUEIKzPg5z
+	 faoTQ6Qy5cqLCqCOCEV6zaOtHn7srK68jhPb9QATCqwrZn9p8HFdNpuhvn737gINO791g
+	 3szrMkGvCMRhautrbLwVW3qxm/D+bFpe8dTqhocIkPImjrkVhsywQi6cLnIfhor9Bt7VV
+	 dJ34oUFiUl6XLYe/J9gEndKzkF4MrSGKNea+cMmPCq2w2nzJNpgHQPEG/rt+47AF3lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078671;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=e8e2ugHQ7fteaTrRtVi+iErVOhEXKdDVW+xO/Q2jQkE=;
-	b=QdCZ0wnVedpJwA5xBYzYxGixFk7IMIKZwU1ubKrLDtQv+DCx4NCKMiIUu7mj4oFvGS3B
-	 Wmh/Jlm3BLLvOVLhtLSBPTJxIHCXOnAkx6gyLv+z+91gyU00TG4RvszYfy5zdCUpCl6eO
-	 rB02kr+uAy2FZAnIxLA2K8aeiNv80vzDNYrtFgKqHs5KgELFxlLU/2guWaoPQFoU3VokV
-	 861oedtrQ/JoTBKQQy4s3bKTVq0z7JoX8dgYcwHFkf/olrVOZSJcFHTFxsIHUSzProdKp
-	 IaSoz2p+EFEZn9W/4GT95gQwNasp0VdduHUmnHY0t6CVLJHkFKCbckFHustOvEMDwCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798125466;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dpfz145/Qbhqy4ypaWuJSSRpElsZbXqnVcAPhhNj3rA=;
+	b=XumT25I+Bzhya8sBrMW4WHfAissJLyI0/ZmGnZirOjCunE0m6x46iFtoicnOYHXtjSv7
+	 wgoVJnmkjUck3Ix0dWiCrc3+7OMJ7WkXS4hOOyiTS3cr+7Ul3bYtNcqSPcuxadv9+Illr
+	 bAxZiStaUo8gYlR9BAQlf0XnoiSk6KaweeVpOxaXpNLreKuDK9PJA+Yo5jKKMKlM6i9hV
+	 H0N0PKc0GpXT04n+jv9hqmfOzxuMN6SLCJed4wjq4+5Ze1j2R/W97guWF0aHhhigs4hnw
+	 ooElPtCIyfxUfDzi2ww05n1ILEMq+0LlVjkXw+csDDtK3Sq8KElUKlks/XrLnAjUAcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="MpwnrX/V";
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ORpSNIEp;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A67606A31F;
-	Thu, 24 Dec 2026 02:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A67606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B8D606A321
+	for <linux-mips@vger.kernel.org>; Thu, 24 Dec 2026 15:17:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67B8D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MpwnrX/V
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ORpSNIEp
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bc1dd0b316so173588a91.1
+        for <linux-mips@vger.kernel.org>; Thu, 24 Dec 2026 07:17:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798078671; x=1829614671;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=e8e2ugHQ7fteaTrRtVi+iErVOhEXKdDVW+xO/Q2jQkE=;
-  b=MpwnrX/VvMPqd0iqsA5PyAyU+kfn3Q1GN+mtPs+uCCUXziMOgMvg/2PZ
-   Q2AcpkCSgkpwj798yrennEqGveEztq89ON7Hc1xvSBb+RM3MRVnowsGIB
-   z0XUW2yTxdUMG4mpBJ2XtGzsTjIZeYz/U+cZXc0Kvll1xnLy7XDjN9wZy
-   /QyPX7wzsvUsKbW6gquOp/788sw5Dtbq5IbkNkPQ3L1WFvMMWnK37ETB3
-   pshQUD8I6/oNWUjBbFagbw04Lxjr2zwsGjNSJ+WKqySZwCuF5vOPCE/cP
-   ky1rDF4quiQZHn51c6a4iYV5nRFJE3kfICZ8kbLc22W6es2yRuCv3Wh4+
-   Q==;
-X-CSE-ConnectionGUID: BkYpoN2USHC2wl/Fk00loA==
-X-CSE-MsgGUID: P9ujTKGoQxiwypwE7zHIMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7196066"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7196066"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 18:17:50 -0800
-X-CSE-ConnectionGUID: t3z9dK28T7C5dHv/FMeslg==
-X-CSE-MsgGUID: BWpaDGI6Rf6XWvGDajM7vQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="16262210"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 23 Dec 2026 18:17:49 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgYOo-000000001dP-3WT9;
-	Thu, 24 Dec 2026 02:17:46 +0000
-Date: Thu, 24 Dec 2026 03:17:05 +0100
-From: kernel test robot <lkp@intel.com>
-To: Imre Kaloz <kaloz@kernel.org>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	linux-mips@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] MIPS: Keep emulated FP condition codes in the R6 FPU
- context
-Message-ID: <20261224031424.53I9gAi4-lkp@intel.com>
-References: <20261223124153.31917-2-kaloz@kernel.org>
+        d=gmail.com; s=20260707; t=1798125466; x=1798730266; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dpfz145/Qbhqy4ypaWuJSSRpElsZbXqnVcAPhhNj3rA=;
+        b=ORpSNIEpMvD7vl18u3B7YLgIoUXgPR5dvM5CzFhMifgxFztA+osC/EgiRFj6Q5Vf0y
+         gjeTD62PHwYpUxgwi+ancl033hFTMmPuxVyFTS2cwzrZTxuxqJBZ4jQqyXdwZrSXnKXm
+         Yb4XAy9FNYkUXoehsqGjBy9+briad/9xf3mEPipJ5t4G5j2P6qRuyLJGz6it27OjLjAv
+         jX/zi+ykS52iZ8OkwBdRNOJAPTmIpYy9RWYGR2VWAQpPcrQwEdHNXBJUHtmAkhA7dBaE
+         QF6+0YR+f/mRoApHv49BYEWyyiLVPCKYDYEGUlQl/PcS2B8JKvAGtkzo3FBerxyI9f81
+         LMRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798125466; x=1798730266;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dpfz145/Qbhqy4ypaWuJSSRpElsZbXqnVcAPhhNj3rA=;
+        b=XeTZ69voWWF+QuLQZwj+Ym4MHIWCtzja0C8SJfsK3eJ3fNr23lN6zGrk4w+URf/o49
+         YmbEa22Hh1zasowP00xXIBqz742IH6dhUWQhTAiCn1lMOiEjA4ewfPBYgq1GKEOWOXQV
+         nQ2Id1rTliVNGIKMXwrJK0Asev/wamVFpXZSIgAl8bhsAMS1snuZy7YdhxtRKnewmw9l
+         KQ5IKLlZ1uycrMK/C45UnPUlM5lij28QKyg0mgAVZlGqUUL59pYMu2l/D6IG6StSljza
+         TIFZ1cfFdW1rT3ouiPLAopvOLk5lktrylPqr43vwVshNvcv/sdBgR+6flcEVu9Z4GGZ/
+         wfvA==
+X-Forwarded-Encrypted: i=1; AL+hErHTop67pREVFma2dQB91WmF8M552mzLAXSl5co07FhgabPj4vJpphOd+dxYMm4Gslda0I+H5Ew6NswS@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKufBabwqr9NyjLAAcaiB1Z5Y9zImA+LpWH0n0FtA4H4clT2H1
+	Bv1dFOu8bva79jVsTw8WRdeC64noez1N1OT0tGqrkAsqw47Tz2CZs6Gl
+X-Gm-Gg: AZFdTZcGMREtixCm9zC/qWu+m5eFY48f4ZuvwQkG65SD6Yn8KlNiPPLwMyPheIR/n0Q
+	MtqIVNE9tomZCJ+gqc5AFywPILuERbTaBKAckSFIYr0TXQ+LhKFI0VI63zcR388B1EeGqkfh+KC
+	lhf7KybUGQXT7Bo5I3dgeZKZYAvd0L3WzR1dWmQLlIJWaywkKsX9wNbMXe7/Z6XuJMh4NKJ1eHQ
+	8SQxiXsrmm1YIGwbpFIFFTZfs3bGxQqriftR6O9jszOpnsoK9Lv38qyUXDMHlB9YMvT0zIHl3qx
+	uROioVm3avLRT6DsxqPZbtIOHUmjFAby0WOrIjkIwXCkAUxpnYUcKyJI0WwiT2lrtsFzFOcx9By
+	+1NrsR6LZgQunanWXBwiLs+eLyDZikFImhO7ImADXQFirkc7AMawA2+/wEWaIW3dljOSQydHnA2
+	80lgqiBUcQh3nsJQTPt03QTj25dXgmKJvmH/XLPWKZHWmHRTV6R56EWy+Ifgcgb+S9aBe/MNS+Y
+	t18+rOkzD0nMdxPJn1FXmzsGvEGVgo9k/fuweKP+9KOl142YOSTMCEfp2j3Is87kdaECZTYTgiE
+	sRZ1qIb57qQUhb/0rPnP0d/2dg9RF4SNDR4qWr2iMe6lXUJC7g8HfRQUdrEHNO7Ee8h4AD5KyVL
+	ITh3RN84cj2LhLNx4hYwfRhGXe1ugQ2VmZyrOgEUeGpbMuZkz
+X-Received: by 2002:a17:90b:4b85:b0:3b4:ab19:ae09 with SMTP id 98e67ed59e1d1-3bbbb7bcb26mr7209403a91.52.1798125465657;
+        Thu, 24 Dec 2026 07:17:45 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:18ea:31bc:2e02:6ee1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm26350179a91.10.2026.12.24.07.17.42
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 24 Dec 2026 07:17:45 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: Paul Cercueil <paul@crapouillou.net>,
+	Zhou Yanjie <zhouyanjie@wanyeetech.com>,
+	linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH] clocksource/drivers/ingenic-sysost: Check of_irq_get() for errors
+Date: Thu, 24 Dec 2026 20:46:50 +0530
+Message-ID: <20261224151737.33927-1-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -85,61 +99,50 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223124153.31917-2-kaloz@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-Hi Imre,
+of_irq_get() function returns 0 or a negative error code on failure. 
+The result is kept in an unsigned int and only checked for 0, so on a negative
+error the driver calls request_irq() with a bogus irq number and the
+real error is lost.
 
-kernel test robot noticed the following build warnings:
+Hence, to fix this, we make timer_virq signed and handle both cases.
 
-[auto build test WARNING on aebb7274476403040d582c61478df8f4a7bf9cd3]
+Fixes: 5ecafc120bbe ("clocksource/drivers/ingenic: Add support for the Ingenic X1000 OST.")
+Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+---
+ drivers/clocksource/ingenic-sysost.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Imre-Kaloz/MIPS-Keep-emulated-FP-condition-codes-in-the-R6-FPU-context/20261223-134152
-base:   aebb7274476403040d582c61478df8f4a7bf9cd3
-patch link:    https://lore.kernel.org/r/20261223124153.31917-2-kaloz%40kernel.org
-patch subject: [PATCH 1/2] MIPS: Keep emulated FP condition codes in the R6 FPU context
-config: mips-randconfig-2200-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224031424.53I9gAi4-lkp@intel.com/config)
-compiler: mips-linux-gcc (GCC) 12.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224031424.53I9gAi4-lkp@intel.com/reproduce)
+diff --git a/drivers/clocksource/ingenic-sysost.c b/drivers/clocksource/ingenic-sysost.c
+index 026615bbe..24f5e5755 100644
+--- a/drivers/clocksource/ingenic-sysost.c
++++ b/drivers/clocksource/ingenic-sysost.c
+@@ -318,9 +318,9 @@ static struct clk * __init ingenic_ost_get_clock(struct device_node *np, int id)
+ static int __init ingenic_ost_percpu_timer_init(struct device_node *np,
+ 					 struct ingenic_ost *ost)
+ {
+-	unsigned int timer_virq, channel = OST_CLK_PERCPU_TIMER;
++	unsigned int channel = OST_CLK_PERCPU_TIMER;
+ 	unsigned long rate;
+-	int err;
++	int timer_virq, err;
+ 
+ 	ost->percpu_timer_clk = ingenic_ost_get_clock(np, channel);
+ 	if (IS_ERR(ost->percpu_timer_clk))
+@@ -337,8 +337,8 @@ static int __init ingenic_ost_percpu_timer_init(struct device_node *np,
+ 	}
+ 
+ 	timer_virq = of_irq_get(np, 0);
+-	if (!timer_virq) {
+-		err = -EINVAL;
++	if (timer_virq <= 0) {
++		err = timer_virq ?: -EINVAL;
+ 		goto err_clk_disable;
+ 	}
+ 
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224031424.53I9gAi4-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   In file included from arch/mips/include/asm/fpu.h:19,
-                    from arch/mips/kernel/cpu-r3k-probe.c:21:
->> arch/mips/include/asm/mips-r2-to-r6-emul.h:86:12: warning: 'mipsr2_emulation' defined but not used [-Wunused-variable]
-      86 | static int mipsr2_emulation;
-         |            ^~~~~~~~~~~~~~~~
-
-
-vim +/mipsr2_emulation +86 arch/mips/include/asm/mips-r2-to-r6-emul.h
-
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03  80  
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03  81  
-3b143cca6e1397 Maciej W. Rozycki 2016-03-04  82  extern void do_trap_or_bp(struct pt_regs *regs, unsigned int code, int si_code,
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03  83  			  const char *str);
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03  84  
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03  85  #ifndef CONFIG_MIPSR2_TO_R6_EMULATOR
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03 @86  static int mipsr2_emulation;
-304acb717e5b67 Maciej W. Rozycki 2015-04-03  87  static inline int mipsr2_decoder(struct pt_regs *regs, u32 inst,
-304acb717e5b67 Maciej W. Rozycki 2015-04-03  88  				 unsigned long *fcr31)
-304acb717e5b67 Maciej W. Rozycki 2015-04-03  89  {
-304acb717e5b67 Maciej W. Rozycki 2015-04-03  90  	return 0;
-304acb717e5b67 Maciej W. Rozycki 2015-04-03  91  };
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03  92  #else
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03  93  /* MIPS R2 Emulator ON/OFF */
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03  94  extern int mipsr2_emulation;
-304acb717e5b67 Maciej W. Rozycki 2015-04-03  95  extern int mipsr2_decoder(struct pt_regs *regs, u32 inst,
-304acb717e5b67 Maciej W. Rozycki 2015-04-03  96  			  unsigned long *fcr31);
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03  97  #endif /* CONFIG_MIPSR2_TO_R6_EMULATOR */
-b0a668fb2038d8 Leonid Yegoshin   2014-12-03  98  
-
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.46.0
+

@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138046;
-	b=Ou9Gv52sKqkeyDj/dl3l6HXeMgn+CC0c46xwNyWJT716grCIqbTL8CxVPcd4WdjwbR00
-	 L5IJUlDiNfUlN3wH4WNJwYXoJ1gRffXyZ5XUy1xCShaHpvd/pIVLPvBTzvJRReoLN+FYV
-	 DA2MUHqENAYNmUvzKkmxt0QEopyyX48mwVFCN1nBrFyuZQSo+YsjPr28XCRu2S1wdu+MY
-	 7VOnYIab3W8yDDcsLddz9YQ8Ae8JGWLFrOv67tRN4O9YaqQTr66O3iniPb7hQju7p6v9D
-	 QD7C8LaP/dsgmB9oDoBntLHSRDtxx/Rzw6KF2IELARxW4qNpJwOdCMD6mUytYv8Uc4w==
+	t=1798138055;
+	b=1UX/HBTe4rxAmx7G52O6lRTGKL3aHts9dZNkFDEidoUZPYi2EXgYkg+kvJ+xyxx4NKx3
+	 xbG8X7+cLeYulfitM35f/yG1/m640FZ/pmMdWD4t0kg2IvuMoHebbKYd1ivp5xRbpYpru
+	 PK24oPFzMPSUc3MMa/JMpYjry9kXrlMqlFFwNYmi1yCew5NXtP58k5GKI9zm1eteHB55H
+	 o0g4aMduCdziJ5zknyMMBdW+hTm34jLrD2UfTDb49jNr+O1T6sOiBJxwsl0IcHt/8TXRe
+	 hw3ua8J7oJNyXILmSsD8JdrJglp465rr1PnRAlmb2batwsA2DHJ/iKHhYi8EHvDAqrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138055;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=wRWOkh3+mcA1ncbl2i6Ht0eZZMcAYHZKj7i2M1Opl5s=;
-	b=aswseTkVjIytvYAuo9Ulr8ptZmnHRyHmgQlJdq0SEFy0AdgJarktMvmrgVUPNPRsGXtp
-	 iJ2crGiJQB2C43wfR26vsQ6VUZObNMRkO+g6ktpgdQV7cLGuRW/Mt68p7B+QeHeR1NcwJ
-	 v8aNlS5Th3o05GRt07Pf2y89EL8/SECxSjdlChPz+CGt8x/jeIhpIoS0uW4gAIB86ukri
-	 NYmU4kZkJCX3dJ7lI4HfXOa7t01eCTiweGDA1KrqJfxeMeYVkXwF4d/0/I+6DRNUY7H5O
-	 5ORElU/WRrZP/4eQCcq+Zit2NgGugm9d6d/2Llr60xN2PVlWtBwUVeDCw13E2qCRgDA==
+	bh=FBRg/7pGjbjB3OyHsyCDA/sRNL56/ozuv4xBeuglx5c=;
+	b=ykXdHW1b2/8/9jeWxjlsHw3oPwZzbzxa+n7G24bVmnQe7crIqm/x/AiKki1fQigxousG
+	 DwA2ZHe9K3PgvbmttwfurQrowMshk7pKem2+x/58JzjtSfGHzO3UL5dcIFtudB7XC8/Gx
+	 e7rpDmeFQ1YJSG5ihPqYiRjEVDW0lrNGxiPR7n1wnE3MzgxEqeOk2K496S9k3t98Amvyr
+	 4f8Z3f0QMs6xCHBaqeAwe2eHiPFUp4Huhqg9RIfypBr0WfbBvAU4SlkMh9pXGOgocaOWJ
+	 9Pu7F3Oo25AS6OG5yL1Lho7CNUp8rOnxeCt0zKJW/ITNP7po0D3FOVfffsiXKNs9uxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SkpmUhhY;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xrEX3Ahf;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A661606A31A
-	for <linux-mips@vger.kernel.org>; Thu, 24 Dec 2026 18:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A661606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ECBA606A326;
+	Thu, 24 Dec 2026 18:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ECBA606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SkpmUhhY
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xrEX3Ahf
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 24375C0D61E;
-	Thu, 24 Dec 2026 18:47:24 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 03E921A1BEF;
+	Thu, 24 Dec 2026 18:47:34 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id F3A2C608A0;
-	Thu, 24 Dec 2026 18:47:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3CFE61155015C;
-	Thu, 24 Dec 2026 19:47:18 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C2B8C608A0;
+	Thu, 24 Dec 2026 18:47:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BA62B11550169;
+	Thu, 24 Dec 2026 19:47:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138042; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138051; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=wRWOkh3+mcA1ncbl2i6Ht0eZZMcAYHZKj7i2M1Opl5s=;
-	b=SkpmUhhYg0re0nm/5FlQSuUnhg8xcMrpXspNsQquB2XuTgurhdxSJjisO+Zgy+qa71DRsD
-	/KFOkZOprUCnJKDGwp0Q30uok4hYjk1UUM6thF1BRUAq1VHdmQp+9lsWbf+1/GlXkUgEkN
-	IVbptMCKdbwQ5JspxDIZp3ku77eaVuB67sokYiXaXWY0xBfjXEDgZ39jbfPc4Dxmsvk9WI
-	5lNmImSFFGi77hhpOeb/Zl4K+RQHSYezJrFu3VuKbkTz8Z61kEu+dKjfecq8u+3xeZ8Rhh
-	xp1Mczl6YglthkraUdQbmQd/6V/1PowEzaocUMTcPn7Df4bQI/PcqPGr73YWJg==
+	bh=FBRg/7pGjbjB3OyHsyCDA/sRNL56/ozuv4xBeuglx5c=;
+	b=xrEX3AhfYUVJLQez7Ul6DdGsoiJOKZtyMgLS5NG6oSSbsRM9We5D0q0qwXR/eDVBoA36aA
+	wvX0V6OQdxQgLlGaG8DyuqvPRTULCpmgBW8Ayrrhtx86LY/LziSxeOEuyY5KwEFZXdGHCG
+	cPQfNbUOyB9CSGENBAz84mvkPx93zMi1ueL6siPoUnmSAVGxei5IhIzAHpdFfC1+QEcVWr
+	bMNY1NKhGbjh+MVDifbm7wdAx+iLlSaHw/a0f1qqGVqiFpovVWjRQJurRvd5DAIvIiplof
+	BWIzS5zP6gswp+fWnVfaBtfgK1kthecg4lTcHjK1Zp2giAzlOUw2MCRcsQfGrg==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:44 +0100
-Subject: [PATCH v2 14/33] MIPS: traps: enable interrupts before sending
- SIGBUS on bus error
+Date: Thu, 24 Dec 2026 19:45:46 +0100
+Subject: [PATCH v2 16/33] MIPS: enable interrupts after TRACE_IRQS_ON in
+ syscall_exit_work
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-14-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-16-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -93,39 +93,65 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Paul Burton <paulburton@kernel.org>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-do_be() runs with interrupts disabled and ends by sending a SIGBUS
-signal to userspace if the bus error came from User Mode.
+TRACE_IRQS_ON starts by disabling interrupts, as trace_hardirqs_on()
+must be called that way. syscall_exit_work uses it after
+local_irq_enable, so syscall_trace_leave() runs with interrupts
+disabled if CONFIG_TRACE_IRQFLAGS=y. On PREEMPT_RT, it takes the
+sighand->siglock sleeping lock through ptrace_notify().
 
-Sending a signal on PREEMPT_RT systems must be done with interrupts
-enabled because of sighand->siglock; re-enable them just before the
-force_sig(SIGBUS) call. Notice this is already done by do_fpe() and
-do_msa_fpe().
+Swap them, as is done on syscall entry.
 
-local_irq_enable() is put after die_if_kernel(): a kernel mode bus error
-can come from any context and must oops with irqs still disabled.
+Logs from QEMU emulating a Boston board:
 
-Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
+    BUG: sleeping function called from invalid context at kernel/locking/spinlock_rt.c:48
+    in_atomic(): 0, irqs_disabled(): 1, non_block: 0, pid: 145, name: fcsr64
+    preempt_count: 0, expected: 0
+    RCU nest depth: 0, expected: 0
+    locks held by fcsr64/145: 1, on CPU#1:
+     #0: a800000006d42358 (&sighand->siglock){+.+.}-{3:3}, at: ptrace_notify+0x44/0x90
+    irq event stamp: 455
+    hardirqs last  enabled at (455): [<ffffffff80d350dc>] _raw_spin_unlock_irqrestore+0x74/0x98
+    hardirqs last disabled at (454): [<ffffffff80d34acc>] _raw_spin_lock_irqsave+0x84/0x90
+    softirqs last  enabled at (0): [<ffffffff8014b938>] copy_process+0xa00/0x1fe8
+    softirqs last disabled at (0): [<0000000000000000>] 0x0
+    CPU: 1 UID: 0 PID: 145 Comm: fcsr64 Not tainted 7.4.0-rc3-00148-gf47fbdbad4fc #24 PREEMPT_RT
+    Hardware name: img,boston
+    Call Trace:
+    [<ffffffff8011b284>] show_stack+0x5c/0x150
+    [<ffffffff8010f84c>] dump_stack_lvl+0x90/0xf0
+    [<ffffffff801999e4>] __might_resched+0x1ec/0x238
+    [<ffffffff80d30968>] rt_spin_lock+0x68/0x298
+    [<ffffffff8016a354>] ptrace_notify+0x44/0x90
+    [<ffffffff80118e2c>] syscall_trace_leave+0x7c/0x270
+    [<ffffffff80112f94>] syscall_exit_work+0x5c/0x64
+
+Fixes: d8550860d910 ("MIPS: Fix IRQ tracing & lockdep when rescheduling")
+Cc: Paul Burton <paulburton@kernel.org>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/kernel/traps.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/mips/kernel/entry.S | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/mips/kernel/traps.c b/arch/mips/kernel/traps.c
-index 19a8946e14ae..67a4c17e8821 100644
---- a/arch/mips/kernel/traps.c
-+++ b/arch/mips/kernel/traps.c
-@@ -491,6 +491,7 @@ asmlinkage void do_be(struct pt_regs *regs)
- 		goto out;
- 
- 	die_if_kernel("Oops", regs);
-+	local_irq_enable();
- 	force_sig(SIGBUS);
- 
- out:
+diff --git a/arch/mips/kernel/entry.S b/arch/mips/kernel/entry.S
+index 891393626dc6..2864b650a156 100644
+--- a/arch/mips/kernel/entry.S
++++ b/arch/mips/kernel/entry.S
+@@ -161,9 +161,9 @@ syscall_exit_work:
+ 	li	t0, _TIF_WORK_SYSCALL_EXIT
+ 	and	t0, a2			# a2 is preloaded with TI_FLAGS
+ 	beqz	t0, work_pending	# trace bit set?
++	TRACE_IRQS_ON			# disables interrupts
+ 	local_irq_enable		# could let syscall_trace_leave()
+ 					# call schedule() instead
+-	TRACE_IRQS_ON
+ 	move	a0, sp
+ 	jal	syscall_trace_leave
+ 	b	resume_userspace
 
 -- 
 2.56.1

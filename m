@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798382620;
-	b=ibdwb9RmAp2+TNPvvf6OT6xM4HCNIpYC20Dc1SONXmz/6nGVStPDVnqb6jCglGvVhBnq
-	 Pgjc3+1rT5da/S9msWxqLbTt4RtomtHM7yuMHDw3cOGNkO+ESyOz/Z2dbkqUxUVYn9ycc
-	 b6FN4Kup2omhh/lIko+FprwAcIlGP5cUnjf33ANXMGWaLJMHHBRpnXl+P2I+uxj2edksj
-	 ysFtwKAP0+mnZUcwTGMVLUJwcJhRvs2OiqgyXsO2iFIDaRh17+3xtKVSkfGp6KZkfeD4r
-	 2dtTng5fTF6YVqbkBqvex1ijQNOFpxxu/h1cDllRH098LqFtATCr7G4+YWGWVozAoTA==
+	t=1798382663;
+	b=ZamzBhCh1RW9dw1/L33+1QL+i/Xjf8yBDbkqsuMZodWzqe2G7USETPheOUGlZmQbiCFP
+	 j1x5RsIOlyFK04RkZNb3meVnBMLgW2g3lxuBMSCx43HZv5OBicPa1ftjgzKWaQHVBUIYf
+	 smxsZO9OvvTedmKGh2+oCGHPul5gesUMOEvOazRPf9I23II/6fC47qCxzEi24y8vH2hw6
+	 vBuJmVl0snbiuSU3xYhy4P1z56AYZFBBQje5lDXRAKyhrGB5wp4yg5RUmW+KRSHeJ+qt8
+	 hH4tR5/md0kBnXdXuWS45vz+PbGgslJbnnIUSan6AnA4MU4Rd8t14bUTGxv34xLxxFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798382620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798382663;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=JMj1Ucb/B94XXfTvkB/1QHK8HzXivR/xNp76+Wz8dAM=;
-	b=dBOHqeQUnSqOcfRzKIh9tjQIROBO+e8UZIMjyibkJGTypBaDCN8YCT432IOdO+eTWPZ2
-	 PI1bVunSypn6HMlwj2TIkaMHTnzZVuWRobCIwwHb1sdTiGr/mV3C737Yiz78Ao9xuTB/R
-	 xF8HJjbGa9B1GwQBizEZJB6u6XDEvO+aV6mkx5P+qOVX1JxTPQqBtfxo2jFtaCs5zVA0l
-	 mgKWetOSWKAgBt8zUh5EIZF4//RwkUFUN6/DolrbO97LaMAG8Z+WApse0xJqaxYd2yMpR
-	 htUyu28OtliRovTLUT4DoG1TDYSXSSmojfqjaK9p3bQCZ2xZQmDprtWa5uc5RMQaJXg==
+	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=fYwHp2g5XsixI2hJU+YymN3RVy0LhjYWcB0yiS5IneE=;
+	b=njS4FMGfJpnzrUJ6wG+7dbbebjmYQLii+wiceNtfMbZFPUXPCQlCKw+Dy/+rQd+Ix4o9
+	 2F2wM/K8ObMtTExkZQOanL+2mMjeY1wRMUOToJnDLg86kpC9shlA1xzmvG/W5/fMX0kF/
+	 +ucXUnI4OdIrG+EzfKW0M1iKjK1Ze78km2zV29v/y3lwQsS4YYwJwRHz65I0i3YdKUt0L
+	 bdJdFqVP6iqpWiduhILWXE0bOdaqXMY/RXnUQuFQgDLB1Ha2GbYgAD0T6c1NchwAjW7jc
+	 g566dDy5enOHGd9V74A4FjAPjXi75eUXP0kLw9Ftt7uWKE+7nngtOBMSE8EpL74Otyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=623AV8p2;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=qz6Xmaix;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ZXMMnzY5;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="q4/Sb4Wj";
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AF0606A324;
-	Sun, 27 Dec 2026 14:43:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25AF0606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC4B606A31A;
+	Sun, 27 Dec 2026 14:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC4B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=623AV8p2;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=qz6Xmaix
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ZXMMnzY5;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=q4/Sb4Wj
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1798382573; bh=JMj1Ucb/B94XXfTvkB/1QHK
-	8HzXivR/xNp76+Wz8dAM=; b=623AV8p2XWRWImAYSgMRQ+07MMDg8H0cYQO/bn2e+Zr9TpzlTi
-	KBA9aMn44UsNMYWeOD5CWxPuTeLaJu+kpxDg==;
+	h=To:Message-Id:Subject:Date:From; t=1798382578; bh=fYwHp2g5XsixI2hJU+YymN3
+	RVy0LhjYWcB0yiS5IneE=; b=ZXMMnzY5EVWPLBrY5RHOaBmX6o+Noz3Z7IoJ7RH3n8GK5M5VqY
+	kmfOy1oLfUObTUQqBqq1z4OreqX6VOvtnbBw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1798382573; bh=JMj1Ucb/B94XXfTvkB/1QHK
-	8HzXivR/xNp76+Wz8dAM=; b=qz6XmaixHDI588HOpNzo10rfYzy/Ovq/XbwKgnYa8dPODoD3ig
-	Bew93IR/O1R7SM5M/21eccoH28Cci/fsIzhccztkIzkSvjahshWMhCpzb5xQgxX1TEgl/ANNIEQ
-	PrqXuQo+mqh/AlGTN1i2qWekbl2RTjFHqPSin3V501TJ3gXqzi8rwilvSDXmjC2i3/CmV0w0mqj
-	yXGJ8EI7Ahu9S8IG/5BYyg0+gCan5oh1eBKJ91NBsVJDY3HmGhujHmydWy0EUATgdkrJ1m85LZc
-	cA7SI/Jg70kAxUzrJegNeTRbrzMerxKWBq5Yeg5ALiw1ceoIXs/150TVD3Fbcveon3g==;
-Message-Instance: m=1; h=sha256:0UJNAH3AUim95xFQsCvgVpyw4BVH8dZahEmpjqxL
-	C/I=:PHMxg7VkTtqyufC7fZo78+TfQfYHVn6WQht51f4yCPQ=;
-DKIM2-Signature: i=1; m=1; t=1798382573; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1798382578; bh=fYwHp2g5XsixI2hJU+YymN3
+	RVy0LhjYWcB0yiS5IneE=; b=q4/Sb4Wj76trRPknb9NpB/jxrRVobxIpDlazzfuqYGzpcxt8jo
+	2MnbrP7v75luqOprM59PTKKvbmypzHH66gpnHHpUpgi/FnFky56dQCoEyson6JhXr+ipaAB68Gp
+	xxi4QQBXTQO2MvwmhJU5Jc/n3oQw5pXgEoIeeHBMllTZLekwu/x3Y9LvDeItGn/T+jbETo8X4wN
+	Oj2UlUnjp5bsV3RKiQi3MmebaBTCM29Qfa4LjeQbnRabBtz7kjxsWICH395HWLo2X4xfjGmDtdc
+	uOD3KRrfd+1AWn23xAhrVK20qP/dTJF+GbyIghb6fCdjBMsaLyk7vbpN6xlTq9sACsQ==;
+Message-Instance: m=1; h=sha256:BzgnvX7PZF0HXLRWHtE+fVFl1M/dURppxcTG1vGq
+	viA=:WkyLtX7HcUWF6YbTYwk+PfzrX8sSwwUx3dRqmWBsMLs=;
+DKIM2-Signature: i=1; m=1; t=1798382578; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHRzYm9nZW5kQGFscGhhLmZy
 	YW5rZW4uZGU+,PGNhdGFsaW4ubWFyaW5hc0Bhcm0uY29tPg==,PG1hcmsucnV0bGFuZEBhcm0u
 	Y29tPg==,PHJvYmluLm11cnBoeUBhcm0uY29tPg==,PHBhbG1lckBkYWJiZWx0LmNvbT4=,PGFv
@@ -66,62 +66,61 @@ DKIM2-Signature: i=1; m=1; t=1798382573; d=mainlining.org; mf=PHNldG90YXVA
 	PGpyb2VkZWxAc3VzZS5kZT4=,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxp
 	bnV4LWNza3lAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5v
 	cmc+,PGxpbnV4LW1pcHNAdmdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206:
-	ed25519-sha256:md6/HWDIwR5CvxP2LE4IAsnxOaIj0r+ndtnQGdzOwT0HA5J5vTPE7StCSLrj
-	nKRF+Wn9/OwssNbfxVQ+aoByAQ==|v2-mldsa44-20261206:mldsa44:0NVNq8/H/BrXWdJi
-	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|v2-rsa-20261206:rsa-sha256:
-	oSTEb3zVY1+grq1h9O2ZdfiTYjBk1SCgG/1jwwSflBh6lxYfELJzZHLLk4EIuzuD9RkByr2h
-	1Lu7Av5JtlvbKN200mqgAzuKtZ52cHgEVLyu8RfVgVzTx6VRNQfAWFYSEPXxVFRwr+89HqHW
-	pNb1CEv5tE53fAgJgDN3c4Byl76Dt8izG+HxJS+qoRKKN63/o0SwXkkdrtudCXnrPnRziRol
-	zlHVNZ0+sufttXHPf3AFj9tHtXqz9epgc8BwBgxpiBzWNJcyhEhcCJpdxgKNN6WkDjfgpKjy
-	F86LkJ7R/r9wCJaEYxsQ1SFGMsqWAP9Jozv2Ku3FmlwJGVb/GuJVwQ==;
+	ed25519-sha256:PiavWT4a7NkQIv3qkX9R5b0qu658EtwQyfpDJV7yS0M8EjPDG6f7xtas0ORX
+	rZz3Jft8eIEbTcJR1fzpiRcIAw==|v2-mldsa44-20261206:mldsa44:5ANA30n6cx7VW8Ky
+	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|v2-rsa-20261206:rsa-sha256:
+	TlDUPv0epS34EVaW3m1zqe01lsBmN/VJgDC+VYGVTX1AizIeZPrlcVlvt/+xvoHnRl2hlWXz
+	/3W8W1YEGsUQobZrpaGc6VsSTLcdy98SqoNRRD1IvJO9vb/5DqIjPtaUkmkNeJzgNRjn8J38
+	Y9cTUi2gV20MdlRCYBHBqCkgckB2Oajd3+uyzOX5lvEFNU7VgcH7XhnHUyIYGBbd0aUej4Xv
+	4bcOwAikC+URL9PhJAxzT0tEGf7A2G9E4b0mKw6/mIG78FY2dktrbjgYFPfkb4S+PxXjQbRu
+	pbfB3OcPDFrn1dR7zO+jOskLycpS066UTJk0vwZkSdG163l6d/QphA==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Subject: [PATCH 0/3] iommu: preparations for ipa2 support
-Date: Sun, 27 Dec 2026 17:42:49 +0300
-Message-Id: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
+Date: Sun, 27 Dec 2026 17:42:52 +0300
+Subject: [PATCH 3/3] iommu/qcom: Group devices that share context banks
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -133,10 +132,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDtgxmLEq0gXaZzoCDGa1FIQ7
- 96oy7f4f4fEUThBW+wQ+StJwpyhHgXY0cwDo/TZQCXVikjjaoNHCd5v2HuDLkSUxRBqx8o8ta5
- sU0Gul8hOfte5e91O23ti+zl3cBx/meNb6HsAAAA=
-X-Change-ID: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
+Message-Id: <20261227-qcom-iommu-dma-for-ipa2-v1-3-43b3a124f7bd@mainlining.org>
+References: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
+In-Reply-To: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
 To: Vineet Gupta <vgupta@kernel.org>, 
  Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
  Mark Rutland <mark.rutland@arm.com>, Guo Ren <guoren@kernel.org>, 
@@ -160,43 +158,132 @@ Cc: linux-snps-arc@lists.infradead.org,
  iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
  Nickolay Goppen <setotau@mainlining.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798382571; l=1307;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798382571; l=4236;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=PHMxg7VkTtqyufC7fZo78+TfQfYHVn6WQht51f4yCPQ=;
- b=xpCi3qpFIB4L83CfjFB57LJWliyZdh7Rf2+4gScnqCGWW5BqZSZ2NbJqUMgNhkVuohrFSlly2
- /44++dRCjacCVu9xJKJBHJj93a+3a2XJQ6hROPsXjSHt8U6AK8BOxib
+ bh=WkyLtX7HcUWF6YbTYwk+PfzrX8sSwwUx3dRqmWBsMLs=;
+ b=uhYM+VnfgY+fS77KzSE9KRSb83LihU7dwURcChWYXn7r2xrRLvJ6bSXdgn8WzLwyeqPCkQUrv
+ H8WmybCnomnC9PwvPFfbTLJwhvMWpF9l/32nXQI+atNZ9L1ggokcbVq
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-This series adds support for device grouping in qcom_iommu driver to
-support ipa2 on systems such as msm8953 and fixes probe-order bug 
-where ipa driver should be probed first, and then ipa_bam on arm-smmu 
-systems, such as sdm660. This is a prerequisite for upcoming ipa2-series
-respin.
+generic_device_group() would give every device its own group, and
+thus its own default domain.  That is wrong when two masters are
+routed through the same context bank: the page-table base register
+and ASID are per-context-bank, so the last domain attached would
+overwrite the other's, and every DMA mapping made through the
+overwritten domain would fault as a translation error.
 
+This happens with IPA v2.x, where the IPA core and its BAM DMA
+controller share a stream ID (e.g. 0x18 on msm8953): the BAM
+controller fetches descriptors from memory allocated through the
+IPA device's domain, and the IPA core walks buffers mapped through
+the same domain.  They must therefore end up in one group and one
+domain, exactly like devices sharing a stream ID under arm-smmu's
+arm_smmu_device_group().
+
+Fixes: 0ae349a0f33f ("iommu/qcom: Add qcom_iommu")
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
-Nickolay Goppen (3):
-      arch: export arch_dma_prep_coherent
-      iommu/arm-smmu: do not clobber group with ungrouped SID
-      iommu/qcom: Group devices that share context banks
-
- arch/arc/mm/dma.c                       |  1 +
- arch/arm64/mm/dma-mapping.c             |  1 +
- arch/csky/mm/dma-mapping.c              |  1 +
- arch/microblaze/mm/consistent.c         |  1 +
- arch/mips/mm/dma-noncoherent.c          |  1 +
- arch/nios2/mm/dma-mapping.c             |  1 +
- arch/powerpc/mm/dma-noncoherent.c       |  1 +
- arch/riscv/mm/dma-noncoherent.c         |  1 +
- drivers/iommu/arm/arm-smmu/arm-smmu.c   |  9 ++++-
  drivers/iommu/arm/arm-smmu/qcom_iommu.c | 58 ++++++++++++++++++++++++++++++++-
- 10 files changed, 73 insertions(+), 2 deletions(-)
----
-base-commit: e79dd793b0596318e0edde5d622e8d6d07c58566
-change-id: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
+ 1 file changed, 57 insertions(+), 1 deletion(-)
 
-Best regards,
---  
-Nickolay Goppen <setotau@mainlining.org>
+diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+index 7ecbf659c626..ed4bdcb65c01 100644
+--- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
++++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+@@ -52,6 +52,8 @@ struct qcom_iommu_dev {
+ 	void __iomem		*local_base;
+ 	u32			 sec_id;
+ 	u8			 max_asid;
++	/* Protects the per-context-bank group assignments */
++	struct mutex		 group_mutex;
+ 	struct qcom_iommu_ctx	*ctxs[];   /* indexed by asid */
+ };
+ 
+@@ -62,6 +64,11 @@ struct qcom_iommu_ctx {
+ 	bool			 secured_ctx;
+ 	u8			 asid;      /* asid and ctx bank # are 1:1 */
+ 	struct iommu_domain	*domain;
++	/*
++	 * Group of the device(s) claiming this context bank, set by
++	 * qcom_iommu_device_group(); see the comment there.
++	 */
++	struct iommu_group	*group;
+ };
+ 
+ struct qcom_iommu_domain {
+@@ -613,13 +620,61 @@ static int qcom_iommu_of_xlate(struct device *dev,
+ 	return iommu_fwspec_add_ids(dev, &asid, 1);
+ }
+ 
++/*
++ * The first device to claim a context bank creates the group and
++ * records it in ctx->group; later devices claiming the same ASID get
++ * that group back.  A device whose streams span two already-grouped
++ * context banks is rejected, as in arm-smmu.
++ */
++static struct iommu_group *qcom_iommu_device_group(struct device *dev)
++{
++	struct qcom_iommu_dev *qcom_iommu = dev_iommu_priv_get(dev);
++	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
++	struct iommu_group *group = NULL;
++	struct qcom_iommu_ctx *ctx;
++	unsigned int i;
++
++	if (!qcom_iommu || !fwspec)
++		return ERR_PTR(-ENODEV);
++
++	mutex_lock(&qcom_iommu->group_mutex);
++
++	for (i = 0; i < fwspec->num_ids; i++) {
++		ctx = qcom_iommu->ctxs[fwspec->ids[i]];
++
++		if (group && ctx->group && group != ctx->group) {
++			/* The device spans multiple existing groups */
++			mutex_unlock(&qcom_iommu->group_mutex);
++			return ERR_PTR(-EINVAL);
++		}
++
++		group = ctx->group;
++	}
++
++	if (group) {
++		mutex_unlock(&qcom_iommu->group_mutex);
++		return iommu_group_ref_get(group);
++	}
++
++	group = generic_device_group(dev);
++
++	/* Remember the group for devices claiming these context banks */
++	if (!IS_ERR(group)) {
++		for (i = 0; i < fwspec->num_ids; i++)
++			qcom_iommu->ctxs[fwspec->ids[i]]->group = group;
++	}
++
++	mutex_unlock(&qcom_iommu->group_mutex);
++	return group;
++}
++
+ static const struct iommu_ops qcom_iommu_ops = {
+ 	.identity_domain = &qcom_iommu_identity_domain,
+ 	.capable	= qcom_iommu_capable,
+ 	.domain_alloc_paging = qcom_iommu_domain_alloc_paging,
+ 	.probe_device	= qcom_iommu_probe_device,
+ 	.def_domain_type = qcom_iommu_def_domain_type,
+-	.device_group	= generic_device_group,
++	.device_group	= qcom_iommu_device_group,
+ 	.of_xlate	= qcom_iommu_of_xlate,
+ 	.default_domain_ops = &(const struct iommu_domain_ops) {
+ 		.attach_dev	= qcom_iommu_attach_dev,
+@@ -818,6 +873,7 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 	qcom_iommu->max_asid = max_asid;
+ 	qcom_iommu->dev = dev;
++	mutex_init(&qcom_iommu->group_mutex);
+ 
+ 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+ 	if (res) {
+
+-- 
+2.98.0
 

@@ -1,67 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798395293;
-	b=wjwNAbPz8HovtBPb3HJIJ0nLKx0B1z3WWp2o7rx9fivbT8M2DWJ4Rzho8ssPrPUjdmgk
-	 99WUjnrwkuhHO+5ZRL0CwYDO5SdM/2c5A7V/q2Ntydc6YAofznHsCrFzBn8oHniS9+MEc
-	 Gg9nciiGEjr+EIUzU9z52cWzRg9qur0CL5YHB6yn6yzhJqCrfPS2m4ewjE52YTbhunZH5
-	 RnsKJjAT5cPlTXVlhfst5tiJU20Y1SywYwdYf3uzSMm+iaYavCex9S+tJb18CNnaEjrPX
-	 cP48jcaBBHzZ80UNBkj4GplaF3WRVbKeA6frXb8B2K4afeAOrRd9x0bwfwXmkPi7BHg==
+	t=1798443211;
+	b=b/20t0fpRG+W0bfNeAiARfbQN8Wcy6oA2AtmCXe1EhrAX92dTR29/7aypEUqpy+gDhHL
+	 i8A30eZwfimejbXuLuMbWGwgyM6Cld1OTOf3D4J+iEY4rGEXznuMIUbelRZ6RheAlsVls
+	 T9AMfovt2oGY1CJWulAU43KBLnUyDfGWKHv9mbmrIjpAAbZqhzFuD05l99AeELrBtcxAL
+	 TJnqaboZik4JsJdaOviOuQaldmywgl+xsODlWolGXc9jZ/DJ5M4mS8SetyEHfhkGEfOZE
+	 bYnFAOeZAmicpL/TLkrdys35KJEuTgGF0BBW9p0+o0UaazXP+CyECHdAM10P9gboZ5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798395293;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=dw4PUOxE6Y5WR2PIdeAW/8HyThdqid1e6b2izBV6fvM=;
-	b=JPTUtvy7CAK0ss/6K6IJ1+oHlsCisfwrpTmXVLuXJrOMxScyeHgGb06lGV/kD2OtmXqz
-	 B75BfDZG7gaSZCK9qC1O4zLZyg5pH3O1pRgfoPyBPMKhhIoc3fG+mY1Amf7je9YkTEsSN
-	 L502mE4IXUO4RX/niyZcD/y0EQC3O5bLbS3Lrq7cN+NqIjiS9Q+u/GoQRnMcY6Or4hFmI
-	 w6EieHBD+SNkvKalIPb02GRt+LyfaPopr02VdnoD/CiWkNwMo5YRivZFe/8xUd0CIgr4/
-	 vuHtxgZqWzHDxGH4nxjhL9zZqTI29Qot9dlezaI2EHi2gdCMBFZylBD1T3/MNXHQT+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798443211;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8eCVPjacsUVhx08t+UTyGBt/CmAZSXi5SjLtEF2Nedg=;
+	b=rwQJbqW5UZ6+pcu0CdYiFqfF3KXGwFF7wSZaJTk/PHWx6L5EZsTHjrbQ2cnL/yKQmoCv
+	 YOcNtsfayoVsZxzGGg1ZeWzweWh/eesivOeoicbtG76lCrzVPcVJW2P6ZwiQcI6+XgvpY
+	 1DgnDniA8iUmPEwQOyPimjlR0vMn5dx+4QwRDVQmISVRba/gCz+ALARr8UlMnoemL+Pl2
+	 sytfxEgm159VCZQgH+b20JgI4cQEYI9/PxMvR5phw8gepMRw482PvxL0ZLrmyzxFXLYKv
+	 zxBnFug8wKHHItZat2PlKdOQMDTJmRIIGcrXXR+estpQI9Fq6QRsxtdfmCZe9buDqXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mythread.it;
-	spf=pass smtp.mailfrom=mythread.it;
-	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=TMohA3TN;
-	arc=none smtp.remote-ip=62.149.156.136
-Received: from smtpcmd12136.aruba.it (smtpcmd12136.aruba.it [62.149.156.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Om+GLlOQ;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F9D606A31A
-	for <linux-mips@vger.kernel.org>; Sun, 27 Dec 2026 18:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F9D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mythread.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mythread.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35274606A684
+	for <linux-mips@vger.kernel.org>; Mon, 28 Dec 2026 07:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35274606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=TMohA3TN
-Received: from fedora ([94.34.125.0])
-	by Aruba SMTP with ESMTPSA
-	id hslYxtgPfV5J9hslYx0EUW; Sun, 27 Dec 2026 19:14:44 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
-	t=1798395284; bh=r4NvQzMzxyn3zer7SssAC2FUxqvPdyFJKzl4VNXKv3M=;
-	h=Date:From:To:Subject:MIME-Version:Content-Type;
-	b=TMohA3TNtmxbn+Z8rZQFbSy6UcNNvVi6r3LF7rD9PIfWNJVDv24+nqG/sg6ma93dp
-	 PFQ9H1yaxWf+6wwBwuPlF9A/cP6gV9IqZvzJrjEYQWAz8h6kUiUWXD1kvaem3AIPMu
-	 yAG+LOr+6O58D00O7UvJsk/tzzsdfL+tYGvJEFOKA5N3gSB5oR6J5sRIMmHxyh15gv
-	 Kh33CQ7R074oJ74a0ZymGIbm9kNph2ajjNZZBXP48YKGQs21IMcDi1sbhc8JwQWfUI
-	 z8y4xO7XFy3Y2gDkNPyYTJJOFuZg/NaQlZfHf8N/8p3l6wHhql6EC3UGOzIUx2RuIW
-	 I6BiYFPTb4N4w==
-Date: Sun, 27 Dec 2026 19:14:43 +0100
-From: Alessio Ferri <alessio.ferri@mythread.it>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <zajec5@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, Florian
- Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
- list <bcm-kernel-feedback-list@broadcom.com>, Thomas Bogendoerfer
- <tsbogend@alpha.franken.de>, Jonas Gorski <jonas.gorski@gmail.com>
-Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, Conor Dooley
- <conor.dooley@microchip.com>
-Subject: Re: [PATCH v5 0/5] bcma: support the BCM6362 integrated WLAN
- backplane
-Message-ID: <20261227191443.6a81f0c8@fedora>
-In-Reply-To: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
-References: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Om+GLlOQ
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f157907a7dso1071101f8f.2
+        for <linux-mips@vger.kernel.org>; Sun, 27 Dec 2026 23:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798443209; x=1799048009; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8eCVPjacsUVhx08t+UTyGBt/CmAZSXi5SjLtEF2Nedg=;
+        b=Om+GLlOQJS9ab4ERmafqBdICyJAkBQ73zLCE8yX03rBni22fpbeMFM4hpvewggKn6o
+         KzGx25r2HjMQqodF5ludiztgSmqQ0mhS+wa6WPqCir9eHaMkKxmJAQm+yyOCd95WUnP0
+         Lb3sTHrtyqgFhSxEDmc8UkG0o8mepcM41Hp5/kQnoMPK7bhNAUjzCvBsS7znPLGYQ/hW
+         OSSqvmjU5E1p7e/jIL43Fui7RdYpHaO1vuNZ9/CmFdU755KK5fSUiPiPlNym3DIvLN6X
+         a/uxegnbRF8qCeAMFZv8VpWTmzhFyqMTlV+25cEkT+GYmxz5ab6X+F28f/UMeIMF/tvx
+         UmjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798443209; x=1799048009;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8eCVPjacsUVhx08t+UTyGBt/CmAZSXi5SjLtEF2Nedg=;
+        b=Ljoc1ES1HboI/3zZl55Jw12MwdHhvqZb+GPUUGBorGvNJYGy7mep5eybqSrqv8kRZP
+         vquWvKI68kUIXM/cXWE72C11t6r166JpxSGFE7URK94ra51IGHL1ELLCl6N+xOb51aWo
+         n3Bvj3RhyvK4Dhg6Zr5+tbRW9S9VcK64Ai/T1QLsaT7NKi108DcVc5Pc5fVvaOlx5Eio
+         n4RmU7PvosQL4OWVG0Eo34bQTKXQMGPdlLbPzZuaKmLXcy6AgMtj3Qp5dmO8gLZSpnhg
+         liccCwTH2s2fB2+8DMcXVSmf3U9+iI2UuLmt8LUTzW7Yk6TizmBEi9r6mg9lczk+QucZ
+         1SMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGljHVPJ8ZCl0gy/0H4kfQAwt4FFXFNTEFkH9dumTl6Gi+SDhJrrIPE4fd1sEpQKLs5yi6yKgovdlJK@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVHHn30Xg5wcdLQztFDLIB/3EsjCEGyeHFIWTAmRNcWQwms3S9
+	iVtBftFUV22zp+7E46UtO3Uo5cGbGRht2kZorweXgqtgI38u2Q5RzbND
+X-Gm-Gg: AZFdTZfY6nqgq1JdcuQO5UvEN1bJJ0kmeHd/VI0flOg0Sba7FC8h0k0q6AK+78kXTAN
+	pafvwWLTFE6m5H4ZEyxSXy7ZM7huir8w40bk9pXx7u8r+MQ63Iuxo13yd1FjQBB+D7low2aUT87
+	EiDKM4D+vnBNORUMs5ebw5C7dI+Dc5cpsWJYYBcGoiTfW/ZK1Beugx3DrJiPktPr4E4l61qmEl+
+	cib4x8/MQ/w9fdgI0j5Vva2r0NBAF20lhxd0ilgNfScUqblAN7q2f2WN8guYTsORBOBBP4mUkMo
+	PO1Taoaw8HZlRKSsGeWSKhLcJcHaGtyjJsmBNOZeBq2CAnRuTFrV8Hm7zxlZKFIw69nUhe8Bvym
+	eKDRmEEJiTzd+WwFlPAIk7kUyIR7tkSagXXsD9Cwp/+utgeVdXv0JEfyEZSd3/I/cdtFBzz42gU
+	XR8iBEkacInKYo1bxvHUUHgcn1wR9orU3rRnoKuUQYsXuYFnsy4uM+sCEql7fRU3wHeNQzwiMy2
+	aeBujDokeL8lWDicNJgQW9pmTp3dn9SaEdsPOJeNhetCP/kNeh6Nz/hgc54B8s4LVahn405DXlC
+	pVRRtrKX0Oh11vjl7dwJuO+Fd4l0SxSjUX8LtsZYO3dnL/DHb6jZhyHpuSZybvftXB1hnWeFqJH
+	LYSDWm2CmQtFSZwBGHvYUhF03E547QaLuJxP0s0XInNr4EEj4M/DthHRpSnJ2TlFPN3kM5BFZcD
+	CP+HsmyS+NKwbk4UcAtxJLI5iclys55w/WEhtTig8RXvIbh1Vcvqs0pJXjsfMBQwk+WqCIdKGGb
+	+KJgYsjfKiXCP0RFeIHjBI=
+X-Received: by 2002:a5d:5d82:0:b0:4ef:9595:62bb with SMTP id ffacd0b85a97d-4f00def14f7mr31730108f8f.32.1798443209388;
+        Sun, 27 Dec 2026 23:33:29 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm36545219f8f.32.2026.12.27.23.33.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 23:33:29 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org,
+	patches@lists.linux.dev,
+	Nicholas Dudar <main.kalliope@gmail.com>,
+	Johan Almbladh <johan.almbladh@anyfinetworks.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	paulburton@kernel.org,
+	tsbogend@alpha.franken.de,
+	bpf@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] bpf, mips: Add JIT support for unconditional BSWAP
+Date: Mon, 28 Dec 2026 08:33:27 +0100
+Message-ID: <20261228073327.52639-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261221171316.1184659-170-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-170-sashal@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -71,24 +111,35 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfGKdoXd5uahRDxw4tVoFfRWm8CoIyl6pgLuwi5BbM8tLJUkArmVQyWtKUOmO7cBiwjZtx/UfxNxSJjOflkgzEaDng6w+bZkrOVaYcJwsaLRfwyGa0zlr
- z8EzjGpki/DSknvW90E/BrfR8zxqIAi0khJ9IiLqWBtnHA1rvpYupKXYt165tJ2NsdgmfoBlexCbDQTy+qGHQjzbyE71D1lYlQAiisbQX/T0PoipZs8rQvrr
- E61ztMAKjqbUxvBQcqetsuGpwNJqI9jWzKyHbTtbdO8x2JCuKm8KVNkXRhibFeODa/ZNBfop7jV65uteIWfvszkiInnIINtwK5+bcBtrVyL4nev9XzbYi0kP
- d4nBAtB8oazczcOsolnQ+CwpTMnrSgFQh/elBWAwfn2WyKPKUsuujpD6a0dGwn1ZtTr1haw81tmxN9kBQiEcGmvVn9YlugcbsgMdsSi1wZwjTpO6ZCxN/bwJ
- 9KK3KpwYs3Ah693DShMoaun3plIVjnEEsK3RLDiIC+VWUbLWPUPGfijzHxklpaPYt/wpljo46ZdPt2Fid9x/PCjrQtZeO+/+E/L65U48BSbK/gGMm/Q1LTvV
- L6FohxEKX9ttWp5G4K7muDYN9H33r/+tI87WFTaE8NTTHon+Bf5l9B5y10FnvDggYoA5zVQS2TSn9L00aGjeqCOf
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Il giorno Sun, 27 Dec 2026 19:10:04 +0100
-Alessio Ferri <alessio.ferri@mythread.it> ha scritto:
+On Mon, Dec 21, 2026 at 11:51:25AM -0500, Sasha Levin wrote:
+> [ Upstream commit 89d8e19811f2b18c273fe4056d193e82afaa6e1a ]
 
-> Changes in v5:
-> - Rebased on v7.5-rc1, no changes in practice
-> - Collected an Acked-by sent in v3 from Conor
-> - Link to v4:
-> https://lore.kernel.org/r/20261104-bcm6362-wlan-v4-0-f001f6d75dc3@mythread.it
-> 
+Hi Sasha,
 
-Obviously I meant "Rebased on v7.5 pre-rc1", I still cannot travel in
-time.
+could you please queue these five commits for 6.6 and newer, in this
+order, before this patch and "bpf, mips: Add JIT support for JMP32_JA"?
+
+a2710072ddec ("bpf, mips: Factor out div/mod emission helpers")
+668508db5ecb ("MIPS: uasm: Add signed div/mod and sign-extension emitters")
+47c26a8570d1 ("bpf, mips: Add support for BPF_SDIV and BPF_SMOD")
+86187bd3cd5a ("bpf, mips: Factor register moves into helpers")
+07ebb8c386d3 ("bpf, mips: Add support for BPF_MOVSX in the JITs")
+
+The MIPS JIT silently emits unsigned operations for SDIV/SMOD and
+plain moves for MOVSX, producing wrong results.
+
+All seven patches apply cleanly to 6.6.166, 6.12.123, 6.18.71 and 7.3.11.
+
+I ran test_bpf with the JIT enabled on 6.6.159, 6.12.122, 6.18.68 and
+7.3.10 in QEMU (Malta, 32-bit BE and 64-bit LE). Without these five
+commits, 11 to 19 tests returned wrong results. With all seven, none did.
+
+On 6.6, I used lib/test_bpf.c from 6.12 with the missing macros added.
+Three MEMSX tests still fail due to the lack of interpreter fallback
+for unsupported instructions on 6.6.
+
+Thanks,
+Josef

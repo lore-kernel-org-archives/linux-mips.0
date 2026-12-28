@@ -1,107 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443211;
-	b=b/20t0fpRG+W0bfNeAiARfbQN8Wcy6oA2AtmCXe1EhrAX92dTR29/7aypEUqpy+gDhHL
-	 i8A30eZwfimejbXuLuMbWGwgyM6Cld1OTOf3D4J+iEY4rGEXznuMIUbelRZ6RheAlsVls
-	 T9AMfovt2oGY1CJWulAU43KBLnUyDfGWKHv9mbmrIjpAAbZqhzFuD05l99AeELrBtcxAL
-	 TJnqaboZik4JsJdaOviOuQaldmywgl+xsODlWolGXc9jZ/DJ5M4mS8SetyEHfhkGEfOZE
-	 bYnFAOeZAmicpL/TLkrdys35KJEuTgGF0BBW9p0+o0UaazXP+CyECHdAM10P9gboZ5Q==
+	t=1798446302;
+	b=2qXD7nr+A7iHWfcbUokldSPsb/qV+TYee320sxyvheYkN9DCNXYWQ/Y+JbazPY414DJA
+	 sAJNBhJBsmDwCRIr26UxqAeoQf1vhdJZtf7PPiGamhub81n4XPttEDzqCYaoNtpWZc5gV
+	 jHjWTnlbCNWOiwj7TgkeaHh3P+8ZgQk4RKeZ8ZrPYEOJmzPOPiVMa14s7PbjAX67D7FQA
+	 qtMLYTw7XYDjeHn+Q0YLoUqCIUSWwzWvKKyWL1riYc5uzT25Tyblsin5NjnrISVLOuBL+
+	 fR4T9ckgElsY9d9aKcIEPRcpZRdMYt3Srkz999wvjtn7mWQxJVPDfhw/TTEaKTGQvOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446302;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8eCVPjacsUVhx08t+UTyGBt/CmAZSXi5SjLtEF2Nedg=;
-	b=rwQJbqW5UZ6+pcu0CdYiFqfF3KXGwFF7wSZaJTk/PHWx6L5EZsTHjrbQ2cnL/yKQmoCv
-	 YOcNtsfayoVsZxzGGg1ZeWzweWh/eesivOeoicbtG76lCrzVPcVJW2P6ZwiQcI6+XgvpY
-	 1DgnDniA8iUmPEwQOyPimjlR0vMn5dx+4QwRDVQmISVRba/gCz+ALARr8UlMnoemL+Pl2
-	 sytfxEgm159VCZQgH+b20JgI4cQEYI9/PxMvR5phw8gepMRw482PvxL0ZLrmyzxFXLYKv
-	 zxBnFug8wKHHItZat2PlKdOQMDTJmRIIGcrXXR+estpQI9Fq6QRsxtdfmCZe9buDqXA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OCGdSTHF5UZMcV+gENzYTSZ2ZQ73cAmRDZ8jVdzoaAM=;
+	b=ckJSy7AOovkX13TN0Ck9lC3ANb1ITivSWUex1RkRsDnYzDnX7PZ4bwTMd4eeFV+LrKfv
+	 vdK7T58NFMDZDc921l1EcFXn/6cbpCmxoucXLX5u8cAyhKnpPWo0NdC0/LX4QhBmPqVNR
+	 LrzovPNc2umTuNjkBHYOnmNLEbPE2xqx13eXgjPRfB0saVTV3yCU4eqG0kF7xQQghzpb2
+	 E63Tqx99edqw+5svi6YW+yrf+dq6OR6S8R9Nq0lgli6P8kJhEhk5phgsWefiWSaxtN27g
+	 wFC1qp4Y8+q3NDnukgiOI+M9Wx+pyB+AxvQshGtmhvcqYgKHTyDB4zmi+626TsBdMSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Om+GLlOQ;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zoc70qaC;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35274606A684
-	for <linux-mips@vger.kernel.org>; Mon, 28 Dec 2026 07:33:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35274606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E4C606A685
+	for <linux-mips@vger.kernel.org>; Mon, 28 Dec 2026 08:25:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E4C606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Om+GLlOQ
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f157907a7dso1071101f8f.2
-        for <linux-mips@vger.kernel.org>; Sun, 27 Dec 2026 23:33:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zoc70qaC
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so2128819f8f.3
+        for <linux-mips@vger.kernel.org>; Mon, 28 Dec 2026 00:25:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798443209; x=1799048009; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8eCVPjacsUVhx08t+UTyGBt/CmAZSXi5SjLtEF2Nedg=;
-        b=Om+GLlOQJS9ab4ERmafqBdICyJAkBQ73zLCE8yX03rBni22fpbeMFM4hpvewggKn6o
-         KzGx25r2HjMQqodF5ludiztgSmqQ0mhS+wa6WPqCir9eHaMkKxmJAQm+yyOCd95WUnP0
-         Lb3sTHrtyqgFhSxEDmc8UkG0o8mepcM41Hp5/kQnoMPK7bhNAUjzCvBsS7znPLGYQ/hW
-         OSSqvmjU5E1p7e/jIL43Fui7RdYpHaO1vuNZ9/CmFdU755KK5fSUiPiPlNym3DIvLN6X
-         a/uxegnbRF8qCeAMFZv8VpWTmzhFyqMTlV+25cEkT+GYmxz5ab6X+F28f/UMeIMF/tvx
-         UmjQ==
+        d=gmail.com; s=20260707; t=1798446300; x=1799051100; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OCGdSTHF5UZMcV+gENzYTSZ2ZQ73cAmRDZ8jVdzoaAM=;
+        b=zoc70qaCikLH115f5jxPT5i3kT6lOUpQpha6bqqvmqgLcQD079dRdw4k5AJ+Rv8EoT
+         3Gbhi0if3RewaF3+v9YQ0lud7zNxn6cZSezaNsP+k4pRUFHlJG8Zl3sUIGHKeDoYPXsB
+         3gCX5XxSNVOBTy27itbpN/yHl7gOP9ZpdfV/YkU6iEFpU4JYYUBF0rjmJnuxu1WpyxeV
+         NmOoUxtC+TEi07OIBv0JIaih8WdkhJQfADdpmwd5SO0/8zqYZd73j+Izuk2mjqFbJVLK
+         lcJ6p+RUae+tJaVAcU5wZWPwCzw5QpSUbDWiNSkAE+d/RYPMgEQ9wgnkl0wnN/cpNF95
+         rJBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798443209; x=1799048009;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8eCVPjacsUVhx08t+UTyGBt/CmAZSXi5SjLtEF2Nedg=;
-        b=Ljoc1ES1HboI/3zZl55Jw12MwdHhvqZb+GPUUGBorGvNJYGy7mep5eybqSrqv8kRZP
-         vquWvKI68kUIXM/cXWE72C11t6r166JpxSGFE7URK94ra51IGHL1ELLCl6N+xOb51aWo
-         n3Bvj3RhyvK4Dhg6Zr5+tbRW9S9VcK64Ai/T1QLsaT7NKi108DcVc5Pc5fVvaOlx5Eio
-         n4RmU7PvosQL4OWVG0Eo34bQTKXQMGPdlLbPzZuaKmLXcy6AgMtj3Qp5dmO8gLZSpnhg
-         liccCwTH2s2fB2+8DMcXVSmf3U9+iI2UuLmt8LUTzW7Yk6TizmBEi9r6mg9lczk+QucZ
-         1SMQ==
-X-Forwarded-Encrypted: i=1; AL+hErGljHVPJ8ZCl0gy/0H4kfQAwt4FFXFNTEFkH9dumTl6Gi+SDhJrrIPE4fd1sEpQKLs5yi6yKgovdlJK@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVHHn30Xg5wcdLQztFDLIB/3EsjCEGyeHFIWTAmRNcWQwms3S9
-	iVtBftFUV22zp+7E46UtO3Uo5cGbGRht2kZorweXgqtgI38u2Q5RzbND
-X-Gm-Gg: AZFdTZfY6nqgq1JdcuQO5UvEN1bJJ0kmeHd/VI0flOg0Sba7FC8h0k0q6AK+78kXTAN
-	pafvwWLTFE6m5H4ZEyxSXy7ZM7huir8w40bk9pXx7u8r+MQ63Iuxo13yd1FjQBB+D7low2aUT87
-	EiDKM4D+vnBNORUMs5ebw5C7dI+Dc5cpsWJYYBcGoiTfW/ZK1Beugx3DrJiPktPr4E4l61qmEl+
-	cib4x8/MQ/w9fdgI0j5Vva2r0NBAF20lhxd0ilgNfScUqblAN7q2f2WN8guYTsORBOBBP4mUkMo
-	PO1Taoaw8HZlRKSsGeWSKhLcJcHaGtyjJsmBNOZeBq2CAnRuTFrV8Hm7zxlZKFIw69nUhe8Bvym
-	eKDRmEEJiTzd+WwFlPAIk7kUyIR7tkSagXXsD9Cwp/+utgeVdXv0JEfyEZSd3/I/cdtFBzz42gU
-	XR8iBEkacInKYo1bxvHUUHgcn1wR9orU3rRnoKuUQYsXuYFnsy4uM+sCEql7fRU3wHeNQzwiMy2
-	aeBujDokeL8lWDicNJgQW9pmTp3dn9SaEdsPOJeNhetCP/kNeh6Nz/hgc54B8s4LVahn405DXlC
-	pVRRtrKX0Oh11vjl7dwJuO+Fd4l0SxSjUX8LtsZYO3dnL/DHb6jZhyHpuSZybvftXB1hnWeFqJH
-	LYSDWm2CmQtFSZwBGHvYUhF03E547QaLuJxP0s0XInNr4EEj4M/DthHRpSnJ2TlFPN3kM5BFZcD
-	CP+HsmyS+NKwbk4UcAtxJLI5iclys55w/WEhtTig8RXvIbh1Vcvqs0pJXjsfMBQwk+WqCIdKGGb
-	+KJgYsjfKiXCP0RFeIHjBI=
-X-Received: by 2002:a5d:5d82:0:b0:4ef:9595:62bb with SMTP id ffacd0b85a97d-4f00def14f7mr31730108f8f.32.1798443209388;
-        Sun, 27 Dec 2026 23:33:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798446300; x=1799051100;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OCGdSTHF5UZMcV+gENzYTSZ2ZQ73cAmRDZ8jVdzoaAM=;
+        b=xAO4sauI9sqWsSEd6Q3cBvld1zr0kYJV7cm9wZG8P9UflKkvK1tOqfzP4CT9pqcF2R
+         L16PDDEBTQFS+ONKPsD5bziAktiP+M+ZNan07V58F8+C+3kMskCzrJQnMkPXvdoHAXKV
+         hDev2sU+WNxppzRfCfM58Z7nG5UxnHhfGFc0Wq0n0dhOpYWYGx14Y6MerHIZmAA0R+uJ
+         rDcSubGvdvFooCdwdhCX1cH0qf32MDEA5JpDVcK6dPoaENrCPtNt+uDyc5tkZ/fKyzNi
+         jyI9XlU/zVzg04J39OJCHW4va671iXYK5DYxb7cO4Lt3qn5HdhVz6aZkTr0bdTtJ/6jw
+         5JFQ==
+X-Forwarded-Encrypted: i=1; AL+hErGYNpoeXB5+ha7VWvxz5EIva+S+L7+3gyBLO319V5/nexKUUF/bripr25U5jIy9zl1uQ2d9MGNB2n4B@vger.kernel.org
+X-Gm-Message-State: AB4q+uGaPJ/eOV6GVQmG1IhrRcAYHJ80Tn3zVHbnF6ofayAhootRvbNP
+	/v7j1GVfXuC65zJYDH7kpp2VXOUIHkzGfUkrYVUO0aUzkDY7pd4Qt6i/
+X-Gm-Gg: AZFdTZewkZQ2L9R+3zrZf0nvS9QmYaJVlkg7D7bTCM4/ziceYJAXIGgnWJ5tBNIwB9s
+	+71glb71L/puTCJ/JrdECEpu3ShhkZO3Ubl5BlfFtz867iFIxJo4Nz5deI80u+RdNl9LknACwRg
+	F8vVpON5EB3COhYcflmffrbiPS28XeR8GTfrhnXqD5GR78omHaCscCl8FXXlI+YiUxfj/kufr0W
+	YQ2ipnFWWHldvCNzdlO4nxkGbx3NLijNnf3bHdgXdYKeqYwHowpwL85H9U+BvsFxHMAObK1Y0un
+	TeOqXC1XUW/CoUIAhTYM1bMgb30TbafRA1br7rAKrp99ZjzNkDWZkITP5/JcHAls7WSufPvuPBQ
+	sUkJTc9K+ITITIY0l1XGVgkKE1iIX5Er5xrzG+vsZvNMxSqs1g91OHMS6/dBaFFSX7uduCc7uy8
+	sAZdhYQUv60HI1gOioVZx4D2tMO84rHEY6iWpAC6Tq4NPZJvj8MBdDBbcIeCtDCmz9WQJHOW3t0
+	mBUwbafb83+sIKAu5NIMGz+NdbXA+9Phtp+BWU2s/Ifg7PMitgEZVlXjg7SBGzANl4rpWk2mkUH
+	SdKtiQSkpL6g5EBYTNIr4I/dmJRdt/bOBhlF/xmhW7euYPK2SBbBzpE0DpqKUmNJjOkq5Ch80VK
+	2yXoJrnxe5muAJMk/KqGpZuj+eNtR4eugpJ0l+lR6GznLDPsVvdJ+ahO8BU2MSK/lmiFGsi1ZBq
+	tqqFFXMzrWM/9uj4f+XBfDcyqhFi/jvDlFRZrly7EK22BxVj3VnFyKaiKNTw4fCoBrBfLdyxcyU
+	g==
+X-Received: by 2002:a05:6000:4387:b0:4f1:6ddc:e1dd with SMTP id ffacd0b85a97d-4f16ddce514mr1362119f8f.11.1798446299885;
+        Mon, 28 Dec 2026 00:24:59 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm36545219f8f.32.2026.12.27.23.33.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm35518575f8f.52.2026.12.28.00.24.59
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 23:33:29 -0800 (PST)
+        Mon, 28 Dec 2026 00:24:59 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	Nicholas Dudar <main.kalliope@gmail.com>,
-	Johan Almbladh <johan.almbladh@anyfinetworks.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	paulburton@kernel.org,
-	tsbogend@alpha.franken.de,
-	bpf@vger.kernel.org,
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Paul Burton <paulburton@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Gary Guo <gary@garyguo.net>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
 	linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] bpf, mips: Add JIT support for unconditional BSWAP
-Date: Mon, 28 Dec 2026 08:33:27 +0100
-Message-ID: <20261228073327.52639-1-pepe.schlehofer@gmail.com>
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	llvm@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] MIPS: atomic: Fix the type of the result in atomic64_fetch_*()
+Date: Mon, 28 Dec 2026 09:24:58 +0100
+Message-ID: <20261228082458.97820-1-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261221171316.1184659-170-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-170-sashal@kernel.org>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -111,35 +110,41 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 11:51:25AM -0500, Sasha Levin wrote:
-> [ Upstream commit 89d8e19811f2b18c273fe4056d193e82afaa6e1a ]
+ATOMIC_FETCH_OP() creates the 64-bit functions too, but it always keeps
+the old value in an int. Clang sign extends it with a sll instruction,
+so the upper 32 bits are lost. GCC 14 returns the whole register, but it
+assumes that the value fits into an int and optimizes the callers based
+on that.
 
-Hi Sasha,
+A 64-bit kernel built with either of them hits a BUG during boot when
+CONFIG_ATOMIC64_SELFTEST is enabled. With Clang, the BPF interpreter
+also returns wrong values for 64-bit atomics with BPF_FETCH, and
+test_bpf fails.
 
-could you please queue these five commits for 6.6 and newer, in this
-order, before this patch and "bpf, mips: Add JIT support for JMP32_JA"?
+Use the type from the parameter of the macro, as the other macros do.
 
-a2710072ddec ("bpf, mips: Factor out div/mod emission helpers")
-668508db5ecb ("MIPS: uasm: Add signed div/mod and sign-extension emitters")
-47c26a8570d1 ("bpf, mips: Add support for BPF_SDIV and BPF_SMOD")
-86187bd3cd5a ("bpf, mips: Factor register moves into helpers")
-07ebb8c386d3 ("bpf, mips: Add support for BPF_MOVSX in the JITs")
+Fixes: a38ee6bb14a4 ("MIPS: atomic: Use one macro to generate 32b & 64b functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
+ arch/mips/include/asm/atomic.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The MIPS JIT silently emits unsigned operations for SDIV/SMOD and
-plain moves for MOVSX, producing wrong results.
+diff --git a/arch/mips/include/asm/atomic.h b/arch/mips/include/asm/atomic.h
+index ba188e77768b..9b246de2e2df 100644
+--- a/arch/mips/include/asm/atomic.h
++++ b/arch/mips/include/asm/atomic.h
+@@ -106,7 +106,7 @@ arch_##pfx##_##op##_return_relaxed(type i, pfx##_t * v)			\
+ static __inline__ type							\
+ arch_##pfx##_fetch_##op##_relaxed(type i, pfx##_t * v)			\
+ {									\
+-	int temp, result;						\
++	type temp, result;						\
+ 									\
+ 	if (!kernel_uses_llsc) {					\
+ 		unsigned long flags;					\
+-- 
+2.54.0 (Apple Git-157)
 
-All seven patches apply cleanly to 6.6.166, 6.12.123, 6.18.71 and 7.3.11.
-
-I ran test_bpf with the JIT enabled on 6.6.159, 6.12.122, 6.18.68 and
-7.3.10 in QEMU (Malta, 32-bit BE and 64-bit LE). Without these five
-commits, 11 to 19 tests returned wrong results. With all seven, none did.
-
-On 6.6, I used lib/test_bpf.c from 6.12 with the missing macros added.
-Three MEMSX tests still fail due to the lack of interpreter fallback
-for unsupported instructions on 6.6.
-
-Thanks,
-Josef

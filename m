@@ -1,86 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798472975;
-	b=dRL4r+JkhODSomgcvsmpkwxR0FP5tCtdX2flrkYYDvsgcqZLgn0G8p26h7Lw7zX20blq
-	 2H6ReVUp2CuYbPIH2Ekkz+wvgrqpD+zVRddlKsw5W2xQkq5ResO5eXy86r1PU5FkHd20z
-	 Pn1+qB2/plNiCBjVfgbS+aWgH7rzpmIOZF+AyCIHFk2Aru+ECsv9Isa3WOb5Fuysw1/cp
-	 3/dluA4wcK0pEcHOI3lQFIUJquSyVxT2Ztkdqe1TG3ScP+55rTtK15uYYx/WWQ+yPWVX6
-	 I/pqs9rZgM18AsDNXOPwaQqFadFJ4N0A+bttX+OZjfoP7oDuM3lKsacj+G88sXe1Bhw==
+	t=1798506097;
+	b=mM2Y/FhvajLTz94sKJFWzKsevduGaNK83DVcmjmRZUh08dqwrE6wEbDFPJN8gJnKgmny
+	 JqAF1/2PoHZ6PKZ9IvhdMoxqikUwWGyqTvP0cHcAM3PYNzyDTrkjMhoFQC8L11LU0YrfI
+	 YCTQPhC6dqjUZvs4Xs3BQ0IIKYmmS7wJ2CYHsCrazM26723rLFrMUX8HshC9kg9vJQOaY
+	 Ycy6NCRd74Z+Iv77BhA2G/DyriRxjfQIf/adayS4evXnACK2C9Lw8gotHFWzSyozZVxgj
+	 pPvFU6Flfr35+OtzB/6vY0F+bw5SFwKRfqbz9LiJFULvHuHU9t6P79Amn5ycc7pZLAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798472975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=4hMqy72u1LLX8E3oOVHYAb5Frx/2e4bHaYKS03oeZiQ=;
-	b=ohJRXeohwYalsVzkMzTTXQ+mIUUs3Tovt9kZQpB3SMQwDVG7RIGqgyGt0Z1UOeZ6dmbr
-	 rjP2bslyEwiCCH0OYTI3I56nF0+8lb2C02WvJPdQD9mbYQ0KKAY7mweCYEA3pBCko2BV9
-	 robGE5zCTfZ7NJ8Zg4d/Ge6HirUs5oLul859gwH1So7D7BmWaOpnhA9zzQmb8xKXn4pVA
-	 FPQoYdYfX34R/Af8jA990HcpilvZhOz7ZhF5SjA9PMJ0x4P9o1czmbzpEJx+GWphFa3Vz
-	 hjA5o5A8XRfxpdr/aUZIKNYgJMe30ZpifZu33s0rwpGxkouYHz+cUpGS8c/g5amgSbw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=cvlj+5HFPGZKJ4IdxV8LRCyBvVpOlqciIHJar3kpB+w=;
+	b=FjiZqi398M2vo7GRRmN5bkRRfXD6SgAegYr3+Rgxj/881jgtSGjL/NTZHTbs0wtrmi5X
+	 RIgCcmafT+mt3E0QTYsEQVyFhdV55wR6ZhAuLzOhhZkscbCYzb9aW2+xqC9xw5JMjMfJl
+	 ca2hXREbw8nCkc2lRU8hTDTwphupA10QTq3kWBIbBDpqBcFCXTFsbdxkN/mMy+6QuCXez
+	 ih36nkbAW9fXQ3W+z3QV3S8WZArTgjirGfkTsNnPl6aJ+OcjBDXPEBVXjLIpg9KRwU8jI
+	 1BdsMUtz4ODFL/BpfltS202KmjXZKdabbXqp3VnkXujvl7FP0GTEtyd5l5vqvW0ZGgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MM8j3pxO;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CalXM3PL;
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088E3606A31F
-	for <linux-mips@vger.kernel.org>; Mon, 28 Dec 2026 15:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 088E3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79EB5606A335
+	for <linux-mips@vger.kernel.org>; Tue, 29 Dec 2026 01:01:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79EB5606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MM8j3pxO
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso1647210f8f.3
-        for <linux-mips@vger.kernel.org>; Mon, 28 Dec 2026 07:49:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CalXM3PL
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-72fdbc0d8f7so3403845eaf.2
+        for <linux-mips@vger.kernel.org>; Mon, 28 Dec 2026 17:01:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798472973; x=1799077773; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798506095; x=1799110895; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=4hMqy72u1LLX8E3oOVHYAb5Frx/2e4bHaYKS03oeZiQ=;
-        b=MM8j3pxOC8cPWZJzcyg5hSMvOOP3CY+HxRXcxMaKKrReVk/mW4CyYoH6CZmT1kyRVG
-         zscV+Eq0wYkMC+tJ3Xtb5D7bns4BSCWolkPhquImh5whJU/sj/gn49ET1zq+o/m0v3RQ
-         FK/v1ICUVv1IlI/I2YvLav5BfFhy5VU1UGV9/8/+mZE5cJaaLvHzwXl80q6oEFJzt58E
-         JQZrffUzHb1GX/fAabZxDgvdh3rrk87a53CzLIm4QgrFrTNtfqsE2u024alkFwBBUE+J
-         dX6DEwys4bhyEh2er6/mY+rTPXB2ab1GZRY4C/7RAykmK+dGZHwMjNgsf+oE9vmBmGaG
-         75dA==
+        bh=cvlj+5HFPGZKJ4IdxV8LRCyBvVpOlqciIHJar3kpB+w=;
+        b=CalXM3PLhDLEknlbRAgxfhNbj+V/adp/RqegtGovIuN8GCg6ss/RH7mhvoyHe95zuY
+         uXWUPXmONX+O+hlFAjgIVWgmPf3AYW+LYJ/mO0KfDsm3URZ469Zi5UhF8F28LbdjvOfd
+         b+ZN6jlDtSXYM+btTEQsOUqgStd31m9agrHuFqKtCXH3C0MyljdYXvY6EFgOPZpkJGPi
+         1EHWqiSvofZgNTYGpF7n49YxknVq05vAZYEQ0Q3jmsc6JDrGnx9kcv/i05z1oG+v2AyJ
+         0TloYzMKOZtCXFRNU8PojblCyZTJ2jTVWqBz6sZjSg5EVNnv/5194u+V2eQ/v65hWRiB
+         i+ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798472973; x=1799077773;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=4hMqy72u1LLX8E3oOVHYAb5Frx/2e4bHaYKS03oeZiQ=;
-        b=f8X2lWfGoWWFjMcpmP1yE0W57yKMBBCNZIJ0pqDNyGmS2Hw2zCyYoi4atY9xamD1aJ
-         XjKC0huPjeXJ6SW4MAXckvAi9/In0mO1UAMbdXgXa14y2hV9yzm2Uzs+pomZf9zX6hKp
-         z5a0BDeqxbvnqdkZxtxvl2JMB/eMz9IGBBQP70fePsb6mY78Svt+xNlC7eTepZOy5PyC
-         xtg8YU97E/rSO/E79mwU/o6BkIh3dleMLcS0ivv86Npgt6y1mWZncMLOWPQH2BavzMlG
-         7zbeXCznIfPlM4k6tw6L8qu7MRi98KhDbISyU2QUZU82h/wB5V8ZY0+w/iWW9V41Dkwb
-         qb1g==
-X-Gm-Message-State: AB4q+uFqZ5Oxi/jUVYlMfDNBG3VmXOhjEwsACbU+1iy3UN30bmdOgZbt
-	ZfEvu8/R2c8sjQxgxlZ7xnlszvg01lJjBvM/0/bJvCpO97wyK0wC19AV
-X-Gm-Gg: AZFdTZfoT3WoyXSN9ea1IhJOQOP3nXgg4lRgzHbZa4cGx7HKRI/xm2Nt+m1/LHAqPOw
-	nYqFUJ3am/MgiUUe6hiAKj4gNKGNYo6YG0x5ige/VVlnr4t9OLxSLMC/C+gZV5GP1mpSdWa5tqf
-	w/2c8AJ3tYhf3IVMJtT52+c39IPBKPxlgl8LyJY8YXZ1FxLm0wE170MotJQlnOC3BN+lS1paWaO
-	CQ0g3Xj/sgz/zQBAofNwIM2JQos5zVBMv3AtXVqVDf03eKEzogs8Mbqn/o1rWjTPmjEtbqxsZEz
-	Kc0/o/WKY0tYoYpvt0mhNQm0ETCi81mJC+jivFkpudFcixtHMNnRVN9R+GRWy/+pIOC0JWYWP3l
-	Hq4DMP5hWDrPBkCSPqgTvKzMRrO4Lc6ml25v3PN8/7do2lGJqil3ksut1gm/V5+uEiToQLFZzFq
-	d0lzdbPY+hF5poSIZE1jCf59LzQknaDfuWPCX2wxDbpgT8fLD/te7zMIY7chnunY5rX9dX0f29m
-	KeRHqV9RtYIhRLvBtpEymnYQXm4SJ6lvqnxhyc1BdW6KXLrczLDFpVFMWqSyYPA+zhr4JqPdpn9
-	hi2iwrdwjPlZmvl9f1jSAVRZCfT5TK6ArnFuUFMnJ4cvGzRCF9pRVSKAtHHk21jGk6P4/vLZ3Bq
-	JlN37
-X-Received: by 2002:a05:6000:41d1:b0:4ef:d9c8:f7b2 with SMTP id ffacd0b85a97d-4f00e1d673bmr31853574f8f.49.1798472973265;
-        Mon, 28 Dec 2026 07:49:33 -0800 (PST)
-Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ef86d7efacsm54301816f8f.38.2026.12.28.07.49.32
+        d=1e100.net; s=20260707; t=1798506095; x=1799110895;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cvlj+5HFPGZKJ4IdxV8LRCyBvVpOlqciIHJar3kpB+w=;
+        b=pRC5iqMsDvl2JixFTV1CQ4kIq0eOeNVU95aHzYs29j6EuoTzKeimse/thsP27zfd70
+         8AYa7lHsF1NGWVOn/KR3nHQUsWdIK6et4idOeUVC2fyCJ80Y0nJFjrAzs8a2huiZhe7/
+         HQ/ywdf98aa+6YPRIPYo2Do1QohcPKdFxG52gAIpRLJsvzKaJOsRQrW+QGDYMczxzN3E
+         rZl0mynb/ndWomnXAv8mBiL9B8LJroRIWmzWF6vcyD8SrBW62aiASfKtqjNz3xzwfd6J
+         3B8rfFqKYejE3FFi4u1uvd03NcMd+s60R6rnRRhbns8YrkjnRQCGkO4nuBD4LOctj6OY
+         7AaQ==
+X-Forwarded-Encrypted: i=1; AL+hErHVF8h9O4aFGtqLAnPbScVCZEaE7oO0OLmFFYFZuwc+492xHjMptH4K28ZRp0yFJn8C1gPe3y6KCsbZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpUP/npGhOu5gs4YnXfoFr58HS6sESwK59GWb/VDFSKXeZDlLG
+	kiloxa9Jv2OLUk+DSPAUvdySdnGmklUC6uR2VaucD1Y/6UbJHyouXUcX
+X-Gm-Gg: AZFdTZfklS1KzpU2Lp+Gc9z/vHNtiCY9vObtsnOZRk0NiIpCrJsCu1Hv2K4zgyfnI+F
+	14m1y1NvNYey0TYH9Rzq4gx8qO9seW7Dy/K9OMm1TqUfI1JUsbkCizh27c4DV4nYaoSKad0MIiU
+	ZI6sm9+w5x88BjnbpsasIk6J+nhi5LQmenfUjQQrRhLLH5hrTBAB8tVYX9Xgu0jNN7JgsN24bZb
+	Ei1fn6Jo/ZR///CGfaQ09FemZG3jnUYSqM1DLYNdfU202JwRdlDwTg3wpP3o/DawrS7XaEJWrNU
+	+xmCPnDtUgYT4kMg2tkBDrR9ddPuTZ56jXzhk94bKW8TfBxbBtO64f3XV+tOBQsFUH11Sdnw/TM
+	XQO3wVZQvKcbnX680yID2B+7r1YyMJQnUy17PU0sAz/k0rIk8KhDQ5RoyKtGGPhLnIlPA8tdX5L
+	YEPoqmF+wgo3XDV23pgc55MyZkkFUnwpdnAa1XiejMVQS9b2g2p/6+BnlLXADvw9SqzHM8njxfi
+	rRDvDw9UEhp7UPZJV2shFTgv5iCWvDfBgAe8KQH2zRZ6TCpRehBHR8mmE3VZHOmxyDZvxJ+kKGK
+	Nl2/ieRctQdtYmdWqHgRiDvjFSgq9mlRtpCIhSZNpFbwtxmq7oAryn+6405sMxP+XFq6gvAKOIZ
+	+KGYPEAnDzZfOgt0cVrg9cluR/7K0sN/Nsh4IV76upo7bKaPAOF3cD6UxU+pQiA/ByLS3H4yDCu
+	2Ut94ijXAPmOQdFrXDtjYnqq5z+jrDyPVT4rCHDM2hoD4u7YjfLKNinwGxkywv+754rQl0jjnBm
+	T88
+X-Received: by 2002:a05:6820:5585:b0:71a:fa12:497d with SMTP id 006d021491bc7-73ac8df12b9mr12844891eaf.80.1798506095258;
+        Mon, 28 Dec 2026 17:01:35 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 07:49:32 -0800 (PST)
-From: Gabor Juhos <j4g8y7@gmail.com>
-Date: Mon, 28 Dec 2026 16:49:26 +0100
-Subject: [PATCH] MIPS: rb532: add early printk support
+        Mon, 28 Dec 2026 17:01:34 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v6 00/25] clk: send abort notifications when a parent
+ change is vetoed
+Date: Mon, 28 Dec 2026 18:01:07 -0700
+Message-Id: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -92,63 +97,248 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-rb532-early-printk-v1-1-c2b735c07bbd@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MwQpAQBCA4VfRnE0xLPIqcsAOJlqalUje3eb4H
- f7/Ac8q7KGOHlA+xcvmAtI4gmHu3MQoNhgooSIlqlB7kxFyp+uNu4o7FiTTFza3Q2kShhDuyqN
- c/7Rp3/cDZJQhf2QAAAA=
-X-Change-ID: 20261228-rb532-early-printk-25b6d4dc750e
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Gabor Juhos <j4g8y7@gmail.com>
-X-Mailer: b4 0.14.3
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OTW7DIBAF4KtErEvLDPgvq96jygLwOKaN7QiIl
+ Sry3QvpopYXViU2j5n59B4skHcU2PHwYJ5mF9w0plC+HJjt9Xgm7tqUGQosQSDwcDODi9xevvh
+ Vexoj12bykc/ATYMSta1l2wJLwNVT5+5P/OP0m9P1J9mYxbxhdCBuvB5tn78S+pbhke4xj3sX4
+ uS/n+VmyMy/eqQHHBtZQg01Ymffz4N2l1c7DSz3mPGPQhC7FHLBiw6pFiWoRsGWkmtK7lIyUTZ
+ 1rxuotBXtllJrqtilVKI6Q52s2tRM0JYq1lSzSxWJqkAqKwxIUsWaWpblB7g5j60hAgAA
+X-Change-ID: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Prashant Gaikwad <pgaikwad@nvidia.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Dmitry Osipenko <digetx@gmail.com>, linux-tegra@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Russell King <linux@armlinux.org.uk>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Patrice Chotard <patrice.chotard@foss.st.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Andrea Merello <andrea.merello@gmail.com>, 
+ linux-arm-kernel@lists.infradead.org, Michal Simek <michal.simek@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org, 
+ Sebastian Reichel <sre@kernel.org>, Pavel Machek <pavel@ucw.cz>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Chen-Yu Tsai <wenst@chromium.org>, linux-mediatek@lists.infradead.org, 
+ Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
+ Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
+ linux-i2c@vger.kernel.org, 
+ Manikanta Guntupalli <manikanta.guntupalli@amd.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
+ Max Schwarz <max.schwarz@online.de>, linux-rockchip@lists.infradead.org, 
+ Paul Cercueil <paul@crapouillou.net>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ linux-mips@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>
+X-Mailer: b4 0.17-dev
 
-Enable early printk support on the RB532 platform by utilizing the
-generic 8250 code. Although the platform is quite old, yet having
-early messages can help to debug early boot problems.
+When a driver vetoes clk_set_parent(), the mux keeps its old parent,
+but drivers that prepared for the switch never get an abort. A timer
+can keep a divider chosen for a rate increase that did not happen.
+On a veto, clk_set_parent() now notifies those drivers and returns
+-EBUSY without asking the provider to switch parents. A provider
+failure also sends ABORT so callbacks can restore temporary dividers.
+The core then refreshes the rate cache while preserving the rates
+consumers requested.
 
-Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
+The clock core still stops PRE at the first veto. It sends ABORT only
+to the clocks PRE reached, using the same old and proposed rates. On
+the vetoing clock, ABORT restarts at the head of the notifier chain,
+so a callback can receive ABORT without having received PRE. Only
+PRE can be vetoed. A new SRCU helper lets POST and ABORT reach the
+rest of the chain even if one callback returns an error.
+
+A notifier can also trigger a nested change with the same rates. A new
+helper lets drivers match a completion to the PRE that changed their
+hardware. Cadence and Rockchip I2C can then avoid rewriting registers
+if they never changed the dividers. OMAP SSI resumes only the ports it
+quiesced and keeps the TX divisors for the unchanged rate. Tegra20
+EMC restores timings only if it programmed its shadow registers.
+Ingenic DRM unlocks its pixel clock mutex only for the change that
+acquired it.
+
+For clk_set_rate(), send ABORT when both the input and output rates
+stay unchanged. If a divider compensates for a new input rate, send
+POST so the divider stays in place. Other consumers can then adjust
+their prescalers, I2C dividers and power-domain votes to the actual
+rate rather than the proposed one.
+
+If a provider cannot resume to calculate a rate needed by a notifier,
+fail the request instead of assuming the clock passes its input through.
+Keep idle, unmonitored subtrees from blocking shared clock changes.
+Preserve an enclosing rate plan across failed nested requests and detach
+children before releasing a removed parent. Hold runtime-PM references
+on paths to prepared notifiers before changing rates, so a failed resume
+cannot leave them restoring state under a partially changed clock tree.
+Keep notifier chains on each clock so dispatch visits only the handles
+monitoring that clock.
+
+Given the dependencies on the new clock notifier helpers, I suggest
+taking the series through the clk tree with acks from the respective
+subsystem maintainers.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- arch/mips/Kconfig      | 2 ++
- arch/mips/rb532/prom.c | 2 ++
- 2 files changed, 4 insertions(+)
+Changes in v6:
+- Handle standalone POST notifications in the ARM global timer and
+  Cadence TTC while preserving enclosing preparations across nested POST.
+- Reserve Cadence I2C transfers before resume and restore the controller
+  only on its first clock enable. Defer divider writes during a master
+  transfer when a forced reparent reports POST without PRE.
+- Let sleepable Cadence I2C transfers wait for pending clock completion,
+  bounded by the adapter timeout. Keep atomic rejection free of clock
+  enables and register writes, and wake waiters on every completion path.
+- Reject atomic Cadence transfers in slave mode before touching hardware;
+  retain the sleepable master's mode switch and slave-role restoration.
+- Propagate rate-prediction PM errors only to affected notifier paths,
+  allowing shared clock changes through idle, unmonitored subtrees.
+- Keep speculative rate and parent/child proposals in request-owned records
+  and restore the enclosing request on exit. Grow larger plans in fixed-size
+  blocks. Stop child calculation when recursive parent planning fails.
+- Orphan children even when their normal detach fails. Release inherited
+  enable, prepare and protection votes before terminating the parent, with
+  topology and enable changes under the enable lock.
+- Link to v5: https://patch.msgid.link/20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com
 
-diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index 0b5f740518dc..8be642c4fd08 100644
---- a/arch/mips/Kconfig
-+++ b/arch/mips/Kconfig
-@@ -1024,6 +1024,7 @@ config MIKROTIK_RB532
- 	select HAVE_PCI
- 	select IRQ_MIPS_CPU
- 	select SYS_HAS_CPU_MIPS32_R1
-+	select SYS_HAS_EARLY_PRINTK
- 	select SYS_SUPPORTS_32BIT_KERNEL
- 	select SYS_SUPPORTS_LITTLE_ENDIAN
- 	select SWAP_IO_SPACE
-@@ -1031,6 +1032,7 @@ config MIKROTIK_RB532
- 	select GPIOLIB
- 	select GPIOLIB_LEGACY
- 	select MIPS_L1_CACHE_SHIFT_4
-+	select USE_GENERIC_EARLY_PRINTK_8250
- 	help
- 	  Support the Mikrotik(tm) RouterBoard 532 series,
- 	  based on the IDT RC32434 SoC.
-diff --git a/arch/mips/rb532/prom.c b/arch/mips/rb532/prom.c
-index 8c370eb180ef..5dfc82a5c56d 100644
---- a/arch/mips/rb532/prom.c
-+++ b/arch/mips/rb532/prom.c
-@@ -122,4 +122,6 @@ void __init prom_init(void)
- 	/* give all RAM to boot allocator,
- 	 * except for the first 0x400 and the last 0x200 bytes */
- 	memblock_add(ddrbase + 0x400, memsize - 0x600);
-+
-+	setup_8250_early_printk_port(CKSEG1ADDR(REGBASE + UART0BASE), 2, 0);
- }
+Changes in v5:
+- Send POST when a divider compensates for a changed parent rate and
+  check the rate seen by a second consumer in the clock KUnit tests.
+- Use the resulting rate on POST for the ARM global timer, Cadence TTC,
+  Tegra power domain and Rockchip I2C controller.
+- Hold runtime-PM providers on notified rate-change paths before changing
+  parent rates; return a resume error and release earlier references.
+- Propagate resume errors when calculating proposed rates for both
+  rate and parent changes. Cover both failures and retries in KUnit.
+- Keep reporting Tegra30 EMC completion errors without stopping POST.
+- Preserve the proposed rates in ABORT after a provider parent-switch
+  failure, and recalculate cached rates after callbacks restore dividers.
+- Preserve requested rates across a failed parent switch so lifting
+  a temporary rate limit restores the consumer's request.
+- Cover failed provider switches, retry and rate limits in the clock
+  notifier KUnit tests. Split the parent-change tests from the rate
+  change and runtime-PM tests.
+- Release the Mediatek mux notifier guard if selecting bypass fails.
+- Reject Cadence I2C input rates that would exceed the requested SCL
+  frequency even with both dividers at their maximum.
+- Split out the Cadence I2C clock enable leak on unsupported atomic
+  transfers.
+- Keep Cadence I2C clock references balanced after failed resume and
+  validate rate changes while the controller clock is gated.
+- Keep the Cadence I2C input rate stable while probe caches the
+  initial dividers. Fail probe if the common clock framework cannot
+  register the notifier for subsequent rate changes.
+- Defer blocking new Cadence I2C transfers until the clock core pairs
+  PRE with POST or ABORT for both parent and rate changes.
+- Document the SRCU context of completion notifications.
+- Link to v4: https://patch.msgid.link/20261215-submit-clk-parent-abort-v1-v4-0-fbef37de800e@gmail.com
+
+Changes in v4:
+- Serialize Cadence I2C divider updates with clock gating and resume.
+  Reject nested changes while a prepared increase is outstanding, even
+  if the controller has suspended. Use the resulting rate on POST.
+- Pair the Ingenic DRM pixel clock mutex with the change that took it.
+- Allocate the first change record alongside the notifier chain under
+  the prepare lock.
+- Rebase on clk-next.
+- Link to v3: https://patch.msgid.link/20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com
+
+Changes in v3:
+- Keep clk_set_parent()'s existing stop at the first veto. Record the
+  clocks reached by PRE and replay their saved rate pairs on ABORT,
+  including across nested parent changes.
+- Match driver cleanup to the change that prepared the hardware. Let
+  peer callbacks unwind if a Tegra power-domain update fails.
+- Keep the Tegra30 EMC usable when either timing check rejects a rate.
+  Restore Cadence and Rockchip I2C dividers only after a prepared
+  clock increase.
+- Pair Tegra20 EMC timing updates with successful preparations.
+- Let POST and ABORT reach all subscribers despite callback errors.
+- Abort outstanding preparations if clk_set_rate() skips POST. Keep
+  notifier chains on the clock they monitor.
+- Clarify how a veto affects later notifiers on the same clock and which
+  rates are reported on success.
+- Use KUnit-managed lifetimes throughout the mux notifier fixture and
+  cover child POST suppression, a temporary divider, nested changes,
+  multiple handles, completion errors and a retry after an unchanged
+  rate.
+- Rebase on clk-next.
+- Link to v2: https://patch.msgid.link/20261210-submit-clk-parent-abort-v1-v2-0-5f2e80614941@gmail.com
+
+Changes in v2:
+- Notify the whole subtree with PRE_RATE_CHANGE before checking for a
+  veto, then send ABORT_RATE_CHANGE to the same subtree with the same
+  rates, as clk_set_rate() does. v1 sent ABORT_RATE_CHANGE through
+  __clk_recalc_rates(), which also reached notifiers that never saw
+  PRE_RATE_CHANGE, reported the current rate as both the old and new
+  rate, and overwrote req_rate (Brian)
+- Move the tests to their own patch, use clk_hw_get_clk_kunit() and
+  check the rates in the notifications (Brian)
+- Add a test for a notifier on a child of the mux
+- Drop Konrad's Acked-by since the fix has changed
+- Rebase on clk-next
+- Link to v1: https://patch.msgid.link/20261021-submit-clk-parent-abort-v1-v1-1-2936181822fc@gmail.com
 
 ---
-base-commit: 75a4086856ce8dfda60e09466f28820f7ac1070c
-change-id: 20261228-rb532-early-printk-25b6d4dc750e
+James Hilliard (25):
+      clk: tegra: do not stop clock change completion notifications
+      memory: tegra: Leave the Tegra30 EMC state unchanged on clock abort
+      clk: let notifiers match completion to their preparation
+      soc/tegra: pmc: unlock only for a prepared PCLK change
+      clocksource/drivers/arm_global_timer: Restore only a prepared prescaler
+      clocksource/drivers/cadence-ttc: Pair prescaler writes with their clock change
+      serial: xilinx_uartps: Do not reset FIFOs after an unprepared clock change
+      clk: tegra: Restore the power domain only after a prepared increase
+      HSI: omap-ssi: Resume only ports quiesced for a clock change
+      clk: mediatek: Restore the bypassed mux parent only for its clock change
+      i2c: cadence: Reject input clocks beyond the maximum SCL divisor
+      i2c: cadence: Check atomic transfer support before enabling the clock
+      i2c: cadence: Restore dividers only for a prepared clock increase
+      memory: tegra: Restore Tegra20 EMC timings only after preparation
+      i2c: rk3x: Restore dividers only for a prepared clock increase
+      drm/ingenic: Unlock the pixel clock mutex only after preparation
+      notifier: Add an SRCU call for events that cannot be vetoed
+      clk: Deliver completion notifications even after a callback error
+      clk: send abort notifications when a parent change is vetoed
+      clk: Finish pending notifications when a rate change skips POST
+      clk: Propagate runtime PM errors when predicting clock rates
+      i2c: cadence: Keep master transfers out of pending clock changes
+      clk: Keep notifier chains on the clock they monitor
+      clk: tests: Check notifier rollback on parent changes
+      clk: tests: Check rate change completion and runtime PM errors
+
+ drivers/clk/clk.c                         |  785 ++++++++++++++----
+ drivers/clk/clk_test.c                    | 1245 +++++++++++++++++++++++++++--
+ drivers/clk/mediatek/clk-mux.c            |   25 +-
+ drivers/clk/mediatek/clk-mux.h            |    2 +
+ drivers/clk/tegra/clk-device.c            |   36 +-
+ drivers/clocksource/arm_global_timer.c    |   93 ++-
+ drivers/clocksource/timer-cadence-ttc.c   |  144 ++--
+ drivers/gpu/drm/ingenic/ingenic-drm-drv.c |   12 +-
+ drivers/hsi/controllers/omap_ssi.h        |    3 +
+ drivers/hsi/controllers/omap_ssi_core.c   |   32 +-
+ drivers/i2c/busses/i2c-cadence.c          |  299 +++++--
+ drivers/i2c/busses/i2c-rk3x.c             |   26 +-
+ drivers/memory/tegra/tegra20-emc.c        |   21 +-
+ drivers/memory/tegra/tegra30-emc.c        |   36 +-
+ drivers/soc/tegra/pmc.c                   |   14 +-
+ drivers/tty/serial/xilinx_uartps.c        |   16 +
+ include/linux/clk.h                       |   83 +-
+ include/linux/notifier.h                  |    2 +
+ kernel/notifier.c                         |   40 +-
+ 19 files changed, 2406 insertions(+), 508 deletions(-)
+---
+base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
+change-id: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
 
 Best regards,
--- 
-Gabor Juhos <j4g8y7@gmail.com>
+--  
+James Hilliard <james.hilliard1@gmail.com>
 

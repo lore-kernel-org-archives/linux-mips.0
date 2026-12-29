@@ -1,111 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569356;
-	b=rIECFpXBYfCejfgCzYtvtyXzPZh8bYAVQLFTaQrY+e7aUFubW95HreS8FCOa9GpHfz1S
-	 dAFaqv3iLfsn3SG9FAIbAcvS69MdPZGjzEYO7Zp7GGijTk5HTqcSuDjmSdbYOYziXI0cJ
-	 KM7IZ9E9iq6j5XYLIfezauZoiBFKtJdxHkZhUXvBjpQ8SCxVvHqEenz3iQVJluEPej7HN
-	 g61M+USiUpNeYgHQKkHg7hDYRRveS+LURnzuHfdyHx76aEOVdivl2ncfYCsBr4wJocUyd
-	 w+x6FKImjBPSfdB8Cy/b8H/1uiZHpdLDNZWGrC4dgAew0smCT8Wd7KBCuwtFVirgUYw==
+	t=1798572797;
+	b=h+ZgiqoauM/v2I7ijDYUrDUNeTcKm4xDelIC309XL9TnGOUYlH+Fvl7wRq335c5NOEkP
+	 0oKDQiqUMacssW1WzdHo+9suFmo8I8qFkBSS5KWAt8NSwczel6f5ESlWwAO/B0fONFRJx
+	 LGRz29QSdPh712am4lR2Jnc3JSw+JMzAmKVLezegInlCvYrqS6EyVRoakHnZWuivArOO6
+	 2Iy9jmuOmBybbL6HV99tRFcfAzf3l2RDx1o4L1cZag6gNyGY4cFp6AezIjeVsKEk2d/Ek
+	 Zr8NsCaDRYg7yoGNP1DbuqGyfit1e/buplQ4KnPJa2pb5kLv6I4rOvyYigN74sFo3Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569356;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798572797;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NxGQjpAP49qnGQjVonsK01+XfDdIU3H11+ezGNr54Ns=;
-	b=1EKPsQTNdlNwmIqyI/YrSLZcjGQ0WkRvMfb4LFKmONtgvP/ToR+uAA1I1zst/ki9zd2v
-	 snCOQQ67B2u/LVl+YLk9cPVymJsy/OujEHXX2caQJ7ucJP2hadPysCvjCpRq6ZjD/5nxC
-	 UGCXvmNLYBs4I/+1ZWXKo0ZfFJS4nQ1KWMm3c4VgV9cMX1oILnyRrBjJv9s3kPcLKmk+q
-	 qo4YwnoK1zYb7GtLGYd6jnIm2m5mUFbSVKwJL/gSNb842piz8yg4opdVWLxWrd2humzdW
-	 2zhE+O1KCyDOSzrSB+2FJmve9xs7MLpwyu3RZ5i0V4xEaWigyW8kwEUtktfaziKRVHA==
+	bh=CBNGvpdR8BftN/gxxVi3drt8w53xBAlPdTrMJOugmPk=;
+	b=dieSAD8/ex7pzEd0zyzUtGWONQgapPs8AErddU318QPOpiQ5gvuEGKSXvOObj36tGVRt
+	 KCL1Ns20rTohLCjh7QS3jvklgBm6B5ukZULdXxYB/KAMN3qMGTqBqrhhbjeWSyguQwraM
+	 iIGUH0WnoewrTMFt1FMyVn8JzdoaBAXhg/3bIqV/akF9WgizkL2iOHBB+P49mdp7iZ78E
+	 eVG1LsEte2p0ImG3N90Jn0Rz42Gxcw5Fd5XAT+D/BABTnGidOMC39W+gA6IshqlI74Cb8
+	 GwXqZX9tL7QXhU64RxWcOc2jvPnNtMY4reu4U4pDnT1XNnvpXBb5ZYioAerbfQ67efQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="E+Xcr1Y/";
-	arc=none smtp.remote-ip=91.218.175.16
-Received: from out-16.mta0.migadu.com (out-16.mta0.migadu.com [91.218.175.16])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jh9hBjTI;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8398606A689
-	for <linux-mips@vger.kernel.org>; Tue, 29 Dec 2026 18:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8398606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2AA606A684
+	for <linux-mips@vger.kernel.org>; Tue, 29 Dec 2026 19:33:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F2AA606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E+Xcr1Y/
-X-Envelope-To: linux-mips@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cMC2fPpSou3cyK4iCNhiNzr9gvZRffBr/Yj5ssAqwyg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798569354; v=1; x=1799174154;
- b=E+Xcr1Y/hL0uYC8/TSzCvkrBoWAv9Y2Rf5exB5vSQDGQhsD51Av0gqgghJ4EG5anV6gU38oL
- +p828uGlL953BdN2xXSKCqnIhr31lq6ZiDnHP5Dtby17tAawgF8wfawnmOeLueTPt7YeTZHrAeo
- TptLKmkKfHaObbHjQjWfNcuw=
-X-Envelope-To: linux-mips@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 626fb8cbd591fee9;
-	Tue, 29 Dec 2026 18:35:53 +0000
-X-Mizu-Trace-ID: 626fb8cbd591fee9
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Zi Yan <ziy@nvidia.com>
-Cc: Usama Arif <usama.arif@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Hugh Dickins <hughd@google.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Alistair Popple <apopple@nvidia.com>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Barry Song <baohua@kernel.org>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Byungchul Park <byungchul@sk.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Gregory Price <gourry@gourry.net>,
-	Harry Yoo <harry@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Nico Pache <nico.pache@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Rakie Kim <rakie.kim@sk.com>,
-	Rik van Riel <riel@surriel.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
-	linux-btrfs@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org,
-	amd-gfx@lists.freedesktop.org,
-	linux-cxl@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	nvdimm@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jh9hBjTI
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c59da68672dso1042343166b.3
+        for <linux-mips@vger.kernel.org>; Tue, 29 Dec 2026 11:33:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798572796; x=1799177596; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CBNGvpdR8BftN/gxxVi3drt8w53xBAlPdTrMJOugmPk=;
+        b=Jh9hBjTI2a0MQRDpLqJxxAYjZE3sS3DYzsQu6KvDCsTSPO5VGT/vGbTWfUQenAhNFT
+         eN03qwa9j49X3QWerM/+xoMpbBCiuSGh0nRlInOOffb0CUtrXNp25Unks5TplNqsq3co
+         B1+NafEi1KCj4nK2aTBrKObAb61O8NdtUvtyHj3XfEQKRTRK4lfmRYCP0LdlCQ+CRqH6
+         v6bV1LpiTDMyrkihwTeGY6wqnPh2nrOf1Gyw9qQtHZ3y8LLI4hVwd5vV6F78eOynuXw/
+         Lj3xzBaTBZ50Ywyq5PVyZTS7VSotWzusg5cXXYvI9dnMyhhnwJUWwt5FmZMPMIYfaUkh
+         8/kA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798572796; x=1799177596;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CBNGvpdR8BftN/gxxVi3drt8w53xBAlPdTrMJOugmPk=;
+        b=BaIAkWwqJ1DrO/WXgErZffxu+Py4g5+vZKQemjv0rrhERTOpsEEpIFj/sGzq71Fkmj
+         QVY+RgLalNzrvP6pVUWGIDjE685D3HjnndGiRo0EJIn/SwpHRPXc41fqVKmKgifCZuN8
+         /whuT3rb4okR+ET6PLE3PDwJjmOzMbY5hjfjCQ6ienhx+nJCR7JfEbW6xK20euCrBdG/
+         S4OIKITLa7G/sBnVMhsp5hU9zwnBQZC+5Wm5pva/EC3coILmP+MvuDdXdguhgMCsWYN9
+         Z9phwTc88TQa2nmwaupGlc6uQ8ZjLZYXTcRnwE31aYgn8ohc3Axs7eDEundlSR+b6oSR
+         2SBg==
+X-Forwarded-Encrypted: i=1; AL+hErEo13RtZBj9k75E2XtdGdG64goNouy2E/J+oB2wTVLojbjmmEQYx8KHgIowqgu3zD0vMiHEkafIDL3w@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqMh6RfMmsaGfUNTwGRTvfdmu/LgqgTPW9lQ2RF12ZrE69SAcp
+	0NvhGoEMYM5ojdSiozEJhwGUBHH/W8BG2XnIrEecBWMjpB+MtqaJemfp
+X-Gm-Gg: AZFdTZdgj0n4zkGAAMViCbyWhmixMRb8MoflBuUeKHVuKuU83sDCb5I/gNrBex5IRjX
+	ucGpeVBaQRl6HKiMh55czt5waBnmKoJ/0fK51Xmd3Qveia2TqVKLLtltT/+9kfHgKm2S1oe2qjb
+	uR8BIFyAezafdvVOiyxucQvyB/9er55gJIrr3Yzu+HZL04qmoJZhkZca/JESHSIxPj6Tj4Yhp32
+	LVAci23/LzEiH2SaLonXVRb7wUV7woFzDTrNR/r7VUOhdLs021klnYkh0Fxe6GVi3LzYH5z2+zN
+	lB4KuvF7kyN8GCWHx5VZeI2nYdpCNPb4UHWwTv47di7F1iUSshpfRMViGKd3X58DYLQ/cDHZAdQ
+	g//JFjRKdJ5inNQzUtUDv9xtqyWyWRhUKrZo3kcL4Q5And8VR5XJMTjywFGlZU1mB16H+U5JpdZ
+	7K4mMaXZBTAyESfvsM9R+WEBahI1cuE+E55ftGczhN+rTybuqIsAokshJUfEXvwgPN8rMvIHykG
+	tA12Z75UWY6kmWiKDqY2TGNenoIImIF7SNF6uTwqU3bUF8H7WgXuINyBKT5jfzdf91B9n6zHWVQ
+	4y4u0R80ryyFCGxYsJbTq5F0pTykX5AkzBB1XuUbHtr0+1yGt2k3VPDYOEgqoqQIOsfBDnQQMud
+	7PpJZAhaJEBHXN9D9lLCIAuxh9mHy1AEL+LwYtc0bryqdcceh31jdaUrzPONPZpcY0fLeq0BX01
+	BaySgbWOKFf6m9ffie3KAoSe7DpVMkAhqmlZ2JA2gB
+X-Received: by 2002:a17:907:ea8:b0:c55:a19e:e2b9 with SMTP id a640c23a62f3a-c59ea80cd38mr1489645266b.24.1798572795409;
+        Tue, 29 Dec 2026 11:33:15 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cbd64sm909261466b.21.2026.12.29.11.33.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 11:33:15 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	johan.almbladh@anyfinetworks.com,
+	paulburton@kernel.org,
+	tsbogend@alpha.franken.de
+Cc: martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	bpf@vger.kernel.org,
 	linux-mips@vger.kernel.org,
-	linux-sh@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap behavior for non-rmappable pages
-Date: Tue, 29 Dec 2026 10:35:45 -0800
-Message-ID: <20261229183546.2500940-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261216-add_pg_folio-v1-23-ee31b3b253a3@nvidia.com>
-References: 
+	Utku Erol <utkuerol71@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH bpf] mips, bpf: Do not count a NULL-slot tail call in the MIPS32 JIT
+Date: Tue, 29 Dec 2026 22:33:12 +0300
+Message-Id: <20261229193312.1130089-1-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -117,121 +113,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
+emit_tail_call() decrements the tail call counter before it checks
+whether the target slot is populated, so a tail call to an empty slot
+still consumes one of MAX_TAIL_CALL_CNT.  The interpreter checks the
+limit first but only counts a tail call once the target program is known
+to be non-NULL (see commit 3733f4be2870 ("bpf: Do not increment
+tailcall count when prog is NULL")).
 
-> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., vDSO
-> or driver-allocated pages mapped into userspace) no longer maintain a
-> mapcount or contribute to NR_FILE_MAPPED.
-> 
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: David Hildenbrand <david@kernel.org>
-> To: Jonathan Corbet <corbet@lwn.net>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Cc: Suren Baghdasaryan <surenb@google.com>
-> Cc: Michal Hocko <mhocko@suse.com>
-> Cc: Shuah Khan <skhan@linuxfoundation.org>
-> Cc: Randy Dunlap <rdunlap@infradead.org>
-> Cc: linux-mm@kvack.org
-> Cc: linux-doc@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-fsdevel@vger.kernel.org
-> ---
->  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
->  Documentation/filesystems/proc.rst       | 13 +++++++++++--
->  2 files changed, 20 insertions(+), 5 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/admin-guide/mm/pagemap.rst
-> index f000296e5ab37..b48960de5d272 100644
-> --- a/Documentation/admin-guide/mm/pagemap.rst
-> +++ b/Documentation/admin-guide/mm/pagemap.rst
-> @@ -50,7 +50,9 @@ There are four components to pagemap:
->     process. Bit 56 is clear when any page page of the larger allocation
->     is *maybe* mapped in a different process. In some cases, a large allocation
->     might be treated as "maybe mapped by multiple processes" even though this
-> -   is no longer the case.
-> +   is no longer the case. For pages that are not tracked by reverse mapping
-> +   (e.g., vDSO or certain driver-allocated pages mapped into userspace), bit 56
-> +   is always clear.
->  
->     Efficient users of this interface will use ``/proc/pid/maps`` to
->     determine which areas of memory are actually mapped and llseek to
-> @@ -62,7 +64,9 @@ There are four components to pagemap:
->     (e.g., THP) is mapped. In these configurations, the average number of
->     mappings per page in this larger allocation is returned instead. However,
->     if any page of the large allocation is mapped, the returned value will
-> -   be at least 1.
-> +   be at least 1. Pages that are not tracked by reverse mapping (e.g., vDSO or
-> +   certain driver-allocated pages mapped into userspace) report 0 even when
-> +   mapped.
->  
->  The page-types tool in the tools/mm directory can be used to query the
->  number of times a page is mapped.
-> @@ -183,7 +187,9 @@ LRU related page flags
->  9 - RECLAIM
->     The page will be reclaimed soon after its pageout IO completed.
->  11 - MMAP
-> -   A memory mapped page.
-> +   A memory mapped page. Not set for pages that are not tracked by reverse
-> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
-> +   userspace).
->  12 - ANON
->     A memory mapped page that is not part of a file.
->  13 - SWAPCACHE
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-> index 8696359b06498..5c7c4c3337fd0 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -525,6 +525,11 @@ average number of mappings per page in this larger allocation might be used
->  as an approximation for the number of mappings of a page. The PSS calculation
->  will be imprecise in this case.
->  
-> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
-> +driver-allocated pages mapped into userspace) do not maintain a mapcount.
-> +Such pages are accounted as "private" and contribute their full size to PSS
-> +even when mapped multiple times.
-> +
+As a result, after MAX_TAIL_CALL_CNT tail calls to empty slots the JIT
+refuses a subsequent valid tail call that the interpreter still runs.
 
-This makes the vDSO show up as Private_Clean in every process, so it looks
-like memory that only that process uses. Could we account these pages as
-shared instead, like smaps_account() already does for non-present entries
-("maybe shared, but not sure how often")? That would also match pagemap,
-which never reports them as exclusively mapped.
+Check the counter without consuming it before the NULL-slot test, and
+decrement it only once the target program is known to be non-NULL, so
+the counter matches the interpreter.  The same fix was applied to the
+s390 JIT in commit e4094d56c559 ("s390/bpf: Do not increment tailcall
+count when prog is NULL") and to the powerpc64 JIT in
+commit 521bd39d9d28 ("powerpc64/bpf: do not increment tailcall count
+when prog is NULL").
 
->  "Referenced" indicates the amount of memory currently marked as referenced or
->  accessed.
->  
-> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
->  Note that some kernel configurations do not track the precise number of times
->  a page part of a larger allocation (e.g., THP) is mapped. In these
->  configurations, "mapmax" might correspond to the average number of mappings
-> -per page in such a larger allocation instead.
-> +per page in such a larger allocation instead. Pages that are not tracked by
-> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped into
-> +userspace) do not maintain a mapcount and are not reflected in "mapmax".
->  
->  1.2 Kernel data
->  ---------------
-> @@ -1191,7 +1198,9 @@ Mapped
->                files which have been mmapped, such as libraries. Note that some
->                kernel configurations might consider all pages part of a larger
->                allocation (e.g., THP) as "mapped", as soon as a single page is
-> -              mapped.
-> +              mapped. Pages that are not tracked by reverse mapping (e.g.,
-> +              vDSO or certain driver-allocated pages mapped into userspace)
-> +              are not included.
+Fixes: eb63cfcd2ee8 ("mips, bpf: Add eBPF JIT for 32-bit MIPS")
+Cc: stable@vger.kernel.org
+Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+---
+Tested under QEMU (malta, 32-bit MIPS) with BPF_PROG_TEST_RUN,
+comparing the JIT against the interpreter:
 
-Does Mlocked need the same note? mlock_pte_range() now skips these pages,
-so an mlocked KVM vCPU mapping, for example, still counts in VmLck but no
-longer in Mlocked.
+  M1     1 empty-slot tail call:
+         interpreter 0xb1, JIT 0xb1
+  M2     33 empty-slot tail calls, then a valid tail call:
+         interpreter 0xcc, unfixed JIT 0xb2, fixed JIT 0xcc
+  M2ctl  32 empty-slot tail calls, then a valid tail call:
+         interpreter 0xcc, JIT 0xcc
 
->  Shmem
->                Total memory used by shared memory (shmem) and tmpfs
->  KReclaimable
-> 
-> -- 
-> 2.53.0
-> 
-> 
+M2 is the divergence: the interpreter runs the final valid tail call
+while the unfixed JIT rejects it, because the JIT consumed the counter
+on the 33 empty slots.  M2ctl (32 empty slots) runs the final call on
+both, confirming the divergence appears exactly at the
+MAX_TAIL_CALL_CNT (33) boundary.
+
+A chain of 40 programs, each tail-calling the next, stops after 33 tail
+calls on both the interpreter and the fixed JIT, so the limit itself is
+unchanged.
+
+ arch/mips/net/bpf_jit_comp32.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp32.c
+index 01f1fec7d9b7..e1153a180922 100644
+--- a/arch/mips/net/bpf_jit_comp32.c
++++ b/arch/mips/net/bpf_jit_comp32.c
+@@ -1385,12 +1385,17 @@ static int emit_tail_call(struct jit_context *ctx)
+ 	emit(ctx, sltu, t1, ind, t1);            /* t1 = ind < t1            */
+ 	emit(ctx, beqz, t1, get_offset(ctx, 1)); /* PC += off(1) if t1 == 0  */
+ 						 /* (next insn delay slot)   */
+-	/* if (TCC-- <= 0) goto out */
++	/*
++	 * if (TCC <= 0) goto out;
++	 *
++	 * Only check the counter here; it is decremented below once the
++	 * target program is known to be non-NULL, so that a tail call to an
++	 * empty slot does not consume the counter (matching the interpreter).
++	 */
+ 	emit(ctx, lw, t2, ctx->stack_size, MIPS_R_SP);  /* t2 = *(SP + size) */
+ 	emit_load_delay(ctx);                     /* Load delay slot         */
+ 	emit(ctx, blez, t2, get_offset(ctx, 1));  /* PC += off(1) if t2 <= 0 */
+-	emit(ctx, addiu, t2, t2, -1);             /* t2-- (delay slot)       */
+-	emit(ctx, sw, t2, ctx->stack_size, MIPS_R_SP);  /* *(SP + size) = t2 */
++	emit(ctx, nop);                           /* Delay slot              */
+ 
+ 	/* prog = ary->ptrs[ind] */
+ 	off = offsetof(struct bpf_array, ptrs);
+@@ -1405,6 +1410,12 @@ static int emit_tail_call(struct jit_context *ctx)
+ 	emit(ctx, beqz, t2, get_offset(ctx, 1));  /* PC += off(1) if t2 == 0 */
+ 	emit(ctx, nop);                           /* Delay slot              */
+ 
++	/* The tail call will be taken, so consume one from the counter. */
++	emit(ctx, lw, t1, ctx->stack_size, MIPS_R_SP);  /* t1 = *(SP + size) */
++	emit_load_delay(ctx);                     /* Load delay slot         */
++	emit(ctx, addiu, t1, t1, -1);             /* t1--                    */
++	emit(ctx, sw, t1, ctx->stack_size, MIPS_R_SP);  /* *(SP + size) = t1 */
++
+ 	/* func = prog->bpf_func + 8 (prologue skip offset) */
+ 	off = offsetof(struct bpf_prog, bpf_func);
+ 	if (off > 0x7fff)
+-- 
+2.34.1
+

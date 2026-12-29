@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798572797;
-	b=h+ZgiqoauM/v2I7ijDYUrDUNeTcKm4xDelIC309XL9TnGOUYlH+Fvl7wRq335c5NOEkP
-	 0oKDQiqUMacssW1WzdHo+9suFmo8I8qFkBSS5KWAt8NSwczel6f5ESlWwAO/B0fONFRJx
-	 LGRz29QSdPh712am4lR2Jnc3JSw+JMzAmKVLezegInlCvYrqS6EyVRoakHnZWuivArOO6
-	 2Iy9jmuOmBybbL6HV99tRFcfAzf3l2RDx1o4L1cZag6gNyGY4cFp6AezIjeVsKEk2d/Ek
-	 Zr8NsCaDRYg7yoGNP1DbuqGyfit1e/buplQ4KnPJa2pb5kLv6I4rOvyYigN74sFo3Wg==
+	t=1798572812;
+	b=kw63msQpudU7fguS1mAb7cikyK7QQpXrX5v9azqM4KLfPxLd1xQiqXCHddkweOvL2uxM
+	 k+7RkB9OX8aOBWKQFObSfqAR5UUpBDBdykSV7AtFqoXNm6uQSxXJTA7U1eFeMGPJSNrwf
+	 gMAzja5YBtTji3bY4kvrNYHJ97d0914YQ0UCdM9VBku4wP5+rr8jLxzxQE/8gTahirk+j
+	 kN3Bvc0zHuB9oClxOtk8Odwy4I5UBr7bkeH5wDeqjNiYuqSiB8uttv81QzyYmf9Au2sfI
+	 emuP7v+/wjCr94nT9lakb1XZNsvim9wmUlivH38MHPn//3mp3BvmYKM1KWCZhBr0oEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798572797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798572812;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CBNGvpdR8BftN/gxxVi3drt8w53xBAlPdTrMJOugmPk=;
-	b=dieSAD8/ex7pzEd0zyzUtGWONQgapPs8AErddU318QPOpiQ5gvuEGKSXvOObj36tGVRt
-	 KCL1Ns20rTohLCjh7QS3jvklgBm6B5ukZULdXxYB/KAMN3qMGTqBqrhhbjeWSyguQwraM
-	 iIGUH0WnoewrTMFt1FMyVn8JzdoaBAXhg/3bIqV/akF9WgizkL2iOHBB+P49mdp7iZ78E
-	 eVG1LsEte2p0ImG3N90Jn0Rz42Gxcw5Fd5XAT+D/BABTnGidOMC39W+gA6IshqlI74Cb8
-	 GwXqZX9tL7QXhU64RxWcOc2jvPnNtMY4reu4U4pDnT1XNnvpXBb5ZYioAerbfQ67efQ==
+	bh=hlHY3JGKpiPUVp/UCw5JFaAAukjoYNCEMdSY/jsq86w=;
+	b=jhnlTs72+3zxPiGBQ3wZrT+oZlTrC3yTVCJKSOmRMzpkUddG9c84pnCwVWTsdMZDgd1Y
+	 S4VVLX8opKn5lLfVV9gkObtNkyE07OEGrdvzGoxqZPRWc+ZhxY09uoMBkkCAo6BCihhNG
+	 adgGnH1cjYJNgK5NjQPUrvG0wvMPtLrSRsysFfxK/3rY2WqwZ9yk4OigLfTkyX7UOIMXI
+	 rUUQBxtOI96f3dtLEvE/92vtu+lwJZOFsVC0lKYrXdkL7cBDirW3VVa3PnW6QHPBdXBYk
+	 JQ4yR4DhRpQkhWW6+r3+CdEg/OVE0mcg51unOFB39PlH7yX6U9ZusWEr3x8+euIL3HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jh9hBjTI;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vze9AZz5;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2AA606A684
-	for <linux-mips@vger.kernel.org>; Tue, 29 Dec 2026 19:33:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F2AA606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9B1606A682
+	for <linux-mips@vger.kernel.org>; Tue, 29 Dec 2026 19:33:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C9B1606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jh9hBjTI
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c59da68672dso1042343166b.3
-        for <linux-mips@vger.kernel.org>; Tue, 29 Dec 2026 11:33:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vze9AZz5
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so7932979a12.2
+        for <linux-mips@vger.kernel.org>; Tue, 29 Dec 2026 11:33:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798572796; x=1799177596; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798572811; x=1799177611; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CBNGvpdR8BftN/gxxVi3drt8w53xBAlPdTrMJOugmPk=;
-        b=Jh9hBjTI2a0MQRDpLqJxxAYjZE3sS3DYzsQu6KvDCsTSPO5VGT/vGbTWfUQenAhNFT
-         eN03qwa9j49X3QWerM/+xoMpbBCiuSGh0nRlInOOffb0CUtrXNp25Unks5TplNqsq3co
-         B1+NafEi1KCj4nK2aTBrKObAb61O8NdtUvtyHj3XfEQKRTRK4lfmRYCP0LdlCQ+CRqH6
-         v6bV1LpiTDMyrkihwTeGY6wqnPh2nrOf1Gyw9qQtHZ3y8LLI4hVwd5vV6F78eOynuXw/
-         Lj3xzBaTBZ50Ywyq5PVyZTS7VSotWzusg5cXXYvI9dnMyhhnwJUWwt5FmZMPMIYfaUkh
-         8/kA==
+        bh=hlHY3JGKpiPUVp/UCw5JFaAAukjoYNCEMdSY/jsq86w=;
+        b=Vze9AZz5u6pDnZc004X3HpOaSBwlX0auPzpmZX2yaGvsQPkyUfQepazu6U1ikmQ1vk
+         b2jBA0OWD1MQYbPSUtTBQlZLzr4rLIBu6jhPmm/NutXw7owhNbxfJSS9KBA/21dJqgvm
+         X6ktuxnjxcrUwMN9pLo9lB90l3rq3gb086knFP4wIgFcIsfsBOF2v1DizCyQ1a8aaxZA
+         CdymP9o5Bd0iYWyf4HJSW/77rgQ3Sr+w5v/n11SEUg3ZLMrqArKivze4otk2891cTNP1
+         JnYeEh+nf1QK7AwvM7O17LxfnY8eZlVr/NQfZkqkTA8gjZHc4M9j/Qbq+6NMEwa9cy0E
+         ofIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798572796; x=1799177596;
+        d=1e100.net; s=20260707; t=1798572811; x=1799177611;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CBNGvpdR8BftN/gxxVi3drt8w53xBAlPdTrMJOugmPk=;
-        b=BaIAkWwqJ1DrO/WXgErZffxu+Py4g5+vZKQemjv0rrhERTOpsEEpIFj/sGzq71Fkmj
-         QVY+RgLalNzrvP6pVUWGIDjE685D3HjnndGiRo0EJIn/SwpHRPXc41fqVKmKgifCZuN8
-         /whuT3rb4okR+ET6PLE3PDwJjmOzMbY5hjfjCQ6ienhx+nJCR7JfEbW6xK20euCrBdG/
-         S4OIKITLa7G/sBnVMhsp5hU9zwnBQZC+5Wm5pva/EC3coILmP+MvuDdXdguhgMCsWYN9
-         Z9phwTc88TQa2nmwaupGlc6uQ8ZjLZYXTcRnwE31aYgn8ohc3Axs7eDEundlSR+b6oSR
-         2SBg==
-X-Forwarded-Encrypted: i=1; AL+hErEo13RtZBj9k75E2XtdGdG64goNouy2E/J+oB2wTVLojbjmmEQYx8KHgIowqgu3zD0vMiHEkafIDL3w@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqMh6RfMmsaGfUNTwGRTvfdmu/LgqgTPW9lQ2RF12ZrE69SAcp
-	0NvhGoEMYM5ojdSiozEJhwGUBHH/W8BG2XnIrEecBWMjpB+MtqaJemfp
-X-Gm-Gg: AZFdTZdgj0n4zkGAAMViCbyWhmixMRb8MoflBuUeKHVuKuU83sDCb5I/gNrBex5IRjX
-	ucGpeVBaQRl6HKiMh55czt5waBnmKoJ/0fK51Xmd3Qveia2TqVKLLtltT/+9kfHgKm2S1oe2qjb
-	uR8BIFyAezafdvVOiyxucQvyB/9er55gJIrr3Yzu+HZL04qmoJZhkZca/JESHSIxPj6Tj4Yhp32
-	LVAci23/LzEiH2SaLonXVRb7wUV7woFzDTrNR/r7VUOhdLs021klnYkh0Fxe6GVi3LzYH5z2+zN
-	lB4KuvF7kyN8GCWHx5VZeI2nYdpCNPb4UHWwTv47di7F1iUSshpfRMViGKd3X58DYLQ/cDHZAdQ
-	g//JFjRKdJ5inNQzUtUDv9xtqyWyWRhUKrZo3kcL4Q5And8VR5XJMTjywFGlZU1mB16H+U5JpdZ
-	7K4mMaXZBTAyESfvsM9R+WEBahI1cuE+E55ftGczhN+rTybuqIsAokshJUfEXvwgPN8rMvIHykG
-	tA12Z75UWY6kmWiKDqY2TGNenoIImIF7SNF6uTwqU3bUF8H7WgXuINyBKT5jfzdf91B9n6zHWVQ
-	4y4u0R80ryyFCGxYsJbTq5F0pTykX5AkzBB1XuUbHtr0+1yGt2k3VPDYOEgqoqQIOsfBDnQQMud
-	7PpJZAhaJEBHXN9D9lLCIAuxh9mHy1AEL+LwYtc0bryqdcceh31jdaUrzPONPZpcY0fLeq0BX01
-	BaySgbWOKFf6m9ffie3KAoSe7DpVMkAhqmlZ2JA2gB
-X-Received: by 2002:a17:907:ea8:b0:c55:a19e:e2b9 with SMTP id a640c23a62f3a-c59ea80cd38mr1489645266b.24.1798572795409;
-        Tue, 29 Dec 2026 11:33:15 -0800 (PST)
+        bh=hlHY3JGKpiPUVp/UCw5JFaAAukjoYNCEMdSY/jsq86w=;
+        b=1morX+rWZPGPM9f6ov9z00E/wpWPBZjpHwIg5WwoxpTyobJNlEBPZpbZ3/iiDeHM+J
+         5chEq1nYBUnjqvFUve7kKQ9ftlIxPPOeK4p5urvB5g/Pxpop3aZqwGBDgywn0MGxDP93
+         St0Ph8FgTWAFP8JtlFhw2ac+dxgA3RxQym9p5vfF83orc4jeRDCg/tdDQbNfC9EzeaGJ
+         eQzhym3pHnhWljYElP8QF36c4JxBkYpf9GayxPCszZuOApPyhxAkYhgBo9ytDrumKoC7
+         ngdpC2sRisBR4u6PE2EQtYkQ4MheR2ouU8nS7FAHbdkIIRwaQ/H3fxg60LyHOP0fKLAj
+         wAGw==
+X-Forwarded-Encrypted: i=1; AL+hErFiabLvCwOGjNN1lq2N5mYPv4M68Dbw9zrQNuxMv7sECn3OdAaqOEozY1cp1KMdhblNUOhhK9HywskF@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtcl34qtRXuwiUiYmnABmVpztHl1k31MKoKcf8AXQkLFqoPueG
+	LmuywExDWgWb7/br3/3OOgG3Qr+/uZM3Pt9kwllYEgY7cBx9CHFPRMwX
+X-Gm-Gg: AZFdTZcyZJ7Ufe6t2uUXa1q1ZKqz76PzSNNrgWsFC8qfRX16AvcGpxAEMRuldg0UdRY
+	jYAEzeY6DehELmd+No4/j8vqUW0jGWhwgna91zU2f25NImUfWEv3D2syYaQVeqQKkFZr1adir1M
+	vbBJes/ykp/L1F1BZbBF0KpKYijzD9uYV5g7HsHZdjIXWn//iusEy1jDEaiwcmS13HKCcuQgUsY
+	8IFd02T43vyNiLpy/qzJT1AsjUwOXycZn6ZtTpLIaUnuFyEl1o5KzgZeG9ul+fZYUTkvI8CpFCB
+	/0Oga1yRuuptCkBKnb4zEqJN3m4abiNHucPKtwpey/G8cavVsj37CORDFIFS079oaIknUD0rK0v
+	LPBxOmQPg1dgBRS6prTiOCTGQ2i+WBBHZ9vc7ObGY00hTdKE1OcgttHwu85A6n/VwF93BNw3+y6
+	A/lS/I/n3cxB55zHvb9yETTv+FMu0whwgn0+FcbJqneMTf7B6Gfhlf5cf61Wnu4w7ovF4d//mv7
+	xC6RD6gpd9nGqeEtXtnC5S5OLuAZEKbuUu6w6FBFdhV800zCQVjlLIRGc+ee2k13judCfKL9tB2
+	pKe5sXgOmFT5+G2IAIU0LNqYyYvg59CZSN5Uz9ZEmZJCpbK+fU/bBUWR0m75XlNgQnogzCrS/GD
+	gWSdMF2SYlHXLmylcqBLHFmuzdrmfA55ayVyLgs5eAWUnlkRXFpcx+el+gcw0NgoqtNvpGE3RW8
+	CeDRp/Mx+M0fEaD3Ke0X/CSJSjRKlCF40eL0At8HAX5w==
+X-Received: by 2002:a05:6402:1f84:b0:6d1:d898:7e32 with SMTP id 4fb4d7f45d1cf-6d2ffda3784mr13192046a12.33.1798572810744;
+        Tue, 29 Dec 2026 11:33:30 -0800 (PST)
 Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cbd64sm909261466b.21.2026.12.29.11.33.13
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2ed85041bsm7252522a12.6.2026.12.29.11.33.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:33:15 -0800 (PST)
+        Tue, 29 Dec 2026 11:33:29 -0800 (PST)
 From: Utku Erol <utkuerol71@gmail.com>
 To: ast@kernel.org,
 	daniel@iogearbox.net,
@@ -98,9 +98,9 @@ Cc: martin.lau@linux.dev,
 	linux-mips@vger.kernel.org,
 	Utku Erol <utkuerol71@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH bpf] mips, bpf: Do not count a NULL-slot tail call in the MIPS32 JIT
-Date: Tue, 29 Dec 2026 22:33:12 +0300
-Message-Id: <20261229193312.1130089-1-utkuerol71@gmail.com>
+Subject: [PATCH bpf] mips, bpf: Do not count untaken tail calls in the MIPS64 JIT
+Date: Tue, 29 Dec 2026 22:33:16 +0300
+Message-Id: <20261229193316.1130140-1-utkuerol71@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
@@ -113,30 +113,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-emit_tail_call() decrements the tail call counter before it checks
-whether the target slot is populated, so a tail call to an empty slot
-still consumes one of MAX_TAIL_CALL_CNT.  The interpreter checks the
-limit first but only counts a tail call once the target program is known
-to be non-NULL (see commit 3733f4be2870 ("bpf: Do not increment
+emit_tail_call() decrements the tail call counter in the delay slot of
+the bounds-check branch, before it checks whether the index is in bounds
+and whether the target slot is populated.  A MIPS branch delay slot is
+executed whether or not the branch is taken, so the counter is consumed
+even when the index is out of bounds; it is also consumed before the
+NULL-slot check.  Either way a tail call that is not actually taken still
+spends one of MAX_TAIL_CALL_CNT.
+
+The interpreter does neither: it returns without counting when the index
+is out of bounds, and only counts a tail call once the target program is
+known to be non-NULL (see commit 3733f4be2870 ("bpf: Do not increment
 tailcall count when prog is NULL")).
 
-As a result, after MAX_TAIL_CALL_CNT tail calls to empty slots the JIT
-refuses a subsequent valid tail call that the interpreter still runs.
+As a result, after MAX_TAIL_CALL_CNT tail calls to empty slots or
+out-of-bounds indices the JIT refuses a subsequent valid tail call that
+the interpreter still runs.
 
-Check the counter without consuming it before the NULL-slot test, and
-decrement it only once the target program is known to be non-NULL, so
-the counter matches the interpreter.  The same fix was applied to the
-s390 JIT in commit e4094d56c559 ("s390/bpf: Do not increment tailcall
-count when prog is NULL") and to the powerpc64 JIT in
-commit 521bd39d9d28 ("powerpc64/bpf: do not increment tailcall count
-when prog is NULL").
+Stop decrementing the counter in the bounds-check delay slot.  Check it
+without consuming it before the NULL-slot test, and decrement it only
+once the target program is known to be non-NULL, so the counter matches
+the interpreter for both out-of-bounds and empty-slot tail calls.  The
+same NULL-slot fix was applied to the s390 JIT in commit e4094d56c559
+("s390/bpf: Do not increment tailcall count when prog is NULL") and to
+the powerpc64 JIT in commit 521bd39d9d28 ("powerpc64/bpf: do not
+increment tailcall count when prog is NULL").
 
-Fixes: eb63cfcd2ee8 ("mips, bpf: Add eBPF JIT for 32-bit MIPS")
+Fixes: fbc802de6b10 ("mips, bpf: Add new eBPF JIT for 64-bit MIPS")
 Cc: stable@vger.kernel.org
 Signed-off-by: Utku Erol <utkuerol71@gmail.com>
 ---
-Tested under QEMU (malta, 32-bit MIPS) with BPF_PROG_TEST_RUN,
-comparing the JIT against the interpreter:
+Tested under QEMU (malta, 64-bit MIPS, MIPS64R2) with
+BPF_PROG_TEST_RUN, comparing the JIT against the interpreter:
 
   M1     1 empty-slot tail call:
          interpreter 0xb1, JIT 0xb1
@@ -144,54 +152,56 @@ comparing the JIT against the interpreter:
          interpreter 0xcc, unfixed JIT 0xb2, fixed JIT 0xcc
   M2ctl  32 empty-slot tail calls, then a valid tail call:
          interpreter 0xcc, JIT 0xcc
+  M3     33 out-of-bounds tail calls, then a valid tail call:
+         interpreter 0xcc, unfixed JIT 0xb4, fixed JIT 0xcc
+  M3ctl  32 out-of-bounds tail calls, then a valid tail call:
+         interpreter 0xcc, JIT 0xcc
 
-M2 is the divergence: the interpreter runs the final valid tail call
-while the unfixed JIT rejects it, because the JIT consumed the counter
-on the 33 empty slots.  M2ctl (32 empty slots) runs the final call on
-both, confirming the divergence appears exactly at the
-MAX_TAIL_CALL_CNT (33) boundary.
+M2 and M3 are the two divergences: the interpreter runs the final valid
+tail call while the unfixed JIT rejects it, because the JIT consumed the
+counter on the 33 empty-slot (M2) or out-of-bounds (M3) tail calls.  The
+32-call controls run on both, confirming each divergence appears exactly
+at the MAX_TAIL_CALL_CNT (33) boundary.
 
 A chain of 40 programs, each tail-calling the next, stops after 33 tail
 calls on both the interpreter and the fixed JIT, so the limit itself is
 unchanged.
 
- arch/mips/net/bpf_jit_comp32.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ arch/mips/net/bpf_jit_comp64.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp32.c
-index 01f1fec7d9b7..e1153a180922 100644
---- a/arch/mips/net/bpf_jit_comp32.c
-+++ b/arch/mips/net/bpf_jit_comp32.c
-@@ -1385,12 +1385,17 @@ static int emit_tail_call(struct jit_context *ctx)
- 	emit(ctx, sltu, t1, ind, t1);            /* t1 = ind < t1            */
- 	emit(ctx, beqz, t1, get_offset(ctx, 1)); /* PC += off(1) if t1 == 0  */
- 						 /* (next insn delay slot)   */
--	/* if (TCC-- <= 0) goto out */
+diff --git a/arch/mips/net/bpf_jit_comp64.c b/arch/mips/net/bpf_jit_comp64.c
+index b729e5cd438f..84852e70c8eb 100644
+--- a/arch/mips/net/bpf_jit_comp64.c
++++ b/arch/mips/net/bpf_jit_comp64.c
+@@ -574,9 +574,18 @@ static int emit_tail_call(struct jit_context *ctx)
+ 	emit(ctx, sltu, tmp, ind, tmp);           /* tmp = ind < t1          */
+ 	emit(ctx, beqz, tmp, get_offset(ctx, 1)); /* PC += off(1) if tmp == 0*/
+ 
+-	/* if (--TCC < 0) goto out */
+-	emit(ctx, daddiu, tcc, tcc, -1);          /* tcc-- (delay slot)      */
+-	emit(ctx, bltz, tcc, get_offset(ctx, 1)); /* PC += off(1) if tcc < 0 */
 +	/*
 +	 * if (TCC <= 0) goto out;
 +	 *
 +	 * Only check the counter here; it is decremented below once the
 +	 * target program is known to be non-NULL, so that a tail call to an
-+	 * empty slot does not consume the counter (matching the interpreter).
++	 * empty slot or an out-of-bounds index does not consume the counter
++	 * (matching the interpreter).  The decrement used to sit in the delay
++	 * slot of the bounds-check branch above, so the counter was consumed
++	 * even for an out-of-bounds index.
 +	 */
- 	emit(ctx, lw, t2, ctx->stack_size, MIPS_R_SP);  /* t2 = *(SP + size) */
- 	emit_load_delay(ctx);                     /* Load delay slot         */
- 	emit(ctx, blez, t2, get_offset(ctx, 1));  /* PC += off(1) if t2 <= 0 */
--	emit(ctx, addiu, t2, t2, -1);             /* t2-- (delay slot)       */
--	emit(ctx, sw, t2, ctx->stack_size, MIPS_R_SP);  /* *(SP + size) = t2 */
 +	emit(ctx, nop);                           /* Delay slot              */
- 
++	emit(ctx, blez, tcc, get_offset(ctx, 1)); /* PC += off(1) if tcc <= 0*/
+ 						  /* (next insn delay slot)  */
  	/* prog = ary->ptrs[ind] */
  	off = offsetof(struct bpf_array, ptrs);
-@@ -1405,6 +1410,12 @@ static int emit_tail_call(struct jit_context *ctx)
- 	emit(ctx, beqz, t2, get_offset(ctx, 1));  /* PC += off(1) if t2 == 0 */
+@@ -590,6 +599,9 @@ static int emit_tail_call(struct jit_context *ctx)
+ 	emit(ctx, beqz, tmp, get_offset(ctx, 1)); /* PC += off(1) if tmp == 0*/
  	emit(ctx, nop);                           /* Delay slot              */
  
 +	/* The tail call will be taken, so consume one from the counter. */
-+	emit(ctx, lw, t1, ctx->stack_size, MIPS_R_SP);  /* t1 = *(SP + size) */
-+	emit_load_delay(ctx);                     /* Load delay slot         */
-+	emit(ctx, addiu, t1, t1, -1);             /* t1--                    */
-+	emit(ctx, sw, t1, ctx->stack_size, MIPS_R_SP);  /* *(SP + size) = t1 */
++	emit(ctx, daddiu, tcc, tcc, -1);          /* tcc--                   */
 +
  	/* func = prog->bpf_func + 8 (prologue skip offset) */
  	off = offsetof(struct bpf_prog, bpf_func);

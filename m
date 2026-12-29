@@ -1,90 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798539588;
-	b=REeq3qSMtvu3xcyQz1d5vke35UpFnyCIt+FmEzJRdLu8z4FQSH6PSMSLiwbXRvmmBX5a
-	 76XrMOPN9EJOA6V8o7X+7keElJctBY2km5qrat6wfkrxBUEAaPrEe56xlnXatpGCkpPay
-	 l8mzS3tRs2rPoTG4J7g3hPLlFiDzib2Rzh+MwILB+oBNL9hvhQlfGzh4GmGtnV7SDF3m1
-	 wVgPLnuB0YZlXdZU2FQwwAth/Supjy7BA3rz/7Khusjj6kDAQ9sArHFqb4wot6Yc8HpF8
-	 C/vveqf5dmlqY8m/NqT7VxVZ+TzcAaH5nEer7l7gYmlfTJ4x8LZNPSks+j88/4ENnPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539588;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=yzzMYNT2hqtjrpbZaJtb4Bedi8KwfRI4Bt84WmHg3zA=;
-	b=2XjZvf3MQCHvDVb62NMSziYQVp0VntbiQgD+bfY8tX625Bf7vGJZ4KKnHrq3d9Lj7+3M
-	 pC3cxt2j5z+//n37/gKs6dnB5uNdKQF96k6XG34gCorbcVJPksfEJk6aJyEDJc6vAjA9l
-	 xScI8EEuTS0lpO2zFacYFJvXTRRu/JY+Vp39kzRMsKFd3Cfiyzz1XYJnusq+YzoknNsIC
-	 rvd5IcqqI8hkU8/XpVUQ6DMGSi+PvEQtT6As1socrd6R09qLWLhbiR+XEDZb7nmQkLekO
-	 FIZkhc3R1MKyOLzbJWnW547/3aR/SRHO07jYnpmiNGbOljDzefxec/M9xn9+sIBQrQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=SbFO8KAf;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=y7dTHLT7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.54
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.54])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798541551;
+	b=X6VQsscIf2q+IcAmO3I4CFi5NwtIrF565Fss730PjuhhIvuZP16qG5OGnc1LvFHE7CCP
+	 hg8WGKAZHlmPijDccZIIS2n1aSpIwTm1JugLhlRWLn0fQhPLI/9BxTGnkiLhTjdUKnXHQ
+	 1b2435h+33WvPhbl174Om9LpaaqVPE4Nq2AwgMHYP3Qb9X154S9DsIIn26HfTeMOT/czE
+	 m9Og4+j0pI3nMB2RRkkL//aLtr2bG7t/9qovnCYDRkzE9TpEPnqtM+fm5mcZ+gXz+HzwB
+	 dC9U70v6+x8zKA/FRSwT3vxPQcVI5dxQHbSOstbWfqTfT/VQiRl9Smd/pnC5guJLNDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798541551;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=2rS2zqTfc/0Zmw6FrGmX6ycB5RA5SPkUYfSd66gTq0M=;
+	b=TG3eqLwwktJzolPIEv3gryvX8ZRdebbjJRyi2QQm5UAp/yzhAf4kaqrr3DLrWWBwM8f9
+	 ZLhHoLXYX9K0PGR98rsjndFWe/QP/ghgnHSzyLZEAiX1QsjyIAIvBAG48hLEmcA0BROIV
+	 i0WMR5L+zpCyhmvSQxqbcKfFtVaXrvIVGwjcjY8aPZRij2uug/GdsZlj9TWbTN4z6IV0f
+	 1d6WX8fzDVBhjdXpkChVAZam73E17oeHSlSqxjoh4adnMahrKoAVvztbZ3G3U3t2tMAiC
+	 DknYSI73lvMV4wD3yFYi8rbO9ZZJkB5/0rYByeFtfHM2HsIO+dEpllmFJaiP8paVMFg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVfHT9qi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8AE606A31F;
-	Tue, 29 Dec 2026 10:19:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8AE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CAD606A31F;
+	Tue, 29 Dec 2026 10:52:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=SbFO8KAf;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=y7dTHLT7
-ARC-Seal: i=1; a=rsa-sha256; t=1798539558; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=Ukp5VZ11uoQh6PoEGpTnLB9l5TJ6k9LfXkKYhk42qKoQZeyPfPgo8fDc0e3diL9hJn
-    OfEB7CQ9uIGo30rMwXD7ROEdrqhnBp33Dkh1D5hQNJwrHHz7qrD1vabetxN0bW+vOIbu
-    wPx8o5lfRWX+6+1aohYMoA89q+SIA5TGUYtBykU9QXJtXytdYWuIkISoX3Oyzv7DKeJC
-    UBcR1rutuJqMNpi8fs6oPG8c5M/+inpaoqqUy9AElDIhhjwxarW38yV9SFq/y/XnzCaA
-    G3cluJXwueIVso6X18Y1pjWjOATNwljIGkGQsYkkKE4NYqnOtZLJThIzuGfjlviNd4x6
-    8OiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798539558;
-    s=strato-dkim-0002; d=strato.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=yzzMYNT2hqtjrpbZaJtb4Bedi8KwfRI4Bt84WmHg3zA=;
-    b=QK09M7AFK2L0AfzHgyYCglYiIa0SHJbKbkgEc81ar2gDUnWOGJiAzYpBycQOA25qCf
-    oYT6gQrMcclX5FhwZ2RYO5DhzXbaQfhXGARtSTPbC3OSVtPgDmM/w7XbJJBTaVoZhW2x
-    1r2e6qNunhFVrrNMF68prhXz+f0Vwfr0uukV0BrSaYi3kwIG87QqWNOOukpSGNeOeAoR
-    tUEDdNE8KHGNOJ4gil6pCytSln+Qm3WZni1jV735wOmqWSEqgfQGsYVZoLiMqkGs9Gda
-    xZ/WKEXhqV4IuqJULBsB2F/hyWGv6jkETaN2G4HdT/LUs5CETbFUHj+cnxFKVoBue9hJ
-    Fykg==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798539558;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=yzzMYNT2hqtjrpbZaJtb4Bedi8KwfRI4Bt84WmHg3zA=;
-    b=SbFO8KAfyh8qB0urNhWJYslpoDJwPw/WcWDFrgBMQ0nlro1epAabriYnvLR0ujwmyr
-    bvqF040RNp6iFSGj+Em+etyxWM9UMNXPAzeGzoF++nRWIqA2LJ89CnwbnuyyJswskCka
-    NVNO3RZfwfETpepXm3CHNq26QdOtlOuYdC72eEcsMUOMGDZ3WMH5dj7J0lF/AKJeB674
-    /viFbwAsSp+0rOs6qvkVpBLUHYZYHa8AQvHX8LQQMEzF+nRTiClSqw4iJgeL2xBwbcLV
-    mEzGPvyPr0h1k0MUr5GtDJHHWG/Dhe+3ec0oOt8JX1zB6ZCBVQXj4iHeNZPPCy21dtPX
-    M0wA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798539558;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=yzzMYNT2hqtjrpbZaJtb4Bedi8KwfRI4Bt84WmHg3zA=;
-    b=y7dTHLT7ocX0viCFKUkuyi+CPB4aTsggVIG2Xuxg3I3jk1BGZaGXC5+30/2ziwmkqt
-    vxFcc1s1geQ3VlpRMYCQ==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrQjJoIz8iNe8CKH4TnbbHXqbn6HKUkBilNjYdb"
-Received: from smtpclient.apple
-    by smtp.strato.de (RZmta 55.6.9 AUTH)
-    with ESMTPSA id Qd712a2BTAJILLv
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
-	(Client did not present a certificate);
-    Tue, 29 Dec 2026 11:19:18 +0100 (CET)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVfHT9qi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0A2F1F000DA;
+	Tue, 29 Dec 2026 10:52:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798541551;
+	bh=2rS2zqTfc/0Zmw6FrGmX6ycB5RA5SPkUYfSd66gTq0M=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=VVfHT9qiJ7rWEYLvaOymf6LejSHvOFib/Ir6hJyCXl/WJjlMcbd2CjP3AXCOP2yXo
+	 NhbqQVz3e0XSpAtL84RaAnht9dR+fRDfnMsVAeyj2m9ahdygJJvnkxn7ffnuBLNdgc
+	 on+PgeqaT+Tyk6TxMbi+hEfNN05/fDmOdUsXS+nn683FOKVz6krYecrVNxtMfp2UoN
+	 AGjI6QZV527J5demKHBbxBTWwd37bjef0T8rDapATKMHoieokiST5dUZaC+LpI//j0
+	 +EVH7zhhY1PmA5q+PV9kfibbcCF5yBSK4KtCcgc5wjVemnzdCybkJM5o50QVoa2f1p
+	 ZNyvKsDuR+aVQ==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 37C32198003A;
+	Tue, 29 Dec 2026 05:52:29 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Tue, 29 Dec 2026 05:52:29 -0500
+X-ME-Sender: <xms:65Aza2Zu9fCZWccaCp1bRbwnkXJa1-5tO8yFiaRDDefG_wE0PlPwDw>
+    <xme:65Aza0N5Ri_tQkDsfdKhFk5f6bad_cULBJVclr68Zyu6Dk1v1I9OhAw4JEBqiOEDI
+    ubANwB5W10QgC2rfxCj-ek7Y9oef0BaqUaqIkxSJWFzzw8tpRLnSZ_xlg>
+X-ME-Proxy-Cause: dmFkZTF0k9jKou+ibfcqMTujednCy3FkBoNDNNb6VPEAFOZWZr3Mobq0mdGT06obnkIEVz
+    dd2MxvN10FBu6D1CdW8qm9lm7NRKZ7/uiWOy+JtV8n773FxeEti5FljH3+Ak56BlfppJ62
+    FyhevTYGc3tFHk4K5DCwUMT5Cv3pd6ThbRu4Glhkcv5eOUw2A0dj3RidVwk4YE8xwQ6hVr
+    brsMKxKttjqDVYcfKi1PdioUf/q0STIsHSPr6094/S/yX/qiLzEfXnfB3JGo5svflq1RDX
+    vm0PcpRl7RKWaIWF2695WkMxi+9JfrymfCEjMePv8dr+O1VUliBA1X4nPCpCLaWxI0Q0dT
+    aLt8P9s7c1jAYc2Ska6SyZ/5MIVJ61cStufBenDtU+qYn6243n1/+dPfSGVqiTkEXFeDks
+    LuhQa4yds8eMX4yxaLxjf3haRj0yqhaSlKyn6r113cj2CuDC7y+9yHhV74Aa06qfc7p2iM
+    oejR9Ya5HwABvJNKeituu8xuvGPubSyGvF8KKp9pY8mH8YMl5vOEz29UktmaPpakfq+Dn1
+    zcNR72u6q//2G68Doxba/YrsVrhAqIq1EH0Le0owXLWVzOuVL6hZ9IBisxBx3zqCHl0LFA
+    r8YAVVRLGZRlO3LjgQvHV14C96zBj+IbBmjtjAPXCXSKOdsBEFvdSupopk4g
+X-ME-Proxy: <xmx:7ZAzawG0AkhjYStbTxBV4nDCmGBMML63jODC89tMkNAqa7VhqGgFeQ>
+    <xmx:7ZAzawNx-AD96za5m31NvwH6csUZrs-PRcYeF0i-PErWdR0nDe725A>
+    <xmx:7ZAzaydjJwtQ26j6RIEA9fKmRE-r20aya6796E-sJE_mz9j6lsO5ZA>
+    <xmx:7ZAza9trb-L8jj0Mkhmf3t1Ln_Ar6DTXidUVuAU85GM2dM2BE6yAkA>
+    <xmx:7ZAzazlrURHq65K8euuzmvFBGDXsHCoq9ysVOHVrLT263jQXb17Kc5w3>
+Feedback-ID: ia3204a8f:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 633A82F8005D; Tue, 29 Dec 2026 05:52:27 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -93,118 +76,56 @@ List-Subscribe: <mailto:linux-mips+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.12\))
-Subject: Re: [Letux-kernel] [PATCH 1/2] dt-bindings: clock: fix indentation of
- constants for ingenic, jz4780-cgu
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-In-Reply-To: <537FD691-8304-4C6F-9F24-6DCA3D83A8C8@goldelico.com>
-Date: Tue, 29 Dec 2026 11:18:47 +0100
-Cc: Rob Herring <robh@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- devicetree@vger.kernel.org,
- Stephen Boyd <sboyd@kernel.org>,
- linux-mips@vger.kernel.org,
- Paul Cercueil <paul@crapouillou.net>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- linux-clk@vger.kernel.org,
- Discussions about the Letux Kernel <letux-kernel@openphoenux.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <49871786-C57D-4A7C-81CB-0C702F22B720@goldelico.com>
-References: <cover.1796745379.git.hns@goldelico.com>
- <1a80f89b9697cf188bde2909312d45c372ab0bc3.1796745379.git.hns@goldelico.com>
- <20261221-simple-teal-capybara-4aa084@quoll>
- <C06A4434-BCD7-49AF-BA0D-FAC564EF704F@goldelico.com>
- <721de0b2-6498-4af4-9018-cc341fdf28d6@kernel.org>
- <792D1FE7-8527-4AA1-8FFA-79BD07B3DF70@goldelico.com>
- <537FD691-8304-4C6F-9F24-6DCA3D83A8C8@goldelico.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-X-Mailer: Apple Mail (2.3826.700.81.1.12)
+MIME-Version: 1.0
+X-ThreadId: A946o44-Eqp3
+Date: Tue, 29 Dec 2026 15:52:07 +0500
+From: "Imre Kaloz" <kaloz@kernel.org>
+To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+Cc: linux-staging@lists.linux.dev, linux-mips@vger.kernel.org,
+ "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
+Message-Id: <73060682-dca3-4ee7-951b-22cdf35a8a5d@app.fastmail.com>
+In-Reply-To: <2026122345-bodacious-froth-5e36@gregkh>
+References: <20261223134936.8473-1-kaloz@kernel.org>
+ <2026122345-bodacious-froth-5e36@gregkh>
+Subject: Re: [PATCH] staging: octeon: Support in-band status on SGMII ports
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Krzysztof,
+On Wed, Dec 23, 2026, at 18:57, Greg Kroah-Hartman wrote:
+> On Wed, Dec 23, 2026 at 02:49:36PM +0100, Imre Kaloz wrote:
+>> An SGMII port with no PHY in the device tree, such as an SFP cage
+>> holding a copper module, can only learn its link from the SGMII
+>> autonegotiation in the PCS. With managed = "in-band-status" such a
+>> port got a fixed PHY that never reports link.
+>> 
+>> Power the PCS up at open and take link, speed and duplex from the
+>> link partner's SGMII word in the periodic link poll instead.
+>
+> Please don't add new feature support for this when it's in staging.
+> Work to get it out of staging instead.
 
-> Am 21.12.2026 um 14:25 schrieb H. Nikolaus Schaller =
-<hns@goldelico.com>:
->=20
-> Hi Krzysztof,
->=20
->> Am 21.12.2026 um 12:04 schrieb H. Nikolaus Schaller =
-<hns@goldelico.com>:
->>=20
->>=20
->>=20
->>> Am 21.12.2026 um 11:38 schrieb Krzysztof Kozlowski =
-<krzk@kernel.org>:
->>>=20
->>> On 21/12/2026 11:35, H. Nikolaus Schaller wrote:
->>>> Hi Krzysztof,
->>>>=20
->>>>> Am 21.12.2026 um 11:29 schrieb Krzysztof Kozlowski =
-<krzk@kernel.org>:
->>>>>=20
->>>>> On Tue, Dec 08, 2026 at 04:56:18PM +0100, H. Nikolaus Schaller =
-wrote:
->>>>>> No functional change.
->>>>>=20
->>>>> But what did you do here? Commit msg says "fix" but what did you =
-fix?
->>>>=20
->>>> ... indentation of constants for ingenic,jz4780-cgu
->>>>=20
->>>> as written in subject?
->>>>=20
->>>> Or is there a better word for fixing layout or alignment?
->>>=20
->>> What did you fix in that indentation, I am asking.
->>=20
->> Well,
->>=20
->> =
-https://elixir.bootlin.com/linux/v7.4-rc4/source/include/dt-bindings/clock=
-/ingenic,jz4780-cgu.h
->>=20
->> and this is the same as I see in my local text editor and therefore I =
-submitted this patch.
->>=20
->> But here it looks ok:
->>=20
->> =
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/in=
-clude/dt-bindings/clock/ingenic,jz4780-cgu.h?h=3Dv7.4-rc4
->>=20
->> Strange. What is correct and why? scratch("head");
->>=20
->> So there seems to be a different view on the same file...
->=20
-> I've checked the actual Git blob using 8-character tab stops, as =
-specified by the Linux kernel coding style:
->=20
-> git cat-file -p 85cf8eb5081b7 | expand -t 8 | awk '/^#define =
-JZ4780_CLK_/ { printf "%2d %s\n", match($0, /[0-9]+$/), $0 }'
+Fair enough, please drop this one.
 
-alternatively:
+> What is left to do?  Does it work properly for you?  if so, want to move
+> it and take ownership of it?
 
-git show v7.4:include/dt-bindings/clock/ingenic,jz4780-cgu.h | expand -t =
-8 | awk '/^#define JZ4780_CLK_/ { printf "%2d %s\n", match($0, =
-/[0-9]+$/), $0 }'
+It works fine on the boards I have here, from CN3005 to CN6880. And yes,
+I'll take ownership. I've asked Thomas (Cc'd), and he's fine with it.
 
->=20
-> This shows that the values of LCD0PIXCLK, LCD1PIXCLK and EXCLK_DIV512 =
-start at column 33, whereas all other clock IDs start at column 41.
->=20
-> The patch adds the missing tabs so that all 75 clock IDs are =
-consistently aligned at column 41.
->=20
-> So the misalignment is indeed present in the original source, =
-independently of how the web frontends or text editors render it,
-> and should be fixed.
+The TODO still lists a general cleanup and untangling it from the code
+in arch/mips/cavium-octeon, and that's most of the work. Thomas has a
+branch that removes a good part of the unused code already, so I'll
+start with that and send it together with a MAINTAINERS entry. How it
+leaves staging in the end, by moving it or by a new driver that replaces
+it, I'd like to settle with the netdev people once that's done.
 
-What is the status of this patch? Is the explanation now sufficient =
-about what I have fixed in the indentation of constants for ingenic, =
-jz4780-cgu?
+Until then, would you still take the two small patches I sent the same
+day? They aren't new features. One skips ports that are disabled in the
+device tree, the other sets the port's node on the net_device, without
+which a DSA switch behind the port never probes:
 
-BR and thanks,
-Nikolaus
+https://lore.kernel.org/r/20261223134155.26752-1-kaloz@kernel.org
 
 
+Thanks,
+Imre

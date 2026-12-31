@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798750547;
-	b=GRNc/LFYKAelHdvCtLA3QlMKF0xezvhHOTTvkfFP0zmA+5xp6HWCA0vAVLx3pQ+HLjQI
-	 n2OvPkxdbIFJ2D/5/id8sglUlNf9M8TmGZEukbKgcl9/fFKI8KNB0BKkVeagDa8LkaZ48
-	 xlnhgbsUbByA/uEwQje0o8sv6AwxLDZFbyvEjXRFA5dlxOZk7fIj2mXZo0vHzDwFPpyee
-	 KSFPtpXypjg8Hxe4uRQFY0PnrsYi+ezCqJPRSbVGlGOHpzkuszCHcrir1T/ot6IPpoXTC
-	 Abegs9hiQbNrC4MaUYnBoVDVWh+p4OM61WssNMk+iSgUwm7OYS4Z9DXCF37dRX5B8Zw==
+	t=1798750548;
+	b=dLdwZYsLYZtqbYMPcoJ+YwFEHNegI2BOwTtIpthQPzd7VvsYzl8sZEEg90e1oMMfzvOY
+	 B0xxYjDK3uAksKa02Y0dLwrFe7MQDozZ+V0csOZ6+BTXq3CwsflOxxcZMBnGtsLIPiend
+	 i1L0urDC86WYPp3mwVirn1z1KrMo2v7v7PhDoZjoc7DnZX181rLcI/0QYSDBqyfbCwf9b
+	 jsG7dd/MBSjrwm8JNeYmbUGEvEmNbOAWsnFLzeXeN8hRM3EC574ycs0t2B1eFXigaYw40
+	 8NrbCs90gTe4xmrr4/H0LL4nQrTw/4wH4J8mPIklI1EwHriNQZwNxh0ARN1htN11R9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798750547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798750548;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lbr7J/bZmwdtI8gSQ2pdKPKn+Rc4vfduKqhzutbd4Qk=;
-	b=XWRucAwPv6adotUvzMJErwwYhPiPMdzge9mxXvoJ6B8pSzpAx6K0eScYljUAkj4kUZgZ
-	 9FWdxTa8CZIUo/67D6QrQiZ5DIW+vP9e1/NfqV4sPrItqqnbz8MSUZF1vRBCm3zoYjTR9
-	 skNoYWXBlAEe3vznryo+pGfqBnKIJ15iz7QasQkgxooLHBVyaxQnvcYvMpjOfrPT5PEsH
-	 ohL7VhzXOGNb5taARhM7k9QimIhSSJShalxPXRvRGaTqBOT1jWwzEYPb0xgN2VDpOMTwj
-	 Xei9mmHbTo9aPUlaainfmL+f9rdyEfF5DNWF1Z2E2C4FaPvlYhpxMfrCOOFcq0SZ9tg==
+	bh=mpAFEpTeuLRSQqMgMJNCajBv7S4XCzLrNdreuKjhk04=;
+	b=fcjoe2zmVl0vgyCJa2ZseE7iiltR6IdydiMYKSFSNqq2qm/rwQ+eEOojMvAJnpC4joAq
+	 VJ5+DOq9UzB45pFkWeOK6LxvAnxcza5KqYzNzI8PYbdsAFyMcHevrASQps5TjK7q8JFe3
+	 z0MvRlSEavkVl8r3JgjSHDua7JEf7pvyxjfOQK6YZVL9FvtIbu7WnuSqlMnbj64skyQg3
+	 Q23MktrFUjC9+jZ8rIDSfe9Z8ViKpjN8mxI+tf6tnBP4U3YJFZMHGOTsmSO97eFQrUB4T
+	 tfDrZ/DxAIHLYEZHvgWNLX2OoFIxQjKKxloIk1pJFeJS3KG6DHOvWHAFLWLJLBH+HXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O50P32Wy;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nmNL/QV9";
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB89160A3813
-	for <linux-mips@vger.kernel.org>; Thu, 31 Dec 2026 20:55:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB89160A3813
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE7E60A3821
+	for <linux-mips@vger.kernel.org>; Thu, 31 Dec 2026 20:55:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FE7E60A3821
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O50P32Wy
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38d1f92f073so4879337eec.1
-        for <linux-mips@vger.kernel.org>; Thu, 31 Dec 2026 12:55:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nmNL/QV9
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38d1f92f073so4879351eec.1
+        for <linux-mips@vger.kernel.org>; Thu, 31 Dec 2026 12:55:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798750546; x=1799355346; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798750547; x=1799355347; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Lbr7J/bZmwdtI8gSQ2pdKPKn+Rc4vfduKqhzutbd4Qk=;
-        b=O50P32WyV7uQce//zNGfwLRHOHsugnfRY1NgfoDrReFOzUal35kna0Y0Tb9IweptQO
-         vN2YEP9JekBZPILqUs8y/5OZVNiYLPWJPegnu35Uga3ltAVo+X7SYy8ilP4kkU9pNodg
-         0nbyTkWrwjurizeHXGKMFq2mppWdwfqVyYOL3aj1fnOtMO+K+LVjwVlIlXzDDUxh8jOu
-         H2DMBoUhCHIvcycs2NTGxi1loGGucxxcYhxLZ6+QAolCiqjQxoeGnbdk3Snc/i/Tnugv
-         V6Hsqkw1mV9YQGAAkBY0TBzvfEFpIo8bRNE/LOB2IF3IP9o743YLiPrlnkmIRgezvusy
-         gL/A==
+        bh=mpAFEpTeuLRSQqMgMJNCajBv7S4XCzLrNdreuKjhk04=;
+        b=nmNL/QV9wJtC+7hi8uhBLdTqDt++Cu5M+p1BeePcIhDyqsrN0g02pp3kKGL2M6tcXY
+         FljyudC37PWwf/JSyuDsVYYIE7wxAZXe7c26odhBezg2b+/xZeuukkokZa34P741xx8I
+         eFUz9QLPza8Mqq29W/mAhNbSVyDzuZRfcaI4aijEn7A4EN9JwMmD6fGBju3ULesMeL9A
+         LClGzHefEQkGqa0TpYNR68johVcOu3s7XIJhaYAtLTHDsOUKGZgpa9IiJY8pfURcQOJz
+         mIj1Peb+bYFPYuOQsyaIH/pNgu2DhDuf0AZedr4jmlgqLjsZzbFm6NFXH87OPupT3rkV
+         ntHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798750546; x=1799355346;
+        d=1e100.net; s=20260707; t=1798750547; x=1799355347;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Lbr7J/bZmwdtI8gSQ2pdKPKn+Rc4vfduKqhzutbd4Qk=;
-        b=A2xwRWqo6qSWv5FbH4vtp+9m1Q3IGbX30p8T46IRiQZDEXW4fpa0s0P8NkJ8npItca
-         JeU2ulL3tRZWjU372Svrb/4omkT8y+Z23lN9sXVtZL76ZFB9ReJBsmdj7r8putDKrCR+
-         p3JmeV9Hn5E6oZpNIvccqC+9JMyWvqJSY4n4zU2TgiuFhu0fujGBUq2KjO5GQYWK3kSk
-         +2QdwNIycxXd5Vw3akU7toeQ3xA2OeZ6XR+miS4aP6n14UB+ldyX2u6f6lcZXMW0+MNO
-         tCyPN4hbYGsaHf4ICtbHB3iTV7yfVL1K1TEFkeuuSXm9y/rnr8HWXFmS5YIiJP4uDSNs
-         DNng==
-X-Forwarded-Encrypted: i=1; AL+hErGxfCSZ4g0r+41EuieUCGLH3AQzasuw2QG7nLsdA8I4Yit8Rsid126jJRWinBL+trwTqg+0fV9bCqqC@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGV1LrqsW7u5jurPhWXZJ5yAR2prOZnBzGt1ANo5GkOuDOlmIb
-	7EMsWUWLQTwPrOLlKPJOmYlBJJgJ0UXbCT6QlZnyJSGP+XN7lhuKLN2M
-X-Gm-Gg: AZFdTZdzjiDu72sVyLyDQ7v89Cz7959z3C4qv+iVMP0gKhRjO+1jZ1UbzIiwWDbK0wW
-	wsJH30IOYikk2jfRP0lZN05A+2ISQu4AyQhQv2YSx5ZJr3CUHWDZZHG/udYSrflPcZhDOeWlSkd
-	AtcaLt6l+nsGjNSncq+bp6OJTVdFiqUKYRPZcQyMBTyLrv8MnoTDUUpTFB96QkbqYu/9RvrikSS
-	zMgw89iVtLuZLNi8lr+7fHU6yuv5cV4FsYU4HgiGhsKhu/WxW6U/l83dv37rWKDXoizvEu+/ycT
-	qdysCi9QIQzaviGwe+VPLwqfwjUgcbbNSv+BwV/Wa2VMWJklU39DmLTVmfS9graK0YFL9rmSQU6
-	1uXlo3CV+LYSsVIgUCY575y4r+/GZX36QrVG+FhkJaDcbYv1/kWj0AAtQaxqws/JjsSLLE/qmPf
-	iNb1tYj4H+SZfXaSbiR7v5lLVmjdPMSqvXHUz8kn0TrWyYI6qTw6Et8oHQ4OoawGFv/RO31IEpS
-	1TboYIJQbdDTiVQL0LTZlcYDEgZ4mBil3ZYvF1/UH/mOplPFIcxdeJMUMmMirejEEb4fMHbKrP3
-	LULJj3w9vTbkZrBdnNCUjoY6Jzvy7jS23l35xR8J//bT+lKD7rV4
-X-Received: by 2002:a05:7300:115f:20b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38ad4a4aeedmr32479079eec.5.1798750545845;
-        Thu, 31 Dec 2026 12:55:45 -0800 (PST)
+        bh=mpAFEpTeuLRSQqMgMJNCajBv7S4XCzLrNdreuKjhk04=;
+        b=N5KROsehuepoh/YjTda5+jIsH99VZb3LRzeXnKWWous9ZWJbJ+KAwUBy5++5RneNTf
+         Ny8mF21qIzCNVHVAzsjq4XYuLpKkfkKMTyiy0UKRDIuHotmeM4jP/3YSCE4ItDfs2i5U
+         RbnQdVElNBgj9ySAsHKe+tdDzSrqs/HbZaapX4kGDUM+Dtb+Chf77ZLfETfoJiz+M5PX
+         +r8ovYfzhQ5ulrdYoSGJfveIolkQLOp0gijZRI0RbzzB0WaUBaUc29wpPeDKHvJGfC47
+         GXqN0abj0GZJbatmoyyVF9oOJ12X270kNniobH8BqZIe8wCa3zHap0N9jykCcOfrK9+N
+         jMJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFIOAXretJcqcTEXgY2DC6zEDdjWdl2EtKELwCwY7vIgKrb7DeQC52HTD+Qyhpo528GMDJ3p6KUhXuj@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqVza/alG0mCt453/smC5CBklW6KSBKyy04b5deS9yboqSq1Pj
+	AuRlzJm6iYAf6UZcu4Ql1ZM4vRGERHNSTLaqYrVSVLHRltY4Q0+5juP4
+X-Gm-Gg: AZFdTZc0LbRAwdjqlQi6lIbLLmk5YIXsqRfFU1eLEa+fX0WrqzyDWD/mNZtNKBmt90c
+	/cfjIlu7BSEQ6ywMBPbTTIJaoVnwWvit4aTQxKP5+aykFIpZxT+QxIY1wrpOAdCfpgWbvm7YdUH
+	Jxr6yG6NSLBpwR/Eb82kAIh50AnTNaBaViMIOoss8hu41j1cgMnY56Z6WyD3+nFwYFwV1Y27ze1
+	gTXbvBr3cfJ+voGVCT/Z1jylxEzdsiicGqUS+aaKe1zA2G3pVtTgy8Nrs09DKrIN+CMbqjiMzOU
+	X70WwEVxPg5+/Ag1RceUqOm11I7Xs8mxY6zFfqU4/fh+alGNuPqQo6a2O/IbADBiTMWtkJrNu0U
+	I70PDm78e1Ip+/Z0erMd0DCfEAitSc9Tu20VGe7Udad2qwxEuEVD0NmtOiSlFekzLd3aFQwgLhH
+	6YZy49Vs6b5tlXyQ9CTwIY2NJ05hIuMwP6HFS1/IbwgdkF/3dxQq5zmwlANnOWSTNNc6hVPTBiU
+	SktXSiRFG8Z1lA4HOLaHE/NNrSwewRr2gX0czRBIBR57v1U0Xdng7fyPKIsTsdbxaN6Dt9BDLAc
+	IKFuVUve9s5U88TUTtXbC2hXojHRX9w6Ys58GtMVOBvg7Tdszr4=
+X-Received: by 2002:a05:693c:41cb:20b0:38d:2bad:2267 with SMTP id 5a478bee46e88-38d2bad262bmr23095388eec.9.1798750547398;
+        Thu, 31 Dec 2026 12:55:47 -0800 (PST)
 Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm86673377eec.11.2026.12.31.12.55.44
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm86673377eec.11.2026.12.31.12.55.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:55:44 -0800 (PST)
+        Thu, 31 Dec 2026 12:55:46 -0800 (PST)
 From: Florian Fainelli <f.fainelli@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <f.fainelli@gmail.com>,
@@ -100,9 +100,9 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	linux-mips@vger.kernel.org (open list:MIPS),
 	linux-kernel@vger.kernel.org (open list),
 	Manuel Lauss <manuel.lauss@gmail.com>
-Subject: [PATCH net v9 07/15] net: au1000: restore receive filtering before enabling RX
-Date: Thu, 31 Dec 2026 12:55:11 -0800
-Message-ID: <20261231205519.1376908-8-f.fainelli@gmail.com>
+Subject: [PATCH net v9 08/15] net: au1000: restore RX buffer addresses when restarting the MAC
+Date: Thu, 31 Dec 2026 12:55:12 -0800
+Message-ID: <20261231205519.1376908-9-f.fainelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261231205519.1376908-1-f.fainelli@gmail.com>
 References: <20261231205519.1376908-1-f.fainelli@gmail.com>
@@ -117,106 +117,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-MAC initialization overwrites the receive mode, dropping promiscuous and
-multicast settings after a watchdog reset without notifying the network
-stack. Restore the requested filtering before the control write that
-enables RX, avoiding a window with the wrong filter.
+The MAC DMA engine updates each receive descriptor's address as it
+transfers data. Clearing the descriptor control bits during reset does
+not restore the buffer's starting address.
 
-Factor receive-mode programming into a helper shared by initialization
-and the receive-mode callback. Hold the address-list lock before the
-device lock through initialization so the filter snapshot stays current.
-Protect callback control-register updates with the device lock as well.
+au1000_init() only set RX_DMA_ENABLE on the address left in the
+descriptor. After closing and reopening the interface, a receive could
+therefore start partway through its buffer and overwrite memory beyond
+the allocation.
 
-The core can still call the receive-mode callback while IFF_UP is
-set on close, after the driver has gated the MAC clock. Check
-mac_enabled under the same lock before accessing the control or hash
-registers. The next open restores the filter from the address list.
-
-Keep the all-multicast message at debug level. Both initialization
-and the subsequent receive-mode callback program the filter on open,
-and watchdog recovery also replays it.
-
-Sashiko AI review identified the close race and repeated messages.
-A host test reproduced both with simulated registers. OpenAI Codex
-assisted with these changes and testing.
+Reload each RX descriptor from rx_db_inuse before enabling it, as the
+receive completion path already does.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Reviewed-by: Simon Horman <horms@kernel.org>
 ---
- drivers/net/ethernet/amd/au1000_eth.c | 28 ++++++++++++++++++++++-----
- 1 file changed, 23 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/amd/au1000_eth.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-index 286be05220f2..f72b4af3aaf3 100644
+index f72b4af3aaf3..3ec130d1e47f 100644
 --- a/drivers/net/ethernet/amd/au1000_eth.c
 +++ b/drivers/net/ethernet/amd/au1000_eth.c
-@@ -692,6 +692,8 @@ static const struct ethtool_ops au1000_ethtool_ops = {
- 	.set_link_ksettings = phy_ethtool_set_link_ksettings,
- };
+@@ -727,7 +727,8 @@ static void au1000_init(struct net_device *dev, bool restart)
  
-+static u32 au1000_rx_mode(struct net_device *dev, u32 reg);
-+
- /* MDIO may already have enabled the MAC. Force a reset on every start. */
- static void au1000_init(struct net_device *dev, bool restart)
- {
-@@ -742,6 +744,8 @@ static void au1000_init(struct net_device *dev, bool restart)
- 		control |= MAC_FULL_DUPLEX;
- 	}
  
-+	control = au1000_rx_mode(dev, control);
-+
- 	writel(control, &aup->mac->control);
- 	writel(0x8100, &aup->mac->vlan1_tag); /* activate vlan support */
+ 	for (i = 0; i < NUM_RX_DMA; i++)
+-		aup->rx_dma_ring[i]->buff_stat |= RX_DMA_ENABLE;
++		writel(lower_32_bits(aup->rx_db_inuse[i]->dma_addr) |
++		       RX_DMA_ENABLE, &aup->rx_dma_ring[i]->buff_stat);
+ 
  	wmb(); /* drain writebuffer */
-@@ -1049,20 +1053,19 @@ static void au1000_work(struct net_device *dev, unsigned long events)
- 	enable_irq(dev->irq);
- }
  
--static void au1000_multicast_list(struct net_device *dev)
-+/* Caller holds the address-list lock and aup->lock. */
-+static u32 au1000_rx_mode(struct net_device *dev, u32 reg)
- {
- 	struct au1000_private *aup = netdev_priv(dev);
--	u32 reg;
- 
- 	netif_dbg(aup, drv, dev, "%s: flags=%x\n", __func__, dev->flags);
--	reg = readl(&aup->mac->control);
- 	if (dev->flags & IFF_PROMISC) {			/* Set promiscuous. */
- 		reg |= MAC_PROMISCUOUS;
- 	} else if ((dev->flags & IFF_ALLMULTI)  ||
- 			   netdev_mc_count(dev) > MULTICAST_FILTER_LIMIT) {
- 		reg |= MAC_PASS_ALL_MULTI;
- 		reg &= ~MAC_PROMISCUOUS;
--		netdev_info(dev, "Pass all multicast\n");
-+		netif_dbg(aup, drv, dev, "Pass all multicast\n");
- 	} else {
- 		struct netdev_hw_addr *ha;
- 		u32 mc_filter[2];	/* Multicast hash filter */
-@@ -1076,7 +1079,22 @@ static void au1000_multicast_list(struct net_device *dev)
- 		reg &= ~(MAC_PROMISCUOUS | MAC_PASS_ALL_MULTI);
- 		reg |= MAC_HASH_MODE;
- 	}
--	writel(reg, &aup->mac->control);
-+	return reg;
-+}
-+
-+static void au1000_multicast_list(struct net_device *dev)
-+{
-+	struct au1000_private *aup = netdev_priv(dev);
-+	unsigned long flags;
-+	u32 reg;
-+
-+	spin_lock_irqsave(&aup->lock, flags);
-+	/* IFF_UP can outlive the MAC clock during close. */
-+	if (aup->mac_enabled) {
-+		reg = au1000_rx_mode(dev, readl(&aup->mac->control));
-+		writel(reg, &aup->mac->control);
-+	}
-+	spin_unlock_irqrestore(&aup->lock, flags);
- }
- 
- static const struct net_device_ops au1000_netdev_ops = {
 -- 
 2.53.0
 

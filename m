@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739136;
-	b=seSl2/5FIfl9EfzFYN5iAE3kdOKxLsd3gE0GUutnGJ3/WrrkcC6y5Qt/jOmxFRIj2CR0
-	 Ok5Dl8SCPj44o/U+/byRmhTcTFuo2eE2qozkDz9fHhvtc2JsQDlrBTj5RPaDOoZ40Z+ot
-	 ET36B5+YyjMwaDEezUuAWCMok6dabR3kOhe+GA8bRutOYNjjRRNdLpwp1DaTTaa0/bLgP
-	 J7AnCb4JHn3Ra1GueHkQauTOrd4f1hWWjgX+UShq2Hr3+rx+CVT35NvCFWLS2P5h38wT1
-	 6qA8zAD5hw1jbLjpVUr0+GOBuUIjeDZzCgh7TJqIlJekhsLt5NAzQnyKmnb/7JC5H7Q==
+	t=1798739335;
+	b=pZj1PcHZ1zAKvRA+x2VUPcMN27I94JdenxQWxpjQAfJneoNGPo7gpAIwoGQTmtBPv5p9
+	 LeBghe0m4UHUGPNeL3c/tRT3yoBTzTBWqy/Ok3kxkCE/6IO73KjwuGEx/bE/5vqhrihEo
+	 whBnGasaOIl/Z3Ay3sh356D86G6ysY9ZjaXXXUtldfUml0ZsJNXP58mL7g+K5uIbxvRgb
+	 Ry6j+BFVZYNpNNxM+fFudUmy8s80HEql4eJNk5tBVUAGdaiyo7W/MGeGMwYnFuTqTltVQ
+	 +5gmSOBGkBnNRb59mophycey7yHdTl86y8nurNCs/1Os8AVho8E5js8OcbKUP9Wjtsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f3vbfki8Qb0EIdvMgx9mIllypwiKrWPLEegofLu344A=;
-	b=NQ0FtnOKvcOm8rd4p7oFM9ro27pKjHckkr0ZqXiok5Fm9I5uV2uiam588ZSLPKeU6uTI
-	 rl9ggWvu/Fxh9++2zTNAJMxBHSVbdAFsFtmxqz6TlwUih0BBegJWW22CDc+M7ObQumPsf
-	 IaU1WJ2HUSicVNCkidLC4w3VpAg71ESM4xq+nGGOiNk/tjDR6ScogG38loB7VypWshBCd
-	 meNh6W6CR5yPsQXYnpbvuPDUqX1ClzwcbltvstG5ICTYv/m84ajwLoJY2dSoY+2H5ilMc
-	 8iWy1gLM2Q7sU71yoySgKahK/pcfHX/x0359avLkr2dt9xSVerUjbiOT6riQh4JC1sg==
+	bh=4U8GV6mrT2X9XzvvjA/j4GPKMVI5ewkAVxy8tv/hSz0=;
+	b=nr+LKT6AxqVlGp00sPWIDkqnD14fl8HZN2MahXXdvFYrDIN1AfqS7QtI76KmEPGvLjlQ
+	 9U8R6AK0gCa5QplDS71WZoe8nVcsNR4/cYoWHak6EeMs+L48mfxpW55PNFgaewqAMpv9X
+	 T2qGkiYi+kRoM03JHyuornybg1+Px++UWzYww+NI8J42v/+4CCzUFkPxY2LIJxQYC/Ne7
+	 nSvBhCfotIunnMH3dabNW3aVGuGEkcy3PTCAwLA5mzbsYawcWJEZZCxxP8vJJkw974toE
+	 HsSIOt3Qv3Ubxmurg8433zuink8ualLkDab/iaQ4hP8E5Csdb/ryzDBCmbnVDqoowlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4ETT0ZV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzw0gNaq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E844606A31F;
-	Thu, 31 Dec 2026 17:45:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA57606A686;
+	Thu, 31 Dec 2026 17:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4ETT0ZV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056E31F000C4;
-	Thu, 31 Dec 2026 17:45:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzw0gNaq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C8C1F000CA;
+	Thu, 31 Dec 2026 17:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798739135;
-	bh=f3vbfki8Qb0EIdvMgx9mIllypwiKrWPLEegofLu344A=;
+	s=k20260515; t=1798739335;
+	bh=4U8GV6mrT2X9XzvvjA/j4GPKMVI5ewkAVxy8tv/hSz0=;
 	h=From:To:Cc:Subject:Date;
-	b=Q4ETT0ZVYiS7vYbdbijYCv+LY9jt05jb1Yw52km8TpO/+ZkO5joai+zIK1TjFisuO
-	 uQEkf0zKpgSL5MKDHW+Jli3pb0BfhHkiD2kCzQ9GVRYqiMsdF/YOpxA0t+g+zdz66I
-	 ZEM0fg8tVrj4MaveRbjqEQ+akDK/T/ZGivGpmFMKo2x1TReK5qkjUCPzxjUlaywCwU
-	 HIg2jLLQxv++RLokrqWrplJLwj+G6OLanxjBvzyiwAGW/ofWt83Bs/mZk7jrOzEQq1
-	 gGIe9XSBmAIUaNK/2eP2R1Gr7c9eClFCBj1xL0GDT5+D0Kkhr4uciRLi5w8MBi7D+w
-	 xVf5QJlQl2XIQ==
+	b=mzw0gNaq5qv8tX2waGWI/wxEkLl4RDeDx0VsZxmcEJ4h//YIsSFX0bVW88FGpOTEr
+	 APA0DrI+5c359guOOAKrn8lB1b+W6v+QrG2VhkSKxglrdKmJ86cE9+gpghMldQE/gq
+	 SsDRMlmyVKpztM5je9H+cRMjEG297UaoSCju/7pzykE9wykZEYAPJJofgtA0jUwN0S
+	 PrYd4gIm8RtvKyZj3Mxagy0OJnP+Mv8nZ2W+kRldlqk90B7nyuUPLAvz/8Ff2FN57v
+	 1De8IS5BqxGb7axpSgdrXlF3zi0kP9vD2x1NYLX5NgS8ptVd4cHfSNWLnd7DT3Foa8
+	 v145zGQd6vmng==
 From: Imre Kaloz <kaloz@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org,
-	Dominik Brodowski <linux@dominikbrodowski.net>,
-	Manuel Lauss <manuel.lauss@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Linus Walleij <linusw@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] pcmcia: db1xxx_ss: fix the Pb1100, Pb1500 and Pb1550 card detect
-Date: Thu, 31 Dec 2026 18:45:31 +0100
-Message-ID: <20261231174531.31814-1-kaloz@kernel.org>
+To: linux-wireless@vger.kernel.org
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org
+Subject: [PATCH wireless-next] ssb: allow PCI hosts on MIPS with generic PCI drivers
+Date: Thu, 31 Dec 2026 18:48:50 +0100
+Message-ID: <20261231174850.6362-1-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
@@ -62,83 +59,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit e34b6fcf9b09 ("pcmcia: db1xxx_ss: fix last irq_to_gpio user")
-made the boards pass their card detect GPIO instead of its interrupt,
-but the driver takes it as a GPIO only on BOARD_TYPE_DEFAULT. Pb1100
-and Pb1500 are BOARD_TYPE_PB1100, so the GPIO number is requested as
-an interrupt and GPIO 0 is read, and Pb1500's GPIO 201 became 1.
-Pb1550 still passes interrupt numbers, so gpio_to_irq() fails and it
-does not probe.
+Only hostmode, and the Gigabit core driver depending on it, needs struct
+pci_controller, which requires PCI_DRIVERS_LEGACY. Move the dependency to
+SSB_PCICORE_HOSTMODE, so the SSB PCI host drivers can be built with generic
+PCI drivers again. ip27_defconfig asks for b43, b43legacy and b44, but lost
+their PCI support when IP27 moved to generic PCI.
 
-Pass Pb1500 GPIO 201 and Pb1550 GPIO 0 and 1, and take the GPIO branch
-on BOARD_TYPE_PB1100 too.
-
-Fixes: e34b6fcf9b09 ("pcmcia: db1xxx_ss: fix last irq_to_gpio user")
-Cc: stable@vger.kernel.org
+Fixes: 58eae1416b80 ("ssb: Disable PCI host for PCI_DRIVERS_GENERIC")
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/alchemy/devboards/db1000.c | 2 +-
- arch/mips/alchemy/devboards/db1550.c | 4 ++--
- drivers/pcmcia/db1xxx_ss.c           | 6 ++++--
- 3 files changed, 7 insertions(+), 5 deletions(-)
+ drivers/ssb/Kconfig | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/mips/alchemy/devboards/db1000.c b/arch/mips/alchemy/devboards/db1000.c
-index 5eff34a8683b..1d0aa83d59d8 100644
---- a/arch/mips/alchemy/devboards/db1000.c
-+++ b/arch/mips/alchemy/devboards/db1000.c
-@@ -502,7 +502,7 @@ int __init db1000_dev_setup(void)
- 	} else if ((board == BCSR_WHOAMI_PB1500) ||
- 		   (board == BCSR_WHOAMI_PB1500R2)) {
- 		c0 = AU1500_GPIO203_INT;
--		d0 = 1; /* GPIO number, NOT irq! */
-+		d0 = 201; /* GPIO number, NOT irq! */
- 		s0 = AU1500_GPIO202_INT;
- 		twosocks = 0;
- 		flashsize = 64;
-diff --git a/arch/mips/alchemy/devboards/db1550.c b/arch/mips/alchemy/devboards/db1550.c
-index 579fc8f1eaed..042a03ab4cd8 100644
---- a/arch/mips/alchemy/devboards/db1550.c
-+++ b/arch/mips/alchemy/devboards/db1550.c
-@@ -567,7 +567,7 @@ static void __init pb1550_devices(void)
- 		AU1000_PCMCIA_MEM_PHYS_ADDR  + 0x000400000 - 1,
- 		AU1000_PCMCIA_IO_PHYS_ADDR,
- 		AU1000_PCMCIA_IO_PHYS_ADDR   + 0x000010000 - 1,
--		AU1550_GPIO201_205_INT, AU1550_GPIO0_INT, 0, 0, 0);
-+		AU1550_GPIO201_205_INT, 0, 0, 0, 0);
+diff --git a/drivers/ssb/Kconfig b/drivers/ssb/Kconfig
+index 1cf1a98952fa..b53114391b7a 100644
+--- a/drivers/ssb/Kconfig
++++ b/drivers/ssb/Kconfig
+@@ -32,7 +32,7 @@ config SSB_BLOCKIO
  
- 	db1x_register_pcmcia_socket(
- 		AU1000_PCMCIA_ATTR_PHYS_ADDR + 0x008000000,
-@@ -576,7 +576,7 @@ static void __init pb1550_devices(void)
- 		AU1000_PCMCIA_MEM_PHYS_ADDR  + 0x008400000 - 1,
- 		AU1000_PCMCIA_IO_PHYS_ADDR   + 0x008000000,
- 		AU1000_PCMCIA_IO_PHYS_ADDR   + 0x008010000 - 1,
--		AU1550_GPIO201_205_INT, AU1550_GPIO1_INT, 0, 0, 1);
-+		AU1550_GPIO201_205_INT, 1, 0, 0, 1);
+ config SSB_PCIHOST_POSSIBLE
+ 	bool
+-	depends on SSB && (PCI = y || PCI = SSB) && (PCI_DRIVERS_LEGACY || !MIPS)
++	depends on SSB && (PCI = y || PCI = SSB)
+ 	default y
  
- 	pb1550_nand_setup();
- }
-diff --git a/drivers/pcmcia/db1xxx_ss.c b/drivers/pcmcia/db1xxx_ss.c
-index 410d24762f13..e57b13f62871 100644
---- a/drivers/pcmcia/db1xxx_ss.c
-+++ b/drivers/pcmcia/db1xxx_ss.c
-@@ -470,11 +470,13 @@ static int db1x_pcmcia_socket_probe(struct platform_device *pdev)
- 	sock->card_irq = r ? r->start : 0;
+ config SSB_PCIHOST
+@@ -112,6 +112,7 @@ config SSB_DRIVER_PCICORE
+ config SSB_PCICORE_HOSTMODE
+ 	bool "Hostmode support for SSB PCI core"
+ 	depends on SSB_DRIVER_PCICORE && SSB_DRIVER_MIPS && SSB = y
++	depends on PCI_DRIVERS_LEGACY
+ 	help
+ 	  PCIcore hostmode operation (external PCI bus).
  
- 	/* insert: irq which triggers on card insertion/ejection
--	 * BIG FAT NOTE: on DB1000/1100/1500/1550 we pass a GPIO here!
-+	 * BIG FAT NOTE: on DB1000/1100/1500/1550 and PB1100/1500/1550 we
-+	 * pass a GPIO here!
- 	 */
- 	r = platform_get_resource_byname(pdev, IORESOURCE_IRQ, "insert");
- 	sock->insert_irq = r ? r->start : -1;
--	if (sock->board_type == BOARD_TYPE_DEFAULT) {
-+	if (sock->board_type == BOARD_TYPE_DEFAULT ||
-+	    sock->board_type == BOARD_TYPE_PB1100) {
- 		sock->insert_gpio = r ? r->start : -1;
- 		sock->insert_irq = r ? gpio_to_irq(r->start) : -1;
- 	}
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
 2.47.3
 

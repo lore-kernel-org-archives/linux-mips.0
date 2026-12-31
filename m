@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798750543;
-	b=ta5ZvjrhU3JOj8+Tk+375WaYaZqkRijL1SkCYZgIPxpMM0a+IGUWJPRdpbp+dPeWwICL
-	 L8kzg5NZEh2C2yV3eYBUW1XBMxFzSeHZCDu6hraTmdWVxKHkndgX7woteaRsuKmhXLQO6
-	 9T1ePvaeD2zoLL4viSx8ZQF6QXWtAK0uYjwB7sj2TzEymVkAKq6EeU8GwnqWyVfaeKFuD
-	 JrtHQ2Hux+EiW82AeN/YK3Q1MwzQp4d4zmV4F0kQmvs5wtTafL1ofbHnvTtxhol0B03oQ
-	 gvSTf01nQ2u9c26csgXyKGhpVtHXlSAazVl37IZrhjFT9LyLdnvqlhd6XEotKaoY1xg==
+	t=1798750545;
+	b=y0bFaflE0whckwna52nbITtAtEkYsmyeJ+1+HqIZcbEKH46+s2uTq1sRJ9H3cfICZ6WD
+	 VrKz9X+5IAbBmhj9YNZOqcCqIJYbAKXjW/uAuTj5IfM2oa4BPsvc3vW+kQOVZhMNeRan7
+	 EWzrEzmYWeU3ls1fPG3Z7UawJIbBXeE+LHwAnbgGfYP/LjSXpznpF5Xfc01XWH3t1IKyG
+	 +pz0atGLGt2iPP8mi98Xe5E70xXBdPZ/gU9eHyYgJwWspzl+b38MO/jA8UIbCu/fAYOs5
+	 B7ENlQUJfafyjwmbeXTx0bk6vAOVrK6UAI6PyGacMaoT9A+KTmL2BDfT+B1QIdLrD6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798750543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798750545;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dX7vZCKW+jVey+ADE2GeEE8GhVfHMJ4Gca95rVO6FsU=;
-	b=2cRngHRzACXxYPpBANoEP3DSAxP+eElQMWnbVl8RtaytDR0iJwkBl5Of4PahlWvP1Plv
-	 JAF3uClA6F+CvuJLaS+U0gg8cO0hzOIeKUVbkAb2xtlk8KghouK6bq2AXXiCkPdb+HK/Q
-	 7S1a9jieQX1fPS7mEBr/RtLW6En36SUWEGIWt7RdfllNXUcd4tNOjZn67qYeeRlmvTF6Z
-	 HeTzvCYEbgvnbOV4XviEZZGQqZqmhy9cXZxE6I4+3l/OCqBBQQEgWo7XM7q/KEIUQcKIk
-	 6Tx7Dvz0qNDpNqD+DpmfGWgz7bW0H3o1LoVzsuA+XGisrlMClA9PBvbMMXpSsA08kjQ==
+	bh=+prtcTQKV/thWVvZv17RE1GeIg9GZWlFEGv1UsdIqBE=;
+	b=ju344ksDGP2ve3E+46O4Ual/MPbCZhq4XOuq7S/VX+i8ShU2yhOXUibU+YrZaMJRbDRx
+	 MXD8FWA0xsKk8ZrOW/u2oclnblicdDoE+8U+OwHZ0WrHPHXMzPakZ+4VhRHAUheFZXx09
+	 19ky/QQKMhA1Ape+87gwrjOw52f8imGa59UY3OHHVG4v5C1lg0HBFhs1OPaU9wEGd+onp
+	 1SEaRjq4AgsbIV/GVbO4oZrasxvlZJ52TUzvXhKwUenDoi73Ql4fv5bjl6Zs+9mkJLbAZ
+	 /oDr1czclVGdf8/VehHqopBe2OGI6JGLydvW8f6IDdQFY0GOnacNaBObTeMlVIhSfLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mj1sU+Pg;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ynYJG975;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDBC606A6BD
-	for <linux-mips@vger.kernel.org>; Thu, 31 Dec 2026 20:55:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDBC606A6BD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D9D60A262A
+	for <linux-mips@vger.kernel.org>; Thu, 31 Dec 2026 20:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0D9D60A262A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mj1sU+Pg
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38abd922fc3so13257776eec.0
-        for <linux-mips@vger.kernel.org>; Thu, 31 Dec 2026 12:55:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ynYJG975
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso15935412eec.0
+        for <linux-mips@vger.kernel.org>; Thu, 31 Dec 2026 12:55:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798750542; x=1799355342; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798750544; x=1799355344; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dX7vZCKW+jVey+ADE2GeEE8GhVfHMJ4Gca95rVO6FsU=;
-        b=mj1sU+PgmRCogHMMCte4LmDNzn7HO7pT1WF7pJq1QRQL5JF6Ywf9ExjTF+ae8o3GZs
-         0jLef6Wth37vX98bfdoPX7PX0os0iUqdB8Ewhbg3UefloZwmSAdPLwEc9TudXRfIMS7h
-         G6TqOBw0uHhTPgf2XL+GgaNGZ4A0XZirdaQtvi3pRNefzt9vH1oMBHjFMCTgGV3h/TMl
-         dcSIrDn8byQu5OxQ2Lf+Zk0KZPe93Dtu+bWJBOJGxn1mRKgH7tomB+/5LssGG7uZgeVw
-         f6Pkgv8oCgdu0BXXRuh3nh9Cog/Te23uZ52kHBLuBKntGvC1LYCivNUx4Vuif80PmKBn
-         HRxA==
+        bh=+prtcTQKV/thWVvZv17RE1GeIg9GZWlFEGv1UsdIqBE=;
+        b=ynYJG975nMCAEMlSiKydUZydQwxP59aZfGGKhzmnPLaIqtJmo2dOeFjbQBxypkFLYT
+         66H4uLoWETihk6JIzTkm2i7bDC+Ggbkqp2olTrs4UCYuB23HWd8vLMko2bdcWHR7bi5H
+         1vJ7IE4NrjuVLVuO6lSZWXwHgeLFCTRzC3IcyRLMdhgdI5qGQGJmwOMW5L9MlXSy57Xy
+         kGIfQ4fj5br6dN+3mzXFMZo0/fv5X8SxXrsX27VBePGos4KWlpaP+MUmnUHkpGdxt2VJ
+         ameeuEDgYFi/tntOpQUq1Ri3zfTfP0CqqRODCWq2BGlF3wycH3/yb85UXkDCkm5yUwJW
+         6ItA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798750542; x=1799355342;
+        d=1e100.net; s=20260707; t=1798750544; x=1799355344;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dX7vZCKW+jVey+ADE2GeEE8GhVfHMJ4Gca95rVO6FsU=;
-        b=corxT2tgEvSxkF8Tea0vaasMlAhXjKGrqB3u7Wp9NaFAw7OnN9g0hvZs4Wm1z6FO1t
-         wnMDN0hhhMmdWEpGapAGLP2Bs3ARLjndZvthlbQA0A2+2ylgnM2hxOnqy4ttKNs+/JP+
-         wmoXNpIg6TbVmh2LHQt8vmtUpv4hR9cZiUq028ssySgirvKTPYEG8CeWg5VOOOfR8gHn
-         xsouToI9XjKbxJ2lFndNSa/3PCNPs6la3jrcWOncJnvGwxTeg9enmnnYECQbhA2NgFtR
-         n5qlSEeHL0FngTFkngSTDP7CQGErqXwJnbdvPCgll691uBCsRqIk2QD0HsAFx6aKN20U
-         HRwA==
-X-Forwarded-Encrypted: i=1; AL+hErGRLN7gtaZ4ilGi8gVNquP3UMIaZQqF3vCMFINk5GXn3/ufS6BtiyZY6Acy606HYnGiYy98uUH/t/v2@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpsqI49AfZjU3rt4oMccWZj9MenetVgj03OXgLdKsXWLqGuhLi
-	bvPKlq1bw6lwfy/z63Uhsi01oHBGxbWdse+D5vJooR4Q0df5QrXI45i1
-X-Gm-Gg: AZFdTZdXi8+jXWed+U7uEHOrUhy9mr8kiEaH4v3Dbeoeck9DqQ0ejk2En6RzlCnaxN8
-	N0j/zxxQQoz6efY9Z0Jkcp9nI2gHOWH2KlovfHR+BcLXG/BakOgwsh9ksRenU3yKg4Q1c2Qu93o
-	RUjSMS+b6l7n8/F6IEqsMzbV3kC7BM2sBjbJ9oD12CUkE90r4ktAotyE/KCLCZLVMACFVk+d16S
-	ihEQYLEj11rpA1/7j1ExHwKYm/V4UHs1doAM8QrKvJVjrVnR+2YB9VAjdXfBcyucD8yyBuIYh+u
-	nkMVVoDyEuLES0hVbiFxIeINjIKmilWBIROzCYfvklOom24egRNO60ni1e/4zT77+TqunE9ZwFG
-	ORc8df2m3nkxqygunwDj7tPwqx2MmBgPddNsZHA/UqVFKSQVraiu9c5Kg0wG6D1bB7FR0Foykig
-	a+dZb05Dd59Ez1g37BDSPv+UIhfXXvUXBJWAti8bml97VOE733GwkJ86YVFceBOOsRGAFyACNEb
-	gNKgPMb6mPNacLZeyAYxomTsPv3Tu3F9d+1q1ga9IJQTynoWZLNkUHcUHNtxP9/FAjWj9MoFJ40
-	PhlWDWl2Gk4/5CwSDI1dycCS39zo9NYlaRZf0VmYLju/LeGPhx4=
-X-Received: by 2002:a05:693c:228a:b0:386:a728:6c11 with SMTP id 5a478bee46e88-38b27887b1amr43475416eec.17.1798750541708;
-        Thu, 31 Dec 2026 12:55:41 -0800 (PST)
+        bh=+prtcTQKV/thWVvZv17RE1GeIg9GZWlFEGv1UsdIqBE=;
+        b=utNM9WHnzgziiMq9a2rBEsXc6UC7Khxn7e5/Q5AKEzGeaa56NRX7ytEUD8ZJNCB03S
+         mbjjnOh4L8+A/sfBjdf6EYY+qkx3NpC0Yk9uOKB5bddeNuT3a5Yzd5JKFuaSqHQcqWvI
+         MbDIeiTqH7Vz3Yn+blflYmMCx4Dpm+4dTXBSVxA0DMl4LRtNTtuDmS1zfMaXaxfR8hh5
+         1ntKLBCi6TXnWSElCdoARYBu2gdbm6WNCbqa/oRc1/8Jb/GT2jAqso9Z3MNyMQzEf7Cj
+         GAK9a3DRLaf3DbzI+TmNXuQ26Wj1o8Esdc4DNoh53J9mAu2EfoAwzNl/6l6ki9Q2IeZE
+         USmA==
+X-Forwarded-Encrypted: i=1; AL+hErGXPutvVmE5HRbUIGcVl++i/ra8L408UwEZZ10fB5B5v3S7O1rDisUxf1nmNi/L8YboaXUkvxNDLSh9@vger.kernel.org
+X-Gm-Message-State: AB4q+uEet8mZBQUpJt4VFrlGfdeoOSibCXp1WKeOvpo8nfmsw3Y3zsQi
+	lztLT0376aQ7YyCC8v66dr3VuxyK/+g/4P7DKAS0gfaQBnz5cBass+48
+X-Gm-Gg: AZFdTZfMQlyHiUmG0KohLbaTb+dRXQxacP4DmdzndVqKYS7EwAZkI2vgcRORM0OwBPQ
+	6GedDjg4SlPTv//AVFhq5ueStNBv50vA+e7t1c2vGAo4cFlxxcw9zHGWlkOjAbluPV9m2XFTOBD
+	6ridZdRPEu4ye8YoJp0LQGBmqcGzJNzWR3jpuodALKhac024p6Ro0uMN/LCU7L8QqA9QybahxUs
+	hQ40ZzPfblhzGHhM1k2ZjzOpkqo4fqZOU908g0ZOo0IE1JaalCBXA9Awi5woBntPV1QbtmyTdsH
+	IFyTvzYe+zfin70BajEYPQgzSGEzu1dBJoWcq1lZ9o1LO2PL5jKWjNj8QbcMZcx56FBIRedDLjB
+	AOBYnmXegyxWD0ciXrMlu60lEq4c5+yZmGfhQCps/e5SpSMcTyFMZGvyc2J/a6JxJXt0qTM4UJi
+	7t9o+abFQgAVzKjvm9ZGBCfiw5zMkjZaB8dDd0snOhIWKP6MGmrQgfzJWqdbD4pmnCOO3BaWvqZ
+	6zEwHrmoubYbm7VqhgwaRPkgEhuOGG3Kawz/W2aI3beiu2YnKctiTQgKnpcBfpzvVV2m6LTVxOr
+	FMU9CyPo1BeTF23OGXpz5EKiKRZX8GU=
+X-Received: by 2002:a05:7300:8c2c:b0:38a:c617:8fdc with SMTP id 5a478bee46e88-38b142f9cd2mr42317298eec.0.1798750543843;
+        Thu, 31 Dec 2026 12:55:43 -0800 (PST)
 Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm86673377eec.11.2026.12.31.12.55.40
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm86673377eec.11.2026.12.31.12.55.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:55:40 -0800 (PST)
+        Thu, 31 Dec 2026 12:55:42 -0800 (PST)
 From: Florian Fainelli <f.fainelli@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <f.fainelli@gmail.com>,
@@ -100,9 +100,9 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	linux-mips@vger.kernel.org (open list:MIPS),
 	linux-kernel@vger.kernel.org (open list),
 	Manuel Lauss <manuel.lauss@gmail.com>
-Subject: [PATCH net v9 05/15] net: au1000: report MDIO transaction timeouts
-Date: Thu, 31 Dec 2026 12:55:09 -0800
-Message-ID: <20261231205519.1376908-6-f.fainelli@gmail.com>
+Subject: [PATCH net v9 06/15] net: au1000: serialize TX completion with packet submission
+Date: Thu, 31 Dec 2026 12:55:10 -0800
+Message-ID: <20261231205519.1376908-7-f.fainelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261231205519.1376908-1-f.fainelli@gmail.com>
 References: <20261231205519.1376908-1-f.fainelli@gmail.com>
@@ -117,99 +117,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MDIO write callback reports success even if the controller stays
-busy and no write is issued. Propagate timeout errors and wait for write
-completion so failure of the final transaction is reported to phylib as
-well. Return ETIMEDOUT for read timeouts too.
+TX completion runs in hard IRQ context while ndo_start_xmit updates the
+same descriptors and ring state without locking. An interrupt between
+netif_stop_queue() and setting tx_full can miss the wakeup and leave the
+queue stopped until the watchdog runs. Use the existing IRQ-safe device
+lock in both paths to serialize reclamation and queue state changes.
+Keep the packet copy and padding outside this lock so uncached DMA
+buffer writes do not extend the IRQ-disabled critical section.
 
-Use readl_poll_timeout() for write completion with a 20 microsecond sleep
-interval and a 20 millisecond timeout. The MDIO callback runs in sleepable
-context, so avoid adding millisecond busy-waits for completion.
+When submission reclaims a completed descriptor at tx_head, advance
+tx_tail and clear TX_T_DONE before dropping the lock so the interrupt
+handler cannot reclaim it twice. The TX queue lock reserves the idle
+descriptor while its buffer is filled; completion stops at a descriptor
+without TX_T_DONE and never accesses its payload. Reacquire the device
+lock to publish the length, DMA ownership and tx_head together. Consume
+the copied skb after releasing the lock with dev_consume_skb_any(),
+which also handles netpoll entry with hardware interrupts disabled.
 
-Fixes: 0638dec01e89 ("[PATCH] net: au1000_eth: PHY framework conversion")
+Sashiko AI review flagged packet copying under the device lock in an
+earlier implementation. OpenAI Codex assisted with the lock scope and
+validation.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Reviewed-by: Simon Horman <horms@kernel.org>
 ---
- drivers/net/ethernet/amd/au1000_eth.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ drivers/net/ethernet/amd/au1000_eth.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-index 245cec63bbfc..85aea837c5ce 100644
+index 85aea837c5ce..286be05220f2 100644
 --- a/drivers/net/ethernet/amd/au1000_eth.c
 +++ b/drivers/net/ethernet/amd/au1000_eth.c
-@@ -42,6 +42,7 @@
- #include <linux/platform_device.h>
- #include <linux/cpu.h>
- #include <linux/io.h>
-+#include <linux/iopoll.h>
- 
- #include <asm/mipsregs.h>
- #include <asm/irq.h>
-@@ -285,7 +286,7 @@ static int au1000_mdio_read(struct net_device *dev, int phy_addr, int reg)
- 		mdelay(1);
- 		if (--timedout == 0) {
- 			netdev_err(dev, "read_MII busy timeout!!\n");
--			return -1;
-+			return -ETIMEDOUT;
- 		}
- 	}
- 
-@@ -299,26 +300,27 @@ static int au1000_mdio_read(struct net_device *dev, int phy_addr, int reg)
- 		mdelay(1);
- 		if (--timedout == 0) {
- 			netdev_err(dev, "mdio_read busy timeout!!\n");
--			return -1;
-+			return -ETIMEDOUT;
- 		}
- 	}
- 	return readl(mii_data_reg);
- }
- 
--static void au1000_mdio_write(struct net_device *dev, int phy_addr,
--			      int reg, u16 value)
-+static int au1000_mdio_write(struct net_device *dev, int phy_addr,
-+			     int reg, u16 value)
+@@ -876,7 +876,9 @@ static void au1000_tx_ack(struct net_device *dev)
  {
  	struct au1000_private *aup = netdev_priv(dev);
- 	u32 *const mii_control_reg = &aup->mac->mii_control;
- 	u32 *const mii_data_reg = &aup->mac->mii_data;
- 	u32 timedout = 20;
- 	u32 mii_control;
-+	int ret;
+ 	struct tx_dma *ptxd;
++	unsigned long flags;
  
- 	while (readl(mii_control_reg) & MAC_MII_BUSY) {
- 		mdelay(1);
- 		if (--timedout == 0) {
- 			netdev_err(dev, "mdio_write busy timeout!!\n");
--			return;
-+			return -ETIMEDOUT;
++	spin_lock_irqsave(&aup->lock, flags);
+ 	ptxd = aup->tx_dma_ring[aup->tx_tail];
+ 
+ 	while (ptxd->buff_stat & TX_T_DONE) {
+@@ -893,6 +895,8 @@ static void au1000_tx_ack(struct net_device *dev)
+ 			netif_wake_queue(dev);
  		}
  	}
- 
-@@ -327,6 +329,13 @@ static void au1000_mdio_write(struct net_device *dev, int phy_addr,
- 
- 	writel(value, mii_data_reg);
- 	writel(mii_control, mii_control_reg);
 +
-+	ret = readl_poll_timeout(mii_control_reg, mii_control,
-+				 !(mii_control & MAC_MII_BUSY), 20, 20000);
-+	if (ret)
-+		netdev_err(dev, "mdio_write completion timeout\n");
-+
-+	return ret;
++	spin_unlock_irqrestore(&aup->lock, flags);
  }
  
- static int au1000_mdiobus_read(struct mii_bus *bus, int phy_addr, int regnum)
-@@ -351,8 +360,7 @@ static int au1000_mdiobus_write(struct mii_bus *bus, int phy_addr, int regnum,
- 	 */
- 	au1000_enable_mac(dev);
+ /*
+@@ -963,21 +967,27 @@ static netdev_tx_t au1000_tx(struct sk_buff *skb, struct net_device *dev)
+ 	u32 buff_stat;
+ 	struct db_dest *pDB;
+ 	int i;
++	unsigned long flags;
  
--	au1000_mdio_write(dev, phy_addr, regnum, value);
--	return 0;
-+	return au1000_mdio_write(dev, phy_addr, regnum, value);
+ 	netif_dbg(aup, tx_queued, dev, "tx: aup %x len=%d, data=%p, head %d\n",
+ 				(unsigned)aup, skb->len,
+ 				skb->data, aup->tx_head);
+ 
++	spin_lock_irqsave(&aup->lock, flags);
+ 	ptxd = aup->tx_dma_ring[aup->tx_head];
+ 	buff_stat = ptxd->buff_stat;
+ 	if (buff_stat & TX_DMA_ENABLE) {
+ 		/* We've wrapped around and the transmitter is still busy */
+ 		netif_stop_queue(dev);
+ 		aup->tx_full = 1;
++		spin_unlock_irqrestore(&aup->lock, flags);
+ 		return NETDEV_TX_BUSY;
+ 	} else if (buff_stat & TX_T_DONE) {
+ 		au1000_update_tx_stats(dev, ptxd->status);
++		ptxd->buff_stat = buff_stat & ~TX_T_DONE;
+ 		ptxd->len = 0;
++		wmb(); /* drain writebuffer */
++		aup->tx_tail = (aup->tx_tail + 1) & (NUM_TX_DMA - 1);
+ 	}
+ 
+ 	if (aup->tx_full) {
+@@ -986,22 +996,26 @@ static netdev_tx_t au1000_tx(struct sk_buff *skb, struct net_device *dev)
+ 	}
+ 
+ 	pDB = aup->tx_db_inuse[aup->tx_head];
++	/* The TX queue lock reserves this idle descriptor until submission. */
++	spin_unlock_irqrestore(&aup->lock, flags);
++
+ 	skb_copy_from_linear_data(skb, (void *)pDB->vaddr, skb->len);
+ 	if (skb->len < ETH_ZLEN) {
+ 		for (i = skb->len; i < ETH_ZLEN; i++)
+ 			((char *)pDB->vaddr)[i] = 0;
++	}
+ 
+-		ptxd->len = ETH_ZLEN;
+-	} else
+-		ptxd->len = skb->len;
++	spin_lock_irqsave(&aup->lock, flags);
++	ptxd->len = max_t(unsigned int, skb->len, ETH_ZLEN);
+ 
+ 	ps->tx_packets++;
+ 	ps->tx_bytes += ptxd->len;
+ 
+ 	ptxd->buff_stat = lower_32_bits(pDB->dma_addr) | TX_DMA_ENABLE;
+ 	wmb(); /* drain writebuffer */
+-	dev_kfree_skb(skb);
+ 	aup->tx_head = (aup->tx_head + 1) & (NUM_TX_DMA - 1);
++	spin_unlock_irqrestore(&aup->lock, flags);
++	dev_consume_skb_any(skb);
+ 	return NETDEV_TX_OK;
  }
  
- static int au1000_mdiobus_reset(struct mii_bus *bus)
 -- 
 2.53.0
 

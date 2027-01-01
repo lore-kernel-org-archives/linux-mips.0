@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798836146;
-	b=4iA5lvZE4pOyxEi3R2+msbYeWuqhyPhgvF+EQ/CyNQHGtzlogRQcENeWKG8tY4hIWUqy
-	 eHZFh8hzzvMSx+Due1zIiHSiYe1IvpqX8M1Lj7W+y/FfWDQz0IA09z/4aK3t+asOo9Sv1
-	 SDVVykzGr2pPwujmwgk4yZgHlSd4Bv7i5eQOILiaAN5IkbcP/5SUQ+p36vHMWqtIOEVIE
-	 u/5MczZ4pYd0pHkQFdNIvNJJHiilrrfP3sy1cJFN26DotN72fEKwserM5N7x1vv5bBk0F
-	 Ms6IunyrjlYxvOWat2FlIyCu3co48KwwpcQHX91HCgC1XAuf+NhW5TskH/bYWkfDviw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798836146;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
-	b=S9LpJ7nsYzZFERnzwUMI2BBgN8PN7c5WPa8ZZesgxzkcLiqf3vZ2m5I2DJPBNHO1Brr2
-	 5In69j1nbrl1sjALk+IXoAwzMp33UKDTX+bbEV/6KN47y/MGy+FixEr58nFae0+O3u2/t
-	 ZXHp7VpGNPpv5v+YomDN6aCj/vVlGO98M1mtR3iHGbRhYNeWrtJFjORb3+vlh2OC1AXNI
-	 71NkI/y58hu4uvpTJLVHKGyHmpofjyr+ve/HcQB6WTHyRT/m6XjILLYt1AfZmcwLmDfhI
-	 Bx3kF4DB4Oa0CHSQ8Tmf2vXkHQMbQn6h/3zrqf64jZRCnpOT4ZuQ9pyAd6FZHUbs3Kg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=anyfinetworks.com;
-	spf=pass smtp.mailfrom=anyfinetworks.com;
-	dkim=pass header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=gQkPGBE6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.179
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798842328;
+	b=12BadepreamS6u2Q04/LnTCpdDB/CijMJjXCJWP3cbz26u7uE2tyjWYL0+Du73moO94e
+	 MERZrTc/N2xwM0BSEaixaJYr0N+aOA9kgmJSdSc/Wb5cqX9Ek+MnfWM7yCGQbbtqLyHTz
+	 Pl/lHQdGpKlwOKZgLwIJeBPU5iFvUq0Pax7V1GE2KC12ZWboSy3nKH5bXehrIyns8uodB
+	 75TwTJdPE7EubSVbrgDUb2EeRZEzERmJEqDc+h2lmVddtX456igIeSnnte3aTcB5pUnPe
+	 qlnJo/CSMgyDUKb2iZMmLnZRf9Crg8EMtXylH6AjLHqh+hQ7xDJmpJir1JCx3gyPAYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798842328;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Lqmrnqye8wySfpo2D4U8msf7VEdeZZfnmh2k9xJW34M=;
+	b=zRDjWIBriPTkBDioxpQtUnLECUb6yDyvIaLtxhRxx3PQyi+Fnh0te1yovcLmDmI9YpNt
+	 ln0Slw7XYtbBNjrTM251ZS+fFVqaP/ef+Qc/4U6AZXQpiKkjMobhsPxXUVW936S+htXHi
+	 zsVeaY5g9sV4cFfSosKhhHaNggw57F65p2KJa+Z+gBScMOWCVxvdrDbNMRvTtPR4JAgLd
+	 bEkcR6mbSplXH2pFUoBLrq0uhyKrCsgu7doeWRO8QiriZxPTDiTp+1owjbBq/1P2YpXvp
+	 UGQK6OYnfU4IyR9wL2nRgXztN02F0lFQZDNBEKE5gUX6v88oithkM62N++Fs3aY0xxw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=temperror header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm1 header.b=n1Z+TKUJ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="c5xZ//ge";
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937E2606A683
-	for <linux-mips@vger.kernel.org>; Fri,  1 Jan 2027 20:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 937E2606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=anyfinetworks.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=anyfinetworks.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED95606A31F
+	for <linux-mips@vger.kernel.org>; Fri,  1 Jan 2027 22:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED95606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=gQkPGBE6
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f1c92fbfc8so4547948e0c.0
-        for <linux-mips@vger.kernel.org>; Fri, 01 Jan 2027 12:42:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798836145; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eNosPiKTVOUqqFobGrP2ATlX+0AtBnXbvGIXtep5rqb+81cmwB9fAdvHRhTgp5LZ8s
-         lKQaUQRl3Mn6+K/9NrYe2H2jPlwsx9Pzyh7bmpawh21uz48byMlqC5GVmH08R+lROe9N
-         bxeQRoN+qXzrJGbtezLyAkC8mwU4tuGXB7eGlx8IHYLqCDWsPAFnQ/xepPlKl3mpMhFL
-         SHULdYBuBT58HgqOg/PZ/IxuUEdca1A9Kp4YyHJq6R0lI3Ns/q081UvfNArYymSpdX19
-         dIzXwgtDaqNKdL5PzYqtywSCHf1dfj/8NxaK4ovzduL7xYYTlZUPtvbe7o4u9OcuutYm
-         FB0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
-        fh=EJrtIfbkk79mIa6SnwBX7sCaeLa3m4p7wV4BR3cRWE8=;
-        b=Zz8visez2LwaUJu5a111U5R1huxFMLyXyhJXCtHAk1PBdZLkQCkIb6YAWELeKPyWWs
-         s/+73zDuo1CAboeLOMDT50UYE1+yxBweWi+7GXKOytcp1jpJsH6xRaA5qULPqq9LGINl
-         LOkZxdJBurpx+7zlSdxOMtMEY8WBK4O6X86SWiSHCoCOj8zCSgavPkZOa4OooBkJG9fS
-         c9NnFbott7IdNwPFkNbDCIzFZL3msxYSpIlePmpienfxXQgpcRolA7s/1lmZglchhGkU
-         5W/fsz63Vfja/9kTCkh8bb0tN3GYwWD+rpN9DuBuR4m0GLHLPTiAXCiu9ePRmapFmxga
-         jZhw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=anyfinetworks.com; s=google; t=1798836145; x=1799440945; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
-        b=gQkPGBE6I5obm4i59a23w0SjqLdv0mcY+dLjS3A8w0OprHcFt7WLMKBNnLG1Qbn5BT
-         miLy6CEIoJTW5xFP1ToXn+82/x3skG1L9HRByZ8bAWe/Vy6svRum6gZ0v5RW2xQFJfV8
-         1vZlfIHrpzPs35NJEz6Xydd5GVBFM3ierq4kB18KLAb7Y3R3tZCxR/1GEO0s2+arTGNc
-         3pNTx6qWSlp7nx/niC5PlJ4xZ+HzXrzNuqbSQOBczHR0/fTbQLsJNzzWonDYgM65BqAL
-         r0y6rVIa5Qh3xu2DXPHFKeWzaUwEID9XDLnxEFvdKZ/qjnduSvW4q3NZLHPBkw7zfkvi
-         17ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798836145; x=1799440945;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
-        b=1S6fnEcgQDsre3rA7CAimIuzoeldxBQdzZolZFNu1yWC2/8P4hJy29b9OUycRNlgbs
-         QIivzFCj+N3DAq+mCzc3v2OsB5G2HkZi9J9srn5ARGTXlXm217ulcYGiFa6jv/DWq5nS
-         cGidJdy/9JW6Yhtmnid7XE9AnMO9N8xoWNoR6C5l1C2VYK02jTYUrixFfrxDXu7XvdTo
-         DRiPlJvEjksyPLgAUACVaM8u64JLbiwLXyysCkLruBK3rCw3OoRgBMxM0hYQGoQgpb+V
-         T2RFgkWI0Rs9rkgDUWf6tDAQQ0pNIQPluzNRX3ZRF5H8vk5jySrppA9O1RVybzTMgDt3
-         Ldiw==
-X-Forwarded-Encrypted: i=1; AL+hErEXhV4Ku1pEkeK3IV85ssUea5y6TxytrODhDTh/0ngAMlENDFDGYFT2F6+YzqBo8U/B2dGvV1LSyBKM@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwiXlDXUgue289RuZoYUl/Gq1dC/C8EzbGU9wLr1TgzUiIvPnD
-	/dJZvD0KXcu8ZuFSsj4rAliH1VD7yg0LVSksWj7vw6CjivFhm8F2Fd4lTvUORX9ttuGJhfdi5Gj
-	J8kXq1j/Dt/KUjmpYKAJT1XLcyrFX26Me8N7pjfTjXA==
-X-Gm-Gg: AZFdTZdQXhvyoY6EqqgQMaiNub6qLrn/mmZu1g/keTswSx7ES9yxlNiVdEUZwISX8aP
-	KgAAnLKrqjWXvBgVmEYX9k6P8dz5lfrTlfj5WvzMMXP0ZeJlN3fMkVPnnQyBZL1e2gZMSEGc+bS
-	BMW2RppcGah5uJVumFc6K8943NRU7FsE1TfeGHfE7gKwmPWNUts4KxhQnI+DwV7vVJnmPkYbjDW
-	luWPIk81Q+JyjskvUFvMGG6OdKrnf8MPA7ESPT092FSL1v3ZVgU1CMSsvuVJLfjvIqd5MkA4WXf
-	KdkgmEKKsLLB/wcHnNByl0Fmtm0srQwhCDEZO/eIEpCjyPZgFmHdIOaFR8hGKLJsf0hzTd+3NOq
-	NuFuccNzh2KtyVhb4I6DVFidpH7G71xxHlBQKB9bptnYVy8Z4P6r1Zr4kbA==
-X-Received: by 2002:a05:6122:45b:b0:5f0:2b3a:3882 with SMTP id
- 71dfb90a1353d-5f1f2416877mr4908233e0c.3.1798836145648; Fri, 01 Jan 2027
- 12:42:25 -0800 (PST)
+	dkim=temperror header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm1 header.b=n1Z+TKUJ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c5xZ//ge
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 18DFF7A00E1
+	for <linux-mips@vger.kernel.org>; Fri,  1 Jan 2027 17:25:20 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 01 Jan 2027 17:25:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1798842316;
+	 x=1798928716; bh=Lqmrnqye8wySfpo2D4U8msf7VEdeZZfnmh2k9xJW34M=; b=
+	n1Z+TKUJcD7VnBqbOBBYmgnT3/d7HZE6nqsQc5EOQ1LchshpxfUo3lvIs280gfNP
+	Z8bxoLheijmvGbN22GQ6XEv4PIQ6ODmOfiM/w/pXPq1eUORUxWjgfufL7hIZfi5F
+	EzIOQvPotwaQsUwBYE1pUn8+ddFDmn5ghSt03r9TlzUE+hHS/INPSRo9LOq2DsQU
+	o4m5OjeIZUJsMuqd9dT02YW7J8Vvv6Qh3zlTXM67qDGG2diHMLYSWN1tbeSuRAi4
+	287O17rxRknhW7bpXe8V3g9DZbOLwyTu71xutN9I0xSdald95XlolWg9FTgRQxZt
+	ob6VQIXPmTgEMPozPfZScw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798842316; x=
+	1798928716; bh=Lqmrnqye8wySfpo2D4U8msf7VEdeZZfnmh2k9xJW34M=; b=c
+	5xZ//geVz7edutJAo+fnqmoFt798s0ymMPtFhMo0c41y92nQHfdM10BbL5IXPRCS
+	J9bxFh1L2ge807uLdKpIBF/DiZ304+KO9h4JKpKZXT6WtP1I4eUNzlXLCETtkhKE
+	o4lRpO+EMtiXSJlNgK43xwWKA1j300oR5qUccYXuW5JrnMW4hnNtMVnC8d/3KWO8
+	vca7SX1t70tvkkskiDbNvosNhN+/+UXYpnrR/F6nsjf+d6y3Tlx48VblWN87Olhh
+	FpT5J7XM5/CJjEZsaBVlRZqBnpvfW9tibA+Z3IA7WAngo7r85nEF8v6mKxLNLTK7
+	ndZYAiJsJkB+E3koDUNiw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798842316; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LW1pcHNAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:clrPXL8LCZK0bH7bjXTmH9moPSm+LFOB5lKTOJAbNhD93PK
+	CIvDnUFIuA4W+OLQIFpzYpAC1kgSUhDsuLk/ooeWqERfu+eXryh/6kqFycK885xv
+	68znj+oPCWI9fLsFKFI9HyLGTkZVQhfiMmDpVAaan2NejinzZS7NkBmWP1lMm+3i
+	wNFoma5KYimT0ApPqbWp0NhfdOtvxQr6gq1UzcgrT0BQLene1nSUhVCwO0qaUXTq
+	pPC5YZ9Rxfcwq2PkzDMrefqxQhoV1fwBP2DSCzUzjFq9Z7AJ4dCi3pF3zz5yFWmu
+	cBq9Xk/ULY/OT5POvH+JvGICPVbRYASUSVKKxBQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:UApTIWaGCbv92f4Cs3uokSMdgHaWpIf98W8qZFyRFGs=:AbFzoxUsayqfOxcoIolr8MiIY1hdNIb65rS0WV5U6LM=;
+X-ME-Sender: <xms:yCc4a-vok3DDOq4Mk75ce1f7AtYghR_KWYxh75FlGOePC-XV2AHasg>
+    <xme:yCc4a-QhcDA0ZJmmhysHNmFnjwNgy0Q2vDkIOxphFMdXCv88xNzvd6FfsVxnH7aQ-
+    9sGNQaNuDdj3xVoJWywuLo8DAMbTFgDiFcf-dH-JLJbEmHYQlV0Het4>
+X-ME-Proxy-Cause: dmFkZTFDAnvpongJCBBMiH40+d+K3MOo4VAx2S0MG0fsYTweBL0JESI1JA6zH2I71WXMo6
+    0TcU5fSXAzOE4xkVOKartJqQkMs8cTSe73VGTcJHM++1vJoomNniYb2YUA1IoNhHz6Bq7s
+    pX4z1g1eFtKLHQblAWe4b6lc2jLGftxv6JJ616ZQwwHSchCbWZ6y/AGGcPXqVQFzcs4MXm
+    x+qWSdmzWEINQAJ/FYo3Pb/vTgC4ODzV9JFXozdpvy0F+FVRGDaZFK6IkUEavGTjD4Gndk
+    qhyOieEr2YeVtPCNUf1TKufUpSXyEYwX84OKPOG5joBzPQLk93eCKHUSZKo32uqZzgrZD1
+    9vkTGlNgMh4lrwegHy99XE5Bw90Q1fr3jvOYJ9JyWourqM3IOWaW8Wywaznzl9BXntKObL
+    JaXgZd6xHwPq0WPl4/JTZkJOtRASdN0LcCJD80yQS4k6Aa31V5ZzsMJO+EkvaEvC28UoOT
+    2ThXOjuGBmgoLu99TN5K+NcEnEN5ix8uZRm532hjVDr7MOLbx+E+gbM4/h/MS7dMVZnhtb
+    1/v34ebh/Yc2ihS7LCnxLvdEuT4fHtn86+ihWeKLSnjUsQ9Do6zr5vWECSVBbOAURcYo83
+    mCwo6Xdj8sf0mNdG49vLwQbSB3ABxPXHUzPjKpFqVtLek/IUQ72yEecvu7NQ
+X-ME-Proxy: <xmx:ySc4azdeMTeeaToSVRF2Ml-0U1ixrAqrs8ifJBv2VIR-DqFJHgzEjQ>
+    <xmx:ySc4a7xnEppxkt5y-FyKen-aSXxAry8kBedxoXe78EI_QpOAsNzvWg>
+    <xmx:ySc4awLodlNUfm40VcudUGgM0LX0wTmJ3ubgiKQ-oTJboP-W3343Wg>
+    <xmx:ySc4a1FKdwl-nD_ltXEpFgiDNCVqpHGeY5_-L11Zn__t2mLYBWeR0A>
+    <xmx:zCc4ayrPfFzabLFtWxIghXOiih_715KeHjXWEq29dr2nmtF_LHO458w4>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 40ADA32A009C; Fri,  1 Jan 2027 17:25:12 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -104,51 +115,66 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229193312.1130089-1-utkuerol71@gmail.com> <20261229194206.1132404-1-utkuerol71@gmail.com>
-In-Reply-To: <20261229194206.1132404-1-utkuerol71@gmail.com>
-From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
-Date: Fri, 1 Jan 2027 21:42:14 +0100
-X-Gm-Features: Aa3M54r31mamS4WQqnbQtvqQeZ7dvYDqhEPpxLVtrdI8EgjhsWNJ_VaczyHbII8
-Message-ID: <CAM1=_QT8HVW4yBncPb5TfQ76tsw5S2T5kEyYvOF6CBfUVa6w3A@mail.gmail.com>
-Subject: Re: [PATCH bpf v2] mips, bpf: Do not count a NULL-slot tail call in
- the MIPS32 JIT
-To: Utku Erol <utkuerol71@gmail.com>
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, paulburton@kernel.org, tsbogend@alpha.franken.de, 
-	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
-	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
-	bpf@vger.kernel.org, linux-mips@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: Ak8MUaC79fHw
+Date: Fri, 01 Jan 2027 23:24:36 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Imre Kaloz" <kaloz@kernel.org>,
+ "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org,
+ "Dominik Brodowski" <linux@dominikbrodowski.net>,
+ "Manuel Lauss" <manuel.lauss@gmail.com>, "Linus Walleij" <linusw@kernel.org>,
+ stable@vger.kernel.org, "Dmitry Torokhov" <dmitry.torokhov@gmail.com>
+Message-Id: <da26185f-8921-4003-ad4d-d2d9514f504e@app.fastmail.com>
+In-Reply-To: <5a349970-735f-43f9-a960-6d3ea3824265@app.fastmail.com>
+References: <20261231174531.31814-1-kaloz@kernel.org>
+ <c0bfcab4-3b1b-44e2-b14a-a460f365349a@app.fastmail.com>
+ <5a349970-735f-43f9-a960-6d3ea3824265@app.fastmail.com>
+Subject: Re: [PATCH] pcmcia: db1xxx_ss: fix the Pb1100, Pb1500 and Pb1550 card detect
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 29, 2026 at 9:59=E2=80=AFPM Utku Erol <utkuerol71@gmail.com> wr=
-ote:
+On Fri, Jan 1, 2027, at 13:43, Imre Kaloz wrote:
+> On Fri, Jan 1, 2027, at 17:11, Arnd Bergmann wrote:
+>> It would be great if you could follow this up with a patch
+>> to convert it to a device property as Dmitry did in dc26a10ef98f
+>> ("MIPS: alchemy: db1000: use nodes attached to GPIO chips in
+>> properties") and 02c76df921ae ("MIPS: Alchemy: switch to use
+>> software nodes for GPIOs"). 
 >
-> emit_tail_call() decrements the tail call counter and writes it back
-> before it checks whether the target slot is populated, so a tail call to
-> an empty slot still consumes one of MAX_TAIL_CALL_CNT.  The interpreter
-> checks the limit first but only counts a tail call once the target
-> program is known to be non-NULL (see commit 3733f4be2870 ("bpf: Do not
-> increment tailcall count when prog is NULL")).
+> That was the plan all along, and the series is already written. I found
+> this bug while working on the conversion, and wanted it fixed on its own
+> first, so that stable gets it too.
 >
-> As a result, after MAX_TAIL_CALL_CNT (33) tail calls to empty slots the
-> JIT refuses a subsequent valid tail call that the interpreter still runs.
-> After 32 of them both still run it.
->
-> Keep the decremented counter in a register and write it back only once
-> the target program is known to be non-NULL, so the counter matches the
-> interpreter.  Load the program pointer into the other temporary so that
-> the counter does not have to be read again.  The same problem was fixed
-> in the s390 JIT in commit e4094d56c559 ("s390/bpf: Do not increment
-> tailcall count when prog is NULL") and in the powerpc64 JIT in
-> commit 521bd39d9d28 ("powerpc64/bpf: do not increment tailcall count
-> when prog is NULL").
+> The conversion moves db1xxx_ss and xxs1500_ss to GPIO properties that
+> point to Dmitry's alchemy-gpio1 and alchemy-gpio2 nodes, so the GPIO
+> number in the IRQ resource is gone.
 
-The 32-bit and 64-bit patches appear to address exactly the same
-issue, but have different commit message titles and descriptions.
-Could you submit them as a single patch series and use consistent
-wording? This would make it clear that they are two
-architecture-specific fixes for the same underlying bug.
+Ok, thanks for the clarification, sounds great!
 
-Thanks,
-Johan
+> I'm holding it back for two reasons: I'm waiting for v7.5-rc1, and I'd
+> like to run it on as many of the platforms as possible first, as it is
+> only build-tested so far. A DBAu1500 is already on its way to me.
+> Manuel, if you still have one of the other boards, a test would be very
+> welcome.
+>
+> The series also covers bcm63xx and rb532. After it, bcm47xx is the only
+> MIPS platform that still selects GPIOLIB_LEGACY, and that one is next on
+> my list: Dmitry already converted the buttons, so only the LEDs and the
+> USB power workaround are left there.
+
+I'm suprised there are still any bcm63xx users around, my impression
+was that the ones that are in use were already supported by the bmips
+target, and bcm63xx still also uses the legacy clk interfaces.
+
+FWIW, I have made some progress on eliminating most of the Arm
+users of the legacy gpio calls (among other issues with the board
+files), so it's down to four files there, and none of these are
+particularly scary any more.
+
+Out of the drivers using gpio/legacy.h, we can also now remove
+drivers/pcmcia/sa1100_h3600.c, drivers/pcmcia/soc_common.c
+and drivers/mfd/aat2870-core.c outright, and it appears we
+no longer need the legacy code for drivers/mfd/arizona-irq.c
+and maybe drivers/leds/leds-gpio.c.
+
+     Arnd

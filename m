@@ -1,90 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798832945;
-	b=0QF5/sHvyS1u856/0StN8Aori8o7oUwXN4mCuYWlugsCC/p7BRkTs85M4GSqvciNLcjw
-	 MdA8kIKxrc4j2/pNAjvjxHv9Am7yF0aV0zzk2qPuE+vwPu0tQFKtvitrjqXREz8lv6Lxv
-	 yLwJQ0utu0gtbmXk3SLvtFmNUd29SremH6gfhbOEb30r2S6BG7c5tlpZlTpHMLnHDmn/z
-	 GnjxNUF2nDdaFRNF6zZPFyO5QblVW2+VmKWvGUinFP+hBVRmUtJ3tis5PxaSEC1EVuTjZ
-	 23edKdTyzfHHB3xtlhXw3uE+ogtpY6ixzqnqsO8depfZ/3kOrZscHWIDDq9cv8VMHmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832945;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.217.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798833456;
+	b=FdmQaNtjyY6ptPbOfsWBLQ8AnBPbpO7N+Qs8P+fORS7esZqI8wxCpU2XNrhbTbuDUSYO
+	 zLshs14Tu0CKNXJLuSjLRZ0YLfwAZXXBxeYDtXAUcURV4/dNPILyQ7PI2s13v6lIFQDWk
+	 IW5tL4L1kSZ0o2ITM9nx9DDVD8j9DXRRagq8pbD9UZ3BqXNwW1Q3Tt9RLz4mF0l6eqgnf
+	 /Dq+BfpoZnwbT2zNBX/GCz8vpHhyEs4o7sdzP1XXdArov+sDL2F6tp4HVe7aylIR+V/e3
+	 6pF1s6j64aOKCJgvN1UlMTq020rDUCRQqLcgoeL6xEmVsV/+UmwfpHkPDCvl4n6nAzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798833456;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=7Q/Vj32B1PophGRbrenZVXq/KTA2caVu/mcUuayLSVw=;
-	b=MybolLQKtpNxigpKw1ivYYVB/qiXyYznKtnmQwZF296sxZJvVFGRKVFPalk4LNYw/k+E
-	 0+o55P0KXm2K8ZbbZs0Pn15a95Ob04XeClZotUyrWpPm+gWFRikvp42mjE67R0nQqr/xw
-	 YqiniwibW5cgRfC0BIptUlAA8p8lcbBDgrrf6eGqaNezv9vBgv9y7Jn5IZnnC/gui7TWX
-	 D0Adie6krMCCRl2W0cnRQiJjRTG8N4qhMi0WD2UFmnUFKmvxoeIKgZqOZUnboWC6CAY1t
-	 A6JSLYG3TfRojp5YsYIa1TnIHxEcH24ut+F7cmVroqiVx5EfyHlHUtepsSNTpy8jGxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaZqfist;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
+	b=47TxozbgfFCy0x6RgQSuc/4usxxvA/7c8AK72hKq/nL1RhUHiGsBVVELI/zGE5ecHapG
+	 b/1qbKFZLJLp9tkJ3psQfqCedZfYAgZx1NtdIav9vPPTMncIW25jWveGzWuFPtwsJOCLQ
+	 z9oyxlzmDoASPsuD4Sj06qTcqnteTLlJWUYRd71v//D0sZjPaufI/3SdMRlMFFAd1vav+
+	 CIdFOJF0HFzbm5z8dhAv7xXwdFMe+lVfY0otxNB2NpKSh5hoWnKk3T0Ng+UlgvjCJVWhW
+	 dj33HBMG7bzjWYBmgzqQISESrkgkjutHuDoQwJjBXKGV0BBuhejKRU9o3lKMrQqk8ew==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=anyfinetworks.com;
+	spf=pass smtp.mailfrom=anyfinetworks.com;
+	dkim=pass header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=ENi8NKbZ;
+	arc=fail smtp.remote-ip=209.85.217.47
+Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com [209.85.217.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F330A606A31F
-	for <linux-mips@vger.kernel.org>; Fri,  1 Jan 2027 19:49:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F330A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AE4606A683
+	for <linux-mips@vger.kernel.org>; Fri,  1 Jan 2027 19:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3AE4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=anyfinetworks.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=anyfinetworks.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaZqfist
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-56225046fb7so50544761cf.3
-        for <linux-mips@vger.kernel.org>; Fri, 01 Jan 2027 11:49:04 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=ENi8NKbZ
+Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-7db135ccd09so4837663137.1
+        for <linux-mips@vger.kernel.org>; Fri, 01 Jan 2027 11:57:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798833455; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NC9YXTajb46mRkA8Z25sYm/StRgAMpxX0aqaesDEGNJBi38YovF+ylXDhmEmu3Nm5A
+         Bc7DrOoaxae8SkxY2w9NTOWsrNoaEV9JKOBRP2lMuOeNXJbp+HY4myFWqAVFuQsXCE6q
+         EUdbtTe9nPW5Ex6Mru8ivoEraeWQvf0EQ3fKNX+LCeVAg6kLxjAMTjjoJTIhrK1CRjPF
+         vE0MyYpf3MvCkzWYGiPh8jivZmJRTR4Kp3jhYjul28ZQdKb7vvKf6P/0/GXXzOF7nWqe
+         6an34HKBdHNCSrlkRu2miy6KDMWCKE47U01Z44pTLmNqREeerSA0RsMvT/XTYdnCBH0w
+         zCPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
+        fh=nXNwhWLhIIZvm1TTB49NgAFfGF9gZPVLp/ETWS1ydoc=;
+        b=ZgTwil7jy0dV9C2VwO7qsFfgKCBCiIcYNAumKPwwIqSvG7CuFP4mHg+4apzqzQUWFU
+         g8kSD4R/+R7/I35YozJAfJQsgDXaYv37fa6tbnXiwDAt7PaoQiS7P6ZtEr8bZXixeqir
+         ytE2vnNIASxBfET+CtHy5c+/ngZ+tPBuHfNHGeEoRJZyU4qV3QoHjTEYiRaw1K3fsdoa
+         5Roro9zzAG2FLZpiT8cTYOh+PTYaBuBZH6Mb3X/lRXPdQTRyvXg+x0Cyqh8q/5aiClNH
+         1Mxx3dUf2i5/o3oE/+gl5HmiCGf3QXjngL6de31b+VUC59Dv2PUvgEBAbMbx9mNEC/zU
+         i6AA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798832944; x=1799437744; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7Q/Vj32B1PophGRbrenZVXq/KTA2caVu/mcUuayLSVw=;
-        b=KaZqfists8iqW/Ib84jLShYft4mNlmLSt+8yRp7i3LfEVRfF+JKT7nFeZsJJ4zHE0S
-         VKbqnPGD1S/RhGeRQ8UISsngKDjpsJ6V3nH31XufSqB1fGDAWAOax5fXChF5M1ioHXU5
-         XsB5+Oth0u74OGg+ogSVTA1nRJeseWT4feY4joEjRr5c+YfgO6CsDCUFNdsBKnZaXBgW
-         Caa2WxrnKNr/n0qPl8p9rOIsVmo1KLJdaZKa/Cjjq2dM6gYribaoEtOsrL67oFlCqZT8
-         5LnpedehMet0MyukGeXzzjhiVIYfeAuXgEObgwXLp0PPv5mfxnfeQWNEqYKh5sCyB75x
-         IBfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798832944; x=1799437744;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=anyfinetworks.com; s=google; t=1798833455; x=1799438255; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=7Q/Vj32B1PophGRbrenZVXq/KTA2caVu/mcUuayLSVw=;
-        b=mTYwMXLcg0F7iOYIyI58istAFqo60+Z8PR3JfTRgbuNN2OEDu1fVaklIgXPi8eJAR6
-         NBc0Thf2FsLbrV1mPeKmkuKRhgpV0RBjg8OhUh5gv4wQPCU0EUYT5kHMMvg8jHKwsLFh
-         d1DCUky0a20rf7OBZST2SvhbLYKJU+e4YIXSfSVe8LaXunZffL2Q0fYcKDWizfPQeEDy
-         7JmMGPA/kSh+stW8aUGVbaKMSmHSB5Mr/HrQjnd+qKdznJ9hnxF/0zTpVX1IjVjchjFt
-         u3hUAI7sPLytOcaVnK1ktCt8MeKv5H7NYyYFKYacgKF3ZVHMOl0Dl6aBbmxc7H2tBhGN
-         BkOA==
-X-Gm-Message-State: AB4q+uGIUyWEGILLbkNXsWR0Kf9wic8ogF9QnofpyIdN7ZlvBbRajPkC
-	mdi1GVWaH/MhHcI9b1StRwjoPqV+eBzrzl7IzmbHSIQG6mWanWq5RSAL
-X-Gm-Gg: AZFdTZdW3ZhOP0XYasMk+nmSIxVWNugYa0r36vpOL6hEy9pO8SoafFDQBZ8ikXOybAw
-	Z4dgAbzZLixDXlYqG7Qmpbnts7lsKerD0akiqW/H8HeRvd+8dr97FDcQGSdRzebxL89W+tChij/
-	QKC4cP4FGNdKUkffaYsHQEWYiG/UaEYnY02dSqbUl31TEw63crEL/0226GD7+lAyWb9LQuMBJIY
-	S6NcqWzUVesO1i0i7iIbDh16l+ubdlTn82ZkZHVvHcRtzJ2f5fwjj6UtAVVrtuATeZbA/8IXo+i
-	5vvaQViyqG8Nw69v2+4Nc2GMMrVH2vtR/wVTmriZqwau3Nae6JK4HQAWFcr4v6AZzv65EyiKzu3
-	S+R2XllUkUuyi7ka1xCPjDB+kDIfjtzb4PC/eAV4OOeyO679t/zn6+Y8UfIKnqR011RaXyGTQly
-	2G+5YJoPDDBtqF6ojJjiFzPn55vYc/v+V1vh319EkwimbPfIk5ohsijyrNijbtZQJ+T2i8vgR8E
-	zBfirB9ecrB8VNM0trOYhBYi1jTgjXriLUj7iwJyAuUtWeC5rVT879YEhmU6VIyr2iugmhxqD0F
-	2I/1Wjc+ju35MIqv7QXVJ7qxN7ivdbIA45orGY9EqOf78QMtWlkl94rxibr/l2nkN79XzE4oSnQ
-	mEdupK9xxdZ10OaP3
-X-Received: by 2002:a05:620a:454d:b0:94f:1ae8:1a26 with SMTP id af79cd13be357-9562ec8dc2cmr5779485685a.77.1798832943801;
-        Fri, 01 Jan 2027 11:49:03 -0800 (PST)
-Received: from [192.168.25.201] (ool-4355b2e5.dyn.optonline.net. [67.85.178.229])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4ca31sm3067229785a.15.2027.01.01.11.49.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 11:49:03 -0800 (PST)
-From: Aleksandr Alekseenko <alexan.sergeev@gmail.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] MIPS: SMP: do not wait for the other CPUs in smp_send_stop()
-Date: Fri, 01 Jan 2027 14:48:54 -0500
-Message-ID: <179883293408.4136585.8863038640727984791@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
+        b=ENi8NKbZEEVYXNRx1Dq9bHZLr8SL/WRqpStMsPYvlNsUhf/OfvQHo2lLrqfnkmi+mv
+         obhjzjhUXQi1S8Terl1NDr47PisKBW6k97fblej+zXJP9VjOUDxjXv17LyU5aZr5SEO6
+         kbQ+U7k4X9dbhfAn4MQYKL6fSpN1QS88g5ADgJYtKqFTK30TH8/3c0VvR/M5uYMfRQun
+         vnVBkqW2xEcBxoqqADI0+52wBi0d7mm9H1kLvDq/YkPb8u0pTsZvkrt6GkTjGOzagoPO
+         EwYGaZjlE8ppIShhhHdZ/RJXMj2jVODa6jUIqy8Lehqn4m/ZVHaRW2ixsWFx6YkP9FMv
+         h/Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798833455; x=1799438255;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
+        b=PeS3DKLuKlR7dXJuKGKi0V3TyHKTzpNDKDmfA8beUKtS7YYvxY4bbmsT9RRGq8SGV5
+         yqoEUZqAcoo18dxahkMsanat//nKh6c/TzMkZWrU3QjZt3VBTQuXReDkdHDjplqHD7zf
+         O+LR8/e004gU+dmUwdXGEiB8z5ZLLevRcvDuDGzU7iMlTeD4K+ZywI9qUQG+Nkn45/Nm
+         WqGAYuMBtJ6BhAgQXjaI6vQyCvog2r6nmdrftWJOXeQytpqjgpDWOfNBU2D26B//HzSr
+         uMRz5mqXUI4UdyEaKeZmweDHnYxxI8tPClo3bAxiPa5DkQHifTGvNQD79VweKZvXv1Jc
+         Ek0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGWdv1xqyZ64qij2exh9sBn93QwITFIYQaRyC8a4ubkkKPFMpwbvXJYbU/9OB/b2IZziAXFOe3kwkAA@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMmKd8851eV65J/OxCEn5sti6OZNIurDVcA/0H8TpYNYoM1S+z
+	g8EoUqGnrpMfF1wY8o6KunBvm9JWWHdSLdrHH03XjwoIIdEQFG9oC9lkDzwzKb3QqWuJlOnOjKM
+	iPdPQXpKyA49gwUcJ85TP3JP1Lngl8riI53JjOoFXAw==
+X-Gm-Gg: AZFdTZfqiSIzBTItNekCALrEghHD25Y/HmoaNbN2FhWqYzIVkMimrfWS/LI2S1OWJbR
+	5niyG/8TM/y894w9KmAMDbMtGN4CuAw2/0NYuMK8n1g0keWK/8VdhCIukMyv9tqmupbMOOYXb8R
+	Sn8P4ouDGYl0vLZlrErKDnVggdwyNZ/tRwf4X2hEUDBz0K7+S6KM7ZQUu6nu4iZvtuak0ByRvE0
+	s2DA0xcN7uh3QJK6V9Zy1oEh2ZZ5jXg7tVA3oARkkABgHLv5AIlo4A6/154V1K4Tx2006uTd7TB
+	62EWWCEUnpG76myS0bT5vw3ix8dp35yXTYhF/aBA08GRUtlRv3rDb9fhQjiZ7Mq9d7c/NVrShCT
+	DD11Jf5SA03dLLBmr5N6On4EpdRoOV6jlMl1WqVaIhSZgRSx7taX+Ccx4ag==
+X-Received: by 2002:a05:6102:3f55:b0:7dd:b2b7:3c2 with SMTP id
+ ada2fe7eead31-7ddbfca2793mr10737876137.0.1798833454727; Fri, 01 Jan 2027
+ 11:57:34 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -94,80 +104,63 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261228120155.58498-1-pepe.schlehofer@gmail.com> <20261228120155.58498-3-pepe.schlehofer@gmail.com>
+In-Reply-To: <20261228120155.58498-3-pepe.schlehofer@gmail.com>
+From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
+Date: Fri, 1 Jan 2027 20:57:23 +0100
+X-Gm-Features: Aa3M54rayDlG6MEY9SFeB4j4oCIUHyfw068OZqQYv_mTwqeJ1HXP6ujJhQbcWF8
+Message-ID: <CAM1=_QQQVohQ_25mzMKXQGBRt6eK1kXtjRhor-LG-FMhqzkViw@mail.gmail.com>
+Subject: Re: [PATCH bpf 2/3] bpf, mips: Do not use gp as a temporary register
+ in the 32-bit JIT
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Paul Burton <paulburton@kernel.org>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	"Maciej W . Rozycki" <macro@orcam.me.uk>, Nicholas Dudar <main.kalliope@gmail.com>, bpf@vger.kernel.org, 
+	linux-mips@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When one CPU hangs with interrupts off, the hard lockup detector on
-another one panics, and panic() calls smp_send_stop() before it writes
-the crash record. smp_send_stop() uses smp_call_function(), which first
-waits for the per-CPU call data of the previous cross call to be free. If
-the hung CPU has not finished an earlier call from this CPU, that wait
-never ends: no kmsg_dump(), no pstore record, no reboot by panic=.
+On Mon, Dec 28, 2026 at 1:02=E2=80=AFPM Josef Schlehofer
+<pepe.schlehofer@gmail.com> wrote:
+>
+> The 32-bit JIT uses the gp register for one half of BPF_REG_AX and
+> restores it only in the epilogue. But the kernel keeps the pointer to the
+> current thread_info in gp. Kernel functions that the program calls use it=
+,
+> and interrupt handlers too, because the exception entry code does not set
+> gp again when it comes from kernel mode. With a wrong pointer the kernel
+> crashes or hangs.
 
-It is easy to get there. The detector's timer interrupt had interrupted
-smp_call_function_many() waiting for the hung CPU, as anything that
-flushes a cache or a TLB on all CPUs does.
+Thanks for catching this. The JIT does not use $k0 and $k1 for this
+exact reason, but I was not aware that the kernel uses $gp to hold the
+thread_info pointer.
 
-Queue the stop with smp_call_function_single_async() and call data of its
-own, which does not wait. A CPU that hangs does not take the call, as
-before.
+> BPF_REG_AX is used for constant blinding, but also in normal programs. Th=
+e
+> verifier uses it for signed divisions by a register, and also when a tc
+> program reads skb->tstamp. In QEMU, both hang Linux 6.12.122, 6.18.68,
+> 7.3.10 and 7.4 when the program runs many times. With
+> net.core.bpf_jit_harden=3D2, Linux 7.3.10 hangs in one of the first tests=
+ of
+> its test_bpf module.
+>
+> Use the ra register instead. The JIT already saves and restores ra when a
+> program changes it, and nothing needs BPF_REG_AX after a call.
 
-Tested in QEMU, Ingenic T41, two CPUs, with a module that spins on CPU 1
-with interrupts off, hardlockup_panic=1 and panic=2. Before: the panic is
-announced and the machine stays there until the watchdog resets it,
-nothing in pstore. After: it reboots by itself and pstore holds the whole
-record, 55 KB with the register dump.
+The value of AX may still be needed by the BPF program after its own
+function calls. The 32-bit JIT implements some complex 64-bit BPF
+instructions using helper calls, for example 64-bit atomics.
 
-On a Wyze Cam v4 (T41NQ) with CPU 1 hung the same way, a panic on CPU 0
-without the change neither reboots nor leaves a record; the watchdog
-resets the camera after 48 s. With it the camera reboots by itself and
-pstore holds 54 KB.
+Since $ra is overwritten by jalr and holds the return address after
+the call, isn't the AX value lost in these cases? $ra is marked as
+callee-saved, but nothing saves and restores it around helper calls.
 
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Aleksandr Alekseenko <alexan.sergeev@gmail.com>
----
+I haven't verified this, but I think adding $ra to JIT_CALLER_REGS
+should be sufficient to preserve AX across such calls.
 
-Applies to mainline 4282ca8931bb; compiled there for maltasmvp_defconfig
-with W=1. The tests in the changelog were run on a 7.4.0 based kernel
-with the same code in this place.
-
-It is merged in the thingino camera kernel, where gtxaspec reproduced the
-hang and the fix in QEMU and on an Ingenic A1 board:
-https://github.com/thingino/thingino-linux/pull/1
-
-"[PATCH v2 2/3] MIPS: SMP: Wait for secondary CPUs to stop in
-smp_send_stop()" (20261214162648.19704-3-rany_hany@riseup.net) changes the
-same function. It adds a bounded wait after smp_call_function(); this patch
-is about the wait inside smp_call_function(), which has no bound. The two
-are independent but touch the same lines. I can rebase on that series.
-
-Not tested: other SoCs, and both CPUs hung at once.
-
- arch/mips/kernel/smp.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/arch/mips/kernel/smp.c b/arch/mips/kernel/smp.c
-index a8c749e..c4d8dd1 100644
---- a/arch/mips/kernel/smp.c
-+++ b/arch/mips/kernel/smp.c
-@@ -436,9 +436,21 @@ static void stop_this_cpu(void *dummy)
- 	while (1);
- }
- 
-+static DEFINE_PER_CPU(call_single_data_t, stop_csd) = CSD_INIT(stop_this_cpu, NULL);
-+
-+/*
-+ * panic() comes here with interrupts off, and the CPU to stop may be the one
-+ * that hangs. smp_call_function() would wait for that CPU to finish an earlier
-+ * call, for ever, and the panic would never reach kmsg_dump().
-+ */
- void smp_send_stop(void)
- {
--	smp_call_function(stop_this_cpu, NULL, 0);
-+	int cpu, self = get_cpu();
-+
-+	for_each_online_cpu(cpu)
-+		if (cpu != self)
-+			smp_call_function_single_async(cpu, &per_cpu(stop_csd, cpu));
-+	put_cpu();
- }
- 
- void __init smp_cpus_done(unsigned int max_cpus)
+Thanks,
+Johan

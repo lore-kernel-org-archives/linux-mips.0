@@ -1,111 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798842328;
-	b=12BadepreamS6u2Q04/LnTCpdDB/CijMJjXCJWP3cbz26u7uE2tyjWYL0+Du73moO94e
-	 MERZrTc/N2xwM0BSEaixaJYr0N+aOA9kgmJSdSc/Wb5cqX9Ek+MnfWM7yCGQbbtqLyHTz
-	 Pl/lHQdGpKlwOKZgLwIJeBPU5iFvUq0Pax7V1GE2KC12ZWboSy3nKH5bXehrIyns8uodB
-	 75TwTJdPE7EubSVbrgDUb2EeRZEzERmJEqDc+h2lmVddtX456igIeSnnte3aTcB5pUnPe
-	 qlnJo/CSMgyDUKb2iZMmLnZRf9Crg8EMtXylH6AjLHqh+hQ7xDJmpJir1JCx3gyPAYA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798842328;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Lqmrnqye8wySfpo2D4U8msf7VEdeZZfnmh2k9xJW34M=;
-	b=zRDjWIBriPTkBDioxpQtUnLECUb6yDyvIaLtxhRxx3PQyi+Fnh0te1yovcLmDmI9YpNt
-	 ln0Slw7XYtbBNjrTM251ZS+fFVqaP/ef+Qc/4U6AZXQpiKkjMobhsPxXUVW936S+htXHi
-	 zsVeaY5g9sV4cFfSosKhhHaNggw57F65p2KJa+Z+gBScMOWCVxvdrDbNMRvTtPR4JAgLd
-	 bEkcR6mbSplXH2pFUoBLrq0uhyKrCsgu7doeWRO8QiriZxPTDiTp+1owjbBq/1P2YpXvp
-	 UGQK6OYnfU4IyR9wL2nRgXztN02F0lFQZDNBEKE5gUX6v88oithkM62N++Fs3aY0xxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=temperror header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm1 header.b=n1Z+TKUJ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="c5xZ//ge";
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798845830;
+	b=cozZ/O8tnD+RhwR0oEkyfpo0FFOoMO+St9HqgVGTdl5PbkwdsM6Pr02v0CbNIOaTn/fB
+	 gJmZ15wvceWO9+UgpqR64t1YiRTlm54RAUGRKfGsu/ZUk7NMqi2Za9u3JHKznpj83MCgx
+	 hddzkZfSS2ZDTRNVCmK3UhQtz3sqFXU8HUuQ5fWIbo8K9Vsdx8N+pZPIytWNqXqWdBkKG
+	 QIFpwDL7ZR57Q57N26VTm5D9DpCOCA2b2UdzTyBBP1sAcW3dqwRqGJe3JHJJEQDgIARRi
+	 D7aK/i91OtaPZjxzYtnXlBvCrTKCtedBL7SH4OYok3991SZ5VwifD+DUvsJU+ycFwGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798845830;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uKPitq16a3FkLPdNpWeVwvjPRfpCLysqChV9qda8pNg=;
+	b=zhBK363hZzuHnUojUPa96tK351mCn24pbAgZ18FQ+lLuZLnHL7NyiowY4B5L8yVuA3A0
+	 Ws5Dk31vceM0E1oWyek2/8GLrtTIRU8fA/BdleTwAsZzxdwjYS9V28NqGGGlorrhjUwpC
+	 QEZxUPCZxqEd+Ela/9cdiq5GW4nU5hYDqZ0rDfTcB3y21wEPW9swOTX7uT3m5qd9+nOzC
+	 JoyFOZh8QcAkKg4WCzVnS5C6gHs9r5feX1vGxPOt5Mcbp4Jut5rTQkr0GcR6x0NKKg+Su
+	 tF6ME7qSq/SdPRHZGCRqi4GEnHLK8WGfDziuav6sTLnqRuBOmAsF3NBz8FOsiXi7OwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=anyfinetworks.com;
+	spf=pass smtp.mailfrom=anyfinetworks.com;
+	dkim=pass header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=mnI8UYEg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
+Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED95606A31F
-	for <linux-mips@vger.kernel.org>; Fri,  1 Jan 2027 22:25:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED95606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226FB606A31F
+	for <linux-mips@vger.kernel.org>; Fri,  1 Jan 2027 23:23:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 226FB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=anyfinetworks.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=anyfinetworks.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm1 header.b=n1Z+TKUJ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=c5xZ//ge
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 18DFF7A00E1
-	for <linux-mips@vger.kernel.org>; Fri,  1 Jan 2027 17:25:20 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 01 Jan 2027 17:25:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1798842316;
-	 x=1798928716; bh=Lqmrnqye8wySfpo2D4U8msf7VEdeZZfnmh2k9xJW34M=; b=
-	n1Z+TKUJcD7VnBqbOBBYmgnT3/d7HZE6nqsQc5EOQ1LchshpxfUo3lvIs280gfNP
-	Z8bxoLheijmvGbN22GQ6XEv4PIQ6ODmOfiM/w/pXPq1eUORUxWjgfufL7hIZfi5F
-	EzIOQvPotwaQsUwBYE1pUn8+ddFDmn5ghSt03r9TlzUE+hHS/INPSRo9LOq2DsQU
-	o4m5OjeIZUJsMuqd9dT02YW7J8Vvv6Qh3zlTXM67qDGG2diHMLYSWN1tbeSuRAi4
-	287O17rxRknhW7bpXe8V3g9DZbOLwyTu71xutN9I0xSdald95XlolWg9FTgRQxZt
-	ob6VQIXPmTgEMPozPfZScw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798842316; x=
-	1798928716; bh=Lqmrnqye8wySfpo2D4U8msf7VEdeZZfnmh2k9xJW34M=; b=c
-	5xZ//geVz7edutJAo+fnqmoFt798s0ymMPtFhMo0c41y92nQHfdM10BbL5IXPRCS
-	J9bxFh1L2ge807uLdKpIBF/DiZ304+KO9h4JKpKZXT6WtP1I4eUNzlXLCETtkhKE
-	o4lRpO+EMtiXSJlNgK43xwWKA1j300oR5qUccYXuW5JrnMW4hnNtMVnC8d/3KWO8
-	vca7SX1t70tvkkskiDbNvosNhN+/+UXYpnrR/F6nsjf+d6y3Tlx48VblWN87Olhh
-	FpT5J7XM5/CJjEZsaBVlRZqBnpvfW9tibA+Z3IA7WAngo7r85nEF8v6mKxLNLTK7
-	ndZYAiJsJkB+E3koDUNiw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798842316; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LW1pcHNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:clrPXL8LCZK0bH7bjXTmH9moPSm+LFOB5lKTOJAbNhD93PK
-	CIvDnUFIuA4W+OLQIFpzYpAC1kgSUhDsuLk/ooeWqERfu+eXryh/6kqFycK885xv
-	68znj+oPCWI9fLsFKFI9HyLGTkZVQhfiMmDpVAaan2NejinzZS7NkBmWP1lMm+3i
-	wNFoma5KYimT0ApPqbWp0NhfdOtvxQr6gq1UzcgrT0BQLene1nSUhVCwO0qaUXTq
-	pPC5YZ9Rxfcwq2PkzDMrefqxQhoV1fwBP2DSCzUzjFq9Z7AJ4dCi3pF3zz5yFWmu
-	cBq9Xk/ULY/OT5POvH+JvGICPVbRYASUSVKKxBQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:UApTIWaGCbv92f4Cs3uokSMdgHaWpIf98W8qZFyRFGs=:AbFzoxUsayqfOxcoIolr8MiIY1hdNIb65rS0WV5U6LM=;
-X-ME-Sender: <xms:yCc4a-vok3DDOq4Mk75ce1f7AtYghR_KWYxh75FlGOePC-XV2AHasg>
-    <xme:yCc4a-QhcDA0ZJmmhysHNmFnjwNgy0Q2vDkIOxphFMdXCv88xNzvd6FfsVxnH7aQ-
-    9sGNQaNuDdj3xVoJWywuLo8DAMbTFgDiFcf-dH-JLJbEmHYQlV0Het4>
-X-ME-Proxy-Cause: dmFkZTFDAnvpongJCBBMiH40+d+K3MOo4VAx2S0MG0fsYTweBL0JESI1JA6zH2I71WXMo6
-    0TcU5fSXAzOE4xkVOKartJqQkMs8cTSe73VGTcJHM++1vJoomNniYb2YUA1IoNhHz6Bq7s
-    pX4z1g1eFtKLHQblAWe4b6lc2jLGftxv6JJ616ZQwwHSchCbWZ6y/AGGcPXqVQFzcs4MXm
-    x+qWSdmzWEINQAJ/FYo3Pb/vTgC4ODzV9JFXozdpvy0F+FVRGDaZFK6IkUEavGTjD4Gndk
-    qhyOieEr2YeVtPCNUf1TKufUpSXyEYwX84OKPOG5joBzPQLk93eCKHUSZKo32uqZzgrZD1
-    9vkTGlNgMh4lrwegHy99XE5Bw90Q1fr3jvOYJ9JyWourqM3IOWaW8Wywaznzl9BXntKObL
-    JaXgZd6xHwPq0WPl4/JTZkJOtRASdN0LcCJD80yQS4k6Aa31V5ZzsMJO+EkvaEvC28UoOT
-    2ThXOjuGBmgoLu99TN5K+NcEnEN5ix8uZRm532hjVDr7MOLbx+E+gbM4/h/MS7dMVZnhtb
-    1/v34ebh/Yc2ihS7LCnxLvdEuT4fHtn86+ihWeKLSnjUsQ9Do6zr5vWECSVBbOAURcYo83
-    mCwo6Xdj8sf0mNdG49vLwQbSB3ABxPXHUzPjKpFqVtLek/IUQ72yEecvu7NQ
-X-ME-Proxy: <xmx:ySc4azdeMTeeaToSVRF2Ml-0U1ixrAqrs8ifJBv2VIR-DqFJHgzEjQ>
-    <xmx:ySc4a7xnEppxkt5y-FyKen-aSXxAry8kBedxoXe78EI_QpOAsNzvWg>
-    <xmx:ySc4awLodlNUfm40VcudUGgM0LX0wTmJ3ubgiKQ-oTJboP-W3343Wg>
-    <xmx:ySc4a1FKdwl-nD_ltXEpFgiDNCVqpHGeY5_-L11Zn__t2mLYBWeR0A>
-    <xmx:zCc4ayrPfFzabLFtWxIghXOiih_715KeHjXWEq29dr2nmtF_LHO458w4>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 40ADA32A009C; Fri,  1 Jan 2027 17:25:12 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=mnI8UYEg
+Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f21cc38703so1463587e0c.3
+        for <linux-mips@vger.kernel.org>; Fri, 01 Jan 2027 15:23:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798845828; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VM3B36+h2U+L2khTCzEIpwQTXEBkUYwtN2Qe3x5sNFJPcjfNOy5Dwr+v32VbToJM7F
+         yOYBBt4KQpoFg7VGKiEmQz8jwSLFhS95jsfRWpEEahyDmMjFycLV6g3OvppNAo2n2zjd
+         X+k5asiSLb8VuHkAr/PEpMxE08j3fUhstQh4rHLPev5oItcglhSGh/BCWe3nQUUvEz2N
+         5U4p6MyWhYyS3UDdGlgC4J7gBPne/98wPKI6ehy0Yww3SIT1ynH+R8JDzaQDaxZLNHgQ
+         qP14JBWmeDXe++0BYsjMZwqsL5eHzoMv4Z90dzOcbXXKhk7YVXMbsuNzszS7rJKKgYAz
+         DDXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uKPitq16a3FkLPdNpWeVwvjPRfpCLysqChV9qda8pNg=;
+        fh=Ka9mXKRveCx9vEkL0H5XFqAm0PfTWOAOKXRBVXSXzt4=;
+        b=WgCi5Cyw1/ZCUd2sfyKZeGqJ61TuzkVJ/cyr6Pu5KOxbGNuUa4etKKrAYGo4O5hsaf
+         ebWwY4pn3f7gpNZnQgI/yyCfrK9xTcGVQJ+P1Q04JcAJ/kBzTiLosmg/V9m5zWAtZgVy
+         ebcOabyZ8w5NFqOWfc6lGHCEVS0EQJFMHjSC+U8lkFQAU6Tauv1qCIfSLn/txUrjJSQj
+         tOf4I3nyF3M6HXGrCKyMycT3AG2nXFx3POILjpbuk/JB0CVf3FfJSv/UwaaCdNCBkv/+
+         +JsKOI2zMWXh6LtqxVE8CTfv0dIDOHqxMzt8EifO2qe4DadIiXQf1YHi/M6eNH0A8lXB
+         8CRA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=anyfinetworks.com; s=google; t=1798845828; x=1799450628; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uKPitq16a3FkLPdNpWeVwvjPRfpCLysqChV9qda8pNg=;
+        b=mnI8UYEg0kfba5CxykGt+V5OYBT6A0zTGahkeTaKJPIqiHZIc1peZVmmoKYS4TTlYu
+         OkZK5K67KzwlLrNulwwE0ju6Xq6NHOI6fyVM8ZzVt+uG84qtXYxE3opNxQ2zyWmTRfvM
+         jMPYEmOy7roWXmYcYYkrkScSXGyV6wUVhVQtFITAUttSLf3e7CsBnywa9zvpy2PUWBll
+         mXn3vyZOQxPPsjryOBptbZOeOUwQGlp+RnwwzFPwRiKnjPjYyNEVL6JK2NXwyU6rPmXE
+         DCM1j2V/7MwJm8kXjqFOuMo06iR/AbFweE4kUES6GYgTK+zJa+7Jg95ExDlcEp7Qd+lV
+         MFTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798845828; x=1799450628;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uKPitq16a3FkLPdNpWeVwvjPRfpCLysqChV9qda8pNg=;
+        b=Vm4ymFIhCyGWH9uUISji9K9WIRqDQK8ITcfzEAMmn7ZNd/OWukMDSlGrCnHneFXRiL
+         r6xIYCCRdR4bXOD8E+Om3h3BlOtyUjq38fAwH5inba1Pa83wytGUEeD3gOw02Si83Lh6
+         hJINpQFi6BPxeds7Vlx3JwfmY3A4gEVmLHGr8QDM45A3gcfONoNpXvU9RCYkuKBhxX/v
+         EHtOpaqYDEpIOGgQ94rVQcThrLFPRtTne15TXaEgy+wCjwhxmJmb56RjXlXtk/YzaThP
+         nrm+/lY9dv8CZ9gXAupOKkO9wrYwT97PvGGcZYi1ifPTOiEQXBaMSg+nK7N5u3uclKAU
+         qwwQ==
+X-Forwarded-Encrypted: i=1; AL+hErFQlDAQZ7NHvVaqj4vu/JMMWVESpAf68gh8+Xc5m++J4q/AU8aJo7/U9SRzzU+gIrl0yWYRPiyqrgCA@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsttktwswuM50DMsfh0gE/qmRB6YqvUTmd27EPpzeCzjMiaiO+
+	TJPxK4w44fMt/vAt8kk0SfHbRGR1+QFliw9Up9f/lUoJ9wSQ3oecTZcLCX2/8cJfF4GH/r9OEOg
+	VZdeTy7AM5z1e9pCc9Opk4GGa4Qp95nHsaGR/J5kRWQ==
+X-Gm-Gg: AZFdTZfFpmvppYkbm9+Rtp6VuNJBQ8CvoAS4Y2qAtVrdIP5BrxdB10N86nxYuU2cd4K
+	OSLIFSmmZfSP8a5Tex2OUpdT5bjW1x9EHuR9sGbXd3RN7eAKEUiY2OFl+COTw2pFKjkzlNQlVAd
+	mdqvXuCo0CRLjbMSzp/7dk4Udqrqm8gKySwY31+MJH1xq54hheEAZSMEydN2okvpPd1fWY4WxoD
+	A1EQobbTKfXv690CiXAk8pYdw2z6lwgl/RPqjS82WnAGukLlJds+bGmJyLUI5nH3+dLklruEqYW
+	uz1ws3WQbnJjwc3FVCtN2jVHaRzPBd5jIjgzaKmr1vlHyInxA7TFaPjkVO3z7vfK8q6lzTJ0tF2
+	e8mpOJFVqnv00NgoW9q5hCUBhFykB9CqNJhtuRV6nYQZt0DIrJNpLj4Vh+w==
+X-Received: by 2002:a05:6102:2909:b0:7db:2009:e9c7 with SMTP id
+ ada2fe7eead31-7ddbffe48a4mr8827593137.9.1798845827944; Fri, 01 Jan 2027
+ 15:23:47 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -115,66 +104,90 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ak8MUaC79fHw
-Date: Fri, 01 Jan 2027 23:24:36 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Imre Kaloz" <kaloz@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org,
- "Dominik Brodowski" <linux@dominikbrodowski.net>,
- "Manuel Lauss" <manuel.lauss@gmail.com>, "Linus Walleij" <linusw@kernel.org>,
- stable@vger.kernel.org, "Dmitry Torokhov" <dmitry.torokhov@gmail.com>
-Message-Id: <da26185f-8921-4003-ad4d-d2d9514f504e@app.fastmail.com>
-In-Reply-To: <5a349970-735f-43f9-a960-6d3ea3824265@app.fastmail.com>
-References: <20261231174531.31814-1-kaloz@kernel.org>
- <c0bfcab4-3b1b-44e2-b14a-a460f365349a@app.fastmail.com>
- <5a349970-735f-43f9-a960-6d3ea3824265@app.fastmail.com>
-Subject: Re: [PATCH] pcmcia: db1xxx_ss: fix the Pb1100, Pb1500 and Pb1550 card detect
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261229223714.1655609-1-utkuerol71@gmail.com> <20261229223714.1655609-2-utkuerol71@gmail.com>
+In-Reply-To: <20261229223714.1655609-2-utkuerol71@gmail.com>
+From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
+Date: Sat, 2 Jan 2027 00:23:37 +0100
+X-Gm-Features: Aa3M54pnMMp0jl4exeVlQyoF7nYUs8-s5FnC3AlqhYcZkL9cuqi7HSfbxlb-oyk
+Message-ID: <CAM1=_QQTkysHVjj5mtc08uYRKc8CNMNHbmqikp+70ue5FMT_ww@mail.gmail.com>
+Subject: Re: [PATCH bpf 1/2] bpf, mips: Fix 64-bit shifts by the same register
+ on MIPS32
+To: Utku Erol <utkuerol71@gmail.com>
+Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, paulburton@kernel.org, tsbogend@alpha.franken.de, 
+	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
+	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
+	bpf@vger.kernel.org, linux-mips@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Jan 1, 2027, at 13:43, Imre Kaloz wrote:
-> On Fri, Jan 1, 2027, at 17:11, Arnd Bergmann wrote:
->> It would be great if you could follow this up with a patch
->> to convert it to a device property as Dmitry did in dc26a10ef98f
->> ("MIPS: alchemy: db1000: use nodes attached to GPIO chips in
->> properties") and 02c76df921ae ("MIPS: Alchemy: switch to use
->> software nodes for GPIOs"). 
+On Wed, Dec 30, 2026 at 3:13=E2=80=AFAM Utku Erol <utkuerol71@gmail.com> wr=
+ote:
 >
-> That was the plan all along, and the series is already written. I found
-> this bug while working on the conversion, and wanted it fixed on its own
-> first, so that stable gets it too.
+> emit_shift_r64() writes the low word of dst before the last use of the
+> shift count. When dst and src are the same register and the count is less
+> than 32, the count is overwritten and the high word is shifted by a wrong
+> amount. For example, r1 >>=3D r1 with r1 =3D 0xffffffff80000001 gives
+> 0xffffffffc0000000 instead of 0x7fffffffc0000000.
 >
-> The conversion moves db1xxx_ss and xxs1500_ss to GPIO properties that
-> point to Dmitry's alchemy-gpio1 and alchemy-gpio2 nodes, so the GPIO
-> number in the IRQ resource is gone.
+> Copy the count to a temporary register in that case.
 
-Ok, thanks for the clarification, sounds great!
+The example involving r1 is confusing. What exactly is count? I assume
+you mean that (r1 & 63) < 32, rather than that r1 itself less than 32.
+Please clarify this in the commit message.
 
-> I'm holding it back for two reasons: I'm waiting for v7.5-rc1, and I'd
-> like to run it on as many of the platforms as possible first, as it is
-> only build-tested so far. A DBAu1500 is already on its way to me.
-> Manuel, if you still have one of the other boards, a test would be very
-> welcome.
 >
-> The series also covers bcm63xx and rb532. After it, bcm47xx is the only
-> MIPS platform that still selects GPIOLIB_LEGACY, and that one is next on
-> my list: Dmitry already converted the buttons, so only the LEDs and the
-> USB power workaround are left there.
+> Found using my test setup and fixed with AI assistance (Claude).
+> Tested by comparing the JIT with the interpreter under qemu-system-mipsel
+> (malta, 24Kf) with BPF_JIT_ALWAYS_ON=3Dn: 55 test cases gave a different
+> result than the interpreter before, and none after.
 
-I'm suprised there are still any bcm63xx users around, my impression
-was that the ones that are in use were already supported by the bmips
-target, and bcm63xx still also uses the legacy clk interfaces.
+What are the 55 test cases mentioned here, and which test suite do
+they belong to? What does "different result" mean in this context? Did
+the tests fail before the fix and pass afterwards?
 
-FWIW, I have made some progress on eliminating most of the Arm
-users of the legacy gpio calls (among other issues with the board
-files), so it's down to four files there, and none of these are
-particularly scary any more.
+There have been several bugs involving register aliasing in different
+JIT implementations. Please add a selftest covering this case, if one
+doesn't already exist.
 
-Out of the drivers using gpio/legacy.h, we can also now remove
-drivers/pcmcia/sa1100_h3600.c, drivers/pcmcia/soc_common.c
-and drivers/mfd/aat2870-core.c outright, and it appears we
-no longer need the legacy code for drivers/mfd/arizona-irq.c
-and maybe drivers/leds/leds-gpio.c.
+>
+> Fixes: eb63cfcd2ee8 ("mips, bpf: Add eBPF JIT for 32-bit MIPS")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+> ---
+>  arch/mips/net/bpf_jit_comp32.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+>
+> diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp3=
+2.c
+> index 01f1fec7d9b7..49b74c28b93a 100644
+> --- a/arch/mips/net/bpf_jit_comp32.c
+> +++ b/arch/mips/net/bpf_jit_comp32.c
+> @@ -433,6 +433,12 @@ static void emit_shift_r64(struct jit_context *ctx,
+>         u8 t1 =3D MIPS_R_T8;
+>         u8 t2 =3D MIPS_R_T9;
+>
+> +       /* lo(dst) is written before the last use of src */
+> +       if (src =3D=3D lo(dst)) {
+> +               emit(ctx, move, MIPS_R_T6, src);
+> +               src =3D MIPS_R_T6;
+> +       }
+> +
 
-     Arnd
+This can be fixed by reordering the emitted instructions instead. The
+src register may alias either lo(dst) or hi(dst). Only the cases where
+shift < 32 is affected. Emit the shift operation for the non-aliased
+half first. This will save one one move instruction and reduce
+temporary register usage.
+
+
+>         emit(ctx, andi, t1, src, 32);              /* t1 =3D src & 32    =
+      */
+>         emit(ctx, beqz, t1, 16);                   /* PC +=3D 16 if t1 =
+=3D=3D 0    */
+>         emit(ctx, nor, t2, src, MIPS_R_ZERO);      /* t2 =3D ~src (delay =
+slot) */
+> --
+> 2.34.1
+>
+>

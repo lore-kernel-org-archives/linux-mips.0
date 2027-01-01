@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.179
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798833942;
-	b=WXzFurdDmZyrSMQk07Q46JxoDfgjd33nJrW0PTgr/ZWigIb175lDTf8wJ+xy79cKv14/
-	 Kl1FdDR3FavICx19JC3YK7280HXsn7lqK3QsBmQyZyLvMbfQN131HPTNQCD3YA59SXh4/
-	 mh3BDIRfyT5Ks/5qHyGGcm/TChVMAzszInm/gWzdJ+L8I0OS2nKX45W49wMG1J0R6cL+8
-	 PeKYxL/Xy8yLqRbC2un6H7CGfXTbmnAb1EwwxSlCyn+76Lioy+MEhG2UhfJxFKCQ9eJ//
-	 Plkv3IHkVKFbX52u9+i3VQA+wDvUB1Bgr8zOBPxS+Y5bqNF/ODvMuo0fORppTbJbVOw==
+	t=1798836146;
+	b=4iA5lvZE4pOyxEi3R2+msbYeWuqhyPhgvF+EQ/CyNQHGtzlogRQcENeWKG8tY4hIWUqy
+	 eHZFh8hzzvMSx+Due1zIiHSiYe1IvpqX8M1Lj7W+y/FfWDQz0IA09z/4aK3t+asOo9Sv1
+	 SDVVykzGr2pPwujmwgk4yZgHlSd4Bv7i5eQOILiaAN5IkbcP/5SUQ+p36vHMWqtIOEVIE
+	 u/5MczZ4pYd0pHkQFdNIvNJJHiilrrfP3sy1cJFN26DotN72fEKwserM5N7x1vv5bBk0F
+	 Ms6IunyrjlYxvOWat2FlIyCu3co48KwwpcQHX91HCgC1XAuf+NhW5TskH/bYWkfDviw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798833942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798836146;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=p2W02zH0nr4WYZllxWOY/BTTqul5dXUw8lxsqUxcSRg=;
-	b=Dvi10u7e/Pdit3/+Omy51FcPZD31T79J+5PNaiezmnTGEyCElTYceSG1wrzlv3w/9CxJ
-	 Y1E2f0aRALVlLNaDK05BkIwL83FQ6JquVVr+p5wQ1gQr++wImA27B1UEN4ZjkgkUGMYpz
-	 p6GOprbcv94joVPA3Z6WmGQ6LEvL6xwuCWZL3Gk6A6fQtySbdtnH/gt6jgUs7xVfX5OMk
-	 AxvOmFa2a7bSpTGHwvPchCyC/UW3XQGKIIcuHIfCY8v0zhY5tJ5hUAMoI2IRHjbOJLq8h
-	 n4tojx3xkSV2UZwd4+EyJ+yidNCXZz/8eAjeNZEYZFfeu5RO4HTpnL6jIXhyRCQmChQ==
+	bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
+	b=S9LpJ7nsYzZFERnzwUMI2BBgN8PN7c5WPa8ZZesgxzkcLiqf3vZ2m5I2DJPBNHO1Brr2
+	 5In69j1nbrl1sjALk+IXoAwzMp33UKDTX+bbEV/6KN47y/MGy+FixEr58nFae0+O3u2/t
+	 ZXHp7VpGNPpv5v+YomDN6aCj/vVlGO98M1mtR3iHGbRhYNeWrtJFjORb3+vlh2OC1AXNI
+	 71NkI/y58hu4uvpTJLVHKGyHmpofjyr+ve/HcQB6WTHyRT/m6XjILLYt1AfZmcwLmDfhI
+	 Bx3kF4DB4Oa0CHSQ8Tmf2vXkHQMbQn6h/3zrqf64jZRCnpOT4ZuQ9pyAd6FZHUbs3Kg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=anyfinetworks.com;
 	spf=pass smtp.mailfrom=anyfinetworks.com;
-	dkim=pass header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=l21bBTaV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.46
-Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
+	dkim=pass header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=gQkPGBE6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.179
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96B3606A31F
-	for <linux-mips@vger.kernel.org>; Fri,  1 Jan 2027 20:05:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B96B3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937E2606A683
+	for <linux-mips@vger.kernel.org>; Fri,  1 Jan 2027 20:42:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 937E2606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=anyfinetworks.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=anyfinetworks.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=l21bBTaV
-Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-9906870a9baso4409708241.0
-        for <linux-mips@vger.kernel.org>; Fri, 01 Jan 2027 12:05:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798833941; cv=none;
+	dkim=pass (2048-bit key) header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=gQkPGBE6
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f1c92fbfc8so4547948e0c.0
+        for <linux-mips@vger.kernel.org>; Fri, 01 Jan 2027 12:42:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798836145; cv=none;
         d=google.com; s=arc-20260327;
-        b=SyJL8XWbETKSvTr5dP1cFjxn/3w42++hgihWyBIBCHLc+oFXS93xs3yMoExb7TJeRG
-         Jl6wn50aSOSM2lOPyNz7/BDlfbuOQ1OaFIMJSFnehZkGqNUt06DbLWKkrs6Wsw0QtDcA
-         DMJkeXTduLcgnW+w+KvgQNiqyjki3v1a6viid2vLeHPbrmQG8f0L0DeHCg3cIPBVf4RF
-         U+lErzMetJDAQitKHLwz+0WmPdKHf/ePym7NYrqQdGyKcq2W/KIvfA8Bp+0VIAJfAFJA
-         I0Eit4Zo+2gP2P51xXEmnnro2ecja446j9111PFkUMQyMtIE1dz9krg/HmRvmgXhcIaT
-         vPQw==
+        b=eNosPiKTVOUqqFobGrP2ATlX+0AtBnXbvGIXtep5rqb+81cmwB9fAdvHRhTgp5LZ8s
+         lKQaUQRl3Mn6+K/9NrYe2H2jPlwsx9Pzyh7bmpawh21uz48byMlqC5GVmH08R+lROe9N
+         bxeQRoN+qXzrJGbtezLyAkC8mwU4tuGXB7eGlx8IHYLqCDWsPAFnQ/xepPlKl3mpMhFL
+         SHULdYBuBT58HgqOg/PZ/IxuUEdca1A9Kp4YyHJq6R0lI3Ns/q081UvfNArYymSpdX19
+         dIzXwgtDaqNKdL5PzYqtywSCHf1dfj/8NxaK4ovzduL7xYYTlZUPtvbe7o4u9OcuutYm
+         FB0A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=p2W02zH0nr4WYZllxWOY/BTTqul5dXUw8lxsqUxcSRg=;
-        fh=R7nGLtfGOofh8gz16zvYjQy/OdOWERMvnvDE3S926fQ=;
-        b=semnY2WbE3BJ2f+A+9AApxsDNH3X71y40sQQKNu2FbnulzEmsBLFpuVItSKYDtuvI4
-         l33hGTE9CGomsJ6OfZD3qTXHa1POfG/7WS0nw5e/DEyKzB0HRAabYjsiOSXJQ/HAjvxU
-         nbWKMbG54YJnRKtrPbe/vsnJfQtdku4tj5SWVQlsfrvAZ7nu/7zhBENacrBbbQwsmdm2
-         zviL9ZsYKZfRy7hreA4PuqnDFxWQj+ktN1TxhabwVscElTNm+PxHxReWhZiGgPh7t8o2
-         h1cw7JB+3M3SrLnoRvXuy2egVH63lUrXv2pu7KpUrE9obmLob+SNB4/4xgaXP4S0dcGj
-         GRDw==;
+        bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
+        fh=EJrtIfbkk79mIa6SnwBX7sCaeLa3m4p7wV4BR3cRWE8=;
+        b=Zz8visez2LwaUJu5a111U5R1huxFMLyXyhJXCtHAk1PBdZLkQCkIb6YAWELeKPyWWs
+         s/+73zDuo1CAboeLOMDT50UYE1+yxBweWi+7GXKOytcp1jpJsH6xRaA5qULPqq9LGINl
+         LOkZxdJBurpx+7zlSdxOMtMEY8WBK4O6X86SWiSHCoCOj8zCSgavPkZOa4OooBkJG9fS
+         c9NnFbott7IdNwPFkNbDCIzFZL3msxYSpIlePmpienfxXQgpcRolA7s/1lmZglchhGkU
+         5W/fsz63Vfja/9kTCkh8bb0tN3GYwWD+rpN9DuBuR4m0GLHLPTiAXCiu9ePRmapFmxga
+         jZhw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=anyfinetworks.com; s=google; t=1798833941; x=1799438741; darn=vger.kernel.org;
+        d=anyfinetworks.com; s=google; t=1798836145; x=1799440945; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=p2W02zH0nr4WYZllxWOY/BTTqul5dXUw8lxsqUxcSRg=;
-        b=l21bBTaVCIVzfoo6PqQ7vxHQqVfGPculDOfjs42yOyHS2mZkZQNAUvh5Na0YXkwFuS
-         U/4XW9MluR09L2tUuKY4TI5D9Vid1rKio+jh/olwjTB1JNG5RpXm5U8vLYmTABL4plb5
-         uol/3doaNpZaOQDrLXKKFvzzAIakVIC+j/xD8xTatyk9dvJQPzpwS+N90pno8c3HSJz2
-         aU1O2humIs8jiYwbXiuCMi0jHkWRu6XnB0LyYXnHHQL/nOP7RyCnRAZGMQ/XxTupgPoc
-         Wy3J65jIvNojccHUZwrzudJxysezpmVtag5C+Z140LHPJMNvtw4huymFSLBXkqJ5qkYt
-         BQJQ==
+        bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
+        b=gQkPGBE6I5obm4i59a23w0SjqLdv0mcY+dLjS3A8w0OprHcFt7WLMKBNnLG1Qbn5BT
+         miLy6CEIoJTW5xFP1ToXn+82/x3skG1L9HRByZ8bAWe/Vy6svRum6gZ0v5RW2xQFJfV8
+         1vZlfIHrpzPs35NJEz6Xydd5GVBFM3ierq4kB18KLAb7Y3R3tZCxR/1GEO0s2+arTGNc
+         3pNTx6qWSlp7nx/niC5PlJ4xZ+HzXrzNuqbSQOBczHR0/fTbQLsJNzzWonDYgM65BqAL
+         r0y6rVIa5Qh3xu2DXPHFKeWzaUwEID9XDLnxEFvdKZ/qjnduSvW4q3NZLHPBkw7zfkvi
+         17ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798833941; x=1799438741;
+        d=1e100.net; s=20260707; t=1798836145; x=1799440945;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=p2W02zH0nr4WYZllxWOY/BTTqul5dXUw8lxsqUxcSRg=;
-        b=GGX0GD3Y8l5j5mccK4BwJRivmb4c9t73fx0Tf8kKXo4Lhwl2j/pVoGYJ21NIBP2Lm9
-         NZbwAoFhA7onYBYVSMfguf8K3sC0ssARbATdimWj2KlJNvZY1p4UmKW3AZsJy2CbmhdB
-         3+v1dVCvqncsni5F0pBY4YV5QGlQ7YSvvNMQqkED3+rVr9QoiZJiSTCAt1QGu8Xz3ha8
-         pTp8Uhvls2b5NUFwpRViCycUx4RujxRoZb58J34FbTVepE3bd1auuWXDed069NULZoZy
-         3lK2Xb+VFpy+8Fy4hzdHHk+ZxoFer3RgfefcK+j+zYGXxXVqt6XsCNsfTTSUkgGykJFv
-         jj9w==
-X-Forwarded-Encrypted: i=1; AL+hErHjLIO74EdehD1w7AsQ1KGqfA1U17qqj90HWBTJUye9lMiv06xVk6MXLDyX3CpttnPJAZLxm5z8RkPT@vger.kernel.org
-X-Gm-Message-State: AB4q+uFn0uQl+eoz1LhcXj4nDOKJ0Fyeig7hoAL3qFQURNuPGoR0xzEK
-	Rk7GGOvQA87qhDBB71pxi+Andg6b9OTkBdo99Q2lpC9/9Bwi1MHAC8f6EKMJriYV879LzqcxzJC
-	W+i8RVPhO7LNOi0VperIWMBuWg63Ay54uztmygIUiRA==
-X-Gm-Gg: AZFdTZchF4X4yhKJpAuokMHupRl/hWp0ZiYhggWhmOuw4Vt/MIOh56Zh/y6ZsTIsnpK
-	DfySxWiuRJnwkzoA8/TNOXcTD81VcdesAWVfGclFfHEpIvQGAb86OWLr2+Q42a0+fJtQys845m7
-	lhWnc7w7gQIzQ3X6Yco9g2funz3SAIyBu7NFoTVkukR8rNSdnrquSMlX4LKVVNowBoPuakd3/Oe
-	9Z3Kar76lIHSIEXYUHE1iYu3eG2DI5rGgT3CqFFFRtwKVZShA2is7g5bRKB0ed9I+PVCHayI/Nm
-	GaG0pVgvREKSJFgK0dgMZl1c81zfdw9BpV+Pp/m0g6Ggia313J6Hiof2yagiNgowUoZ0cF8/gcV
-	hdmDstJuP5/Zfm5gydYi83xGHUMUnoPemyhiscf2g+5wmJMXr9p92a1bHRA==
-X-Received: by 2002:a05:6102:148a:b0:7db:28b6:e5be with SMTP id
- ada2fe7eead31-7ddc000d72emr10853535137.14.1798833940804; Fri, 01 Jan 2027
- 12:05:40 -0800 (PST)
+        bh=AUJolgaQRyGQdRKYBi8mDrUIjOfnNfr+rMIw5Pi+Th4=;
+        b=1S6fnEcgQDsre3rA7CAimIuzoeldxBQdzZolZFNu1yWC2/8P4hJy29b9OUycRNlgbs
+         QIivzFCj+N3DAq+mCzc3v2OsB5G2HkZi9J9srn5ARGTXlXm217ulcYGiFa6jv/DWq5nS
+         cGidJdy/9JW6Yhtmnid7XE9AnMO9N8xoWNoR6C5l1C2VYK02jTYUrixFfrxDXu7XvdTo
+         DRiPlJvEjksyPLgAUACVaM8u64JLbiwLXyysCkLruBK3rCw3OoRgBMxM0hYQGoQgpb+V
+         T2RFgkWI0Rs9rkgDUWf6tDAQQ0pNIQPluzNRX3ZRF5H8vk5jySrppA9O1RVybzTMgDt3
+         Ldiw==
+X-Forwarded-Encrypted: i=1; AL+hErEXhV4Ku1pEkeK3IV85ssUea5y6TxytrODhDTh/0ngAMlENDFDGYFT2F6+YzqBo8U/B2dGvV1LSyBKM@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwiXlDXUgue289RuZoYUl/Gq1dC/C8EzbGU9wLr1TgzUiIvPnD
+	/dJZvD0KXcu8ZuFSsj4rAliH1VD7yg0LVSksWj7vw6CjivFhm8F2Fd4lTvUORX9ttuGJhfdi5Gj
+	J8kXq1j/Dt/KUjmpYKAJT1XLcyrFX26Me8N7pjfTjXA==
+X-Gm-Gg: AZFdTZdQXhvyoY6EqqgQMaiNub6qLrn/mmZu1g/keTswSx7ES9yxlNiVdEUZwISX8aP
+	KgAAnLKrqjWXvBgVmEYX9k6P8dz5lfrTlfj5WvzMMXP0ZeJlN3fMkVPnnQyBZL1e2gZMSEGc+bS
+	BMW2RppcGah5uJVumFc6K8943NRU7FsE1TfeGHfE7gKwmPWNUts4KxhQnI+DwV7vVJnmPkYbjDW
+	luWPIk81Q+JyjskvUFvMGG6OdKrnf8MPA7ESPT092FSL1v3ZVgU1CMSsvuVJLfjvIqd5MkA4WXf
+	KdkgmEKKsLLB/wcHnNByl0Fmtm0srQwhCDEZO/eIEpCjyPZgFmHdIOaFR8hGKLJsf0hzTd+3NOq
+	NuFuccNzh2KtyVhb4I6DVFidpH7G71xxHlBQKB9bptnYVy8Z4P6r1Zr4kbA==
+X-Received: by 2002:a05:6122:45b:b0:5f0:2b3a:3882 with SMTP id
+ 71dfb90a1353d-5f1f2416877mr4908233e0c.3.1798836145648; Fri, 01 Jan 2027
+ 12:42:25 -0800 (PST)
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -104,55 +104,51 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228120155.58498-1-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261228120155.58498-1-pepe.schlehofer@gmail.com>
+References: <20261229193312.1130089-1-utkuerol71@gmail.com> <20261229194206.1132404-1-utkuerol71@gmail.com>
+In-Reply-To: <20261229194206.1132404-1-utkuerol71@gmail.com>
 From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
-Date: Fri, 1 Jan 2027 21:05:29 +0100
-X-Gm-Features: Aa3M54ouXqi17u91QjcPcphD2-toARgobpV1vuZ1uHq3AgtXDZjrFTPN17eThlI
-Message-ID: <CAM1=_QQXJiJp_4B9r3LGh0Yt_9OoFNkuf9ThE6Lx5qtdvqCO_A@mail.gmail.com>
-Subject: Re: [PATCH bpf 0/3] bpf, mips: Fix the use of gp and two hazards in
- the JIT
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Paul Burton <paulburton@kernel.org>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	"Maciej W . Rozycki" <macro@orcam.me.uk>, Nicholas Dudar <main.kalliope@gmail.com>, bpf@vger.kernel.org, 
-	linux-mips@vger.kernel.org
+Date: Fri, 1 Jan 2027 21:42:14 +0100
+X-Gm-Features: Aa3M54r31mamS4WQqnbQtvqQeZ7dvYDqhEPpxLVtrdI8EgjhsWNJ_VaczyHbII8
+Message-ID: <CAM1=_QT8HVW4yBncPb5TfQ76tsw5S2T5kEyYvOF6CBfUVa6w3A@mail.gmail.com>
+Subject: Re: [PATCH bpf v2] mips, bpf: Do not count a NULL-slot tail call in
+ the MIPS32 JIT
+To: Utku Erol <utkuerol71@gmail.com>
+Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, paulburton@kernel.org, tsbogend@alpha.franken.de, 
+	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
+	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
+	bpf@vger.kernel.org, linux-mips@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 1:01=E2=80=AFPM Josef Schlehofer
-<pepe.schlehofer@gmail.com> wrote:
+On Tue, Dec 29, 2026 at 9:59=E2=80=AFPM Utku Erol <utkuerol71@gmail.com> wr=
+ote:
 >
-> The 32-bit MIPS JIT uses the gp register for one half of BPF_REG_AX, but
-> the kernel keeps the pointer to the current thread_info there. When an
-> interrupt comes at the wrong time, the kernel hangs. This happens with
-> constant blinding, but also in normal programs, for example with signed
-> divisions by a register. Patch 2 fixes that.
+> emit_tail_call() decrements the tail call counter and writes it back
+> before it checks whether the target slot is populated, so a tail call to
+> an empty slot still consumes one of MAX_TAIL_CALL_CNT.  The interpreter
+> checks the limit first but only counts a tail call once the target
+> program is known to be non-NULL (see commit 3733f4be2870 ("bpf: Do not
+> increment tailcall count when prog is NULL")).
 >
-> Patches 1 and 3 are only for CPUs older than MIPS32. The JIT ignores two
-> of their pipeline hazards. Patch 1 has to go first, because with patch 2
-> more programs restore ra in the epilogue. I do not have such a CPU, so I
-> made the JIT generate code for it and checked the instructions of all
-> test_bpf programs.
+> As a result, after MAX_TAIL_CALL_CNT (33) tail calls to empty slots the
+> JIT refuses a subsequent valid tail call that the interpreter still runs.
+> After 32 of them both still run it.
+>
+> Keep the decremented counter in a register and write it back only once
+> the target program is known to be non-NULL, so the counter matches the
+> interpreter.  Load the program pointer into the other temporary so that
+> the counter does not have to be read again.  The same problem was fixed
+> in the s390 JIT in commit e4094d56c559 ("s390/bpf: Do not increment
+> tailcall count when prog is NULL") and in the powerpc64 JIT in
+> commit 521bd39d9d28 ("powerpc64/bpf: do not increment tailcall count
+> when prog is NULL").
 
-Thanks for the series. I have one correctness concern regarding the
-use of $ra for BPF_REG_AX (see inline comment). I think this needs to
-be addressed before the series is merged.
-
-I would also appreciate a selftest covering the use of $ra for AX. One
-approach could be a BPF program that assigns a value to AX, exercises
-all BPF ISA instructions and then checks that AX still has its
-expected value.
-
-I have one minor optimization suggestion regarding the hi/lo delay
-handling, also noted inline. This is non-blocking.
-
-With the $ra issue addressed and a corresponding test added, I'm happy
-to ack the series.
+The 32-bit and 64-bit patches appear to address exactly the same
+issue, but have different commit message titles and descriptions.
+Could you submit them as a single patch series and use consistent
+wording? This would make it clear that they are two
+architecture-specific fixes for the same underlying bug.
 
 Thanks,
 Johan

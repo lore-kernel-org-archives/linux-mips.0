@@ -1,102 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.167
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798890748;
-	b=iTp+AzKmW4FoJ1dVzUxj0+eRHT3N9M9B8b3hU544RUt9dgpFO+5292IfZrnCOLkREDGl
-	 xUqncyeyEzewCS+mh0VqADBGcwgqckb4eQCTUzlUtUBVStNMLBL8ExgZwVeQz+Dacumm8
-	 YPt2cTD3v8kQfGPpnd+kadzhdKu3kA9h5KT/iUtyP8/5ZtU9JKiSXkNgzMNp9Ings98xI
-	 j+2v3fuirMaqEVXo52VS9HljQ0dGQYF00eM44IWCMN2HmxkCTjkC4WKU5BeVr1l9IEhLU
-	 dt/eo53/p34W2nbUaEhmK1CRLfgS+8XxXXyn7n5AV39BvG9WU66XNX3Aq7iNon6iNDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890748;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=Fc37j7bY3IzhnNreSs6+up+2J0th6AwyjDqqpHQ4eeo=;
-	b=nqB9kg244QDBfp2BgA4TIkRn1zGR0qaRgaUKZZlkO7A2+uREdu9fY4w4SYUd3Lt9CBWb
-	 MGyhHQMS6yzXDgH0Vu5c9zmE+TyQLn0K9zh9onQlZD/srD9xBAYsyzMZ2vPw4ErA0YgYg
-	 XGOSPgJmRAmqa+Zmtbwq+f2KgLycPibASxgqEXzssjChJbYyf4o5RvgJ6V+uPNMn92Jva
-	 yfaYxmiQfESsrn+6strkofsvzNglJbDJVH0PFsfMzFZ/0wm6rucVukwwe+Ga+cS5ur1d+
-	 t1PRYnReuWiv8RMhmMnPsbiXU518PvhuYxSn1geIBfFjZWuHigJipOmNrfU9c1OUUHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=JsapEgL2;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="60tYJjn/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.167
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.167])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798893285;
+	b=XfTbBRz0Mp/JsGo3kosmqkaMbRmrsnFnZvHC8n2CczYwvEhjVwpMlZI3Y6t1L1L5dpCy
+	 L4LBDvvubTxG2wN9pS/UOQiZezOkppRSn7P1O5JuYuyynFwMpDLxBalgLUqvDtpuu/2Jj
+	 LMIgVZwxgwzfvRMPZmb/+2glmSmDFKakGiie+6KG7cwrs9z1Pbh1bQimgSuTrjHFuaGyf
+	 Vr9day+CD1nZPeKUhUSYXCAMww0vBmG0TbV6lQ/wusmENyg0yjvypSBmrz+4UPvjqcK9n
+	 v1IscSqBLMUdtKLa6KN0TmV9xSPVNlojxyabsZOW/vqKJxjUF9z7wVmbZ0rg4vr3tRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798893285;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=XabgI4PuOeTGUID7zVo5UT05lJgz8Qxu3IH5Ywn4nYo=;
+	b=NhImJaD2hL3s7fj/UE2IWL7bOaY73dpWW3uBAJcLifqijWlcoXvEzAQEgSIyqD9swF0F
+	 d5B56YkFYS0yj1kGLp1G4Ok4TdJoggn643iKnug7tsKams9uUcBJ7o+/wfSZ/tdWBRHf5
+	 0BlP8jhkyizKEOKNHOiwPTN8I1qxysH4By30SEGFphfgUMphYDLCf4JOUwJWJsVvwflH1
+	 t6EKoH5PmCN4xf/NfxhiM3Uau/DG6A095AN5fbXAX9kFbAn28/mOwMhC5N0+7twn9xGwm
+	 Ud9lqFuK+8ZAMaOfrC5PSEb1fKLtsaLtpYFwidXzLyfTa4tqF1A7rFoFgbXDqnPOfEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NuJCF6IG;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3094606A31F;
-	Sat,  2 Jan 2027 11:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3094606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060DB606A31F
+	for <linux-mips@vger.kernel.org>; Sat,  2 Jan 2027 12:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 060DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=JsapEgL2;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=60tYJjn/
-ARC-Seal: i=1; a=rsa-sha256; t=1798890725; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=ShQWs0BltOr0R7u9TQ1oib9c7mopmJ6Ulm78F57eFZ6PPPwpJGSh7A+xAqm9iEHlUb
-    GEoR4idbT/Swca3y172Qa1Ie0TPwuEc3BZZt9vzT+wfa1g2rS5jbmatt+KHgu/Nlzi4k
-    pc3J962Rp4P3b386ixViKlmGzgLbEvHeIuNhx/WgT99X3GqSKnpZXxkxco6tcy7iTqiV
-    jmfh05+Te8+nozDeZ3mXMeqYx1M/6cQhEm64DdL44HWRAdCMFsJXEWNkJrMe/nFScTiR
-    Pkf74yRV/eYwNKRDl239eMAg9RBg580JHIwxoEWC8F2zXZwiixNFfDFqITSgGVMubyGg
-    kVqA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798890725;
-    s=strato-dkim-0002; d=strato.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=Fc37j7bY3IzhnNreSs6+up+2J0th6AwyjDqqpHQ4eeo=;
-    b=Yn3/ExaPQeXSdD6cYW/V+TW9OnLsTIKcnsYHS6RmmD7LBv1biWZ328batzPTIOP+Rz
-    FcEEvELRUQlOsA0z0hkaKedjrsKz/daXRL3WgqUnGYU0qQA1EjRUGtuGpwPluLHGQjwp
-    l0EL9AOUtA9NGSyMZh24Xi+hslUNV5hRklkC5LF1m2KgdIsUMq1VZ2q4HIdnPADagebm
-    qbNu50RjRw5p627sPzMVhjEjbgIpz6B0+7f+LRkjwbF8CnIHtrkn7BkfU6yzhkRLJ7kl
-    oa4Xp+nCv1s+5rRmeEDMScNzMXnmr94Q/iLz9jf+LUF3BDWRvmp3nCZ3uErQYK0FU/Um
-    fRsg==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798890725;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=Fc37j7bY3IzhnNreSs6+up+2J0th6AwyjDqqpHQ4eeo=;
-    b=JsapEgL2MXiFBzpTmOTwVnyrciCBz9kEwp5WACNe9R6c5K4kJp6D3FcGnIzeZdU+Z5
-    HUy0CodTEzLr/BNOJVInaUBCku88nZh9K0Nqa5V6XIbMJ3bnirTmqcjjh/tiO+APYCXL
-    GDV6JVkcmZ7Ke5AkVFEwOYVjZ7XiTCFN5PGaJI9mY814cdosYHzG2Lg8qvg2Qr9LlgqP
-    oARMjEQzzb5y0+MBgKsPPIKymbzQX8Q58b66N9x1B67dKhoHbJtyqN6ibGNEO7MZ2Y+A
-    j4jIJsJVd/4RWFdj8toaVOyzydqZJBojAALpZEhQqxlAd6FtUsICUc+ZZFl2OBFgsm+T
-    Lmow==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798890725;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=Fc37j7bY3IzhnNreSs6+up+2J0th6AwyjDqqpHQ4eeo=;
-    b=60tYJjn/4qikglva6KXh8lq7aHukIutlBQ0L+H3j+/mbmpUL3E9Ly7HbBQeGqDZ9D8
-    tymAjkwrA3F1BBLkkOBg==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrT3JoMlciNqkzxR41k5ii4txT+ptKTqQ34TR1d"
-Received: from iMac.fritz.box
-    by smtp.strato.de (RZmta 55.6.9 AUTH)
-    with ESMTPSA id Qd712a302Bq4WnC
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Sat, 2 Jan 2027 12:52:04 +0100 (CET)
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-To: Paul Cercueil <paul@crapouillou.net>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-mips@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	letux-kernel@openphoenux.org,
-	"H. Nikolaus Schaller" <hns@goldelico.com>
-Subject: [PATCH v4 0/2] clk: ingenic: Clean up JZ4780 indentation
-Date: Sat,  2 Jan 2027 12:52:01 +0100
-Message-ID: <cover.1798890722.git.hns@goldelico.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NuJCF6IG
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so3386500f8f.0
+        for <linux-mips@vger.kernel.org>; Sat, 02 Jan 2027 04:34:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798893283; x=1799498083; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XabgI4PuOeTGUID7zVo5UT05lJgz8Qxu3IH5Ywn4nYo=;
+        b=NuJCF6IGLNVwEgNWEc5IsnqSsUe2VJpr3lSe+jeTLTw29+gqWHuvyerdxOnH2Dcvn4
+         jeFVqFlzhmXLTx4chu4A9oRhYVIXWM/ewkqXM8sRyQIU4rnQ4FaFN5CmCxISwzs39JFu
+         1NyQrAVBCOvEHH2yIwYSyhQe/9+rpmnLMreFdIdE44lEPNsY+JUAVIjEVD4k5dfVhZMz
+         fwZASyOKnNvm7dd53zzg6cXJAYTzxQEm2PMK+EDFWzb/jTUtVfNYmi9GyE0hH+Mhevb3
+         rV962j+pVwAsUj0XpAQ7+rvYHdLLnqlITCmJXVSR39KQDpHFWSfANuH5GCe91DVG0lw8
+         u7AA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798893283; x=1799498083;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=XabgI4PuOeTGUID7zVo5UT05lJgz8Qxu3IH5Ywn4nYo=;
+        b=pqviviXu/HxYiAQ8fEvNSJejo+KzdaiGIs/6/9vwFQNktSYoL5Qb3LFqwDnE+8/CzF
+         RNvoXOZ5CX2uh9qN+BvD5/nAKWaE7GZvji5TYrI7DrdmTj4iijGMW9FEU4co9M7VW60+
+         t5SGvG5gt3p7zYweVkeMZFj5R2j0Kt5d82jhKL+Tn8vRtyO1yIMq3bzlbkAvc4R/Yjjb
+         WXxI5MOTnzRvqQIZg2XGCFKCHtbFmbBmOnE8nvEjTjTlgKLzVdzBnknjyTkkEwv+NTss
+         Os1KqiNdDYtgN3XEdz9kTNNq7SRLJ+uqdMIefsOSoaZ+mPoryMxa85LlBqDqRHNgYRaA
+         oi5g==
+X-Gm-Message-State: AB4q+uHwN/aD7cwIaI3Meg9uuce2goeMde7RNUVB/X7LECLtuL2Ozwpq
+	lQiEAJocJOE8MumBjTi9tMQGCe9RLtAlBH/xiuXEmoK5EYKTlXqyUpJc
+X-Gm-Gg: AZFdTZfhrvbbAmHYSu1Oc051gewQW5SmsXjYZCd1XHxs7eBHmPckb8AGa5dXoYaT53K
+	Mho3bjVKNATcVwuQtoWV2bD+dDayhU4WW2cAyAEaSmFn61OSB6BlkYrnz1DE3OSpRRkuyJA+Esr
+	g45tXpHdttERTSQE6jXTEZV1UEAVBh/Bxa+IFBpbPjPaliJ4U04YGMNWsGrhtGUK0eaTisy3JGt
+	Qt6878j2KKPQqUGjo33es29FUGPk14FxRf2xdvAORNYGoUkfYA+vkB23HoqWPPEV1LY8+gnzwvJ
+	hLqLZAYhNZNj6wcY9uu/YnREx3DZX48L/Enef/E5H2G6ieC5O4XTfucF8JU1cQAwDjAz4eZ17fA
+	cmn1hndLjToSLilGQ0tITYFHf58tfmVc4R6IKAeg2HYGRdroZyMz7M/Hi80eCrWSr33Hk8DBJSa
+	BrJrPsYm4rqm9NT3oaU7A8FWbI5KQTucOFYhutjn6c97Ptcu7m7jYK/es62Od+FnTpd2pPiG+P9
+	6wT5BGeCtSWq8VjcpmYEdTFlq2VWXFlgvk862z9VMyS1gk0wxhgxVcbFNNYh71SL7e/jnSrfQyQ
+	Haab6yCq3Jaj2XtIewnByE8ypuzqJNOe6C6gEFRJBMHP5Gr3+zr7+v9+ef9tnrtrda3LWcijeFv
+	5je3yBQ==
+X-Received: by 2002:a05:6000:4555:b0:4ce:4963:cbe3 with SMTP id ffacd0b85a97d-4effbcc8e12mr37556710f8f.17.1798893283278;
+        Sat, 02 Jan 2027 04:34:43 -0800 (PST)
+Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ef86d7efacsm80114907f8f.38.2027.01.02.04.34.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 04:34:42 -0800 (PST)
+From: Gabor Juhos <j4g8y7@gmail.com>
+Date: Sat, 02 Jan 2027 13:34:37 +0100
+Subject: [PATCH] MIPS: rb532: drop 'korina_device' structure
 X-Mailing-List: linux-mips@vger.kernel.org
 List-Id: <linux-mips.vger.kernel.org>
 List-Post: <mailto:linux-mips@vger.kernel.org>
@@ -106,35 +90,101 @@ List-Unsubscribe: <mailto:linux-mips+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mips+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20270102-rb532-drop-korina_device-struct-v1-1-4239b6c52afd@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2NywqDMBAAf0X23IVkW1/9FZESk9UuhUQ2Wgriv
+ zd4nMPMHJBZhTM8qwOUv5IlxQL2VoF/u7gwSigMZKg11hDqVN8Jg6YVP0klulcommfMm+5+w9b
+ 289Q/XNdQB6WyKs/yuw7DeJ5/bACT2XEAAAA=
+X-Change-ID: 20270102-rb532-drop-korina_device-struct-719fb94a8628
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Gabor Juhos <j4g8y7@gmail.com>
+X-Mailer: b4 0.14.3
 
-PATCH V4 2027-01-02 12:52:02:
-V4:
-- another attempt to satisfy expectations about commit message 
-- no functional changes.
+The platform specific device registration code uses a 'korina_dev0_data'
+variable using the 'korina_device' structure as its type. However, since
+commit af80425e05b2 ("net: korina: Only pass mac address via platform
+data") only the 'mac' member of the variable is used as a platform data
+for the respective platform device, the other members of the variable are
+not used at all.
 
-PATCH V3 2026-12-29 15:05:52:
-- fix a false claim about the number of constants in commit message
-- no functional changes.
+Since only the MAC address is needed, change the variable to be an array
+of unsigned char containing the MAC, and use that directly as the platform
+data. Also drop the structure definition, as it is not used by any other
+code.
 
-PATCH V2 2026-12-29 15:00:01:
-- added a detailled commit description as requested by Krzysztof Kozlowski <krzk@kernel.org>
-- no functional changes.
+Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
+---
+ arch/mips/include/asm/mach-rc32434/rb.h |  6 ------
+ arch/mips/rb532/devices.c               | 10 +++++-----
+ 2 files changed, 5 insertions(+), 11 deletions(-)
 
-PATCH V1 2026-12-08 16:56:19:
-- Independent formatting corrections (tabs) for misaligned constant values
-- no functional change.
+diff --git a/arch/mips/include/asm/mach-rc32434/rb.h b/arch/mips/include/asm/mach-rc32434/rb.h
+index dd9d4b026e62..41a62d16aec9 100644
+--- a/arch/mips/include/asm/mach-rc32434/rb.h
++++ b/arch/mips/include/asm/mach-rc32434/rb.h
+@@ -46,12 +46,6 @@ struct dev_reg {
+ 	u32	timing;
+ };
+ 
+-struct korina_device {
+-	char *name;
+-	unsigned char mac[6];
+-	struct net_device *dev;
+-};
+-
+ struct mpmc_device {
+ 	unsigned char	state;
+ 	spinlock_t	lock;
+diff --git a/arch/mips/rb532/devices.c b/arch/mips/rb532/devices.c
+index a6e3dc11298b..4527acf63daf 100644
+--- a/arch/mips/rb532/devices.c
++++ b/arch/mips/rb532/devices.c
+@@ -8,6 +8,7 @@
+ #include <linux/kernel.h>
+ #include <linux/export.h>
+ #include <linux/hex.h>
++#include <linux/if_ether.h>
+ #include <linux/init.h>
+ #include <linux/ctype.h>
+ #include <linux/string.h>
+@@ -91,9 +92,8 @@ static struct resource korina_dev0_res[] = {
+ 	 }
+ };
+ 
+-static struct korina_device korina_dev0_data = {
+-	.name = "korina0",
+-	.mac = {0xde, 0xca, 0xff, 0xc0, 0xff, 0xee}
++static unsigned char korina_mac_address[ETH_ALEN] = {
++	0xde, 0xca, 0xff, 0xc0, 0xff, 0xee
+ };
+ 
+ static struct platform_device korina_dev0 = {
+@@ -102,7 +102,7 @@ static struct platform_device korina_dev0 = {
+ 	.resource = korina_dev0_res,
+ 	.num_resources = ARRAY_SIZE(korina_dev0_res),
+ 	.dev = {
+-		.platform_data = &korina_dev0_data.mac,
++		.platform_data = korina_mac_address,
+ 	}
+ };
+ 
+@@ -362,7 +362,7 @@ static int __init plat_setup_devices(void)
+ static int __init setup_kmac(char *s)
+ {
+ 	printk(KERN_INFO "korina mac = %s\n", s);
+-	if (!mac_pton(s, korina_dev0_data.mac))
++	if (!mac_pton(s, korina_mac_address))
+ 		printk(KERN_ERR "Invalid mac\n");
+ 	return 1;
+ }
 
-H. Nikolaus Schaller (2):
-  dt-bindings: clock: fix indentation of constants for
-    ingenic,jz4780-cgu
-  clk: ingenic: jz4780: fix indentation of constants
+---
+base-commit: 75a4086856ce8dfda60e09466f28820f7ac1070c
+change-id: 20270102-rb532-drop-korina_device-struct-719fb94a8628
 
- drivers/clk/ingenic/jz4780-cgu.c              | 50 +++++++++----------
- .../dt-bindings/clock/ingenic,jz4780-cgu.h    |  6 +--
- 2 files changed, 28 insertions(+), 28 deletions(-)
-
+Best regards,
 -- 
-2.56.0
+Gabor Juhos <j4g8y7@gmail.com>
 
